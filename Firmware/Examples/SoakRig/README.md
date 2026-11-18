@@ -15,7 +15,7 @@ verified through) and is not changed by this.
 | `NODE_ID` | 1 | 2 |
 | Base revision | 0.1.0 **or** 0.2.0 | **0.2.0** — it holds the ShiftBus stations |
 | MCU | `genericSTM32F103C8` | `genericSTM32F103C8` — `-flto`, see below |
-| Flash | 48,884 B — 79.6 % | 55,292 B — **90.0 %** |
+| Flash | 48,884 B — 79.6 % | 55,296 B — **90.0 %** |
 | RAM | 19.0 % | 27.5 % |
 
 Flash is measured against the **61,440 B app region**, not the chip's 64 KB: the 4 KB bootloader
@@ -54,16 +54,20 @@ input stack. Re-measure after any move; both projects build in a few seconds.
 ## Board B is a C8 with `-flto`
 
 The assembled 0.2.0 base carries an STM32F103**C8**, and once the bootloader took the app region
-to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **55,292 B**,
-90.0 % of the region, with 6,148 B spare. The `StepPattern::FULL_4STATE` alternate measures the
+to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **55,296 B**,
+90.0 % of the region, with 6,144 B spare. The `StepPattern::FULL_4STATE` alternate measures the
 same, since its config is optimised out until you swap it in.
 
-**LTO was chosen to buy margin, not to clear 2.3 KB once.** Board B's flash grew ~230 bytes per
-merge from `main` — 96.6 % → 96.9 % → 97.3 % of a C8 over two merges — and none of that is this
-sketch's own code. LTO buys roughly 28 merges of headroom. The alternatives were measured and
-rejected: an F103CB means reworking an assembled board, and trimming the unused DrumDisplay font
-(≈2.3 KB) leaves **39 bytes**, which a single merge erases — that one is only ever valid stacked
-on top of something else, never on its own.
+**LTO was chosen to buy margin, not to clear 2.3 KB once.** None of board B's growth is this
+sketch's own code — it arrives with the libraries. The alternatives were measured and rejected: an
+F103CB means reworking an assembled board, and trimming the unused DrumDisplay font (≈2.3 KB)
+leaves **39 bytes**, so it only ever works stacked on something else, never on its own.
+
+**The growth is lumpy, not a rate.** It tracks *library* changes, not merge count: the #295 API
+freeze and the bootloader each cost ~280 bytes, while a later 13-commit merge cost **4 bytes**,
+because its library changes were an RP2040 USB PID fix and release plumbing that this node does
+not link. So don't budget headroom per merge — check whether a merge touched
+`Firmware/Libraries/` on the STM32 side, and re-measure when it did.
 
 > **Bench this deliberately.** LTO can expose latent undefined behaviour that a non-LTO build
 > hides. Board B carries the ShiftBus ISR (`SHIFTBUS_ISR_HZ` on TIM2) and U8g2's shared statics,
