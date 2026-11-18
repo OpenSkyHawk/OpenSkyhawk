@@ -408,7 +408,7 @@ uint16_t _calRxPos      = 0;
 
 bool     _calSession    = false;
 uint32_t _calLastRxMs   = 0;
-uint8_t  _calStreamAxis = CAL_AXIS_NONE;  // axis whose RAW is streamed; emission lands in PR 4
+uint8_t  _calStreamAxis = CAL_AXIS_NONE;  // axis whose RAW is streamed
 uint8_t  _calRawSeq     = 0;              // free-running per-session counter for RAW
 
 constexpr uint32_t CAL_SESSION_TIMEOUT_MS = 30000;
@@ -663,8 +663,10 @@ void _calHandleFrame(const uint8_t* f, uint16_t n) {
     Uploader::onClientFrame(_calLastRxMs);
 
     // The firmware uploader's messages (#366). One session at a time: no upload while calibrating.
+    // FLASH is refused too, not only BEGIN: with nothing staged it flashes the bundled bridge
+    // image (#367), which would start a flash mid-calibration (#402).
     if (Uploader::handles(type)) {
-        if (_calSession && type == OpenSkyhawk::CAL_T_UPL_BEGIN) {
+        if (_calSession && (type == OpenSkyhawk::CAL_T_UPL_BEGIN || type == OpenSkyhawk::CAL_T_UPL_FLASH)) {
             _calNack(type, seq, OpenSkyhawk::CAL_NACK_BUSY, CAL_AXIS_NONE);
             return;
         }
@@ -1218,7 +1220,7 @@ void setup(SerialUART& uart, uint8_t txPin, uint8_t rxPin) {
 
 #ifndef SIMGATEWAY_TEST
     // USB identity must be set before TinyUSB begins enumerating.
-    TinyUSBDevice.setID(0x2E8A, 0x4134);
+    TinyUSBDevice.setID(0x2E8A, 0x1166);
     TinyUSBDevice.setManufacturerDescriptor("OpenSkyhawk");
     TinyUSBDevice.setProductDescriptor("A-4E Skyhawk");
     Serial.begin(250000); // start Adafruit_USBD_CDC; required before available()/write() work
