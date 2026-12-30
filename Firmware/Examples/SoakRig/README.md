@@ -54,9 +54,9 @@ input stack. Re-measure after any move; both projects build in a few seconds.
 ## Board B is a C8 with `-flto`
 
 The assembled 0.2.0 base carries an STM32F103**C8**, and once the bootloader took the app region
-to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **55,296 B**,
-90.0 % of the region, with 6,144 B spare. The `StepPattern::FULL_4STATE` alternate measures the
-same, since its config is optimised out until you swap it in.
+to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **55,764 B**,
+90.8 % of the region, with 5,676 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
+which needs its own U8g2 driver beside the two 0.91" SSD1306 panels.
 
 **LTO was chosen to buy margin, not to clear 2.3 KB once.** None of board B's growth is this
 sketch's own code — it arrives with the libraries. The alternatives were measured and rejected: an

@@ -53,9 +53,10 @@ ADS1115  adc1;
 // default would flood DCS-BIOS import on a sweep, which is why the route picks per id (#359).
 AnalogInput    instrPot (DCSIN_LIGHT_INT_INSTR, PinRef(PA0));
 
-// Resistor-ladder rotary → the >12-position case for AnalogMultiPos. TACAN's major channel
-// selector has a 4-bit mask (0x0780), so 16 positions; use as many as the physical switch has.
-AnalogMultiPos tacanMaj (DCSIN_TACAN_CHAN_MAJ, PinRef(PA1), 16);
+// Resistor-ladder rotary → AnalogMultiPos. 12 = the fitted SR26 rotary, wired with 11 equal
+// resistors, so its positions are evenly spaced. TACAN's major channel selector has a 4-bit mask
+// (0x0780); the count must match the physical switch, not the mask, or positions decode wrongly.
+AnalogMultiPos tacanMaj (DCSIN_TACAN_CHAN_MAJ, PinRef(PA1), 12);
 
 // Encoder → console-light intensity. LIGHT_INT_BRIGHT is a stepped 4-state control (mask 0x0c00),
 // which is what DIR mode is for: each detent emits one INC/DEC rather than a variable delta.

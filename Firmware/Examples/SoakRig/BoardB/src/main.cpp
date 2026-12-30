@@ -30,7 +30,7 @@
 //   J11 (4 GPIO)            PA0–PA3 = X27 coils (direct-GPIO needle)
 //   J_BL1                   PA6 = PWM_BL1 → Q2 → 12 V LED string  (sync pair with board A)
 //   J_I2C1  (PB6/PB7)       MCP23017 @0x20 (X27 coils on port B) + TCA9548A @0x70
-//                           + 2× SSD1306 @0x3C behind the mux
+//                           + 0.91" SSD1306 (ch 0) + 1.3" SH1106 (ch 1), both @0x3C behind the mux
 //   J_I2C2  (PB10/PB11)     1× SSD1306 @0x3C direct — bare 0x3C may not share the mux's trunk
 //   J_SR    (PB3/4/5/8/9)   '165 chip 0: encoder, stepper home switch
 //                           '165 chip 1: ON-OFF-ON
@@ -183,9 +183,12 @@ static const DrumReadout INSTR_READOUT = {
     .digitWidthMm = 4.5f, .digitHeightMm = 8.0f, .interDigitGapMm = 1.0f,
 };
 
-// Two panels behind the TCA9548A on I2C1 (Wire) …
+// Two panels behind the TCA9548A on I2C1 (Wire). They differ on purpose: channel 0 is a 0.91"
+// 128×32 SSD1306, channel 1 a 1.3" 128×64 SH1106. The larger one flushes twice the pixels per
+// frame on the trunk the MCP needle shares. If its picture sits ~2 px off with noise along one
+// edge, that module is an SSD1306: use U8G2_SSD1306_128X64_NONAME_F_HW_I2C instead.
 U8G2_SSD1306_128X32_UNIVISION_F_HW_I2C oledCanopy(U8G2_R0, U8X8_PIN_NONE);
-U8G2_SSD1306_128X32_UNIVISION_F_HW_I2C oledHook  (U8G2_R0, U8X8_PIN_NONE);
+U8G2_SH1106_128X64_NONAME_F_HW_I2C     oledHook  (U8G2_R0, U8X8_PIN_NONE);
 I2cMux drumMux(0x70, Wire);
 
 DrumDisplay canopyDrum(oledCanopy, CANOPY_READOUT, drumMux, /*channel*/ 0, DrumFont::LARGE);
