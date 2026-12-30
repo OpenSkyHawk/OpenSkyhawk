@@ -58,10 +58,28 @@ AnalogInput    instrPot (DCSIN_LIGHT_INT_INSTR, PinRef(PA0));
 // (0x0780); the count must match the physical switch, not the mask, or positions decode wrongly.
 AnalogMultiPos tacanMaj (DCSIN_TACAN_CHAN_MAJ, PinRef(PA1), 12);
 
+#if 0
+// ── AnalogMultiPos on the pot — reflash of instrPot above ──
+// Disable instrPot and tacanMaj before enabling this. The pot can rest exactly on the boundary
+// between two positions, which a detented switch cannot, so it checks that the reported position
+// does not chatter there. It does not replace the real switch, whose wiper opens between contacts.
+AnalogMultiPos tacanPot (DCSIN_TACAN_CHAN_MAJ, PinRef(PA0), 12);
+#endif
+
 // Encoder → console-light intensity. LIGHT_INT_BRIGHT is a stepped 4-state control (mask 0x0c00),
 // which is what DIR mode is for: each detent emits one INC/DEC rather than a variable delta.
 RotaryEncoder  brightKnob(DCSIN_LIGHT_INT_BRIGHT, PinRef(PA2), PinRef(PA3),
                           EncoderStepsPerDetent::Four, EncoderMode::Dir);
+
+#if 0
+// ── EncoderMode::Rel on a plain RotaryEncoder — reflash of the encoder above ──
+// Disable brightKnob before enabling this: both use PA2/PA3. No soak station runs this mode.
+// Board B's destLat also sends Rel, but through RotaryAcceleratedEncoder, which adds a momentum
+// filter and a fast step. Here a fast spin must send the same step on every detent.
+// DEST_LON is a variable_step knob, so watch the ASN-41 longitude readout in the sim.
+RotaryEncoder  destLon(DCSIN_DEST_LON_KNB, PinRef(PA2), PinRef(PA3),
+                       EncoderStepsPerDetent::Four, EncoderMode::Rel, /*step=*/1600);
+#endif
 
 // Momentary → master test. One sim toggle per press, nothing on release (#116).
 // The contact half of the R16-503 illuminated pushbutton; its lamp is spoilerCaution below.

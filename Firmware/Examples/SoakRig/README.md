@@ -146,6 +146,8 @@ Firmware-only differences are `#if 0` blocks in the sketches rather than duplica
 |---|---|
 | `SwitchWithCover2Pos` (#293) | board A — reflash of the MCP 2-pos toggle |
 | `Switch2Pos` | board A — reflash of the `J11` momentary (the GPIO backend) |
+| `AnalogMultiPos` on a pot | board A — reflash of the `J11` pot; disable `instrPot` and `tacanMaj` first |
+| `EncoderMode::Rel` on a plain `RotaryEncoder` | board A — reflash of the `J11` encoder; disable `brightKnob` first |
 | `StepPattern::FULL_4STATE` | board B — reflash of the direct-GPIO needle |
 | `AngleSensorInput` (#294) | board A — **not a rig station**; see below |
 
