@@ -15,5 +15,20 @@
 #     errata: ""                        # rework needed to pass bring-up, if any
 
 release: "0.1.0" # x-release-please-version
-min_firmware: "" # oldest firmware release the boards need, e.g. firmware-v0.1.0
-boards: []
+min_firmware: firmware-v0.3.0 # oldest firmware release the boards need, e.g. firmware-v0.1.0
+boards:
+  - board: PanelGroup_Base
+    path: PCB/Base/PanelGroup_Base
+    version: 0.2.1
+    fabricated: 469f992d
+    errata: ""
+  - board: Gateway_Bridge
+    path: PCB/Base/Gateway_Bridge
+    version: 0.2.1
+    fabricated: 469f992d
+    errata: ""
+  - board: PDU
+    path: PCB/Base/Power/PDU
+    version: 0.3.0
+    fabricated: fd83222e
+    errata: ""
