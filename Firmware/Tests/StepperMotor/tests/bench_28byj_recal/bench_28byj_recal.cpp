@@ -4,7 +4,7 @@
 // the magnet, then a pass with a planted error. The sketch checks what it can count; you read the
 // dial, because only the dial knows where the shaft really is.
 //
-// Fit the DIRECT dial, or build with -DBENCH_GEARED for the geared one. Wiring is the GPIO wiring in
+// Wire up the stand's DIRECT side, or build with -DBENCH_GEARED for its geared side. Wiring is the GPIO wiring in
 // ../bench_28byj/README.md.
 
 #include <Arduino.h>

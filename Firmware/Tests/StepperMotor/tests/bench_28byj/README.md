@@ -7,12 +7,13 @@ Step-by-step for [issue #436](https://github.com/OpenSkyHawk/OpenSkyhawk/issues/
 - **Read the motor's label and measure its coils before connecting power.** The 5 V and 12 V motors look the same. About 50 Ω from the red wire to any other wire means a 5 V motor: stop.
 - The A3144's output goes to **3.3 V through 10 kΩ, never to 12 V**. The STM32 pin can't take 12 V.
 - Set the 12 V supply's current limit to 0.5 A if it has one.
-- Turn the power off before moving a wire or swapping a dial. Don't turn the motor's shaft by hand.
+- Turn the power off before moving a wire. Don't turn the motor's shaft by hand.
 - Stay with it while the coils are held on.
 
 ## What you need
 
-- The printed test stand with both dials, the motor, the ULN2003 board, the A3144 and two magnets
+- The printed test stand: two motors side by side, each with its own dial, magnet, A3144 and ULN2003 board.
+  From the front, the left dial is GEARED and the right one is DIRECT
 - A spare STM32F103 board and an ST-Link, a USB serial adapter (3.3 V), a breadboard, a 10 kΩ resistor
 - A 12 V supply, and a multimeter with a mA range
 - For test 2 only: a 74HC595 in a DIP package, a 100 nF capacitor and a second 10 kΩ resistor
@@ -23,6 +24,9 @@ bootloader, its flash protection has to be lifted first. `docs/firmware/bootload
 and how to put the bootloader back.
 
 ## Wiring
+
+The sketch runs **one motor at a time**. Wire up the DIRECT side first and leave the other board without
+power. To change sides, turn the power off and move the wires to the other side's board and sensor.
 
 All grounds join: 12 V supply, STM32 board, driver board, sensor, serial adapter.
 
@@ -55,10 +59,10 @@ pio run -d Firmware/Tests/StepperMotor -e bench_28byj_gpio -t upload
 | Sensor | `sense`, and move a magnet past the sensor | `magnet` and `clear` |
 | 3 | `coil 1`, `coil 2`, `coil 3`, `coil 4`, then `hold` | Read the mA for one coil and for two |
 | 4 | `hold 600` | Case temperature every 2 minutes. Press a key at 55 °C |
-| 5, direct | Direct dial on, then `direct`, `turns 5` | Within 1 of 2037.9 |
+| 5, direct | `direct`, `turns 5` | Within 1 of 2037.9 |
 | 6, direct | `zone`, `home 10` | Zone width, and a spread below 4 |
 | 8, motor alone | `rate 200 700 25`, then `half`, `rate 400 1400 50` | Highest clean rate for each. If every rate says `ok`, try higher |
-| 5–8, geared | Swap to the geared dial, then `full`, `geared`, and repeat `turns 5`, `zone`, `home 10` and both `rate` lines | Steps per turn within 1 of 1018.9 |
+| 5–8, geared | Move the wires to the GEARED side, then `full`, `geared`, and repeat `turns 5`, `zone`, `home 10` and both `rate` lines | Steps per turn within 1 of 1018.9 |
 | 7 | `spin 0.25 200`, read the dial, `spin 0.1 200`, `spin -0.1 200`, read it again | The difference is the gear play |
 
 Repeat the best rate three times before you write it down, with the motor warm.
@@ -90,7 +94,7 @@ Leave the power off for 10 seconds each time, or the chip may remember its last 
 
 ### Test 9: the real driver
 
-Back to the first wiring, with the direct dial on.
+Back to the first wiring, on the DIRECT side.
 
 ```bash
 pio run -d Firmware/Tests/StepperMotor -e bench_28byj_recal -t upload
