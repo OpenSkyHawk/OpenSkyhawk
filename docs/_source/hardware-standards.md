@@ -388,7 +388,7 @@ REVISION <x.y.z> | <BOARD NAME>
 
 `layer B.SilkS` · `size 1 x 1` · `thickness 0.15` · `justify left bottom mirror` · `rotation 0`
 
-**Write a board revision as `0.2.0` everywhere** — silkscreen, InvenTree, BOM, docs and commit messages. It is the identifier a reader matches against the board in their hand. "Rev 2" is acceptable only for a *round of work* ("the Rev 2 order", "Rev 1 bench checks"), never to identify hardware.
+**Write a board revision as `0.2.0` everywhere** — silkscreen, inventory, BOM, docs and commit messages. It is the identifier a reader matches against the board in their hand. "Rev 2" is acceptable only for a *round of work* ("the Rev 2 order", "Rev 1 bench checks"), never to identify hardware.
 
 **Bump it in the same change that bumps the board revision.** A board fabbed carrying the
 previous revision's text is indistinguishable from the older batch on the bench.
