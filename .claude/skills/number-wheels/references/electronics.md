@@ -83,6 +83,23 @@ Two strings of five red 3 mm LEDs, one above and one below the window. Each runs
 - Always approach the sensor from the same direction, so that gear play doesn't move zero.
 - The ones motor is mounted facing the other way from the tens motor. Confirm each direction on the bench.
 
+### Work in numbers, not steps
+
+**Owner's direction (2026-12-31), not written yet.** The drum code keeps its position as the **number
+shown** and turns it into motor steps with one multiplier per setup. Changing the motor or gears
+then changes only that setting.
+
+| Setup | Motor steps per turn | Numbers per motor turn | Steps per number |
+|---|---|---|---|
+| Radio drum (20 places, 40:30 gears) | 2037.886 | 15 | 135.86 |
+| One-motor drums (odometer carry) | 2037.886 | 40 | 50.95 |
+
+- Set the two whole facts, steps per motor turn and numbers per motor turn, and let the code divide.
+  Don't type a rounded multiplier: 51 instead of 50.947 is a full digit off after 1,000 counts.
+- Always work out the target from zero, then round once. Adding rounded moves together drifts.
+- `StepperMotor` still counts single steps underneath, for speed control and stopping between numbers.
+- The loop length (20 places, or 1,000 counts) belongs in the same setup, for the shorter way round.
+
 ## DCS-BIOS outputs
 
 From #171: `ARC51_FREQ_XX000` (tens drum), `ARC51_FREQ_00X00` (ones drum) and `ARC51_FREQ_000XX`
