@@ -4752,10 +4752,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gauge-panel" class="md-nav__link">
+  <a href="#one-gauge-panel" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Gauge panel
+        One-gauge panel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-gauge-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four-gauge panel
       
     </span>
   </a>
@@ -4907,16 +4918,12 @@ front clamp pad from below first; see <a href="#clamping">Clamping</a>.</p>
 </thead>
 <tbody>
 <tr>
-<td>0–5</td>
-<td>Free, above board C</td>
+<td>0–6</td>
+<td>One gauge on a 7-unit panel (the cabin gauge has the homing sensor)</td>
 </tr>
 <tr>
-<td>6–11</td>
+<td>7–12</td>
 <td>Number wheel drums behind a 6-unit face without knobs</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Free</td>
 </tr>
 <tr>
 <td>13–18</td>
@@ -4929,9 +4936,11 @@ front clamp pad from below first; see <a href="#clamping">Clamping</a>.</p>
 </tbody>
 </table>
 <ul>
-<li>The closest gap between the drum housing and the sensor rig is about 12 mm. Plugs, wires and hand
-  access weren't modeled.</li>
-<li><strong>The gauge prototype panel doesn't fit this frame as drawn.</strong> See <a href="#gauge-panel">Gauge panel</a>.</li>
+<li>All three rigs fit at once in the model. The gaps are small: about 2.6 mm between the drum housing and
+  the sensor rig's shelf, 2.6 mm between the drum housing and the gauge, and 0.7 mm between the gauge
+  and the frame's lower bar. Plugs, wires, screw ends under the shelf and hand access weren't modeled.</li>
+<li>Without the gauge, the drums can go one unit lower (6–11), which gives about 12 mm to the sensor rig.</li>
+<li><strong>The four-gauge prototype panel doesn't fit this frame.</strong> See <a href="#four-gauge-panel">Four-gauge panel</a>.</li>
 </ul>
 <p>Depths, from the design files:</p>
 <table>
@@ -4951,7 +4960,11 @@ front clamp pad from below first; see <a href="#clamping">Clamping</a>.</p>
 <td>shelf reaches 75 mm behind the panel's front face, 62 mm behind the frame</td>
 </tr>
 <tr>
-<td>Gauge panel</td>
+<td>Cabin gauge</td>
+<td>29.3 mm behind the panel's back face, plus its cable</td>
+</tr>
+<tr>
+<td>Four-gauge panel</td>
 <td>63.4 mm behind the panel's back face, plus room for the cable to bend</td>
 </tr>
 </tbody>
@@ -4988,7 +5001,42 @@ to turn them.</p>
 </table>
 <p>It lives in the rack's own design; the radio's design is unchanged. The fit to the real housing comes
 from that design's sizes and hasn't been tried in plastic.</p>
-<h2 id="gauge-panel">Gauge panel</h2>
+<h2 id="one-gauge-panel">One-gauge panel</h2>
+<p>One printed piece in place of the gauge design's three acrylic layers.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>146.05 × 66.68 × 7.94 mm (7 units), about 28 g in PLA</td>
+</tr>
+<tr>
+<td>Hole</td>
+<td>53.4 mm, its middle 38.4 mm above the panel's lower edge</td>
+</tr>
+<tr>
+<td>Mounting</td>
+<td>four M5 screws, in the frame's 1st and 5th holes from the bottom</td>
+</tr>
+<tr>
+<td>Print</td>
+<td>front side down, no supports</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>It is 7 units because a 6-unit panel's lower screws would need the holes that hold the frame to the walls.</li>
+<li>It takes gauges made for the round holes in the "Gauge motor prototypes" panel. Only the <strong>cabin
+  gauge</strong> was checked, using its outer sizes.</li>
+<li>The <strong>drum gauge doesn't fit</strong>: its case would hit the frame's lower bar.</li>
+<li>Being one black piece, the panel itself doesn't glow around the gauge as the layered one does.</li>
+</ul>
+<h2 id="four-gauge-panel">Four-gauge panel</h2>
 <p>Worked out from the outlines in the "Gauge motor prototypes" design (13 units, four gauges). Not
 tried in CAD or plastic.</p>
 <ul>
@@ -4998,10 +5046,7 @@ tried in CAD or plastic.</p>
 <li><strong>Must sit alone:</strong> the drum gauge's case ends 0.2 mm above the panel's bottom edge, but the opening
   starts 10 mm above the bottom of the stack. The gauges clear the opening only with the panel's
   bottom edge 2 to 6 units up, which leaves no room for the sensor rig or the drum panel.</li>
-<li><strong>A one-gauge panel could go below the drums,</strong> 6 units high at units 1–6. The drums then move up to
-  units 7–12, and their gap to the sensor rig drops to about 2.6 mm. The gauge would clear the opening
-  by only about 0.4 mm at the bottom. That panel isn't drawn yet.</li>
-<li><strong>To fix the four-gauge panel,</strong> either change that panel's gauges or give it a frame with a wider opening. Undecided.</li>
+<li>The one-gauge panel above is used instead.</li>
 </ul>
 <h2 id="bus-cable-and-power">Bus cable and power</h2>
 <p>One cable, box to box, from the main stand to the rack.</p>
@@ -5044,7 +5089,7 @@ tried in CAD or plastic.</p>
 </tbody>
 </table>
 <ul>
-<li><strong>Fuses:</strong> the main stand's PDU fuses 12 V at 5 A and 5 V at 2 A. Both rigs share those limits.</li>
+<li><strong>Fuses:</strong> the main stand's PDU fuses 12 V at 5 A and 5 V at 2 A. All the rigs share those limits.</li>
 <li><strong>CAN termination:</strong> the 120 Ω belongs only at the two ends of the bus. With the rack connected,
   fit board C's <code>J_CAN_TERM</code> jumper (J5) and remove board A's. CANH to CANL should read about 60 Ω
   with the power off.</li>
@@ -5119,7 +5164,7 @@ six M5 × 10 screws.</p>
 <li>A fifth rubber foot under the pad is the recommended permanent fix. It isn't in the design yet.</li>
 </ul>
 <h2 id="estimated-checks">Estimated checks</h2>
-<p>Rig weights are <strong>estimates from each rig's own design</strong>. Nothing has been weighed. Both include four
+<p>Rig weights are <strong>estimates from each rig's own design</strong>. Nothing has been weighed. Each includes four
 M5 mounting screws. A lighter rig makes the rack easier to tip, so rounding these up isn't cautious.</p>
 <table>
 <thead>
@@ -5141,13 +5186,18 @@ M5 mounting screws. A lighter rig makes the rack easier to tip, so rounding thes
 <td>13 mm behind the panel, 23 mm above its bottom edge</td>
 </tr>
 <tr>
-<td>Gauge panel</td>
+<td>Cabin gauge with its one-gauge panel</td>
+<td>about 108 g</td>
+<td>about 3 mm behind the panel, 37 mm above its bottom edge</td>
+</tr>
+<tr>
+<td>Four-gauge panel</td>
 <td>486 g (450–600 g suggested as a range)</td>
 <td>about 12 mm behind the panel</td>
 </tr>
 </tbody>
 </table>
-<p>The motors and driver board in the drums' weight are themselves guesses.</p>
+<p>The cabin gauge's weight is worked out from its model's volumes. The motors and driver board in the drums' weight are themselves guesses.</p>
 <p>Push at the top edge that tips the unclamped rack:</p>
 <table>
 <thead>
@@ -5160,9 +5210,15 @@ M5 mounting screws. A lighter rig makes the rack easier to tip, so rounding thes
 </thead>
 <tbody>
 <tr>
-<td>Both rigs</td>
+<td>All three rigs</td>
+<td>3.7 N</td>
+<td>6.2 N</td>
+<td>3.7 N</td>
+</tr>
+<tr>
+<td>Drums and sensor rig</td>
 <td>3.5 N</td>
-<td>5.3 N</td>
+<td>5.2 N</td>
 <td>3.3 N</td>
 </tr>
 <tr>
@@ -5178,15 +5234,15 @@ M5 mounting screws. A lighter rig makes the rack easier to tip, so rounding thes
 <td>1.7 N</td>
 </tr>
 <tr>
-<td>Gauge panel only, once it fits, 3 units up</td>
-<td>2.3 N</td>
-<td>5.8 N</td>
-<td>3.1 N</td>
+<td>One gauge only</td>
+<td>1.5 N</td>
+<td>3.0 N</td>
+<td>1.7 N</td>
 </tr>
 </tbody>
 </table>
-<p>With both rigs fitted, a backward push tips it at about 6.6 N at the sensor knob and 13.6 N at the drum
-face. The twist from turning a knob wasn't calculated.</p>
+<p>With all three fitted, a backward push tips it at about 7.7 N at the sensor knob and 16 N lower down, at
+86 mm above the bench. The twist from turning a knob wasn't calculated.</p>
 <p>Strength, against a target margin of 3 for brief loads (PETG, 2 walls, 15 % infill):</p>
 <table>
 <thead>
@@ -5236,7 +5292,7 @@ face. The twist from turning a knob wasn't calculated.</p>
 <h2 id="still-open">Still open</h2>
 <ul>
 <li>Measured weights of the drum panel, sensor rig and gauge panel.</li>
-<li>Whether to draw a one-gauge panel, and how to make the four-gauge one fit.</li>
+<li>Trial fit of the gauge in its one-gauge panel, and of its flange above the frame's lower bar.</li>
 <li>Trial fit of the drum face on the real housing.</li>
 <li>Wire size for the bus cable.</li>
 <li>PETG for the printed parts (recommended over PLA near warm motors and under a clamp).</li>
