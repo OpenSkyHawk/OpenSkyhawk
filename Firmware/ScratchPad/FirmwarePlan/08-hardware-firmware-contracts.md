@@ -99,6 +99,18 @@ been updated to reflect this.
 
 ---
 
+## ULN2803 with a 28BYJ-48 (#228)
+
+- **Coil order:** the `StepperMotor` constructor takes the ULN2803 inputs as **IN1, IN3, IN2, IN4**.
+- **COM and the motor's red wire** go to the motor supply, 12 V or 5 V to match the motor. The chip's own
+  diodes then absorb the coil kick. The firmware is the same for both motors.
+- **Coils are off** before homing, after `releaseAfterMs` at rest and after a failed home. The firmware
+  can't do this before the ShiftBus begins: the '595's outputs are undefined from power-up until then.
+  Whether a board needs to hold `/OE` high for that time is decided by the bench test (#436).
+- **Home sensor:** active LOW, pulled up to 3.3 V.
+
+---
+
 ## MCP23017 — Electrical Constraints
 
 For wired-OR interrupt lines (topology B — see `05-panelgroup-api.md`):

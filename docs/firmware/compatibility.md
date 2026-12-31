@@ -13,7 +13,7 @@ format, so a mixed set has no meaning. Every board reports the version it runs (
 | Area | Covered |
 |---|---|
 | **Sketch API** | The calls a sketch makes: `PanelGroup::setup` / `loop` / `registerExpander` / `registerADC`, `PanelBridge::setup` / `loop` / `onNodeAlive` / `onNodeDead`, `SimGateway::setup` / `loop`, `PduNode::setup` / `loop`, and `STM32Board::begin` / `setDebug` / `isDebug` / `log` / `diagSerial`. |
-| **Control classes** | Every class in `OpenSkyhawk.h`, plus `DrumDisplay`, `ShiftBus` and `I2cMux`: their constructors, config structs (`AnalogConfig`, `AngleConfig`, `StepperConfig`, `GaugeCal`, `DrumReadout`, …), enums, factory functions (`makeX27Config`) and `DEFAULT_*` constants. The `PinRef` constructors. |
+| **Control classes** | Every class in `OpenSkyhawk.h`, plus `DrumDisplay`, `ShiftBus` and `I2cMux`: their constructors, config structs (`AnalogConfig`, `AngleConfig`, `StepperConfig`, `GaugeCal`, `DrumReadout`, …), enums, factory functions (`makeX27Config`, `make28byjConfig`) and `DEFAULT_*` constants. The `PinRef` constructors. |
 | **Your own control classes** | What a class written against [the control-class interface](../guides/new-control-type.md) relies on: the `InputBase` / `OutputBase` methods and self-registration, the `PinRef` methods, `CANProtocol::sendBatched` with `ControlPacket` and the `canIdEvt*` frame IDs, and `FaultSource`. |
 | **Build flags** | The flags [Build Flags](build-flags.md) tells you to set or opt out of (`NODE_ID`, `NODE_HEALTH_TELEM=0`, `PANELBRIDGE_NODE_STATUS=0`, …), and their meaning. |
 | **CAN bus** | Every frame ID and its payload layout, so the [arbitration order](../architecture/can-bus.md) too, and the values those payloads carry (board kinds, fault codes, telemetry pages, flag bits). |

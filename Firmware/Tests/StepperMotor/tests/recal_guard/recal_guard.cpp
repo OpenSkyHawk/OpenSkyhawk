@@ -10,6 +10,9 @@
 //      recalDebounceMs only spaced recals apart — it filtered nothing. The sensor must now read
 //      asserted continuously for sensor.debounceMs, and a glitch mid-window restarts the wait.
 //
+// A motor resting on its sensor is not corrected either (#228): only passing the edge counts.
+// full_turn covers whole turns.
+//
 // Rig: this STM32 alone. No motor, no sensor, no jumper — coils are NC PinRefs and the sensor is
 // driven by debugSetSensorOverride().
 
@@ -81,27 +84,49 @@ void setup() {
     check("aborted home: no phantom re-zero ", gAborted.debugCurrentStep() == 123);
 
     // ── 2. a successful home allows recal, but only after the debounce window ──
-    gHomed.debugSetSensorOverride(0);       // asserted → homes on the first seek
+    gHomed.debugSetSensorZone(20, 60, 720); // a magnet to home on
     gHomed.configure();
     gHomed.home();
     check("homed() true after a good home   ", gHomed.homed());
+    gHomed.debugSetSensorZone(0, 0, 0);     // from here the override drives the sensor again
 
-    gHomed.debugSetCurrentStep(321);
-    gHomed.update();                        // first asserted read only starts the window
-    check("single read does not re-zero     ", gHomed.debugCurrentStep() == 321);
+    // At rest on the sensor nothing may happen, however long it stays asserted.
+    gHomed.debugSetSensorOverride(0);
+    gHomed.debugSetCurrentStep(5);          // off by 5: a correction would show
+    pumpAsserted(gHomed, DEBOUNCE_MS * 3);
+    check("resting on the sensor: no re-zero", gHomed.debugCurrentStep() == 5 && gHomed.debugStopped());
+    gHomed.debugSetCurrentStep(0);
+
+    // Moving in the homing direction (clockwise = up). The count is 7 steps ahead of the truth when
+    // the sensor asserts, so a correction takes exactly 7 steps off.
+    gHomed.debugSetSensorOverride(1);
+    gHomed.moveTo(700);
+    gHomed.update();                        // clear, and moving
+    gHomed.debugHoldStep();                 // no step falls between planting and the edge
+    gHomed.debugSetCurrentStep(7);
+    int32_t shaft0 = gHomed.debugShaft() - gHomed.debugCurrentStep();
+    auto taken = [&]() { return (gHomed.debugShaft() - gHomed.debugCurrentStep()) - shaft0; };
+
+    gHomed.debugSetSensorOverride(0);
+    gHomed.update();                        // the edge only starts the window
+    check("single read does not re-zero     ", taken() == 0);
 
     // A glitch mid-window must restart the wait, not count toward it.
     delay(DEBOUNCE_MS / 2);
     gHomed.debugSetSensorOverride(1);       // sensor drops out
     gHomed.update();
     gHomed.debugSetSensorOverride(0);       // and comes back
+    gHomed.debugSetCurrentStep(7);          // plant the error again for the second edge
+    shaft0 = gHomed.debugShaft() - gHomed.debugCurrentStep();
+    gHomed.debugHoldStep();
     gHomed.update();
     delay(DEBOUNCE_MS / 2);
+    gHomed.debugHoldStep();
     gHomed.update();                        // only ~half a window since the restart
-    check("glitch restarts the window       ", gHomed.debugCurrentStep() == 321);
+    check("glitch restarts the window       ", taken() == 0);
 
     pumpAsserted(gHomed, DEBOUNCE_MS * 2);  // now hold it steady past the window
-    check("steady assert re-zeros to home   ", gHomed.debugCurrentStep() == 0);
+    check("steady assert corrects the count ", taken() == 7);
 
     STM32Board::diagSerial().println(pass ? "=== ALL PASS ===" : "=== FAIL ===");
 }
