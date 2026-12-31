@@ -14,7 +14,8 @@ introduced — every harness in the aircraft crimps with two tools
 Harnesses standardize at the **connector, not the silicon**: a sub-panel that presents a
 clean I²C leg is a standard device whatever chips live inside it, and the same goes for an
 SPI leg. Each interface class has a unique pin count within its connector family, so a
-cable physically cannot mate with the wrong socket.
+cable physically cannot mate with the wrong socket. The one exception is the 4-pin Mini-Fit Jr:
+the [PDU inputs](#pdu-inputs-psu-in-and-can-in) use the same connector as the dual-zone backlight.
 
 | Class | Pins | Family | Reaches |
 |---|---|---|---|
@@ -54,6 +55,21 @@ carries the per-console power feed. CANH/CANL share a row for clean differential
 View: into the cable-housing mating face, latch up; numbering per the Molex 5557 drawing.
 **The housing and header number mirror each other** — build one harness and buzz it out end to
 end before crimping the rest.*
+
+## PDU inputs — `PSU IN` and `CAN IN`
+
+Two identical Molex Mini-Fit Jr 2×2 connectors, side by side on the [PDU](pdu.md) only.
+
+| Pin | `PSU IN` (J1) | `CAN IN` (J3) |
+|---|---|---|
+| 1 | +12 V | CANH |
+| 2 | +5 V | CANL |
+| 3 | GND | GND |
+| 4 | GND | GND |
+
+!!! warning "These two plugs fit each other's sockets"
+    Check the silkscreen label before plugging in. On PDU 0.2.0, `CAN IN` is CANH / GND / GND / CANL
+    instead, and a power plug in it shorts 5 V to ground — see [PDU](pdu.md).
 
 ## Backlight single-zone — `J_BL`
 

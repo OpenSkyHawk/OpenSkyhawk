@@ -7,6 +7,12 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(title "PDU")
+		(date "2026-12-31")
+		(rev "0.3.0")
+		(company "OpenSkyhawk")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(2 "B.Cu" signal)
@@ -11487,7 +11493,7 @@
 				)
 			)
 		)
-		(property "IPN" "RES-10K-1PCT-0805"
+		(property "IPN" "RES-10K-0P1PCT-0805"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11513,7 +11519,7 @@
 				)
 			)
 		)
-		(property "Tolerance" "1%"
+		(property "Tolerance" "0.1%"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11526,7 +11532,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C844937"
+		(property "LCSC" "C406725"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14838,7 +14844,7 @@
 				)
 			)
 		)
-		(property "IPN" "RES-10K-1PCT-0805"
+		(property "IPN" "RES-10K-0P1PCT-0805"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14864,7 +14870,7 @@
 				)
 			)
 		)
-		(property "Tolerance" "1%"
+		(property "Tolerance" "0.1%"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14877,7 +14883,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C844937"
+		(property "LCSC" "C406725"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15037,7 +15043,7 @@
 				)
 			)
 		)
-		(property "IPN" "RES-10K-0P1PCT-0805"
+		(property "IPN" "RES-10K-1PCT-0805"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15063,7 +15069,7 @@
 				)
 			)
 		)
-		(property "Tolerance" "0.1%"
+		(property "Tolerance" "1%"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15076,7 +15082,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C406725"
+		(property "LCSC" "C844937"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19521,6 +19527,106 @@
 		(layer "Edge.Cuts")
 		(uuid "a6d6fe90-b6a7-44fd-ac5b-3f41143f754e")
 	)
+	(gr_text "PSU IN"
+		(at 220.4 30.4 0)
+		(layer "F.SilkS")
+		(uuid "f05e2b6c-151f-4366-9eda-d98c249b66a4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.16)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "CAN IN"
+		(at 220.1 43.04 0)
+		(layer "F.SilkS")
+		(uuid "99389547-d4f0-490b-9b09-1daf37b439a3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.16)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "BUS OUT"
+		(at 155.2 38.976 0)
+		(layer "F.SilkS")
+		(uuid "2b15862d-938e-4602-a73d-d90b7445d749")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.16)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "DEBUG SERIAL"
+		(at 219.9 89.5 0)
+		(layer "F.SilkS")
+		(uuid "d5a17cc2-ea7d-43e6-94d3-ac1e44130bb4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.16)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_text "SWD"
+		(at 235.0 86.63 0)
+		(layer "F.SilkS")
+		(uuid "440b37ac-c37a-446e-bc3b-4a06324a21ed")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.16)
+			)
+			(justify left bottom)
+		)
+	)
+	(gr_line
+		(start 209.97 48.35)
+		(end 209.97 48.95)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2c0004c4-9dd2-4c69-845d-9c910845171e")
+	)
+	(gr_line
+		(start 209.97 49.87)
+		(end 209.97 50.47)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "936c53cd-4ecd-4e6a-a4eb-6392e2384713")
+	)
+	(gr_line
+		(start 211.21 48.33)
+		(end 211.21 48.93)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6d1d4088-e284-43e4-912b-a1402f05ac9e")
+	)
+	(gr_line
+		(start 211.21 49.85)
+		(end 211.21 50.45)
+		(stroke
+			(width 0.3)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d5fac05a-8638-43b7-b09d-ca3245bb25ad")
+	)
 	(gr_text "CANH"
 		(at 154.56 43.036413 0)
 		(layer "F.SilkS")
@@ -19545,7 +19651,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "CANL"
+	(gr_text "GND"
 		(at 232.48 45.77 0)
 		(layer "F.SilkS")
 		(uuid "38cf3fbf-f404-43d3-aa0a-fef532879066")
@@ -19665,8 +19771,8 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "GND"
-		(at 221.68 47.72 90)
+	(gr_text "CANL"
+		(at 221.68 48.1 90)
 		(layer "F.SilkS")
 		(uuid "01770c1e-f395-4501-9e3d-e2ba51a4431a")
 		(effects
@@ -19725,8 +19831,8 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "12V:5A"
-		(at 208.24 47.39 0)
+	(gr_text "12V:5A MINI"
+		(at 206.4 47.39 0)
 		(layer "F.SilkS")
 		(uuid "d1b22d64-1447-4103-8a58-596a85d1a399")
 		(effects
@@ -19737,8 +19843,8 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "5V:2A"
-		(at 208.3 30.1 0)
+	(gr_text "5V:2A MINI"
+		(at 206.4 30.1 0)
 		(layer "F.SilkS")
 		(uuid "27348fa5-da8e-49bd-a8a3-9a4ae6d0f8b3")
 		(effects
@@ -19893,7 +19999,7 @@
 			(justify left bottom)
 		)
 	)
-	(gr_text "REVISION 0.2.0 | POWER DISTRIBUTION UNIT"
+	(gr_text "REVISION 0.3.0 | POWER DISTRIBUTION UNIT"
 		(at 195.08 86.55 0)
 		(layer "B.SilkS")
 		(uuid "3695f3ba-a2a4-47a6-a7a0-21acd510a3da")

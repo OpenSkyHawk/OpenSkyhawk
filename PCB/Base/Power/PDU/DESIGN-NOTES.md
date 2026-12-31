@@ -86,7 +86,7 @@ Note: **NO buck on the PDU.** Servo 12V→5/6V buck (AP63205WU) lives on each *p
 - **Molex Mini-Fit Jr 2×2 (4-circuit), vertical PCB header** — KiCad footprint **`Connector_Molex:Molex_Mini-Fit_Jr_5566-04A2_2x02_P4.20mm_Vertical`** (in STOCK lib — no custom footprint). Same **5566 family** as J_BUS (5566-08A2) → shared crimp terminals/tooling.
 - Pinout **as fabricated (J1 pads, authoritative):** **pin1 +12V · pin2 +5V · pin3 GND · pin4 GND**. ~9A/pin → 12V ~3A / 5V ~1A / GND split 2 pins ≪ 9A. Ample. ⚠ **Harness MUST crimp to this board pinout** — earlier "12V/5V non-adjacent, GND-between" intent was NOT realized on the routed board (12V/5V land adjacent p1/p2); boards fabbed → this is the truth, don't build to any older note.
 - **House-connector = board-to-board feed** (NOT direct PSU). PDU is fed from a future **power-entry/bridging board** (24-pin ATX in → per-console Mini-Fit feed out, ~216W, 2L/2oz — deferred, task_ab680ebd). ATX/PSU-brand specifics confined to that one entry board; the PDU is now a pure house-connector board.
-- **INTERIM (until entry board):** hand-built harness — PSU Molex/SATA device end → crimp → Mini-Fit Jr → PDU. Match pinout (1=12V/2=3=GND/4=5V), 18–20 AWG so it's reusable as the entry-board feed later. Board unchanged either way.
+- **INTERIM (until entry board):** hand-built harness — PSU Molex/SATA device end → crimp → Mini-Fit Jr → PDU. Match pinout (1=12V/2=5V/3=4=GND), 18–20 AWG so it's reusable as the entry-board feed later. Board unchanged either way.
 - **History:** Mini-Fit Jr 6-pin → Molex-4 peripheral (direct-PSU idea) → **back to Mini-Fit Jr 4-pin** once the entry-board architecture was adopted (PDU feeds from it, so house connector is right). PCIe 6-pin ruled out (12V-only).
 - ⚠ PSU identity unconfirmed (docs say GOLDEN FIELD NX650; a Thermaltake Toughpower GF1 diagram surfaced) — reconcile at entry-board design; doesn't affect the PDU (house connector now).
 
@@ -126,7 +126,7 @@ Note: **NO buck on the PDU.** Servo 12V→5/6V buck (AP63205WU) lives on each *p
 - [x] **Voltage** → dividers → ADC (B5); VDDA corrected via free internal Vrefint (LM4040 dropped). [LOCKED — cost path over INA219]
 - [x] **Temp** → 1× NTC 10k 1206 (between 12V/5V pours) + STM32 internal temp (free). [LOCKED]
 - [x] **B4 fuse** → MINI blade + Littelfuse 153-PC PCB holder (swappable). [LOCKED]
-- [x] **B6 power-input connector** → **Mini-Fit Jr 4-pin 2×2** (5566-04A2, stock KiCad footprint), 12V/GND/GND/5V. Board-to-board feed from future power-entry board (task_ab680ebd). [LOCKED]
+- [x] **B6 power-input connector** → **Mini-Fit Jr 4-pin 2×2** (5566-04A2, stock KiCad footprint), 12V/5V/GND/GND. Board-to-board feed from future power-entry board (task_ab680ebd). [LOCKED]
 - [x] **Datasheets verified** → INA180A2 (SBOS741H) ✓ +zero-cal note · shunt CSRF2512 ✓ · NTC C52155460 ✓. Pending: 153-PC holder + Mini-Fit exact PN at BOM.
 - [x] **B8 soft-power PS_ON#** → DROPPED (not on these cards; PSU always-on jumper). [LOCKED]
 - [x] **STM32 variant** → STM32F103C8 (light telemetry FW fits 64KB). [LOCKED]
@@ -177,7 +177,7 @@ Blocks drawn (PDU-specific; standard STM32 block imported separately):
 | FB1 | VDDA ferrite bead 600Ω@100MHz | TDK MPZ2012S601AT000 | 0805 | **C21519** | 1 |
 | R4 | 12V divider top 0.1% 25ppm | Viking ARG05BTC3302 | 0805 | **C2828767** | 1 |
 | R7 | 5V divider bottom 0.1% 25ppm | YAGEO RT0805BRD0713KL | 0805 | **C865184** | 1 |
-| R6,R20 | divider 10k 0.1% 25ppm | Viking ARG05BTC1002 | 0805 | **C406725** | 2 |
+| R3,R5,R6 | NTC pull-up + divider 10k 0.1% 25ppm | Viking ARG05BTC1002 | 0805 | **C406725** | 3 |
 | R8-12,R15-17 | 1k series/anti-alias **1%** | Vishay CRCW08051K00FKEA | 0805 | **C844939** | 8 |
 | R14 | 1.5k 5V-status LED limit 1% | CHANGLONG CL0805FN1K5PS | 0805 | **C49254235** | 1 |
 | J1,J3 | Mini-Fit-Jr 5566 4-pin (chxunda clone OK) | XD-5566-2×2A | 2×2 4.2mm | **C20608114** | 2 |
@@ -194,7 +194,7 @@ Blocks drawn (PDU-specific; standard STM32 block imported separately):
 | Y1 | 8MHz crystal | C20617997 |
 | SW1 | 6mm tactile RESET | C2939600 |
 | J6 | JST-XH B3B 3-pin | C51940188 |
-| R3,R5,R_BOOT1 | 10K 1% pulldown (NRST/BOOT0) | C844937 |
+| R20,R_BOOT1 | 10K 1% (NRST pull-up / BOOT0 pulldown) | C844937 |
 | R13 | 4.7K 1% | C844941 |
 | R18 | 33 1% | C2090807 |
 | R19 | 120 1% CAN term | C844816 |
@@ -236,6 +236,27 @@ Blocks drawn (PDU-specific; standard STM32 block imported separately):
 **FLOW:** trigger → verify no-load → sample → compute → write cal page + valid/magic flag → report success/fail (CAN + serial).
 
 **EQUIPMENT:** required = board power + **ST-Link** (already needed to flash) + **no load connected**; optional DMM for better VDDA. Optional cals add DMM + bench electronic load. At ~3 boards = 3 quick runs; scales to end-of-line for production (automate over CAN).
+
+## Revision 0.3.0 (#352)
+
+Design revision, not fabricated: placement, SMD pads and paste are identical to 0.2.0.
+
+- **J3 CAN IN is now 1=CANH · 2=CANL · 3=GND · 4=GND** (0.2.0: CANH / GND / GND / CANL). J1 PSU IN is
+  the same connector 12.3 mm away with GND on pins 3 and 4; on 0.2.0 a PSU plug in J3 shorts 5 V to GND.
+  On 0.3.0 the same mistake puts 12 V on CANH and 5 V on CANL, with no short.
+- **What a mis-plug does on 0.3.0:** SN65HVD230 (TI SLOS346O) absolute maximum at a bus pin is −4 to
+  +16 V, so 12 V is within it, but it is outside the recommended −2.5 to +7.5 V per pin and ±6 V
+  differential. With the J5 termination jumper fitted, R19 (120 Ω, 1/8 W) sees 7 V = 0.41 W and
+  overheats; so does a terminator at the far end of the bus. Unplug at once.
+- **C21/C22 shared node tied to GND.** On 0.2.0 it floats: the crystal never starts, the firmware falls
+  back to the internal 8 MHz clock and CAN runs at about 111 kbps instead of 500 kbps.
+- **0.1% only where a resistor sets a ratio:** R3, R4, R5, R6, R7. R20 (NRST pull-up) is 1%.
+- **Silk:** connector roles, J3 pinout, fuse type (MINI blade), cathode bars on D1/D2.
+
+**0.2.0 boards** need a bodge wire from the C21/C22 shared node to GND (C19 pad 1 works), and a harness
+adapter to use a CAN IN cable crimped to the 0.3.0 pinout.
+
+---
 
 ## D. Not on this board (confirm exclusions)
 - Servo buck (AP63205) → panel boards. 3V3 gen local per board (AMS1117). No central 3V3 monitor.
