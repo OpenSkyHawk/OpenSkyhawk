@@ -54,6 +54,7 @@
 #include <Wire.h>
 #include <MCP23017.h>
 #include <OpenSkyhawk.h>
+#include "../../SoakStats.h"          // the soak's 10-second counter line
 #include <DrumDisplay.h>            // separate opt-in library (not in the OpenSkyhawk umbrella)
 #include <Helpers/I2cMux/I2cMux.h>
 #include <Helpers/ShiftBus/ShiftBus.h>
@@ -250,8 +251,9 @@ void setup() {
     PanelGroup::registerExpander(exp1, PB12, PB13);  // INT_A → PB12, INT_B → PB13 (J_I2C1)
 
     PanelGroup::setup();   // boots the board + CAN, begin()s ShiftBus1, configure()s every control
+    SoakStats::begin();    // event logging off for the soak; see SoakStats.h
 }
 
 void loop() {
-    PanelGroup::loop();    // polls inputs, dispatches CTRL_BCAST, drives update() on the drums
+    SoakStats::loop();     // PanelGroup::loop(), timed: polls inputs, dispatches CTRL_BCAST, drives update() on the drums
 }

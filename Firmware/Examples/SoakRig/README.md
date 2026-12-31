@@ -15,7 +15,7 @@ verified through) and is not changed by this.
 | `NODE_ID` | 1 | 2 |
 | Base revision | 0.1.0 **or** 0.2.0 | **0.2.0** — it holds the ShiftBus stations |
 | MCU | `genericSTM32F103C8` | `genericSTM32F103C8` — `-flto`, see below |
-| Flash | 48,952 B — 79.7 % | 56,792 B — **92.4 %** |
+| Flash | 49,324 B — 80.3 % | 57,076 B — **92.9 %** |
 | RAM | 19.4 % | 32.7 % |
 
 Flash is measured against the **61,440 B app region**, not the chip's 64 KB: the 4 KB bootloader
@@ -47,15 +47,15 @@ need calibrating against real hardware.
 ### If you redistribute stations, watch the flash
 
 Both nodes are C8s, and the flash budget follows the *grouping*, not the board letter. Board A
-links at **48.9 KB with no displays at all**, and U8g2 is roughly 15 KB — so keep all the OLEDs on
+links at **49.3 KB with no displays at all**, and U8g2 is roughly 15 KB — so keep all the OLEDs on
 one node, and keep that node's other stations light. It cannot also carry the full MCP + ADS
 input stack. Re-measure after any move; both projects build in a few seconds.
 
 ## Board B is a C8 with `-flto`
 
 The assembled 0.2.0 base carries an STM32F103**C8**, and once the bootloader took the app region
-to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **56,792 B**,
-92.4 % of the region, with 4,648 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
+to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **57,076 B**,
+92.9 % of the region, with 4,364 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
 which needs its own U8g2 driver beside the two 0.91" SSD1306 panels.
 
 **LTO was chosen to buy margin, not to clear 2.3 KB once.** None of board B's growth is this
@@ -98,6 +98,28 @@ CAN IDs **0x740–0x7FF** are bootloader traffic (`BOOT_CMD_n` / `BOOT_RSP_n`, a
 an unconfigured node). Nothing here uses a raw CAN ID, but keep them out of any traffic generator
 or filter you point at the rig.
 
+## Reading the soak log
+
+Each board prints one line every 10 seconds on `J_DIAG` (115200 baud):
+
+```
+SOAK 3600 loop_us=5210 rxov=0 rxdrop=0 txdrop=0
+```
+
+| Field | Meaning | #290 pass rule |
+|---|---|---|
+| `SOAK n` | Seconds since boot. If it goes back to a low number, the board restarted | Must not restart |
+| `loop_us` | Longest `PanelGroup::loop()` since the previous line, in microseconds | Short enough that a switch has no noticeable delay |
+| `txdrop` | Frames this board failed to send, since boot | Must stay 0 |
+| `rxdrop` | Frames lost because the board's 8-frame receive ring was full, since boot | Record it, not a failure |
+| `rxov` | Frames lost in the CAN hardware, since boot | Record it, not a failure |
+
+The values in the example are made up. Both boards share this code, in `SoakStats.h`.
+
+**Event logging is off after boot.** Printing a line for every event blocks the loop, which would
+spoil the numbers above. For the smoke test, set `LOG_EVENTS` to `true` in `SoakStats.h` to see each
+switch and output as it changes. Set it back to `false` for the soak.
+
 ## Soak traffic — what to expect on the bus
 
 Beyond the per-station events, the bus carries: `HB_n` heartbeats, `HEALTH_n` (0x140+n),
@@ -109,7 +131,7 @@ them in any bus-load figure taken from this rig.
 
 If a fix or another alternate build overflows, in order:
 
-1. **Move a non-display station to board A** (say the MCP23017 needle), which has ~17 KB free.
+1. **Move a non-display station to board A** (say the MCP23017 needle), which has ~12 KB free.
 2. **Rework board B to an STM32F103CB** — pin-compatible on the same LQFP-48 footprint — and set
    `board = genericSTM32F103CB`.
 

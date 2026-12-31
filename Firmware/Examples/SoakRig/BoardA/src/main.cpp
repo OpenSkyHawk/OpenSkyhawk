@@ -37,6 +37,7 @@
 #include <Wire.h>
 #include <MCP23017.h>
 #include <OpenSkyhawk.h>
+#include "../../SoakStats.h"          // the soak's 10-second counter line
 
 using namespace OpenSkyhawk;
 
@@ -224,8 +225,9 @@ void setup() {
     PanelGroup::registerADC(adc1, 0x48, WireI2C2);
 
     PanelGroup::setup();   // boots the board + CAN, configure()s every registered control
+    SoakStats::begin();    // event logging off for the soak; see SoakStats.h
 }
 
 void loop() {
-    PanelGroup::loop();    // polls inputs, dispatches CTRL_BCAST to the outputs
+    SoakStats::loop();     // PanelGroup::loop(), timed: polls inputs, dispatches CTRL_BCAST to the outputs
 }
