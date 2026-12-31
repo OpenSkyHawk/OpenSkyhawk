@@ -68,5 +68,4 @@ The design's **Build it** tab has the full assembly order. Three points that are
 
 The drums go on the [deep rig test rack](../../../../docs/_source/deep-rig-test-rack.md), below the
 AS5600 sensor rig. There they use a printed 6-unit face without knobs, drawn in the rack's design.
-That page lists which units they take. That page has the bus cable, the shared 5 A fuse on 12 V and the
-motor checks to do before power. The rack is designed, not printed.
+That page lists which units they take, the bus cable, the shared 5 A fuse on 12 V and the motor checks to do before power. The rack is designed, not printed.
