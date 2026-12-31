@@ -1,178 +1,252 @@
-<svg viewBox="0 0 940 620" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+<svg viewBox="0 0 1000 690" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
   <style>
-    .t  { font-size: 15px; font-weight: bold; fill: #222; }
-    .l  { font-size: 11.5px; fill: #333; }
-    .s  { font-size: 10px; fill: #666; }
-    .lead { stroke: #999; stroke-width: 1; fill: none; }
-    .dim  { stroke: #555; stroke-width: 1; fill: none; }
+    .t { font-size: 15px; font-weight: bold; fill: #222; }
+    .h { font-size: 12.5px; font-weight: bold; fill: #222; }
+    .n { font-size: 11px; font-weight: bold; fill: #111; }
+    .l { font-size: 11.5px; fill: #333; }
+    .s { font-size: 10.5px; fill: #666; }
+    .lead { stroke: #555; stroke-width: 0.9; fill: none; }
+    .dim { stroke: #555; stroke-width: 1; fill: none; }
+    .case { fill: #d6d9dc; stroke: #555; }
+    .dark { fill: #3a3a3a; stroke: #222; }
+    .glass { fill: #bfe0ea; stroke: #7ab; }
+    .panel { fill: #9aa88f; stroke: #5c6a52; }
+    .yoke { fill: #e8d9a8; stroke: #a08830; }
+    .yoked { fill: none; stroke: #a08830; stroke-width: 1.3; stroke-dasharray: 5 3; }
+    .shell { fill: none; stroke: #345; stroke-width: 5; }
+    .frame { fill: #eef0ee; stroke: #888; }
+    .motor { fill: #c9d8c9; stroke: #4a7a4a; stroke-width: 1.4; fill-opacity: 0.85; }
+    .brass { fill: #d3aa55; stroke: #7d6228; }
+    .gear { fill: #f0b66a; stroke: #96631b; }
+    .ring { fill: #f0a0a0; stroke: #b04040; stroke-width: 1.4; }
+    .bearing { fill: #fff; stroke: #444; }
+    .bx { stroke: #444; stroke-width: 0.8; fill: none; }
+    .hall { fill: #222; }
+    .mag { fill: #7a4fb0; }
+    .board { fill: #2f7d50; stroke: #1b5033; }
+    .rail { stroke: #a9adb2; stroke-width: 4; stroke-dasharray: 9 5; fill: none; }
   </style>
-  <rect x="0" y="0" width="940" height="620" fill="#ffffff"/>
-  <text x="20" y="28" class="t">A-4E 3-axis ADI ball — gimbal sections (schematic, not to scale)</text>
-  <text x="20" y="46" class="s">Ball Ø100 mm · face 127 mm (ID-1329/A) · nesting: roll → pitch → yaw · design doc: adi-3axis-design.md</text>
-
-  <!-- ================= PANEL A : FRONT SECTION ================= -->
-  <text x="30" y="82" class="t" font-size="13">A — front section (looking aft)</text>
-
-  <!-- case -->
-  <rect x="100" y="170" width="260" height="260" rx="10" fill="#f4f4f2" stroke="#444" stroke-width="1.5"/>
-
-  <!-- roll gimbal ring (annulus) -->
-  <circle cx="230" cy="300" r="112" fill="#e8d9a8" stroke="#a08830" stroke-width="1.5"/>
-  <circle cx="230" cy="300" r="98"  fill="#f4f4f2" stroke="#a08830" stroke-width="1"/>
-
-  <!-- pitch trunnions -->
-  <rect x="120" y="293" width="26" height="14" fill="#b9b9b9" stroke="#555"/>
-  <rect x="314" y="293" width="26" height="14" fill="#b9b9b9" stroke="#555"/>
-  <!-- SR2 capsule on left trunnion -->
-  <rect x="118" y="290" width="14" height="20" fill="#f0b0b0" stroke="#b04040" stroke-width="1.5"/>
-  <!-- pitch drive gear on right trunnion -->
-  <circle cx="322" cy="300" r="11" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="3 2"/>
-
-  <!-- ball : sky over ground -->
-  <clipPath id="ballA"><circle cx="230" cy="300" r="88"/></clipPath>
-  <circle cx="230" cy="300" r="88" fill="#cfe3f5" stroke="#345" stroke-width="1.5"/>
-  <rect x="142" y="300" width="176" height="88" clip-path="url(#ballA)" fill="#b5875a"/>
-  <line x1="142" y1="300" x2="318" y2="300" stroke="#fff" stroke-width="2"/>
-  <circle cx="230" cy="300" r="88" fill="none" stroke="#345" stroke-width="1.5"/>
-
-  <!-- yaw shaft + poles -->
-  <rect x="226" y="216" width="8" height="168" fill="#8d8d8d" stroke="#555"/>
-  <rect x="220" y="209" width="20" height="10" fill="#6f6f6f" stroke="#444"/>
-  <rect x="220" y="381" width="20" height="10" fill="#6f6f6f" stroke="#444"/>
-
-  <!-- ball chassis: yaw motor (left) + pitch motor (right) self-balancing pair + board -->
-  <circle cx="230" cy="346" r="16" fill="none" stroke="#444" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <circle cx="206" cy="346" r="8"  fill="none" stroke="#4a7a4a" stroke-width="1.2" stroke-dasharray="2 2"/>
-  <rect x="160" y="332" width="32" height="28" rx="3" fill="#c9d8c9" stroke="#4a7a4a" stroke-width="1.5"/>
-  <rect x="264" y="316" width="32" height="28" rx="3" fill="#c9d8c9" stroke="#4a7a4a" stroke-width="1.5"/>
-  <circle cx="304" cy="304" r="6" fill="none" stroke="#4a7a4a" stroke-width="1.2" stroke-dasharray="2 2"/>
-  <rect x="168" y="238" width="34" height="18" rx="2" fill="#f5e6b8" stroke="#a08830" stroke-width="1.2"/>
-  <!-- yaw hall -->
-  <rect x="238" y="240" width="8" height="8" fill="#e6c34a" stroke="#8a7420"/>
-
-  <!-- roll axis symbol -->
-  <circle cx="230" cy="300" r="5" fill="#fff" stroke="#222" stroke-width="1.2"/>
-  <circle cx="230" cy="300" r="1.6" fill="#222"/>
-
-  <!-- 127 mm dimension -->
-  <line x1="86" y1="170" x2="86" y2="430" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
-  <text x="60" y="304" class="s" transform="rotate(-90 60 304)" text-anchor="middle">127 mm face</text>
-
-  <!-- labels, panel A -->
-  <text x="140" y="140" class="l">roll gimbal ring (full ring, not half-arm)</text>
-  <path class="lead" d="M200,145 L185,222"/>
-  <text x="24" y="238" class="l" text-anchor="start">SR2 8-wire micro</text>
-  <text x="24" y="251" class="l">pitch trunnion</text>
-  <path class="lead" d="M70,256 L120,292"/>
-  <text x="365" y="270" class="l">grounded trunnion gear</text>
-  <path class="lead" d="M363,266 L332,294"/>
-  <text x="365" y="340" class="l">pitch motor (ball</text>
-  <text x="365" y="353" class="l">chassis) walks gear</text>
-  <path class="lead" d="M363,336 L298,330"/>
-  <text x="252" y="163" class="l">shell pole — 4 screws</text>
-  <path class="lead" d="M268,167 L238,207"/>
-  <text x="330" y="405" class="l">yaw motor + gear — pitch/yaw</text>
-  <text x="330" y="418" class="l">pair self-balances on chassis</text>
-  <path class="lead" d="M328,402 L226,348"/>
-  <text x="255" y="235" class="l">yaw Hall</text>
-  <path class="lead" d="M253,238 L247,243"/>
-  <text x="90" y="203" class="l">'595/ULN/'165</text>
-  <text x="90" y="216" class="l">board (in ball)</text>
-  <path class="lead" d="M148,220 L176,240"/>
-  <text x="120" y="455" class="l">roll axis ⊥ page — motor + SR1 behind (view B)</text>
-  <path class="lead" d="M200,443 L228,308"/>
-  <text x="150" y="475" class="s">ball Ø100 — shell caps bolt to shaft poles, split ⊥ yaw shaft; fixed equator ring (chassis) hidden in the seam</text>
-
-  <!-- ================= PANEL B : SIDE SECTION ================= -->
-  <text x="500" y="82" class="t" font-size="13">B — side section (viewed from pilot's left)</text>
-
-  <!-- case + bezel -->
-  <path d="M516,170 H880 V430 H516" fill="none" stroke="#444" stroke-width="1.5"/>
-  <rect x="498" y="176" width="12" height="248" fill="#3a3a3a"/>
-  <line x1="514" y1="182" x2="514" y2="418" stroke="#7ab" stroke-width="2"/>
-
-  <!-- ball -->
-  <clipPath id="ballB"><circle cx="620" cy="300" r="88"/></clipPath>
-  <circle cx="620" cy="300" r="88" fill="#cfe3f5" stroke="#345" stroke-width="1.5"/>
-  <rect x="532" y="300" width="176" height="88" clip-path="url(#ballB)" fill="#b5875a"/>
-  <line x1="532" y1="300" x2="708" y2="300" stroke="#fff" stroke-width="2"/>
-  <circle cx="620" cy="300" r="88" fill="none" stroke="#345" stroke-width="1.5"/>
-
-  <!-- yaw shaft + poles -->
-  <rect x="616" y="216" width="8" height="168" fill="#8d8d8d" stroke="#555"/>
-  <rect x="610" y="209" width="20" height="10" fill="#6f6f6f" stroke="#444"/>
-  <rect x="610" y="381" width="20" height="10" fill="#6f6f6f" stroke="#444"/>
-
-  <!-- roll yoke (edge-on) + arms to trunnions -->
-  <rect x="722" y="212" width="16" height="176" fill="#e8d9a8" stroke="#a08830" stroke-width="1.5"/>
-  <path d="M722,232 Q660,240 634,292" fill="none" stroke="#a08830" stroke-width="1.5" stroke-dasharray="5 3"/>
-  <path d="M722,368 Q660,360 634,308" fill="none" stroke="#a08830" stroke-width="1.5" stroke-dasharray="5 3"/>
-
-  <!-- hollow roll shaft -->
-  <rect x="738" y="291" width="122" height="18" fill="#b9b9b9" stroke="#555" stroke-width="1.2"/>
-  <line x1="742" y1="300" x2="856" y2="300" stroke="#777" stroke-width="1" stroke-dasharray="4 3"/>
-
-  <!-- roll gear + motor -->
-  <circle cx="768" cy="300" r="20" fill="none" stroke="#555" stroke-width="1.5" stroke-dasharray="3 2"/>
-  <circle cx="768" cy="330" r="10" fill="none" stroke="#4a7a4a" stroke-width="1.2" stroke-dasharray="2 2"/>
-  <rect x="742" y="342" width="52" height="38" rx="3" fill="#c9d8c9" stroke="#4a7a4a" stroke-width="1.5"/>
-
-  <!-- rear bulkhead + bearing pair -->
-  <rect x="806" y="240" width="14" height="120" fill="#e0e0e0" stroke="#666"/>
-  <g stroke="#555" stroke-width="1.2">
-    <rect x="800" y="286" width="12" height="28" fill="#fff"/>
-    <line x1="800" y1="286" x2="812" y2="314"/><line x1="812" y1="286" x2="800" y2="314"/>
-    <rect x="820" y="286" width="12" height="28" fill="#fff"/>
-    <line x1="820" y1="286" x2="832" y2="314"/><line x1="832" y1="286" x2="820" y2="314"/>
-  </g>
-
-  <!-- SR1 capsule -->
-  <rect x="838" y="288" width="26" height="24" fill="#f0b0b0" stroke="#b04040" stroke-width="1.5"/>
-  <line x1="864" y1="294" x2="884" y2="290" stroke="#b04040"/>
-  <line x1="864" y1="300" x2="884" y2="300" stroke="#b04040"/>
-  <line x1="864" y1="306" x2="884" y2="310" stroke="#b04040"/>
-
-  <!-- roll hall -->
-  <rect x="806" y="270" width="8" height="8" fill="#e6c34a" stroke="#8a7420"/>
-
-  <!-- depth dimension -->
-  <line x1="516" y1="452" x2="880" y2="452" class="dim" marker-start="url(#arr)" marker-end="url(#arr)"/>
-  <text x="698" y="468" class="s" text-anchor="middle">≈170 mm depth budget</text>
-
-  <!-- labels, panel B -->
-  <text x="470" y="120" class="l">bezel + glass</text>
-  <path class="lead" d="M500,124 L506,172"/>
-  <text x="560" y="140" class="l">hemisphere shells on yaw-shaft poles</text>
-  <path class="lead" d="M620,145 L618,206"/>
-  <text x="688" y="180" class="l">roll yoke → full ring</text>
-  <path class="lead" d="M720,185 L728,210"/>
-  <text x="640" y="198" class="s">dashed: yoke arms to pitch trunnions (into page)</text>
-  <text x="928" y="210" class="l" text-anchor="end">roll Hall (bulkhead)</text>
-  <path class="lead" d="M888,214 L812,268"/>
-  <text x="928" y="234" class="l" text-anchor="end">6804ZZ pair — zero-play shim rule</text>
-  <path class="lead" d="M880,238 L824,284"/>
-  <text x="928" y="490" class="l" text-anchor="end">SR1 8-wire Ø6.5–8.5 mm micro capsule</text>
-  <text x="928" y="504" class="s" text-anchor="end">in hollow shaft bore (≥Ø9); ShiftBus 8 wires cross here</text>
-  <path class="lead" d="M880,480 L852,314"/>
-  <text x="524" y="418" class="l">roll motor 28BYJ-48 + ~1.4:1 gears (frame)</text>
-  <path class="lead" d="M700,410 L742,376"/>
-
-  <!-- legend -->
-  <g transform="translate(30,540)">
-    <rect x="0" y="0" width="880" height="56" rx="6" fill="#fafafa" stroke="#ddd"/>
-    <rect x="14" y="12" width="18" height="12" fill="#e8d9a8" stroke="#a08830"/><text x="38" y="22" class="s">roll gimbal</text>
-    <rect x="110" y="12" width="18" height="12" fill="#c9d8c9" stroke="#4a7a4a"/><text x="134" y="22" class="s">stepper 28BYJ-48</text>
-    <rect x="240" y="12" width="18" height="12" fill="#f0b0b0" stroke="#b04040"/><text x="264" y="22" class="s">slip ring capsule</text>
-    <rect x="370" y="12" width="12" height="12" fill="#e6c34a" stroke="#8a7420"/><text x="388" y="22" class="s">Hall A3144</text>
-    <g stroke="#555"><rect x="470" y="12" width="12" height="12" fill="#fff"/><line x1="470" y1="12" x2="482" y2="24"/><line x1="482" y1="12" x2="470" y2="24"/></g>
-    <text x="488" y="22" class="s">ball bearing</text>
-    <circle cx="580" cy="18" r="9" fill="none" stroke="#555" stroke-dasharray="3 2"/><text x="596" y="22" class="s">gear (pitch circle)</text>
-    <text x="14" y="44" class="s">Every joint = bearing pair + gear mesh + slip ring (if wires cross) + Hall pair. Yaw joint: motor rides ball chassis — no slip ring, only shells rotate.</text>
-  </g>
-
-  <defs>
-    <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
-      <path d="M1,1 L7,4 L1,7" fill="none" stroke="#555"/>
-    </marker>
-  </defs>
+  <rect width="1000" height="690" fill="#fff"/>
+  <text x="20.0" y="28.0" class="t" text-anchor="start">A-4E 3-axis ADI — gimbal sections, from the 3D model</text>
+  <text x="20.0" y="46.0" class="s" text-anchor="start">Main parts in proportion; screws, links and small details left out. Modeled 2026-12, nothing printed or measured. Details: adi-3axis-design.md</text>
+  <text x="250.0" y="78.0" class="h" text-anchor="middle">A — from the front, cut through the ball center</text>
+  <text x="735.0" y="78.0" class="h" text-anchor="middle">B — from the pilot's right, cut through the ball center</text>
+  <rect x="109.7" y="129.7" width="280.6" height="295.3" class="case" rx="18" fill-opacity="0.45"/>
+  <rect x="112.0" y="249.3" width="17.2" height="41.4" class="yoke" />
+  <rect x="370.8" y="249.3" width="17.2" height="41.4" class="yoke" />
+  <circle cx="250.0" cy="270.0" r="112.2" class="shell"/>
+  <rect x="135.9" y="264.2" width="228.2" height="11.5" class="frame" />
+  <rect x="146.5" y="251.6" width="57.5" height="36.8" class="frame" />
+  <rect x="319.0" y="251.6" width="34.5" height="36.8" class="frame" />
+  <rect x="171.8" y="229.8" width="156.4" height="6.9" class="frame" />
+  <rect x="171.8" y="319.4" width="156.4" height="6.9" class="frame" />
+  <rect x="236.2" y="250.0" width="43.7" height="64.4" class="motor" />
+  <rect x="208.6" y="236.7" width="64.4" height="43.7" class="motor" />
+  <rect x="244.2" y="171.1" width="11.5" height="197.8" class="brass" />
+  <rect x="217.8" y="171.1" width="64.4" height="18.4" class="frame" />
+  <rect x="217.8" y="350.5" width="64.4" height="18.4" class="frame" />
+  <rect x="213.2" y="212.5" width="73.6" height="16.1" class="gear" />
+  <rect x="290.2" y="228.6" width="13.8" height="82.8" class="gear" />
+  <rect x="287.9" y="264.2" width="97.8" height="11.5" class="brass" />
+  <rect x="118.9" y="264.2" width="54.0" height="11.5" class="brass" />
+  <rect x="173.4" y="262.5" width="35.9" height="15.0" class="ring" />
+  <rect x="321.3" y="260.8" width="5.8" height="18.4" class="bearing" />
+  <path class="bx" d="M321.3,279.2 L327.1,260.8 M321.3,260.8 L327.1,279.2"/>
+  <rect x="344.3" y="260.8" width="5.8" height="18.4" class="bearing" />
+  <path class="bx" d="M344.3,279.2 L350.1,260.8 M344.3,260.8 L350.1,279.2"/>
+  <rect x="166.1" y="260.8" width="5.8" height="18.4" class="bearing" />
+  <path class="bx" d="M166.1,279.2 L171.8,260.8 M166.1,260.8 L171.8,279.2"/>
+  <rect x="149.7" y="260.8" width="5.8" height="18.4" class="bearing" />
+  <path class="bx" d="M149.7,279.2 L155.5,260.8 M149.7,260.8 L155.5,279.2"/>
+  <rect x="368.0" y="252.3" width="3.4" height="9.7" class="hall" />
+  <rect x="355.1" y="252.5" width="6.9" height="9.2" class="mag" />
+  <path class="lead" d="M121.2,253.9 L77.5,219.4"/>
+  <circle cx="121.2" cy="253.9" r="2" fill="#111"/>
+  <circle cx="77.5" cy="219.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="77.5" y="223.4" class="n" text-anchor="middle">1</text>
+  <path class="lead" d="M146.5,267.7 L77.5,265.4"/>
+  <circle cx="146.5" cy="267.7" r="2" fill="#111"/>
+  <circle cx="77.5" cy="265.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="77.5" y="269.4" class="n" text-anchor="middle">2</text>
+  <path class="lead" d="M190.2,272.3 L77.5,311.4"/>
+  <circle cx="190.2" cy="272.3" r="2" fill="#111"/>
+  <circle cx="77.5" cy="311.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="77.5" y="315.4" class="n" text-anchor="middle">3</text>
+  <path class="lead" d="M297.1,306.8 L422.5,357.4"/>
+  <circle cx="297.1" cy="306.8" r="2" fill="#111"/>
+  <circle cx="422.5" cy="357.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="422.5" y="361.4" class="n" text-anchor="middle">4</text>
+  <path class="lead" d="M365.0,272.3 L422.5,279.2"/>
+  <circle cx="365.0" cy="272.3" r="2" fill="#111"/>
+  <circle cx="422.5" cy="279.2" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="422.5" y="283.2" class="n" text-anchor="middle">5</text>
+  <path class="lead" d="M369.6,256.2 L422.5,237.8"/>
+  <circle cx="369.6" cy="256.2" r="2" fill="#111"/>
+  <circle cx="422.5" cy="237.8" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="422.5" y="241.8" class="n" text-anchor="middle">6</text>
+  <path class="lead" d="M171.8,189.5 L77.5,159.6"/>
+  <circle cx="171.8" cy="189.5" r="2" fill="#111"/>
+  <circle cx="77.5" cy="159.6" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="77.5" y="163.6" class="n" text-anchor="middle">7</text>
+  <path class="lead" d="M217.8,224.0 L77.5,189.5"/>
+  <circle cx="217.8" cy="224.0" r="2" fill="#111"/>
+  <circle cx="77.5" cy="189.5" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="77.5" y="193.5" class="n" text-anchor="middle">8</text>
+  <path class="lead" d="M217.8,265.4 L77.5,357.4"/>
+  <circle cx="217.8" cy="265.4" r="2" fill="#111"/>
+  <circle cx="77.5" cy="357.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="77.5" y="361.4" class="n" text-anchor="middle">9</text>
+  <path class="lead" d="M263.8,309.1 L332.8,403.4"/>
+  <circle cx="263.8" cy="309.1" r="2" fill="#111"/>
+  <circle cx="332.8" cy="403.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="332.8" y="407.4" class="n" text-anchor="middle">10</text>
+  <path class="lead" d="M245.4,341.3 L167.2,403.4"/>
+  <circle cx="245.4" cy="341.3" r="2" fill="#111"/>
+  <circle cx="167.2" cy="403.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="167.2" y="407.4" class="n" text-anchor="middle">11</text>
+  <rect x="540.0" y="124.0" width="12.6" height="42.5" class="dark" />
+  <rect x="540.0" y="373.5" width="12.6" height="57.3" class="dark" />
+  <rect x="545.8" y="159.6" width="6.9" height="220.8" class="glass" />
+  <rect x="552.6" y="97.5" width="18.2" height="31.1" class="panel" />
+  <rect x="570.8" y="101.0" width="18.4" height="27.6" class="case" />
+  <rect x="552.6" y="426.2" width="18.2" height="30.1" class="panel" />
+  <rect x="570.8" y="426.2" width="18.4" height="30.1" class="case" />
+  <path class="rail" d="M576.8,180.3 H887.3"/>
+  <path class="rail" d="M576.8,373.5 H887.3"/>
+  <rect x="579.1" y="404.8" width="34.5" height="19.3" class="motor" />
+  <rect x="878.1" y="129.7" width="9.2" height="295.3" class="case" />
+  <rect x="832.1" y="225.2" width="50.6" height="8.0" class="case" />
+  <rect x="832.1" y="306.8" width="50.6" height="8.1" class="case" />
+  <rect x="928.7" y="194.1" width="6.9" height="230.9" class="dark" />
+  <rect x="935.6" y="129.7" width="6.9" height="73.6" class="dark" />
+  <rect x="898.8" y="130.9" width="3.7" height="71.3" class="board" />
+  <rect x="602.1" y="132.0" width="6.9" height="32.2" class="yoke" />
+  <rect x="602.1" y="375.8" width="6.9" height="32.2" class="yoke" />
+  <rect x="609.0" y="249.3" width="190.9" height="41.4" class="yoked" />
+  <circle cx="680.3" cy="270.0" r="112.2" class="shell"/>
+  <rect x="566.2" y="264.2" width="228.2" height="11.5" class="frame" />
+  <rect x="602.1" y="229.8" width="156.4" height="6.9" class="frame" />
+  <rect x="602.1" y="319.4" width="156.4" height="6.9" class="frame" />
+  <circle cx="726.3" cy="282.2" r="32.2" class="motor"/>
+  <rect x="608.8" y="236.7" width="64.4" height="43.7" class="motor" />
+  <rect x="674.5" y="171.1" width="11.5" height="197.8" class="brass" />
+  <rect x="648.1" y="171.1" width="64.4" height="18.4" class="frame" />
+  <rect x="648.1" y="350.5" width="64.4" height="18.4" class="frame" />
+  <rect x="643.5" y="212.5" width="73.6" height="16.1" class="gear" />
+  <rect x="606.7" y="212.5" width="36.8" height="16.1" class="gear" />
+  <rect x="801.0" y="249.3" width="17.2" height="41.4" class="yoke" />
+  <rect x="818.3" y="249.3" width="9.2" height="41.4" class="yoke" />
+  <rect x="825.2" y="247.0" width="94.3" height="46.0" class="yoke" />
+  <rect x="832.1" y="233.2" width="16.1" height="13.8" class="bearing" />
+  <path class="bx" d="M832.1,247.0 L848.2,233.2 M832.1,233.2 L848.2,247.0"/>
+  <rect x="832.1" y="293.0" width="16.1" height="13.8" class="bearing" />
+  <path class="bx" d="M832.1,306.8 L848.2,293.0 M832.1,293.0 L848.2,306.8"/>
+  <rect x="871.2" y="233.2" width="16.1" height="13.8" class="bearing" />
+  <path class="bx" d="M871.2,247.0 L887.3,233.2 M871.2,233.2 L887.3,247.0"/>
+  <rect x="871.2" y="293.0" width="16.1" height="13.8" class="bearing" />
+  <path class="bx" d="M871.2,306.8 L887.3,293.0 M871.2,293.0 L887.3,306.8"/>
+  <rect x="889.6" y="214.8" width="16.1" height="32.2" class="gear" />
+  <rect x="889.6" y="293.0" width="16.1" height="32.2" class="gear" />
+  <rect x="905.7" y="217.1" width="13.8" height="29.9" class="gear" />
+  <rect x="905.7" y="293.0" width="13.8" height="29.9" class="gear" />
+  <rect x="834.4" y="329.8" width="43.7" height="64.4" class="motor" />
+  <rect x="889.6" y="325.2" width="16.1" height="36.8" class="gear" />
+  <rect x="883.4" y="262.5" width="35.9" height="15.0" class="ring" />
+  <rect x="919.3" y="267.2" width="4.6" height="5.5" class="ring" />
+  <rect x="921.8" y="224.0" width="6.9" height="59.8" class="frame" />
+  <rect x="912.6" y="232.5" width="6.9" height="9.2" class="mag" />
+  <rect x="921.8" y="232.3" width="3.5" height="9.7" class="hall" />
+  <rect x="798.3" y="265.2" width="3.5" height="9.7" class="hall" />
+  <rect x="785.9" y="265.4" width="6.9" height="9.2" class="mag" />
+  <path class="lead" d="M903.4,267.7 L970.1,293.0"/>
+  <circle cx="903.4" cy="267.7" r="2" fill="#111"/>
+  <circle cx="970.1" cy="293.0" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="970.1" y="297.0" class="n" text-anchor="middle">12</text>
+  <path class="lead" d="M879.2,237.8 L852.8,196.4"/>
+  <circle cx="879.2" cy="237.8" r="2" fill="#111"/>
+  <circle cx="852.8" cy="196.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="852.8" y="200.4" class="n" text-anchor="middle">13</text>
+  <path class="lead" d="M855.1,375.8 L855.1,449.4"/>
+  <circle cx="855.1" cy="375.8" r="2" fill="#111"/>
+  <circle cx="855.1" cy="449.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="855.1" y="453.4" class="n" text-anchor="middle">14</text>
+  <path class="lead" d="M898.8,343.6 L970.1,362.0"/>
+  <circle cx="898.8" cy="343.6" r="2" fill="#111"/>
+  <circle cx="970.1" cy="362.0" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="970.1" y="366.0" class="n" text-anchor="middle">15</text>
+  <path class="lead" d="M923.4,237.1 L970.1,237.8"/>
+  <circle cx="923.4" cy="237.1" r="2" fill="#111"/>
+  <circle cx="970.1" cy="237.8" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="970.1" y="241.8" class="n" text-anchor="middle">16</text>
+  <path class="lead" d="M901.1,155.0 L914.9,90.6"/>
+  <circle cx="901.1" cy="155.0" r="2" fill="#111"/>
+  <circle cx="914.9" cy="90.6" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="914.9" y="94.6" class="n" text-anchor="middle">17</text>
+  <path class="lead" d="M799.9,270.0 L813.7,214.8"/>
+  <circle cx="799.9" cy="270.0" r="2" fill="#111"/>
+  <circle cx="813.7" cy="214.8" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="813.7" y="218.8" class="n" text-anchor="middle">18</text>
+  <path class="lead" d="M605.5,396.5 L634.3,449.4"/>
+  <circle cx="605.5" cy="396.5" r="2" fill="#111"/>
+  <circle cx="634.3" cy="449.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="634.3" y="453.4" class="n" text-anchor="middle">19</text>
+  <path class="lead" d="M563.0,109.0 L615.9,90.6"/>
+  <circle cx="563.0" cy="109.0" r="2" fill="#111"/>
+  <circle cx="615.9" cy="90.6" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="615.9" y="94.6" class="n" text-anchor="middle">20</text>
+  <path class="lead" d="M597.5,414.9 L597.5,467.8"/>
+  <circle cx="597.5" cy="414.9" r="2" fill="#111"/>
+  <circle cx="597.5" cy="467.8" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="597.5" y="471.8" class="n" text-anchor="middle">21</text>
+  <path class="lead" d="M749.3,373.5 L760.8,449.4"/>
+  <circle cx="749.3" cy="373.5" r="2" fill="#111"/>
+  <circle cx="760.8" cy="449.4" r="9.5" fill="#fff" stroke="#111"/>
+  <text x="760.8" y="453.4" class="n" text-anchor="middle">22</text>
+  <path class="dim" d="M552.6,492 H942.5 M552.6,487 v10 M942.5,487 v10"/>
+  <text x="747.6" y="507.0" class="s" text-anchor="middle">169.5 mm behind the panel face, to the hatch</text>
+  <rect x="20" y="520" width="960" height="158" rx="6" fill="#fafafa" stroke="#ddd"/>
+  <text x="50.0" y="540.0" class="n" text-anchor="end">1</text>
+  <text x="58.0" y="540.0" class="l" text-anchor="start">Yoke arm (roll)</text>
+  <text x="50.0" y="558.0" class="n" text-anchor="end">2</text>
+  <text x="58.0" y="558.0" class="l" text-anchor="start">Left pitch pivot: brass tube, carries 12 wires</text>
+  <text x="50.0" y="576.0" class="n" text-anchor="end">3</text>
+  <text x="58.0" y="576.0" class="l" text-anchor="start">Pitch slip ring: 12-wire, 6.5 mm body</text>
+  <text x="50.0" y="594.0" class="n" text-anchor="end">4</text>
+  <text x="58.0" y="594.0" class="l" text-anchor="start">Pitch gear, fixed to the yoke (3:1)</text>
+  <text x="50.0" y="612.0" class="n" text-anchor="end">5</text>
+  <text x="58.0" y="612.0" class="l" text-anchor="start">Right pitch pivot: solid brass rod</text>
+  <text x="50.0" y="630.0" class="n" text-anchor="end">6</text>
+  <text x="58.0" y="630.0" class="l" text-anchor="start">Yaw Hall on the yoke, magnet in the shell</text>
+  <text x="50.0" y="648.0" class="n" text-anchor="end">7</text>
+  <text x="58.0" y="648.0" class="l" text-anchor="start">Shell (yaw), Ø100 mm</text>
+  <text x="50.0" y="666.0" class="n" text-anchor="end">8</text>
+  <text x="58.0" y="666.0" class="l" text-anchor="start">Yaw gear (2:1)</text>
+  <text x="368.0" y="540.0" class="n" text-anchor="end">9</text>
+  <text x="376.0" y="540.0" class="l" text-anchor="start">Yaw motor</text>
+  <text x="368.0" y="558.0" class="n" text-anchor="end">10</text>
+  <text x="376.0" y="558.0" class="l" text-anchor="start">Pitch motor</text>
+  <text x="368.0" y="576.0" class="n" text-anchor="end">11</text>
+  <text x="376.0" y="576.0" class="l" text-anchor="start">Yaw shaft: brass rod</text>
+  <text x="368.0" y="594.0" class="n" text-anchor="end">12</text>
+  <text x="376.0" y="594.0" class="l" text-anchor="start">Roll slip ring: 12-wire, in the roll shaft</text>
+  <text x="368.0" y="612.0" class="n" text-anchor="end">13</text>
+  <text x="376.0" y="612.0" class="l" text-anchor="start">Roll bearings: 2× 20 × 32 × 7 mm</text>
+  <text x="368.0" y="630.0" class="n" text-anchor="end">14</text>
+  <text x="376.0" y="630.0" class="l" text-anchor="start">Roll motor, fixed to the case</text>
+  <text x="368.0" y="648.0" class="n" text-anchor="end">15</text>
+  <text x="376.0" y="648.0" class="l" text-anchor="start">Roll gear and pinion (3:1)</text>
+  <text x="368.0" y="666.0" class="n" text-anchor="end">16</text>
+  <text x="376.0" y="666.0" class="l" text-anchor="start">Roll Hall on the rear cover, magnet in the gear</text>
+  <text x="686.0" y="540.0" class="n" text-anchor="end">17</text>
+  <text x="694.0" y="540.0" class="l" text-anchor="start">Driver board, all motor drivers</text>
+  <text x="686.0" y="558.0" class="n" text-anchor="end">18</text>
+  <text x="694.0" y="558.0" class="l" text-anchor="start">Pitch Hall on the yoke, magnet in the seam ring</text>
+  <text x="686.0" y="576.0" class="n" text-anchor="end">19</text>
+  <text x="694.0" y="576.0" class="l" text-anchor="start">Front ring that ties the yoke arms</text>
+  <text x="686.0" y="594.0" class="n" text-anchor="end">20</text>
+  <text x="694.0" y="594.0" class="l" text-anchor="start">Panel, with the insert ring glued behind it</text>
+  <text x="686.0" y="612.0" class="n" text-anchor="end">21</text>
+  <text x="694.0" y="612.0" class="l" text-anchor="start">Five servos for flag, bars, needle, slip ball</text>
+  <text x="686.0" y="630.0" class="n" text-anchor="end">22</text>
+  <text x="694.0" y="630.0" class="l" text-anchor="start">Rails, 4× 6 mm rod</text>
 </svg>
