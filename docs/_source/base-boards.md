@@ -34,7 +34,7 @@ Manual schematic diagrams: [Gateway/Bridge](base-boards-gateway-bridge.svg) ·
 | CAN PHY | **SN65HVD230** (SOIC-8) on PA11/PA12; CANH/CANL to both bus connectors |
 | CAN termination | **120 Ω across CANH/CANL gated by a 2-pin jumper header.** Always populated; the jumper switches it in. Fit at chain ends, pull mid-chain → every board can self-terminate, no terminator boards/harnesses needed |
 | Crystal | 8 MHz on PD0/PD1 + 2×22 pF (mandatory for CAN bit-rate lock) |
-| Status / power LEDs | **0805** discrete, **dim** (series R ≈ 2.2 k–3.3 k). Red = PB14, Green = PB15 (firmware-driven) + always-on power LED off `+3V3`. **All board-mounted, grouped in one front-face cluster, each silk-labeled** (`PWR`, `BRIDGE` R/G, `SIMGW` R/G, …); no module-onboard LEDs. **Low-Vf colors only on the 3.3 V rail — red (~1.9 V) + yellow-green (~2.1 V); avoid blue / white / pure-green (Vf ≈ 3 V, no headroom).** Power LED = yellow-green. All GPIO-source / rail-tie — no 5 V, no transistor. |
+| Status / power LEDs | **0805** discrete, series R = **1 kΩ** (`RES-1K-1PCT-0805`, ~1.2–1.4 mA; same as the PDU). Red = PB14, Green = PB15 (firmware-driven) + always-on power LED off `+3V3`. **All board-mounted, grouped in one front-face cluster, each silk-labeled** (`PWR`, `BRIDGE` R/G, `SIMGW` R/G, …); no module-onboard LEDs. **Low-Vf colors only on the 3.3 V rail — red (~1.9 V) + yellow-green (~2.1 V); avoid blue / white / pure-green (Vf ≈ 3 V, no headroom).** Power LED = yellow-green. All GPIO-source / rail-tie — no 5 V, no transistor. |
 | SWD programming header | **1×5**: `+3V3 / SWDIO(PA13) / SWCLK(PA14) / NRST / GND`. NRST included for **connect-under-reset** (reliable attach on a busy MCU + clone chips; ST-Link supports it). Optional 33 Ω series on SWDIO. |
 | Diag (`DiagSerial`) header | 1×3 JST-XH: `DIAG_TX(PA9) / DIAG_RX(PA10) / GND` @ 115200, USART1 |
 | Boot | BOOT0 (pin 44) 10 k pull-down + jumper. PB2/BOOT1 → **NC** (don't-care when BOOT0=0; boards flash via SWD). 10 k pull-down only if reliable DFU via a BOOT0 jumper is wanted. |
@@ -290,7 +290,7 @@ stay free here and return to breakout header **J3**.
 | J_SWD | 1×5 header | STM32 programming/debug (incl. NRST for connect-under-reset) |
 | J_DIAG | 1×3 JST-XH | STM32 `DiagSerial` console |
 | J_TERM | 2-pin jumper | switches in 120 Ω CAN termination |
-| status / power LEDs | **5× 0805**, board-mounted + grouped + silk-labeled, dim (high-value R) | Cluster order: **1 `PWR`** (off +3V3) · **2/3 `SIMGW`** red (GP3) / grn (GP2) · **4/5 `BRIDGE`** red (PB14) / grn (PB15). Module WS2812 **not used**. |
+| status / power LEDs | **5× 0805**, board-mounted + grouped + silk-labeled, 1 kΩ series R | Cluster order: **1 `PWR`** (off +3V3) · **2/3 `SIMGW`** red (GP3) / grn (GP2) · **4/5 `BRIDGE`** red (PB14) / grn (PB15). Module WS2812 **not used**. |
 | J3 | 1×20 header | STM32 spare-pin breakout (jumper-access; see above) |
 | H1–H4 | M2.5 mounting holes | 4× NPTH, board corners (trapezoid — parts own the top corners), locked |
 
@@ -310,7 +310,7 @@ edge GPIO are PWM-capable; GP26–GP29 are the 4× 12-bit ADC. The module's `3V3
 |---|---|
 | GP0 | UART TX → STM32 PA3 — **reserved (link)** |
 | GP1 | UART RX ← STM32 PA2 — **reserved (link)** |
-| GP2 | **SimGateway status — GREEN** (`SIMGW`, 0805, board-mounted, high-value R) — driven by the status-LED state machine (active-high) |
+| GP2 | **SimGateway status — GREEN** (`SIMGW`, 0805, board-mounted, 1 kΩ series R) — driven by the status-LED state machine (active-high) |
 | GP3 | **SimGateway status — RED** (`SIMGW`, 0805) — driven by the status-LED state machine (active-high) |
 | GP4–GP15 | free digital / PWM — break out on header |
 | GP26–GP29 | **ADC0–3** (analog axes) + PWM/digital — break out on header |
@@ -355,14 +355,14 @@ vocabulary, not the engine.
 | R_term | 120 Ω | `Device:R` | + J_TERM jumper |
 | R_boot | 10 kΩ | `Device:R` | BOOT0 pull-down |
 | R_uart | 1 kΩ ×2 (R16/R17) | `Device:R` | UART series between the two power domains (RP2040 on USB, STM32 on the bus) — limits back-feed into whichever side is unpowered to ~3 mA (calculated). **Measured 2026-10-27 (#290)** on a built 0.2.0 Gateway with 33 Ω on R16/R17: bridge powered from an ST-Link, RP2040-Zero USB unplugged → Zero GP1 (bridge TX via R17) ≈ 3.3 V, GP0 ≈ 3.3 V, Zero 3V3 = 0.3 mV — no back-feed into the unpowered RP2040 even at 33 Ω, so 0.2.0 boards need no rework. Rev 0.2.1 uses 1 kΩ for extra margin. **Not measured:** the reverse direction (Zero on USB, bridge unpowered) and the 12 V bus / regulator path; edge τ ≈ 10 ns, negligible at 250 kbaud |
-| R_led | ≈2.2 k–10 k ×5 | `Device:R` | status/power LEDs, dim (PB R/G + PWR + SimGW R/G) |
+| R_led | 1 kΩ ×5 (R1, R7–R10) | `Device:R` | status/power LED series (PWR + SimGW R/G + PB R/G), `RES-1K-1PCT-0805` / C844939. 3.3 kΩ on built 0.2.0 boards |
 | C_xtal | 22 pF ×2 (C0G/NP0) | `Device:C` | crystal load — stable dielectric |
 | C_dec | 100 nF ×~5 | `Device:C` | per VDD/VDDA + IC decoupling |
 | C_bulk | 10 µF in / 22 µF out, aluminum electrolytic | `Device:CP` | AMS1117 bulk — electrolytic for loop-stability ESR; mind polarity. +100 nF ceramic each rail |
 | C_busentry | 10 µF ×2 | `Device:C` | bus-entry bulk on +5V & +12V at J_BUS_IN (C14/C15) |
 | C_nrst | 100 nF | `Device:C` | NRST |
 | C_vdda | 1 µF + 100 nF | `Device:C` | VDDA filter (+ ferrite/10 Ω) |
-| D1–D5 | LEDs (**0805**, low-Vf) | `Device:LED` | power yellow-green (`PWR`) + SimGateway red (GP3) / yellow-grn (GP2) + PanelBridge red (PB14) / yellow-grn (PB15) — grouped + silk-labeled, dim. No blue/white/pure-green. |
+| D1–D5 | LEDs (**0805**, low-Vf) | `Device:LED` | power yellow-green (`PWR`) + SimGateway red (GP3) / yellow-grn (GP2) + PanelBridge red (PB14) / yellow-grn (PB15) — grouped + silk-labeled. No blue/white/pure-green. |
 | J_BUS_IN/OUT | Molex Mini-Fit Jr 2×4 | `Connector_Molex:Molex_Mini-Fit_Jr_5566-08A2_2x04_P4.20mm_Vertical` | ×2 |
 | J_I2C1/2 | JST-XH 4-pin | `Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical` | ×2 |
 | J_SWD | 1×5 header | `Connector_Generic:Conn_01x05` | +3V3/SWDIO/SWCLK/NRST/GND |
@@ -376,9 +376,10 @@ vocabulary, not the engine.
 ## Board 2 — PanelGroup base
 
 **Path:** `PCB/Base/PanelGroup_Base/` · **STM32:** STM32F103**C8**T6 (64 KB default; drop-in CB for
-flash-heavy variants) · **NODE_ID** set per build via `platformio.ini` · **Rev 0.2.0** — adds the
-74HC ShiftBus connector `J_SR` and the pin re-map that goes with it (#209). Everything below is
-transcribed from the 0.2.0 netlist.
+flash-heavy variants) · **NODE_ID** set per build via `platformio.ini` · **Rev 0.2.1** — status-LED
+resistors 3.3 kΩ → 1 kΩ (#382), otherwise identical to 0.2.0, which added the 74HC ShiftBus
+connector `J_SR` and the pin re-map that goes with it (#209). Everything below is transcribed from
+the 0.2.0 netlist, plus that value change.
 
 ### I²C buses (both pre-wired on this board)
 
@@ -553,7 +554,7 @@ A 0.1.0 board cannot host a hardware ShiftBus: the pins are not brought out. Ske
 | R24, R26 | 100 kΩ | `RES-100K-1PCT-0805` | C844935 | MOSFET gate pull-down |
 | R13 | 120 Ω | `RES-120R-1PCT-0805` | C844816 | CAN termination + J5 jumper |
 | R6, R_BOOT1 | 10 kΩ | `RES-10K-1PCT-0805` | C844937 | NRST, BOOT0 |
-| R1, R9, R10 | 3.3 kΩ | `RES-3K3-1PCT-0805` | C844412 | LED series |
+| R1, R9, R10 | 1 kΩ | `RES-1K-1PCT-0805` | C844939 | LED series (3.3 kΩ on built 0.2.0 boards) |
 | C1–C6, C9, C12, C14 | 100 nF | `CAP-CER-100NF-50V-0805` | C1711 | decoupling |
 | C7, C8 | 22 pF C0G | `CAP-C0G-22PF-50V-0805` | C1804 | crystal load |
 | C10 | 1 µF | `CAP-CER-1UF-50V-0805` | C28323 | VDDA filter |
