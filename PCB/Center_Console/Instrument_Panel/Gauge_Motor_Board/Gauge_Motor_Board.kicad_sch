@@ -1,0 +1,3702 @@
+(kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "989cdc97-899d-4e9b-981f-8f7d65a15d37") (paper "A4")
+(title_block (title "Gauge_Motor_Board") (date "2026-12-29") (rev "0.1.0") (company "OpenSkyhawk") (comment 1 "Front board: motor, driver, shift registers, zero sensor, lights"))
+(lib_symbols
+		(symbol "power:+12V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+12V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+12V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+12V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+12V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "power:+5V"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+5V_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+5V_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "power:+3V3"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 0 3.556 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "+3V3_0_1"
+			(polyline
+				(pts
+					(xy -0.762 1.27) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "+3V3_1_1"
+			(pin power_in line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:R_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Value" "R_Small"
+			(at 1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_Small_0_1"
+			(rectangle
+				(start -0.762 1.778)
+				(end 0.762 -1.778)
+				(stroke
+					(width 0.2032)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_Small_1_1"
+			(pin passive line
+				(at 0 2.54 270)
+				(length 0.762)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -2.54 90)
+				(length 0.762)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Device:C_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.254 1.778 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Small"
+			(at 0.254 -2.032 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "capacitor cap"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_Small_0_1"
+			(polyline
+				(pts
+					(xy -1.524 0.508) (xy 1.524 0.508)
+				)
+				(stroke
+					(width 0.3048)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.524 -0.508) (xy 1.524 -0.508)
+				)
+				(stroke
+					(width 0.3302)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_Small_1_1"
+			(pin passive line
+				(at 0 2.54 270)
+				(length 2.032)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -2.54 90)
+				(length 2.032)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector_Generic:Conn_01x06"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x06"
+			(at 0 -10.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x06_1_1"
+			(rectangle
+				(start -1.27 6.35)
+				(end 1.27 -8.89)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 5.207)
+				(end 0 4.953)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 2.667)
+				(end 0 2.413)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -4.953)
+				(end 0 -5.207)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -7.493)
+				(end 0 -7.747)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 5.08 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -5.08 0)
+				(length 3.81)
+				(name "Pin_5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -7.62 0)
+				(length 3.81)
+				(name "Pin_6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "74xx:74HC595"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -7.62 13.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74HC595"
+			(at -7.62 -16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74hc595.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "8-bit serial in/out Shift Register 3-State Outputs"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "HCMOS SR 3State"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "DIP*W7.62mm* SOIC*3.9x9.9mm*P1.27mm* TSSOP*4.4x5mm*P0.65mm* SOIC*5.3x10.2mm*P1.27mm* SOIC*7.5x10.3mm*P1.27mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "74HC595_1_0"
+			(pin tri_state line
+				(at 10.16 7.62 180)
+				(length 2.54)
+				(name "QB"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 5.08 180)
+				(length 2.54)
+				(name "QC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "QD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "QE"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "QF"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 -5.08 180)
+				(length 2.54)
+				(name "QG"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 -7.62 180)
+				(length 2.54)
+				(name "QH"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -17.78 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 10.16 -12.7 180)
+				(length 2.54)
+				(name "QH'"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "~{SRCLR}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 5.08 0)
+				(length 2.54)
+				(name "SRCLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "RCLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 -5.08 0)
+				(length 2.54)
+				(name "~{OE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -10.16 10.16 0)
+				(length 2.54)
+				(name "SER"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin tri_state line
+				(at 10.16 10.16 180)
+				(length 2.54)
+				(name "QA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 15.24 270)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "74HC595_1_1"
+			(rectangle
+				(start -7.62 12.7)
+				(end 7.62 -15.24)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "74xx:74HC165"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -7.62 19.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74HC165"
+			(at -7.62 -21.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Shift Register, 8-bit, Parallel Load"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "8 bit shift register parallel load cmos"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "DIP?16* SO*16*3.9x9.9mm*P1.27mm* SSOP*16*5.3x6.2mm*P0.65mm* TSSOP*16*4.4x5mm*P0.65*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "74HC165_1_0"
+			(pin input line
+				(at -12.7 -10.16 0)
+				(length 5.08)
+				(name "~{PL}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -15.24 0)
+				(length 5.08)
+				(name "CP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 2.54 0)
+				(length 5.08)
+				(name "D4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 0 0)
+				(length 5.08)
+				(name "D5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -2.54 0)
+				(length 5.08)
+				(name "D6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -5.08 0)
+				(length 5.08)
+				(name "D7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 12.7 180)
+				(length 5.08)
+				(name "~{Q7}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -25.4 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 15.24 180)
+				(length 5.08)
+				(name "Q7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 15.24 0)
+				(length 5.08)
+				(name "DS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 12.7 0)
+				(length 5.08)
+				(name "D0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 10.16 0)
+				(length 5.08)
+				(name "D1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 7.62 0)
+				(length 5.08)
+				(name "D2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 5.08 0)
+				(length 5.08)
+				(name "D3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -17.78 0)
+				(length 5.08)
+				(name "~{CE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 22.86 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "74HC165_1_1"
+			(rectangle
+				(start -7.62 17.78)
+				(end 7.62 -20.32)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "Driver_Motor:DRV8833PWP"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -3.81 16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DRV8833PWP"
+			(at -3.81 13.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm_ThermalVias"
+			(at 5.08 -15.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/drv8833.pdf"
+			(at 5.08 -17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Dual H-Bridge Motor Driver, HTSSOP-16"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "H-bridge motor driver"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "HTSSOP*1EP*4.4x5mm*P0.65mm*EP3.4x5mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "DRV8833PWP_0_1"
+			(rectangle
+				(start -10.16 12.7)
+				(end 10.16 -12.7)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "DRV8833PWP_1_1"
+			(pin input line
+				(at -12.7 10.16 0)
+				(length 2.54)
+				(name "~{SLEEP}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 12.7 -2.54 180)
+				(length 2.54)
+				(name "AOUT1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 5.08 0)
+				(length 2.54)
+				(name "AISEN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 12.7 -5.08 180)
+				(length 2.54)
+				(name "AOUT2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 12.7 -10.16 180)
+				(length 2.54)
+				(name "BOUT2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 2.54 0)
+				(length 2.54)
+				(name "BISEN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_out line
+				(at 12.7 -7.62 180)
+				(length 2.54)
+				(name "BOUT1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin open_collector line
+				(at 12.7 2.54 180)
+				(length 2.54)
+				(name "~{FAULT}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -7.62 0)
+				(length 2.54)
+				(name "BIN1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -10.16 0)
+				(length 2.54)
+				(name "BIN2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 7.62 0)
+				(length 2.54)
+				(name "VCP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 7.62 15.24 270)
+				(length 2.54)
+				(name "VM"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 5.08 15.24 270)
+				(length 2.54)
+				(name "VINT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -5.08 0)
+				(length 2.54)
+				(name "AIN2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -12.7 -2.54 0)
+				(length 2.54)
+				(name "AIN1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -15.24 90)
+				(length 2.54)
+				(hide yes)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "OpenSkyhawk:X27.589_Stepper"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "MOT"
+			(at 0 8.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "X27.589"
+			(at 0 7.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "OpenSkyhawk:X27.589_Stepper"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "http://agr.ucoz.lv/files/SP_X27_e_C.pdf"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Switec X27.589 bipolar instrument stepper motor, shaft-through-PCB mount"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "stepper motor switec X27 gauge instrument"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "X27.589_Stepper_0_0"
+			(polyline
+				(pts
+					(xy 0 -1.778) (xy 0 2.032) (xy 1.27 -0.508) (xy 2.54 2.032) (xy 2.54 -1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "X27.589_Stepper_0_1"
+			(polyline
+				(pts
+					(xy -3.81 2.54) (xy -3.175 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -2.54) (xy -3.175 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -3.175 2.54)
+				(mid -2.5427 1.905)
+				(end -3.175 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -3.175 1.27)
+				(mid -2.5427 0.635)
+				(end -3.175 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -3.175 0)
+				(mid -2.5427 -0.635)
+				(end -3.175 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -3.175 -1.27)
+				(mid -2.5427 -1.905)
+				(end -3.175 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 5.08) (xy -1.27 4.445)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 4.445)
+				(mid -0.635 3.8127)
+				(end -1.27 4.445)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.27 4.445)
+				(mid 0.635 3.8127)
+				(end 0 4.445)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 1.27 0)
+				(radius 3.2512)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 2.54 4.445)
+				(mid 1.905 3.8127)
+				(end 1.27 4.445)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 3.81 4.445)
+				(mid 3.175 3.8127)
+				(end 2.54 4.445)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.81 5.08) (xy 3.81 4.445)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "X27.589_Stepper_1_1"
+			(pin passive line
+				(at -1.27 7.62 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 7.62 270)
+				(length 2.54)
+				(name "-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "OpenSkyhawk:LED_5050_Red"
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "LED"
+			(at -0.508 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED_5050_Red"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "OpenSkyhawk:LED_5050_Red"
+			(at -1.016 8.636 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "5050 SMD single-color red LED, 30 mA typical, 12 V PWM backlight supply"
+			(at 3.302 -5.588 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at -9.906 5.842 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "LED 5050 SMD red backlight"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "LED_5050_Red_0_1"
+			(polyline
+				(pts
+					(xy -1.524 2.286) (xy -1.778 2.54) (xy -1.524 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.016 1.778) (xy -1.27 2.032) (xy -1.016 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.762 1.524) (xy -1.778 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.254 1.016) (xy -1.27 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_5050_Red_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+		(symbol "OpenSkyhawk:ITR20403"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "U"
+			(at -5.08 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "ITR20403"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "OpenSkyhawk:Everlight_ITR20403"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/ITR20403.pdf"
+			(at -1.27 6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Slotted photointerrupter, IR LED and phototransistor, 3 mm slot, through-hole"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "Photointerrupter opto interrupter infrared LED fast response time infrared 940nm 3mm gap"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*ITR20403*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "ITR20403_0_0"
+			(text "A"
+				(at -4.445 3.175 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(text "K"
+				(at -4.445 -1.778 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(text "E"
+				(at 4.445 3.175 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+			(text "C"
+				(at 4.445 -1.778 0)
+				(effects
+					(font
+						(size 0.762 0.762)
+					)
+				)
+			)
+		)
+		(symbol "ITR20403_0_1"
+			(polyline
+				(pts
+					(xy -5.08 3.81) (xy -5.08 -3.81) (xy 5.08 -3.81) (xy 5.08 3.81) (xy 1.27 3.81) (xy 1.27 -1.27)
+					(xy -2.54 -1.27) (xy -2.54 3.81) (xy -5.08 3.81)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 2.54) (xy -3.81 2.54) (xy -3.81 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.81 -0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.445 -0.635) (xy -3.175 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.81 -0.635) (xy -4.445 0.635) (xy -3.175 0.635) (xy -3.81 -0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 0.254) (xy -1.2446 0.762) (xy -1.2446 0.254) (xy -0.4826 1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -1.2446 -0.254) (xy -1.2446 -0.762) (xy -0.4826 0) (xy -0.9906 -0.254) (xy -0.7366 -0.508)
+					(xy -0.4826 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.4826 1.016) (xy -0.9906 0.762) (xy -0.7366 0.508) (xy -0.4826 1.016)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -0.635) (xy 4.445 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -1.905) (xy 2.54 1.905)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.048 1.651) (xy 3.556 1.143) (xy 4.064 2.159) (xy 3.048 1.651)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 2.54) (xy 2.54 0.635)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 2.54) (xy 5.08 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.445 -2.54) (xy 5.08 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "ITR20403_1_1"
+			(pin passive line
+				(at -7.62 2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -7.62 -2.54 0)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 -2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 7.62 2.54 180)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+	(text "TO THE REAR BOARD: one row at each side" (exclude_from_sim no) (at 15.24 15.24 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "d6458ede-96f2-5fd8-bd7b-af36db81e307"))
+	(symbol (lib_id "Connector_Generic:Conn_01x06") (at 55.88 35.56 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "3a5f496d-c077-518c-9c69-28264f22111a") (property "Reference" "J1" (at 58.42 34.29 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "LEFT ROW" (at 58.42 36.83 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 55.88 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 55.88 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "2.54 mm pin header, 1x6, on the back. Snap from a 1x40 strip" (at 55.88 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CONN-HDR-40P-25MM" (at 55.88 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C29779977" (at 55.88 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "3d4bd81f-545d-59fe-b743-8e9613feaf76")) (pin "2" (uuid "33b3ff2a-c350-5e21-8739-6f667eb792ed")) (pin "3" (uuid "0c81c673-ec43-5949-8cfd-d4354fffb303")) (pin "4" (uuid "7d57bcf0-54e6-5546-84bf-72d8c115cb4b")) (pin "5" (uuid "bca98e50-5f97-5efb-8670-1fce70716495")) (pin "6" (uuid "15b94904-c464-5591-829d-cfa6ce10460e")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "J1") (unit 1)))))
+	(wire (pts (xy 50.8 30.48) (xy 40.64 30.48)) (stroke (width 0) (type default)) (uuid "071e14f8-782f-516e-9795-4e9812365423"))
+	(label "SCK" (at 40.64 30.48 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "04993f12-2b51-5a9b-965d-a05b443cea2c"))
+	(wire (pts (xy 50.8 33.02) (xy 40.64 33.02)) (stroke (width 0) (type default)) (uuid "efd21249-de83-53f3-8e86-d0644dac0fb8"))
+	(label "LATCH" (at 40.64 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a6fe1037-e768-50ab-9a86-ec843fcfc000"))
+	(wire (pts (xy 50.8 35.56) (xy 40.64 35.56)) (stroke (width 0) (type default)) (uuid "c2da5357-b78b-51e0-97d1-8feb93c7b415"))
+	(label "LOAD" (at 40.64 35.56 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "000506cf-d944-5d88-a5f7-deeba25b2a29"))
+	(wire (pts (xy 50.8 38.1) (xy 27.94 38.1)) (stroke (width 0) (type default)) (uuid "851889c8-b0eb-5ff3-91b9-e3046e638182"))
+	(wire (pts (xy 50.8 40.64) (xy 40.64 40.64)) (stroke (width 0) (type default)) (uuid "cd75a64c-ab0c-52a2-9dd6-5d6810a580bf"))
+	(label "DATA_IN" (at 40.64 40.64 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ebcc9600-0d96-51d3-acf4-3296d9972dff"))
+	(no_connect (at 50.8 43.18) (uuid "4cbac6ad-52d6-5665-a5d9-f949d274838d"))
+	(text "DATA_OUT" (exclude_from_sim no) (at 40.64 42.545 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ff0b5148-8893-57ee-b5ba-30015fbb6ae9"))
+	(symbol (lib_id "power:GND") (at 27.94 38.1 270) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5c640579-57ca-5000-bf45-a1494a5e5233") (property "Reference" "#PWR01" (at 21.59 38.1 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 21.59 38.1 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 27.94 38.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 27.94 38.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 27.94 38.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "21524358-5635-5a3d-b75a-93b38f55a0e8")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR01") (unit 1)))))
+	(symbol (lib_id "Connector_Generic:Conn_01x06") (at 111.76 35.56 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f78a7ab1-1916-53b5-801a-366ca40f740c") (property "Reference" "J2" (at 114.3 34.29 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "RIGHT ROW" (at 114.3 36.83 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical" (at 111.76 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 111.76 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "2.54 mm pin header, 1x6, on the back. Snap from a 1x40 strip" (at 111.76 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CONN-HDR-40P-25MM" (at 111.76 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C29779977" (at 111.76 35.56 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "b20fe371-f7c7-5f27-ac3c-43ec5ec177c5")) (pin "2" (uuid "789e58f6-b569-56d5-9384-ebea7a8b06b5")) (pin "3" (uuid "731d2013-5dfb-57ea-9803-8f96472339df")) (pin "4" (uuid "5872cf63-611e-501a-b0b4-8c1f1de8baa5")) (pin "5" (uuid "7269fedb-7fad-555b-ab00-094d68b5908e")) (pin "6" (uuid "cc6a4510-69d9-5753-821a-947e9a49ec87")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "J2") (unit 1)))))
+	(wire (pts (xy 106.68 30.48) (xy 83.82 30.48)) (stroke (width 0) (type default)) (uuid "35da3b95-5d8b-5b24-8b71-fda393f06a51"))
+	(wire (pts (xy 106.68 33.02) (xy 96.52 33.02)) (stroke (width 0) (type default)) (uuid "1e3b1242-1271-5ce5-a134-29f86f893387"))
+	(label "BL_RETURN" (at 96.52 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3b8efdf4-d6b2-59f1-b4b1-19a56610ea07"))
+	(wire (pts (xy 106.68 35.56) (xy 83.82 35.56)) (stroke (width 0) (type default)) (uuid "28720b00-a183-5395-a539-e7d54a67cfd9"))
+	(wire (pts (xy 106.68 38.1) (xy 83.82 38.1)) (stroke (width 0) (type default)) (uuid "45f4123c-9ce7-5f09-b095-b97004f054c7"))
+	(wire (pts (xy 106.68 40.64) (xy 83.82 40.64)) (stroke (width 0) (type default)) (uuid "e452dc13-99b4-5db9-994b-4f653c22b582"))
+	(wire (pts (xy 106.68 43.18) (xy 96.52 43.18)) (stroke (width 0) (type default)) (uuid "28468f1f-9cb9-5279-9c45-f1b0385cd31e"))
+	(label "DATA_LINK" (at 96.52 43.18 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9885f34d-323e-5296-b5c4-d3f8693d819f"))
+	(symbol (lib_id "power:+3V3") (at 83.82 40.64 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ef966b4c-2f8b-57cb-8dcc-6b516febed71") (property "Reference" "#PWR02" (at 77.47 40.64 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 77.47 40.64 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 40.64 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 83.82 40.64 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 83.82 40.64 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "b5d131ea-18e1-5bfc-9d43-11e6a52fc37d")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR02") (unit 1)))))
+	(symbol (lib_id "power:+5V") (at 83.82 38.1 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5fb8416e-b592-5568-903a-32193749179f") (property "Reference" "#PWR03" (at 77.47 38.1 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 77.47 38.1 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 38.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 83.82 38.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 83.82 38.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "d998ba5c-2705-5a9d-82d6-8c6b88b6bff2")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR03") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 83.82 35.56 270) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b7f4abb1-60ac-54a3-80e1-bcf556ead543") (property "Reference" "#PWR04" (at 77.47 35.56 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 77.47 35.56 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 35.56 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 83.82 35.56 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 83.82 35.56 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "eb80d7e7-9a7c-5745-9388-bd1abfb1ed78")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR04") (unit 1)))))
+	(symbol (lib_id "power:+12V") (at 83.82 30.48 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "80cdc5ad-3de2-5aea-8910-12630052187c") (property "Reference" "#PWR05" (at 77.47 30.48 90) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+12V" (at 77.47 30.48 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 83.82 30.48 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 83.82 30.48 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+12V\"" (at 83.82 30.48 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "04e61d11-db3d-547a-80f1-82ac260c94ac")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR05") (unit 1)))))
+	(text "Pins on the back. Pin 1 meets pin 1 of the rear board's J2 and J3.\nData: DATA_IN > U2 > U3 > DATA_LINK. DATA_OUT is for a second motor board." (exclude_from_sim no) (at 15.24 50.8 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "3863f927-c47e-54de-a3f5-5daea0bd135c"))
+	(text "SUPPLIES" (exclude_from_sim no) (at 15.24 60.96 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "00a62780-c3a5-5d99-aaff-f3efb6d39f02"))
+	(symbol (lib_id "power:+12V") (at 17.78 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "091f753f-a25a-5e12-ab3b-9927b54093e4") (property "Reference" "#PWR06" (at 17.78 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+12V" (at 17.78 69.85 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 17.78 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 17.78 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+12V\"" (at 17.78 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "5ab5a072-7a29-5531-bb16-73e9a66c970c")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR06") (unit 1)))))
+	(wire (pts (xy 17.78 73.66) (xy 25.4 73.66)) (stroke (width 0) (type default)) (uuid "5f88483d-c1f7-5a2f-b81a-9ebcbe3bb8fb"))
+	(symbol (lib_id "power:PWR_FLAG") (at 25.4 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "66f5028f-2a70-54f5-a5f7-ce4865d60744") (property "Reference" "#FLG07" (at 25.4 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 25.4 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 25.4 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 25.4 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Special symbol for telling ERC where power comes from" (at 25.4 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "cd3e038c-db18-5a28-a0d4-902b617fb65f")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#FLG07") (unit 1)))))
+	(symbol (lib_id "power:+5V") (at 43.18 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "3e64e64a-6fcd-5880-afc4-1a9e4c267d22") (property "Reference" "#PWR08" (at 43.18 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 43.18 69.85 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 43.18 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 43.18 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 43.18 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ca35e2a8-2258-5783-9d4a-fb0ab4d6afac")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR08") (unit 1)))))
+	(wire (pts (xy 43.18 73.66) (xy 50.8 73.66)) (stroke (width 0) (type default)) (uuid "10c31bb5-72a6-5192-bf84-8b5085d0d9e4"))
+	(symbol (lib_id "power:PWR_FLAG") (at 50.8 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7017ba47-c584-53b4-9c43-08a2407dc70b") (property "Reference" "#FLG09" (at 50.8 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 50.8 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 50.8 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 50.8 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Special symbol for telling ERC where power comes from" (at 50.8 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "704e64d7-400e-5053-80c3-707c4339c440")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#FLG09") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 68.58 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8e61e418-4f72-5264-b216-663d80b0a371") (property "Reference" "#PWR10" (at 68.58 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 68.58 69.85 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 68.58 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 68.58 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 68.58 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "d003bfad-3d2c-5c53-a5a6-a4fea21632c8")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR10") (unit 1)))))
+	(wire (pts (xy 68.58 73.66) (xy 76.2 73.66)) (stroke (width 0) (type default)) (uuid "6b3628a6-c2a1-5d12-8a66-4e7222d98b0f"))
+	(symbol (lib_id "power:PWR_FLAG") (at 76.2 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5f8c2a25-760a-54b2-9313-d608fcc76f3f") (property "Reference" "#FLG11" (at 76.2 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 76.2 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 76.2 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 76.2 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Special symbol for telling ERC where power comes from" (at 76.2 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ce5f8330-06f1-55fd-806e-6085bca52342")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#FLG11") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 93.98 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ebeb3c49-fd44-59ab-a1b2-d8b39a7562ca") (property "Reference" "#PWR12" (at 93.98 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 93.98 78.74 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 93.98 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 93.98 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 93.98 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "1b3c699e-9f65-5f66-a394-20dfd0fc0f37")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR12") (unit 1)))))
+	(wire (pts (xy 93.98 73.66) (xy 101.6 73.66)) (stroke (width 0) (type default)) (uuid "8ab94673-02ca-5c8a-9696-59e7dc4be4eb"))
+	(symbol (lib_id "power:PWR_FLAG") (at 101.6 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d47ec9fa-0c69-5b14-918a-75374b372606") (property "Reference" "#FLG13" (at 101.6 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 101.6 69.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 101.6 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Special symbol for telling ERC where power comes from" (at 101.6 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ef42fb45-89f1-5808-934e-ca2ef193f04f")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#FLG13") (unit 1)))))
+	(text "MOTOR OUTPUTS" (exclude_from_sim no) (at 152.4 15.24 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "dfadc1eb-a1d4-50f9-956b-3411ef0bd1ea"))
+	(symbol (lib_id "74xx:74HC595") (at 177.8 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ee2cd378-9682-58ec-afb8-7f80bda08137") (property "Reference" "U2" (at 180.34 30.48 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "74HC595" (at 180.34 68.58 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "http://www.ti.com/lit/ds/symlink/sn74hc595.pdf" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "8-bit serial in/out Shift Register 3-State Outputs" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C18164493" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "IC-74HC595-SOIC" (at 177.8 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "385f5171-7f12-593b-ab8e-d7a73690bdab")) (pin "2" (uuid "2dffe0b0-e543-5e0e-be3c-4f6a1793ff40")) (pin "3" (uuid "bdeb7267-31e2-5f53-b5cc-ae1fc0d8328a")) (pin "4" (uuid "ff315910-ffcf-5010-bc61-9f990bde3f86")) (pin "5" (uuid "dc48e5c9-d8f8-5ccc-bef0-8b2408e88aee")) (pin "6" (uuid "bf59a3d9-2c0f-56ca-9b4a-1fc7014cfe8b")) (pin "7" (uuid "43e4cbcb-1c8b-5cb2-983f-ee764100e0c3")) (pin "8" (uuid "ab7b28af-bb84-5b06-b8c5-10ad05b49c5b")) (pin "9" (uuid "b9e039a2-3b4a-58da-8b12-b7d391a11a26")) (pin "10" (uuid "2a6909da-4fdf-566c-98ec-316e52ca2018")) (pin "11" (uuid "d1985e76-57d9-5c0f-b1f0-ff42cbe47f16")) (pin "12" (uuid "0fe8e054-1e6c-5358-8f8f-ae4ea621299f")) (pin "13" (uuid "56811a1e-0889-50b3-a208-7e88e99989cd")) (pin "14" (uuid "36360c42-128b-5e27-beb7-efce10ef69a3")) (pin "15" (uuid "31cc8821-cb6d-5cc1-ac1a-9725dfc60b3e")) (pin "16" (uuid "4b61d579-e526-51b1-9f46-045b4fc648fb")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "U2") (unit 1)))))
+	(wire (pts (xy 167.64 38.1) (xy 163.83 38.1)) (stroke (width 0) (type default)) (uuid "6c961bc5-cf08-5007-9569-0952d2cf1ad7"))
+	(label "DATA_IN" (at 163.83 38.1 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d825413f-308c-5cb8-aabf-62c2f4879897"))
+	(wire (pts (xy 167.64 43.18) (xy 163.83 43.18)) (stroke (width 0) (type default)) (uuid "a0374be9-0258-5b80-bd28-f5463a1ee6d7"))
+	(label "SCK" (at 163.83 43.18 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0f222c9b-b4a2-5fad-8601-8f321556fac6"))
+	(wire (pts (xy 167.64 50.8) (xy 163.83 50.8)) (stroke (width 0) (type default)) (uuid "340fdc56-a444-5175-a635-32431f0b75cb"))
+	(label "LATCH" (at 163.83 50.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ef5a6e45-e15c-5d63-8bb2-130923f5c22d"))
+	(wire (pts (xy 167.64 45.72) (xy 153.67 45.72)) (stroke (width 0) (type default)) (uuid "a52696a2-cfb5-593a-a078-60fd00a96f30"))
+	(symbol (lib_id "power:+3V3") (at 153.67 45.72 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "211ea6af-5f32-503a-875f-2d09cd523240") (property "Reference" "#PWR14" (at 153.67 41.91 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 153.67 41.91 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 153.67 45.72 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 153.67 45.72 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 153.67 45.72 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "3c90ed25-af4c-5b5d-a088-decfa37c0f4a")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR14") (unit 1)))))
+	(wire (pts (xy 167.64 53.34) (xy 163.83 53.34)) (stroke (width 0) (type default)) (uuid "c71a3cf3-2fd4-526e-9265-21604166dc47"))
+	(wire (pts (xy 163.83 53.34) (xy 163.83 54.61)) (stroke (width 0) (type default)) (uuid "0daffc2c-21e3-544e-aac1-53d3daded3e5"))
+	(symbol (lib_id "power:GND") (at 163.83 54.61 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "162ff717-ac95-5836-9001-f68c888b180d") (property "Reference" "#PWR15" (at 163.83 59.69 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 163.83 59.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 163.83 54.61 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 163.83 54.61 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 163.83 54.61 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "468c06a1-d56c-5f5a-a92e-45dbcaa87d54")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR15") (unit 1)))))
+	(wire (pts (xy 187.96 38.1) (xy 191.77 38.1)) (stroke (width 0) (type default)) (uuid "6b1bb185-8b42-583e-9b49-d9b3ec9fdf77"))
+	(label "AIN1" (at 191.77 38.1 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7cd56610-49c4-592e-b681-b22726e8df73"))
+	(wire (pts (xy 187.96 40.64) (xy 191.77 40.64)) (stroke (width 0) (type default)) (uuid "0db8dd5d-d207-5d22-acb8-2871749a5ff9"))
+	(label "AIN2" (at 191.77 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "803a1726-4103-5dd9-acc3-63168bc1eb82"))
+	(wire (pts (xy 187.96 43.18) (xy 191.77 43.18)) (stroke (width 0) (type default)) (uuid "a42e2c16-fa21-5faf-aad9-8a01a3d19c78"))
+	(label "BIN1" (at 191.77 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "84da5c5a-f9df-5280-a6a9-3f845529e116"))
+	(wire (pts (xy 187.96 45.72) (xy 191.77 45.72)) (stroke (width 0) (type default)) (uuid "1d2d8dda-84ba-5f05-aa79-a6dedef23c7b"))
+	(label "BIN2" (at 191.77 45.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "89eb082f-01c1-5b44-af50-9853069263b4"))
+	(wire (pts (xy 187.96 48.26) (xy 191.77 48.26)) (stroke (width 0) (type default)) (uuid "c3966862-1a00-526e-bedb-ca43c1f7b32c"))
+	(label "OUT5" (at 191.77 48.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6eea28a8-a35d-530a-b933-9a7ff56c25e0"))
+	(wire (pts (xy 187.96 50.8) (xy 191.77 50.8)) (stroke (width 0) (type default)) (uuid "18f86db3-bab3-5b69-8882-b1bf69ae6047"))
+	(label "OUT6" (at 191.77 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eddca521-4815-56bf-8861-a4d627e6c2bb"))
+	(wire (pts (xy 187.96 53.34) (xy 191.77 53.34)) (stroke (width 0) (type default)) (uuid "f2eee7bf-a37d-5f73-990c-57e08773f9de"))
+	(label "OUT7" (at 191.77 53.34 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "86012dce-6dac-55d4-b851-32836aad425c"))
+	(wire (pts (xy 187.96 55.88) (xy 191.77 55.88)) (stroke (width 0) (type default)) (uuid "6ca79db5-b55d-5592-9bcc-2018244fbb67"))
+	(label "OUT8" (at 191.77 55.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bb985a86-004b-5f34-92a0-b82f4e9bf7e3"))
+	(wire (pts (xy 187.96 60.96) (xy 191.77 60.96)) (stroke (width 0) (type default)) (uuid "dacc57e9-ecb6-569e-8ed9-460d2f5cf3b6"))
+	(label "CHAIN" (at 191.77 60.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a96ccfa3-1b02-59e1-ab7b-f1c5d9a1830f"))
+	(wire (pts (xy 177.8 33.02) (xy 177.8 31.75)) (stroke (width 0) (type default)) (uuid "06059ef1-9eef-52e9-9163-40ea0cb3179a"))
+	(symbol (lib_id "power:+3V3") (at 177.8 31.75 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "996dfce5-e087-5fd4-b1e1-cf80e96962f4") (property "Reference" "#PWR16" (at 177.8 27.94 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 177.8 27.94 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 177.8 31.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 177.8 31.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 177.8 31.75 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "1e909ce4-acb6-5458-8b2b-3c6712b24ba5")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR16") (unit 1)))))
+	(wire (pts (xy 177.8 66.04) (xy 177.8 67.31)) (stroke (width 0) (type default)) (uuid "0c46b90c-b106-5b53-9c9c-9d64c0c1835b"))
+	(symbol (lib_id "power:GND") (at 177.8 67.31 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "e283f81d-88d2-5f6e-b01d-71a3e0608b4f") (property "Reference" "#PWR17" (at 177.8 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 177.8 72.39 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 177.8 67.31 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 177.8 67.31 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 177.8 67.31 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "d107527e-59a1-5e88-a6b2-06957d04cda2")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR17") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 154.94 68.58 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "24bec603-ad7a-5093-8c00-cc5ae44f9324") (property "Reference" "C3" (at 156.94 67.28 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 156.94 69.88 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 154.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 154.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Unpolarized capacitor, small symbol" (at 154.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CAP-CER-100NF-50V-0805" (at 154.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C1711" (at 154.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "50V" (at 154.94 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ff35fdc4-aa2a-5a54-ae0c-560c64308761")) (pin "2" (uuid "6fa2e790-a2cf-59bf-b98b-2e247af7b25e")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "C3") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 154.94 66.04 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b3b0cc13-d5c8-5b93-8c5d-3d3d87dd8e8f") (property "Reference" "#PWR18" (at 154.94 62.23 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 154.94 62.23 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 154.94 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 154.94 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 154.94 66.04 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "73f000ee-fdf3-5524-83d7-5b4b4ea6a03d")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR18") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 154.94 71.12 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "2f3100ff-c806-504b-9941-5bcdd271f72b") (property "Reference" "#PWR19" (at 154.94 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 154.94 76.2 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 154.94 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 154.94 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 154.94 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "06a44142-1d67-56cf-946c-6dea5b177665")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR19") (unit 1)))))
+	(text "SENSOR INPUT" (exclude_from_sim no) (at 218.44 15.24 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "bacd0704-83f7-5421-b6d5-5ecf8dd00986"))
+	(symbol (lib_id "74xx:74HC165") (at 251.46 48.26 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "003b5e11-8f5c-5171-85f3-a3fb6f6813aa") (property "Reference" "U3" (at 256.54 26.67 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "74HC165" (at 254 71.12 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm" (at 251.46 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74HC_HCT165.pdf" (at 251.46 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Shift Register, 8-bit, Parallel Load" (at 251.46 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "IC-74HC165-SOIC" (at 251.46 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C22384789" (at 251.46 48.26 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "e20b0d12-1138-5fd3-9125-143c42469f6f")) (pin "2" (uuid "1c3c9ddf-5780-5b59-ad77-38cf5e93bc95")) (pin "3" (uuid "0844e651-c74e-5654-9364-b2b99168da8c")) (pin "4" (uuid "452f35c7-cd63-5c14-b481-f5b70169830e")) (pin "5" (uuid "84dfcddc-e376-599e-ad7f-f81f63a10213")) (pin "6" (uuid "7bc7dc93-6f8e-5fe1-a6bf-8f5263e6dcdf")) (pin "7" (uuid "761cc2c5-02d2-5fa3-a36a-c36940a7c191")) (pin "8" (uuid "d94a9dcd-c3cd-5b35-87ba-a671eeaf7023")) (pin "9" (uuid "5e7f5e12-6aed-5593-9714-980b8d467a01")) (pin "10" (uuid "14a420e0-5734-5075-a93f-a7e406779149")) (pin "11" (uuid "54b31a60-6906-5674-a62d-4ce0d5028057")) (pin "12" (uuid "37fcaad9-91f7-57bf-be30-71179f9bde52")) (pin "13" (uuid "85656332-9c95-5e74-b8ac-4fa09304ba2d")) (pin "14" (uuid "7c9a9197-fb93-50ac-bb7e-598f80bc6611")) (pin "15" (uuid "c1478d20-af43-5782-a64f-c965452b615f")) (pin "16" (uuid "297a9a36-23d3-5406-b2ae-a32cc8a360e8")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "U3") (unit 1)))))
+	(wire (pts (xy 238.76 33.02) (xy 234.95 33.02)) (stroke (width 0) (type default)) (uuid "d1ae30a1-db11-5640-8979-b28d5626e9ef"))
+	(label "CHAIN" (at 234.95 33.02 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "18af45a3-7ed1-5638-9d48-374b33ee8cad"))
+	(wire (pts (xy 238.76 58.42) (xy 234.95 58.42)) (stroke (width 0) (type default)) (uuid "bf375f6e-e882-5a20-96b1-81b4703c2179"))
+	(label "LOAD" (at 234.95 58.42 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9031c82a-791c-5f49-a818-1487e6bf50fb"))
+	(wire (pts (xy 238.76 63.5) (xy 234.95 63.5)) (stroke (width 0) (type default)) (uuid "f9a51faf-42f0-542c-b5ff-48e697295712"))
+	(label "SCK" (at 234.95 63.5 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7328d8ce-c777-5e99-831c-5af771787256"))
+	(wire (pts (xy 238.76 66.04) (xy 234.95 66.04)) (stroke (width 0) (type default)) (uuid "dc4da716-683f-574f-bdb9-072133542d08"))
+	(wire (pts (xy 234.95 66.04) (xy 234.95 67.31)) (stroke (width 0) (type default)) (uuid "dd1ea9f0-3eae-5873-84d7-95f098355085"))
+	(symbol (lib_id "power:GND") (at 234.95 67.31 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "58e2515c-300a-5922-b330-6bcc50ebe9e6") (property "Reference" "#PWR20" (at 234.95 72.39 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 234.95 72.39 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 234.95 67.31 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 234.95 67.31 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 234.95 67.31 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "2fdad07e-9d61-5afe-be15-7602856f7047")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR20") (unit 1)))))
+	(wire (pts (xy 238.76 35.56) (xy 234.95 35.56)) (stroke (width 0) (type default)) (uuid "5e837ca9-2d93-596c-8e2b-95e85a765dda"))
+	(label "SENSOR" (at 234.95 35.56 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "384c80b5-f781-5c16-927f-a051f82d148c"))
+	(wire (pts (xy 238.76 40.64) (xy 234.95 40.64)) (stroke (width 0) (type default)) (uuid "94463dba-5990-5dd4-9475-acddb8d40f88"))
+	(label "KNOB_A" (at 234.95 40.64 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b3f658a8-f87f-5e04-a98a-6719e15ae7ad"))
+	(wire (pts (xy 238.76 43.18) (xy 234.95 43.18)) (stroke (width 0) (type default)) (uuid "fc58eb5b-be6d-5f4b-a1fb-d7ba334d2678"))
+	(label "KNOB_B" (at 234.95 43.18 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "61e82fe9-c128-5fda-9aaa-03410a4e6f4d"))
+	(wire (pts (xy 238.76 45.72) (xy 234.95 45.72)) (stroke (width 0) (type default)) (uuid "d7038e0f-188e-5400-a8e7-861434d7139a"))
+	(label "BUTTON" (at 234.95 45.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1964a749-e4bd-5319-8911-b5abfd6105e8"))
+	(wire (pts (xy 238.76 38.1) (xy 220.98 38.1)) (stroke (width 0) (type default)) (uuid "6e814078-b4c0-50d0-98c8-3d9007dd546d"))
+	(symbol (lib_id "power:+3V3") (at 220.98 38.1 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ac5aa4f9-5306-5f97-8a5b-45b019176422") (property "Reference" "#PWR21" (at 220.98 34.29 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 220.98 34.29 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 220.98 38.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 220.98 38.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 220.98 38.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "42b67968-0b61-5aa7-9839-4aab24a7fe4b")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR21") (unit 1)))))
+	(wire (pts (xy 238.76 48.26) (xy 234.95 48.26)) (stroke (width 0) (type default)) (uuid "30b178a7-24ff-5dd7-9d01-58efadf45108"))
+	(wire (pts (xy 238.76 50.8) (xy 234.95 50.8)) (stroke (width 0) (type default)) (uuid "e4bb6603-7374-5ee1-9c75-6848e73f3330"))
+	(wire (pts (xy 238.76 53.34) (xy 234.95 53.34)) (stroke (width 0) (type default)) (uuid "a68cdcbb-6b88-5cea-9a11-1c426e56390a"))
+	(wire (pts (xy 234.95 48.26) (xy 234.95 50.8)) (stroke (width 0) (type default)) (uuid "b751de62-2ca2-5947-9cc1-dfe6b414df82"))
+	(wire (pts (xy 234.95 50.8) (xy 234.95 53.34)) (stroke (width 0) (type default)) (uuid "051f7a86-2474-5ebf-85b2-d8e212df8727"))
+	(junction (at 234.95 50.8) (diameter 0) (color 0 0 0 0) (uuid "9d4a0481-7e75-5f34-b963-7fe8bef09023"))
+	(wire (pts (xy 234.95 53.34) (xy 224.79 53.34)) (stroke (width 0) (type default)) (uuid "52446851-8b53-5cba-b565-4ba24f8d26b5"))
+	(junction (at 234.95 53.34) (diameter 0) (color 0 0 0 0) (uuid "6cb2bbc9-e8b1-5c2f-9acd-263af83dd587"))
+	(symbol (lib_id "power:+3V3") (at 224.79 53.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c8748566-ba55-5450-933c-e4165aa827d0") (property "Reference" "#PWR22" (at 224.79 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 224.79 49.53 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 224.79 53.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 224.79 53.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 224.79 53.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "e5178eac-a4cf-5a40-b70b-21d5acf7a2ac")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR22") (unit 1)))))
+	(symbol (lib_id "Device:R_Small") (at 269.24 33.02 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c60c5910-c1b3-51b6-8ce2-c22560ec09f1") (property "Reference" "R6" (at 269.24 29.21 90) (effects (font (size 1.27 1.27)))) (property "Value" "33" (at 269.24 36.83 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-33R-1PCT-0805" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2090807" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "1%" (at 269.24 33.02 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "92699ffb-81f5-55a8-892c-37c01299a41a")) (pin "2" (uuid "42224598-3d98-51a4-b793-b3325936589f")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R6") (unit 1)))))
+	(wire (pts (xy 264.16 33.02) (xy 266.7 33.02)) (stroke (width 0) (type default)) (uuid "d202df27-ad7f-5118-92da-0963cf5f5300"))
+	(wire (pts (xy 271.78 33.02) (xy 274.32 33.02)) (stroke (width 0) (type default)) (uuid "bbc03cc8-db36-54e8-a841-bfe935376261"))
+	(label "DATA_LINK" (at 274.32 33.02 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c9b83f2d-76af-5a49-b0be-b9195edd56bb"))
+	(no_connect (at 264.16 35.56) (uuid "7cd1f4de-cb02-5cf1-b15f-cef1e7bec54c"))
+	(wire (pts (xy 251.46 25.4) (xy 251.46 24.13)) (stroke (width 0) (type default)) (uuid "eeef173a-c233-5bef-9a38-c6f092a9d627"))
+	(symbol (lib_id "power:+3V3") (at 251.46 24.13 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "fc008059-e87c-585c-b4ea-ed6ca03e1766") (property "Reference" "#PWR23" (at 251.46 20.32 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 251.46 20.32 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 251.46 24.13 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 251.46 24.13 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 251.46 24.13 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "9b87235d-2077-513e-9987-88a803c4383d")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR23") (unit 1)))))
+	(wire (pts (xy 251.46 73.66) (xy 251.46 74.93)) (stroke (width 0) (type default)) (uuid "ad78bd05-99e2-5a04-93de-44b3ad7d25a5"))
+	(symbol (lib_id "power:GND") (at 251.46 74.93 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "207b109b-e00d-563d-9179-6c3511a13e2d") (property "Reference" "#PWR24" (at 251.46 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 251.46 80.01 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 251.46 74.93 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 251.46 74.93 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 251.46 74.93 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "e7d40211-20b3-586d-9385-81217955a5e7")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR24") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 223.52 71.12 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d8da9516-607f-52c6-88ac-e9aa837ac07c") (property "Reference" "C4" (at 225.52 69.82 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 225.52 72.42 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 223.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 223.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Unpolarized capacitor, small symbol" (at 223.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CAP-CER-100NF-50V-0805" (at 223.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C1711" (at 223.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "50V" (at 223.52 71.12 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "4b3a1894-c981-5f41-a5b7-ea9645d4fd45")) (pin "2" (uuid "fc3ee818-1fef-5139-ad70-e564be9b8884")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "C4") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 223.52 68.58 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7928553e-892b-5f17-98a0-fb0caab86bd3") (property "Reference" "#PWR25" (at 223.52 64.77 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 223.52 64.77 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 223.52 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 223.52 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 223.52 68.58 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "b63d2058-d1ef-5ff6-8165-e2c2c000cb45")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR25") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 223.52 73.66 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "1a7c808c-2487-5ad2-8014-5fd8c9f96cd8") (property "Reference" "#PWR26" (at 223.52 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 223.52 78.74 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 223.52 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 223.52 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 223.52 73.66 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "dd79a257-3bcd-5fb1-ad60-7168624ec075")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR26") (unit 1)))))
+	(text "MOTOR DRIVER AND MOTOR" (exclude_from_sim no) (at 15.24 88.9 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "4397173d-011e-5626-a647-3fd14b57d646"))
+	(symbol (lib_id "Driver_Motor:DRV8833PWP") (at 58.42 119.38 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "358c9760-f8c5-551f-90b7-a8d445c7b48a") (property "Reference" "U4" (at 60.96 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "DRV8833PWP" (at 60.96 138.43 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.46x2.31mm" (at 58.42 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "http://www.ti.com/lit/ds/symlink/drv8833.pdf" (at 58.42 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Dual H-Bridge Motor Driver, HTSSOP-16" (at 58.42 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "IC-DRV8833-SSOP" (at 58.42 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C53055901" (at 58.42 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "95deaace-bc81-5fdf-99dd-f9f7e60b6371")) (pin "2" (uuid "1ffa72b3-7451-5f97-9bf3-821574c3514c")) (pin "3" (uuid "2272c267-5e99-5e54-bb0c-8dcd0e275db3")) (pin "4" (uuid "f846ea89-ff36-500e-8de4-aae4effb1810")) (pin "5" (uuid "d742f3f5-6ef0-506a-be61-5cf15039e084")) (pin "6" (uuid "fbdb0fbe-938c-53c2-ac15-2377308bd594")) (pin "7" (uuid "37293fb1-f636-549d-a534-5198fab04983")) (pin "8" (uuid "621d0eb6-25cb-5ddf-986c-64fc85ec29ef")) (pin "9" (uuid "d069ca72-fbbd-5e35-9f77-d70f7f954637")) (pin "10" (uuid "b6f8043b-c7b1-56f8-ac7a-d4e78d027d7d")) (pin "11" (uuid "75e3b558-ee16-5190-94e6-1745dcd19f1b")) (pin "12" (uuid "21659e67-0961-5bc0-9da2-dbc0b7e64a7c")) (pin "13" (uuid "6bc11a0a-675c-56d6-9c82-9ce3f01294e8")) (pin "14" (uuid "85a93ad1-02da-5ed4-baad-4333b68a6cd5")) (pin "15" (uuid "dda96a7b-258a-5ef1-b1d5-35b3200d821b")) (pin "16" (uuid "b30397a0-f85f-5a81-a638-18efa9c2a5ae")) (pin "17" (uuid "a8ba9a38-b599-576c-ac46-c8ef1eb6b2b5")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "U4") (unit 1)))))
+	(wire (pts (xy 45.72 121.92) (xy 41.91 121.92)) (stroke (width 0) (type default)) (uuid "354a3a14-a4d4-529a-a207-4780cdfe5e41"))
+	(label "AIN1" (at 41.91 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5fb2d0bb-738d-5e1d-9820-10d95a016344"))
+	(wire (pts (xy 45.72 124.46) (xy 41.91 124.46)) (stroke (width 0) (type default)) (uuid "e1ad2c58-f0fe-5e7b-8064-cd8133b7bb3a"))
+	(label "AIN2" (at 41.91 124.46 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "69fa9bbc-9b91-5e44-9adb-ea044b25ee43"))
+	(wire (pts (xy 45.72 127) (xy 41.91 127)) (stroke (width 0) (type default)) (uuid "32591b25-82b5-5ce5-8f79-fb76ef23b2c3"))
+	(label "BIN1" (at 41.91 127 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5a903e5f-a47b-597d-8daf-62a3816e4513"))
+	(wire (pts (xy 45.72 129.54) (xy 41.91 129.54)) (stroke (width 0) (type default)) (uuid "000c67e2-14fa-5e9e-a1a1-3c9ed1d34a1f"))
+	(label "BIN2" (at 41.91 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eb28ce13-530a-5f62-8f6c-e5dd981f3cb8"))
+	(wire (pts (xy 45.72 109.22) (xy 38.1 109.22)) (stroke (width 0) (type default)) (uuid "d8410326-e5d2-51a9-8232-6827ac7628ee"))
+	(label "SLEEP" (at 38.1 109.22 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "35f0868c-8b23-5b96-ba30-6483d05e274b"))
+	(wire (pts (xy 45.72 111.76) (xy 41.91 111.76)) (stroke (width 0) (type default)) (uuid "13142bca-7ce0-5d19-9f40-badabf00e37d"))
+	(label "VCP4" (at 41.91 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4d6d7877-3101-5efc-bf4f-ae04d1b8d6e3"))
+	(wire (pts (xy 45.72 114.3) (xy 41.91 114.3)) (stroke (width 0) (type default)) (uuid "7c1a8f58-bc56-5f1e-b453-452af0831f92"))
+	(wire (pts (xy 45.72 116.84) (xy 41.91 116.84)) (stroke (width 0) (type default)) (uuid "93a64bff-6649-56a7-88dd-ea02c5a6471e"))
+	(wire (pts (xy 41.91 114.3) (xy 41.91 116.84)) (stroke (width 0) (type default)) (uuid "b45c79f7-40b3-5a6d-a125-74e86b896c26"))
+	(wire (pts (xy 41.91 116.84) (xy 27.94 116.84)) (stroke (width 0) (type default)) (uuid "8260dcf0-f024-5cda-bbb7-4089d82f3737"))
+	(junction (at 41.91 116.84) (diameter 0) (color 0 0 0 0) (uuid "b438cd28-aad5-54dd-a9c5-7791443018bb"))
+	(symbol (lib_id "power:GND") (at 27.94 116.84 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "37efa4ce-c22c-5ce1-9e3e-ea6d0b307a77") (property "Reference" "#PWR27" (at 27.94 121.92 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 27.94 121.92 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 27.94 116.84 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 27.94 116.84 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 27.94 116.84 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "86457649-851d-51e3-8844-5072ab54e3d1")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR27") (unit 1)))))
+	(no_connect (at 71.12 116.84) (uuid "e5839c67-c447-5675-903d-9fd74db35eda"))
+	(wire (pts (xy 58.42 134.62) (xy 58.42 135.89)) (stroke (width 0) (type default)) (uuid "0ce3db6c-4991-57b5-96e7-4ad93b898032"))
+	(symbol (lib_id "power:GND") (at 58.42 135.89 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "74b3a9ac-7865-5058-af1c-3b9340f6344d") (property "Reference" "#PWR28" (at 58.42 140.97 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 58.42 140.97 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 58.42 135.89 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 58.42 135.89 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 58.42 135.89 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "45b29aba-fd9a-5ce2-802e-a71efcd4098c")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR28") (unit 1)))))
+	(wire (pts (xy 66.04 104.14) (xy 66.04 102.87)) (stroke (width 0) (type default)) (uuid "d9123c84-a79c-520f-b539-f663179e02e9"))
+	(symbol (lib_id "power:+5V") (at 66.04 102.87 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "40ceb9d4-f569-58cd-a0fe-600a2489f4a9") (property "Reference" "#PWR29" (at 66.04 99.06 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 66.04 99.06 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 66.04 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 66.04 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 66.04 102.87 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "5f7933a1-2b48-59e1-860c-c54f1cb746af")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR29") (unit 1)))))
+	(wire (pts (xy 63.5 104.14) (xy 55.88 104.14)) (stroke (width 0) (type default)) (uuid "264eef70-ec44-52d8-a09e-e7310c46e22d"))
+	(label "VINT4" (at 55.88 104.14 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "54bc2b8c-3f1e-59f3-8aae-3df8107be4c8"))
+	(wire (pts (xy 71.12 121.92) (xy 74.93 121.92)) (stroke (width 0) (type default)) (uuid "0fb17004-d894-5912-9544-65c83bc0028b"))
+	(label "M1" (at 74.93 121.92 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6cf64a17-e184-548b-baeb-f7838d48e2f0"))
+	(wire (pts (xy 71.12 124.46) (xy 74.93 124.46)) (stroke (width 0) (type default)) (uuid "07ea4661-c98c-5a92-95f5-58b7e7b50dfc"))
+	(label "M2" (at 74.93 124.46 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "11027fba-8ddd-5708-ae69-13ddff7c9bc7"))
+	(wire (pts (xy 71.12 127) (xy 74.93 127)) (stroke (width 0) (type default)) (uuid "112e6e95-f3f7-5ea8-82e9-a835258fa49a"))
+	(label "M3" (at 74.93 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "23ca46a5-0f8b-5c77-b5a1-63b62113be93"))
+	(wire (pts (xy 71.12 129.54) (xy 74.93 129.54)) (stroke (width 0) (type default)) (uuid "17ef15f4-2cdf-5f4e-93f0-2373a62ccab8"))
+	(label "M4" (at 74.93 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9b4fb281-48d5-571b-8f64-8c2bc9893256"))
+	(symbol (lib_id "Device:C_Small") (at 88.9 106.68 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "a4dc23ef-36f5-54b4-b799-27fd1bef1c9d") (property "Reference" "C5" (at 90.9 105.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10uF" (at 90.9 107.98 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 88.9 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 88.9 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Unpolarized capacitor, small symbol" (at 88.9 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CAP-CER-10UF-25V-0805" (at 88.9 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C669099" (at 88.9 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "25V" (at 88.9 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "e9ca4d05-95ee-5cdd-8724-f48223952901")) (pin "2" (uuid "1e91fcbe-08dc-5740-a42c-75053e98b5a3")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "C5") (unit 1)))))
+	(symbol (lib_id "power:+5V") (at 88.9 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d38cb367-b1f9-5e66-9dfc-cea9e35e44cc") (property "Reference" "#PWR30" (at 88.9 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 88.9 100.33 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 88.9 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 88.9 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 88.9 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "abcb4680-62ed-57ae-b077-c15bef924a97")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR30") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 88.9 109.22 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8003ee51-179d-5327-857a-1ddbb22f8de0") (property "Reference" "#PWR31" (at 88.9 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 88.9 114.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 88.9 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 88.9 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 88.9 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "507f1d5a-9f35-5c22-bc38-96180bc968c5")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR31") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 101.6 106.68 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "324d2031-9f22-5eee-b4fc-d6255255a3d2") (property "Reference" "C6" (at 103.6 105.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "100nF" (at 103.6 107.98 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 101.6 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 101.6 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Unpolarized capacitor, small symbol" (at 101.6 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CAP-CER-100NF-50V-0805" (at 101.6 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C1711" (at 101.6 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "50V" (at 101.6 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "3b738ba1-35f2-5908-8a04-cfa5f07c9023")) (pin "2" (uuid "b870dcef-8562-56da-91fd-095e79320c4a")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "C6") (unit 1)))))
+	(symbol (lib_id "power:+5V") (at 101.6 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "9e7b322a-b969-5298-8648-fb57e9ebeb95") (property "Reference" "#PWR32" (at 101.6 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 101.6 100.33 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 101.6 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 101.6 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "a5c432b5-242e-5c59-bec3-a5be200c00cd")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR32") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 101.6 109.22 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8cbfbc64-eb68-5d7e-a8bf-9d1cb06f6887") (property "Reference" "#PWR33" (at 101.6 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 101.6 114.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 101.6 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 101.6 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 101.6 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "c52a9937-9c3f-5222-b961-9d4f59780021")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR33") (unit 1)))))
+	(symbol (lib_id "Device:C_Small") (at 114.3 106.68 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "cf778765-b059-505f-97e9-ff10a77bf3a9") (property "Reference" "C7" (at 116.3 105.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10nF" (at 116.3 107.98 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 114.3 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 114.3 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Unpolarized capacitor, small symbol" (at 114.3 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CAP-CER-10NF-50V-0805" (at 114.3 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C1710" (at 114.3 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "50V" (at 114.3 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "336e3d2b-ad19-5c63-a685-b7de4e6a311d")) (pin "2" (uuid "ff9e7eb4-da29-52a6-883a-aed96e065e47")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "C7") (unit 1)))))
+	(symbol (lib_id "power:+5V") (at 114.3 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "dc262284-35fc-5a56-b3cc-21fda029559b") (property "Reference" "#PWR34" (at 114.3 100.33 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 114.3 100.33 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 114.3 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 114.3 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 114.3 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "70dfb94c-cd19-5668-8cc2-bca87fc9fa53")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR34") (unit 1)))))
+	(wire (pts (xy 114.3 109.22) (xy 114.3 111.76)) (stroke (width 0) (type default)) (uuid "a61c5428-94ec-5374-8177-580f9e8d1d8b"))
+	(label "VCP4" (at 114.3 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "75cc4c56-bf03-5bd0-8a86-25cd294d11c9"))
+	(symbol (lib_id "Device:C_Small") (at 127 106.68 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "26109910-6e8c-52bf-a01d-eb0b7a1d9ba1") (property "Reference" "C8" (at 129 105.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "2.2uF" (at 129 107.98 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 127 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 127 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Unpolarized capacitor, small symbol" (at 127 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "CAP-CER-2P2UF-25V-0805" (at 127 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C87994" (at 127 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "25V" (at 127 106.68 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "a6612b10-40cb-5aac-97f8-2be9e8b4f982")) (pin "2" (uuid "96942fda-1fca-5e3f-ba7d-45bcc72f0301")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "C8") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 127 109.22 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "05ce211f-726d-5fdc-bf89-1d0ce0f41311") (property "Reference" "#PWR35" (at 127 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 127 114.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 127 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 127 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 127 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "a2206598-6039-584e-b245-ca8f2c7e7933")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR35") (unit 1)))))
+	(wire (pts (xy 127 104.14) (xy 127 101.6)) (stroke (width 0) (type default)) (uuid "03178500-c849-5c46-b943-6b2af932788d"))
+	(wire (pts (xy 127 101.6) (xy 134.62 101.6)) (stroke (width 0) (type default)) (uuid "5b06fcad-e081-5b5e-a539-efef12deff23"))
+	(label "VINT4" (at 127 101.6 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9ff2870b-663d-5c29-939a-edc0df716d20"))
+	(symbol (lib_id "power:PWR_FLAG") (at 134.62 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "884234f3-07c8-5be1-99ce-69376e548351") (property "Reference" "#FLG36" (at 134.62 97.79 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 134.62 97.79 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 134.62 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 134.62 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Special symbol for telling ERC where power comes from" (at 134.62 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "7bdd6bf6-b645-5a3d-8732-90cca6078531")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#FLG36") (unit 1)))))
+	(symbol (lib_id "OpenSkyhawk:X27.589_Stepper") (at 106.68 129.54 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "293dc2d3-8cf4-5645-85ed-baa34ceb83a0") (property "Reference" "MOT1" (at 114.3 128.27 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "X27.589" (at 114.3 130.81 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "OpenSkyhawk:X27.589_Stepper" (at 106.68 129.54 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "http://agr.ucoz.lv/files/SP_X27_e_C.pdf" (at 106.68 129.54 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Switec X27.589 bipolar instrument stepper motor, shaft-through-PCB mount" (at 106.68 129.54 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "STEP-X27-589" (at 106.68 129.54 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "74155731-5a63-50fc-9839-26326f6db69d")) (pin "2" (uuid "2fd23e73-6023-5678-b527-4f6ed8516aeb")) (pin "3" (uuid "d037df52-ce50-5d5c-a2e6-e61775584cf8")) (pin "4" (uuid "9fc16753-e6e9-5623-a61a-d5bb75fbbeea")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "MOT1") (unit 1)))))
+	(wire (pts (xy 105.41 121.92) (xy 105.41 118.11)) (stroke (width 0) (type default)) (uuid "c8684be6-be40-5ac8-8081-3ddd0af9f693"))
+	(label "M1" (at 105.41 118.11 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5ae1d13c-7e27-501d-8791-e5e3b0199e22"))
+	(wire (pts (xy 110.49 121.92) (xy 110.49 118.11)) (stroke (width 0) (type default)) (uuid "1a0e7b70-421a-5569-84c6-7d1c5add999b"))
+	(label "M2" (at 110.49 118.11 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2dcf69b9-b8ef-5603-b2ae-cbdfd400e405"))
+	(wire (pts (xy 100.33 127) (xy 96.52 127)) (stroke (width 0) (type default)) (uuid "29eb7864-6160-5f7d-a15f-b84d1345b98b"))
+	(label "M3" (at 96.52 127 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6519f71b-f8d4-5375-ae1a-e8616eba03d3"))
+	(wire (pts (xy 100.33 132.08) (xy 96.52 132.08)) (stroke (width 0) (type default)) (uuid "3aff0ddb-9bc3-5a51-810f-b1639acb8565"))
+	(label "M4" (at 96.52 132.08 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "86bb4a69-be86-5f4a-a0e4-d90e267b6b8c"))
+	(symbol (lib_id "Device:R_Small") (at 137.16 127 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "4c5954c3-cbc1-59b4-b044-5070fb5cc1a6") (property "Reference" "R3" (at 139.16 125.7 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k" (at 139.16 128.3 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-10K-1PCT-0805" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C844937" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "1%" (at 137.16 127 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "e589ccfa-2932-50b4-a598-4a0825dff477")) (pin "2" (uuid "b8e4b4f7-a0f1-5afe-b469-7110955388a7")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R3") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 137.16 124.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "8c37474b-4f2d-5336-93b8-84ceebde4f72") (property "Reference" "#PWR37" (at 137.16 120.65 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 137.16 120.65 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 137.16 124.46 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 137.16 124.46 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 137.16 124.46 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "832bc43c-eb3a-5516-ba79-fc6e40744226")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR37") (unit 1)))))
+	(wire (pts (xy 137.16 129.54) (xy 137.16 132.08)) (stroke (width 0) (type default)) (uuid "69ba1afa-395a-559c-930d-3284e0245da7"))
+	(wire (pts (xy 137.16 132.08) (xy 142.24 132.08)) (stroke (width 0) (type default)) (uuid "75737910-a02d-5618-a262-135a69e3cad7"))
+	(label "SLEEP" (at 142.24 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f92ec073-20c2-5e84-94e1-16c12b0d47d1"))
+	(text "R3 keeps the driver on.\nTo stop the motor, set\nits 4 outputs low." (exclude_from_sim no) (at 127 137.16 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "3ee3a890-76bd-50d7-ac0b-66ecd53489bf"))
+	(text "ZERO SENSOR" (exclude_from_sim no) (at 152.4 88.9 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "990b92a9-d226-5d47-a06a-e2c2f78c42ca"))
+	(symbol (lib_id "OpenSkyhawk:ITR20403") (at 182.88 111.76 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "df54e9ce-3084-547f-ab34-7b3b9a6279cf") (property "Reference" "U1" (at 177.8 105.41 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "ITR20403" (at 177.8 118.11 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "OpenSkyhawk:Everlight_ITR20403" (at 182.88 111.76 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "https://en.everlight.com/wp-content/plugins/ItemRelationship/product_files/pdf/ITR20403.pdf" (at 182.88 111.76 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Slotted photointerrupter, IR LED and phototransistor, 3 mm slot, through-hole" (at 182.88 111.76 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "OPTO-ITR20403-DIP4" (at 182.88 111.76 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C5135" (at 182.88 111.76 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "2" (uuid "5c270a5e-174d-5956-a2ae-a6e2c4fabbe1")) (pin "1" (uuid "4ac34287-860b-546c-8cdb-8378a5d57806")) (pin "3" (uuid "feb3f5fb-2cab-501a-b9a0-304e3c269a0a")) (pin "4" (uuid "332bf11e-68a1-5b73-a4c9-3320ab239dd7")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "U1") (unit 1)))))
+	(symbol (lib_id "Device:R_Small") (at 167.64 109.22 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "acc34495-285e-5ba2-9b30-b1af2cf28dd5") (property "Reference" "R4" (at 167.64 106.68 90) (effects (font (size 1.27 1.27)))) (property "Value" "100" (at 167.64 111.76 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-100R-1PCT-0805" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C844936" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "1%" (at 167.64 109.22 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "0a8f2d23-64c8-53ea-9631-813c9c9947e9")) (pin "2" (uuid "4bc5aa98-d811-5566-8eda-b48e3178f8dc")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R4") (unit 1)))))
+	(wire (pts (xy 170.18 109.22) (xy 175.26 109.22)) (stroke (width 0) (type default)) (uuid "26321e28-8bb2-56d7-9ce9-4f1841b16d5b"))
+	(wire (pts (xy 165.1 109.22) (xy 160.02 109.22)) (stroke (width 0) (type default)) (uuid "ae93f05f-a92e-5f40-a875-548d7578ed3e"))
+	(symbol (lib_id "power:+3V3") (at 160.02 109.22 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "e95c2517-280b-50ea-b2c2-539b92d9afb4") (property "Reference" "#PWR38" (at 160.02 105.41 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 160.02 105.41 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 160.02 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 160.02 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 160.02 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "45ff0dff-8e57-59d5-ab32-608f12da0f31")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR38") (unit 1)))))
+	(wire (pts (xy 175.26 114.3) (xy 172.72 114.3)) (stroke (width 0) (type default)) (uuid "606203e6-7430-5cc0-b146-b074d89512ae"))
+	(wire (pts (xy 172.72 114.3) (xy 172.72 118.11)) (stroke (width 0) (type default)) (uuid "a244ca69-3f11-5e8c-9314-8f5f67c98844"))
+	(symbol (lib_id "power:GND") (at 172.72 118.11 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "06d25034-2945-5ea5-b4e5-0d989466ccdc") (property "Reference" "#PWR39" (at 172.72 123.19 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 172.72 123.19 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 172.72 118.11 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 172.72 118.11 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 172.72 118.11 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "2cbec179-01e8-52b8-8947-cdcfcf1fabd4")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR39") (unit 1)))))
+	(wire (pts (xy 190.5 109.22) (xy 220.98 109.22)) (stroke (width 0) (type default)) (uuid "789c71af-cf39-516c-92aa-ae4f82c4123f"))
+	(symbol (lib_id "power:GND") (at 220.98 109.22 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f66384fd-61dd-5a50-8f37-3ddfee46eb43") (property "Reference" "#PWR40" (at 220.98 114.3 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 220.98 114.3 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 220.98 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 220.98 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 220.98 109.22 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "6ed21f66-d7be-5af2-afc1-dbe7763111f2")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR40") (unit 1)))))
+	(wire (pts (xy 190.5 114.3) (xy 198.12 114.3)) (stroke (width 0) (type default)) (uuid "ac89929e-66fa-5a21-9dc1-bac2e9f1bd7a"))
+	(wire (pts (xy 198.12 114.3) (xy 210.82 114.3)) (stroke (width 0) (type default)) (uuid "10f4d313-f6da-55e8-907f-582cb51fc79a"))
+	(label "SENSOR" (at 210.82 114.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "54a12824-2ee1-586f-82f6-5438cd7031db"))
+	(junction (at 198.12 114.3) (diameter 0) (color 0 0 0 0) (uuid "c696bde7-eaca-51d3-8a5d-842cadcef6c8"))
+	(symbol (lib_id "Device:R_Small") (at 198.12 119.38 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "9c577677-8a66-524f-b6a9-4a81370f0664") (property "Reference" "R5" (at 200.12 118.08 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "33k" (at 200.12 120.68 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-33K-0P1PCT-0805" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2828767" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "0.1%" (at 198.12 119.38 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "100791b7-dfe8-5ea9-a612-fbdcf2de13c5")) (pin "2" (uuid "946478bf-ba09-596e-9b59-c9cdacc713e0")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R5") (unit 1)))))
+	(wire (pts (xy 198.12 114.3) (xy 198.12 116.84)) (stroke (width 0) (type default)) (uuid "b3f86819-a741-55b7-a7ec-261bab9d15e7"))
+	(wire (pts (xy 198.12 121.92) (xy 198.12 124.46)) (stroke (width 0) (type default)) (uuid "41c2e1cf-173d-57ad-930e-8a53381e2a48"))
+	(wire (pts (xy 198.12 124.46) (xy 208.28 124.46)) (stroke (width 0) (type default)) (uuid "1b0e0b21-1c26-5a73-9b6a-14b697c92c7b"))
+	(symbol (lib_id "power:+3V3") (at 208.28 124.46 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d0e29f48-b076-51dd-b77b-78b1130cbf12") (property "Reference" "#PWR41" (at 208.28 120.65 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 208.28 120.65 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 208.28 124.46 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 208.28 124.46 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 208.28 124.46 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "a1acb6ca-1d4a-5a91-ba46-f29b686d654d")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR41") (unit 1)))))
+	(text "IR LED about 21 mA from 3.3 V.\nSENSOR is LOW with the slot clear, HIGH with the tab in it." (exclude_from_sim no) (at 152.4 134.62 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "b00abdad-e954-5238-8081-fdbc05f3ce31"))
+	(text "SPARES FOR A KNOB, BUTTON OR FLAG" (exclude_from_sim no) (at 226.06 88.9 0) (effects (font (size 1.6 1.6) (bold yes)) (justify left top)) (uuid "ea8b9402-8b17-54e4-ae2b-0e09c1d7aee9"))
+	(symbol (lib_id "Device:R_Small") (at 231.14 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "c20eb036-9dac-58a6-80b0-1e52f661a8db") (property "Reference" "R7" (at 233.14 102.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k" (at 233.14 105.44 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-10K-1PCT-0805" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C844937" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "1%" (at 231.14 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "8126e3b9-9ca5-59da-81b7-5d2659951af1")) (pin "2" (uuid "df6f4e31-14f4-516b-8dad-d4e2eed2bdf5")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R7") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 231.14 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "6c480059-4d9b-5a97-b788-5fc619529e38") (property "Reference" "#PWR42" (at 231.14 97.79 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 231.14 97.79 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 231.14 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 231.14 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 231.14 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "3cdf6463-2f01-562e-a178-8b2464893487")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR42") (unit 1)))))
+	(wire (pts (xy 231.14 106.68) (xy 231.14 109.22)) (stroke (width 0) (type default)) (uuid "d39fabae-9844-5204-9e3e-3673aafac510"))
+	(wire (pts (xy 231.14 109.22) (xy 236.22 109.22)) (stroke (width 0) (type default)) (uuid "3b75f9a1-7b4a-5635-be4f-cc63d51fb9a2"))
+	(label "KNOB_A" (at 236.22 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cf2c5407-e4ac-52b4-bca4-d8c1ebd43f91"))
+	(symbol (lib_id "Device:R_Small") (at 248.92 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f2c697a4-604c-5733-b2d3-da7935cd0d1d") (property "Reference" "R8" (at 250.92 102.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k" (at 250.92 105.44 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-10K-1PCT-0805" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C844937" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "1%" (at 248.92 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "207a9d8c-178f-58e6-81c0-aa1ec05965b9")) (pin "2" (uuid "046fa6df-83e3-58f0-ac84-ef7558e0288c")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R8") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 248.92 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "66cac49a-871f-5d32-a9e1-35fecb680854") (property "Reference" "#PWR43" (at 248.92 97.79 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 248.92 97.79 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 248.92 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 248.92 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 248.92 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ba9f671f-4c0b-53a0-a87c-265f8e7835fc")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR43") (unit 1)))))
+	(wire (pts (xy 248.92 106.68) (xy 248.92 109.22)) (stroke (width 0) (type default)) (uuid "bdc13720-f777-5abc-a26a-5ce07060dd80"))
+	(wire (pts (xy 248.92 109.22) (xy 254 109.22)) (stroke (width 0) (type default)) (uuid "f08a3d0a-22ce-5dc7-9a53-29d042522466"))
+	(label "KNOB_B" (at 254 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f3456715-d6cd-5bf6-96b4-3e64f0455e7d"))
+	(symbol (lib_id "Device:R_Small") (at 266.7 104.14 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "ded34e81-1ee0-5b16-914c-7df6af5e6742") (property "Reference" "R9" (at 268.7 102.84 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10k" (at 268.7 105.44 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-10K-1PCT-0805" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C844937" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "1%" (at 266.7 104.14 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "5c3d66cb-891f-5b3e-a3d0-e08f11d56c73")) (pin "2" (uuid "d9943b91-9804-5a5f-8bef-79018ddf5ad3")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R9") (unit 1)))))
+	(symbol (lib_id "power:+3V3") (at 266.7 101.6 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d6004c9c-f701-5e88-ab71-c9766507600f") (property "Reference" "#PWR44" (at 266.7 97.79 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+3V3" (at 266.7 97.79 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 266.7 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 266.7 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+3V3\"" (at 266.7 101.6 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "56ce8eef-0057-56c0-b198-57f9c5cfbfd7")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR44") (unit 1)))))
+	(wire (pts (xy 266.7 106.68) (xy 266.7 109.22)) (stroke (width 0) (type default)) (uuid "ba161813-56c6-55a1-a1e9-b8c239bf5507"))
+	(wire (pts (xy 266.7 109.22) (xy 271.78 109.22)) (stroke (width 0) (type default)) (uuid "78644db5-8085-58cc-ac3c-f1e041ab706c"))
+	(label "BUTTON" (at 271.78 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "86e7977f-ca2d-5c45-b810-c99e0ea452d4"))
+	(symbol (lib_id "Connector:TestPoint") (at 236.22 123.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "0cb0bc4f-4263-5c68-b025-7d0782b2117c") (property "Reference" "TP1" (at 238.76 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 238.76 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 236.22 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 236.22 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 236.22 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "03101182-7381-546b-8434-119bfc20eef5")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP1") (unit 1)))))
+	(wire (pts (xy 236.22 123.19) (xy 236.22 125.73)) (stroke (width 0) (type default)) (uuid "0a2d3e41-66a2-5004-b834-2c4f26fd6f70"))
+	(wire (pts (xy 236.22 125.73) (xy 233.68 125.73)) (stroke (width 0) (type default)) (uuid "604aaff3-c1d6-5e7d-944a-e750e90a9825"))
+	(label "KNOB_A" (at 233.68 125.73 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0d438c3c-09ba-5db8-8090-5cebd8db988c"))
+	(symbol (lib_id "Connector:TestPoint") (at 250.19 123.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "dd493268-656c-5426-b711-fdcaaf15a3c0") (property "Reference" "TP2" (at 252.73 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 252.73 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 250.19 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 250.19 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 250.19 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "9c558214-68fc-5a0b-b232-8fa5472343fc")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP2") (unit 1)))))
+	(wire (pts (xy 250.19 123.19) (xy 250.19 125.73)) (stroke (width 0) (type default)) (uuid "b8b8672c-40e0-5b64-8bf8-ebfd6c9d2256"))
+	(wire (pts (xy 250.19 125.73) (xy 247.65 125.73)) (stroke (width 0) (type default)) (uuid "5d209a8c-f215-53a0-88f2-59b0235f8545"))
+	(label "KNOB_B" (at 247.65 125.73 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9da1aef4-c4d5-56fc-99c5-1b310b142813"))
+	(symbol (lib_id "Connector:TestPoint") (at 264.16 123.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "6b4409c8-96bc-5df2-b4cf-21c9ade86af5") (property "Reference" "TP3" (at 266.7 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 266.7 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 264.16 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 264.16 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 264.16 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "e6d6562b-8fc5-5cea-a27e-c20a0362a0b3")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP3") (unit 1)))))
+	(wire (pts (xy 264.16 123.19) (xy 264.16 125.73)) (stroke (width 0) (type default)) (uuid "4ba7966a-d22c-59dd-b135-cb54ee676372"))
+	(wire (pts (xy 264.16 125.73) (xy 261.62 125.73)) (stroke (width 0) (type default)) (uuid "43e91506-136c-5329-a447-f3565d7668dc"))
+	(label "BUTTON" (at 261.62 125.73 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d045b6d8-748e-5cbf-a8f7-a8c0bc977772"))
+	(symbol (lib_id "Connector:TestPoint") (at 278.13 123.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "eb4ea4ca-4904-51fe-8de1-43a202452f52") (property "Reference" "TP4" (at 280.67 119.38 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 280.67 121.92 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 278.13 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 278.13 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 278.13 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "b01aa374-8faa-5ba8-b25f-293a064b5b74")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP4") (unit 1)))))
+	(symbol (lib_id "power:GND") (at 278.13 123.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "39ef12ea-f1d1-520f-9476-8ff44977503a") (property "Reference" "#PWR45" (at 278.13 128.27 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 278.13 128.27 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 278.13 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 278.13 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 278.13 123.19 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "b4ff3198-7a2c-5497-b9c3-4b05d6bfd713")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR45") (unit 1)))))
+	(symbol (lib_id "Connector:TestPoint") (at 236.22 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "b7a6798d-a7a8-5a7c-bd58-ce2147116066") (property "Reference" "TP5" (at 238.76 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 238.76 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 236.22 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 236.22 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 236.22 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ba1414ca-1a22-5ddf-9913-f8e30841a917")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP5") (unit 1)))))
+	(wire (pts (xy 236.22 137.16) (xy 236.22 139.7)) (stroke (width 0) (type default)) (uuid "5c7a89f8-4182-5242-834e-05fd8f3540ca"))
+	(wire (pts (xy 236.22 139.7) (xy 233.68 139.7)) (stroke (width 0) (type default)) (uuid "cd829fbe-e777-59c1-b061-1fc4a32dac54"))
+	(label "OUT5" (at 233.68 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bdac78ed-eb5d-50ba-bf2e-daa58c42cc78"))
+	(symbol (lib_id "Connector:TestPoint") (at 250.19 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f8f9ab30-f1db-55ed-be45-ddcb6333e534") (property "Reference" "TP6" (at 252.73 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 252.73 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 250.19 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 250.19 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 250.19 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "fe33e1c4-0462-5256-98ed-76206fb80ebf")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP6") (unit 1)))))
+	(wire (pts (xy 250.19 137.16) (xy 250.19 139.7)) (stroke (width 0) (type default)) (uuid "ebbc96db-add1-5a56-bb1b-1529c15eb5f0"))
+	(wire (pts (xy 250.19 139.7) (xy 247.65 139.7)) (stroke (width 0) (type default)) (uuid "5c447d76-a090-5f5d-9ae9-bff91119a226"))
+	(label "OUT6" (at 247.65 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "56d31c61-3cb1-54de-a672-4dcf2163cf75"))
+	(symbol (lib_id "Connector:TestPoint") (at 264.16 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "0aec663c-2e38-5431-833e-c90e5a73207f") (property "Reference" "TP7" (at 266.7 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 266.7 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 264.16 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 264.16 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 264.16 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "9c1320b6-e668-54af-931f-1b5d84174c70")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP7") (unit 1)))))
+	(wire (pts (xy 264.16 137.16) (xy 264.16 139.7)) (stroke (width 0) (type default)) (uuid "91eae2da-dac3-5d4e-bbdf-9ffd3d1ef161"))
+	(wire (pts (xy 264.16 139.7) (xy 261.62 139.7)) (stroke (width 0) (type default)) (uuid "59b57886-8c79-51a3-a0ad-5d996df7b181"))
+	(label "OUT7" (at 261.62 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "06232553-5acd-5b87-b6db-f1deffcf0051"))
+	(symbol (lib_id "Connector:TestPoint") (at 278.13 137.16 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "cd997d07-8d79-56f5-bbf3-02f0fb0b9422") (property "Reference" "TP8" (at 280.67 133.35 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "Pad" (at 280.67 135.89 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 278.13 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 278.13 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Bare solder pad" (at 278.13 137.16 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "adddb6cd-4e49-5966-83f1-86037a5ec953")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "TP8") (unit 1)))))
+	(wire (pts (xy 278.13 137.16) (xy 278.13 139.7)) (stroke (width 0) (type default)) (uuid "6a88192f-ea12-5101-b2d2-8e9597fac39c"))
+	(wire (pts (xy 278.13 139.7) (xy 275.59 139.7)) (stroke (width 0) (type default)) (uuid "20c466a0-37c4-541c-a4e5-ed16ad504aae"))
+	(label "OUT8" (at 275.59 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0c98ccd0-ace9-5f1b-ae4f-5e093ab312c1"))
+	(text "Bare pads. Outputs: 4 mA each at most." (exclude_from_sim no) (at 226.06 144.78 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "e53e62e0-9223-5fe5-9f73-a299371c8a33"))
+	(text "LIGHTS: 2 strings of 4 red 5050s, about 18 mA each" (exclude_from_sim no) (at 15.24 149.86 0) (effects (font (size 2 2) (bold yes)) (justify left top)) (uuid "86ae443e-327a-5139-a7ea-a584fcfee5a8"))
+	(text "A: fit first" (exclude_from_sim no) (at 15.24 154.94 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "ac72388e-e6c3-5fb6-bba2-ff820e16d9f7"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 40.64 165.1 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5b520a7b-4cff-50cb-ace3-779c8afbb3bf") (property "Reference" "LED1" (at 40.64 160.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 40.64 170.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 40.64 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 40.64 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 40.64 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 40.64 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 40.64 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "2663c183-d725-5b15-b256-beee245453ab")) (pin "2" (uuid "aa75bfe7-cceb-5993-928e-ee1c23516a99")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED1") (unit 1)))))
+	(wire (pts (xy 30.48 165.1) (xy 36.83 165.1)) (stroke (width 0) (type default)) (uuid "af6ab00b-5854-5d5a-8870-3194809ae2b0"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 60.96 165.1 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "95179e0a-cfce-5a55-8cb5-5bd94e947afb") (property "Reference" "LED2" (at 60.96 160.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 60.96 170.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 60.96 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 60.96 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 60.96 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 60.96 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 60.96 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "5c2f5ace-5459-5d8d-89ff-a20c32d128e0")) (pin "2" (uuid "dbb6fb27-9adc-5cff-98c7-f509d1f65a35")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED2") (unit 1)))))
+	(wire (pts (xy 44.45 165.1) (xy 57.15 165.1)) (stroke (width 0) (type default)) (uuid "b0618c2a-c34f-5fa7-864d-b74e4aced278"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 81.28 165.1 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "99ed0ddd-1f87-55a6-a7c0-fe57fc2a536a") (property "Reference" "LED3" (at 81.28 160.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 81.28 170.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 81.28 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 81.28 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 81.28 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 81.28 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 81.28 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "b97617d9-5490-5679-860c-f87ac97e7ecc")) (pin "2" (uuid "80f605b7-bf9f-5e67-996d-72e71a4fe40d")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED3") (unit 1)))))
+	(wire (pts (xy 64.77 165.1) (xy 77.47 165.1)) (stroke (width 0) (type default)) (uuid "06623561-bc40-5364-9cc4-fa888de8ec14"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 101.6 165.1 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "dfd43482-cfd4-5505-986d-ee2cace867d9") (property "Reference" "LED4" (at 101.6 160.02 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 101.6 170.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 101.6 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 101.6 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 101.6 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 101.6 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 101.6 165.1 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "84cce3b5-54a7-5bcc-ab8f-86e1a3094ed2")) (pin "2" (uuid "5f41c62c-892e-5d3f-b193-7449feeadffe")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED4") (unit 1)))))
+	(wire (pts (xy 85.09 165.1) (xy 97.79 165.1)) (stroke (width 0) (type default)) (uuid "34c3433b-9db5-5f09-b164-5a7b710b4f77"))
+	(symbol (lib_id "Device:R_Small") (at 129.54 165.1 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f0a5750a-707e-5d97-ab54-7892702e4d9a") (property "Reference" "R1" (at 129.54 162.56 90) (effects (font (size 1.27 1.27)))) (property "Value" "240" (at 129.54 167.64 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-240R-5PCT-0805" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C3013236" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "5%" (at 129.54 165.1 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "3da9547b-ef2d-502d-8001-77cb3336b1bf")) (pin "2" (uuid "ddb239e4-f00a-5f91-a817-2b6ad73dec92")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R1") (unit 1)))))
+	(wire (pts (xy 105.41 165.1) (xy 127 165.1)) (stroke (width 0) (type default)) (uuid "d42a48a7-befb-5f1c-911d-e4d9b4b93135"))
+	(wire (pts (xy 132.08 165.1) (xy 144.78 165.1)) (stroke (width 0) (type default)) (uuid "cb923845-e7ab-5310-bb90-cb363c468617"))
+	(text "B: if too dim" (exclude_from_sim no) (at 15.24 170.18 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "6e42e234-7b38-5cae-99d2-f4abc82ed55d"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 40.64 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "5097e91e-3284-57ea-8a13-3049721f30e1") (property "Reference" "LED5" (at 40.64 175.26 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 40.64 185.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 40.64 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 40.64 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 40.64 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 40.64 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 40.64 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "fad60f71-5f88-571d-bc08-2a87e777b54b")) (pin "2" (uuid "409c1c10-23fe-5a15-96f0-1d4a60230248")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED5") (unit 1)))))
+	(wire (pts (xy 30.48 180.34) (xy 36.83 180.34)) (stroke (width 0) (type default)) (uuid "1f77b37c-f43b-5383-b87a-e7ee72f6c6a3"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 60.96 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "f9adb147-fd96-58f4-a6ac-b3c272929c71") (property "Reference" "LED6" (at 60.96 175.26 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 60.96 185.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 60.96 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 60.96 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 60.96 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 60.96 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 60.96 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "aa1833ac-4ab9-5b5f-9ba2-325afc8eb4c8")) (pin "2" (uuid "50fd2c30-ec75-5fdf-a823-d8a6f7c77d82")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED6") (unit 1)))))
+	(wire (pts (xy 44.45 180.34) (xy 57.15 180.34)) (stroke (width 0) (type default)) (uuid "824179f6-60c7-5081-ac10-b1bf476858de"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 81.28 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "19313559-a3d1-57f0-b471-d4d2af574892") (property "Reference" "LED7" (at 81.28 175.26 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 81.28 185.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 81.28 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 81.28 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 81.28 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 81.28 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 81.28 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "ddd064d8-2cd1-5c05-8fc0-53fd3a2fb208")) (pin "2" (uuid "d5581d31-2e7c-5889-9914-bfa6b80cb292")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED7") (unit 1)))))
+	(wire (pts (xy 64.77 180.34) (xy 77.47 180.34)) (stroke (width 0) (type default)) (uuid "703299c6-441b-5611-97b1-b893536ab030"))
+	(symbol (lib_id "OpenSkyhawk:LED_5050_Red") (at 101.6 180.34 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "7aa545e7-2a05-5b26-8be2-ea83c1602ec8") (property "Reference" "LED8" (at 101.6 175.26 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED_5050_Red" (at 101.6 185.42 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OpenSkyhawk:LED_5050_Red" (at 101.6 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 101.6 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Red 5050 LED, XINGLIGHT XL-5050SURC. Check polarity with a meter before soldering" (at 101.6 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "LED-RED-5050" (at 101.6 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C2843864" (at 101.6 180.34 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "327e5cfb-3825-5226-acf1-b0cf972b746d")) (pin "2" (uuid "31815c84-61dd-572b-b96f-5e54c47a77e8")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "LED8") (unit 1)))))
+	(wire (pts (xy 85.09 180.34) (xy 97.79 180.34)) (stroke (width 0) (type default)) (uuid "ddf03a8b-444f-5771-9e41-e3e647d9a626"))
+	(symbol (lib_id "Device:R_Small") (at 129.54 180.34 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "193cb9dd-0443-5247-9f0b-d61ab0d90d75") (property "Reference" "R2" (at 129.54 177.8 90) (effects (font (size 1.27 1.27)))) (property "Value" "240" (at 129.54 182.88 90) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Resistor, small symbol" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "IPN" "RES-240R-5PCT-0805" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "LCSC" "C3013236" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Rating" "1/8W" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Tolerance" "5%" (at 129.54 180.34 90) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "2ab16792-0f5c-50aa-9f34-e6fb80b97564")) (pin "2" (uuid "201f6596-5ba4-59c7-9743-9472c7a40219")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "R2") (unit 1)))))
+	(wire (pts (xy 105.41 180.34) (xy 127 180.34)) (stroke (width 0) (type default)) (uuid "6a7dcf0e-da0e-5027-891b-fbb76fa9ec59"))
+	(wire (pts (xy 132.08 180.34) (xy 144.78 180.34)) (stroke (width 0) (type default)) (uuid "fecca80f-340c-50e5-b72d-e550fb85b1da"))
+	(wire (pts (xy 30.48 165.1) (xy 30.48 180.34)) (stroke (width 0) (type default)) (uuid "f8a8a46b-6c7b-520e-b2c5-813207b68b52"))
+	(wire (pts (xy 144.78 161.29) (xy 144.78 165.1)) (stroke (width 0) (type default)) (uuid "3c450a4f-2ba7-5d2b-a43a-b231d9b11e54"))
+	(wire (pts (xy 144.78 165.1) (xy 144.78 180.34)) (stroke (width 0) (type default)) (uuid "0580bf66-662d-5645-9895-5e3906d0dff4"))
+	(symbol (lib_id "power:+12V") (at 144.78 161.29 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no) (uuid "207ccc57-7bee-50ac-a6f4-4bb60d3c64c7") (property "Reference" "#PWR46" (at 144.78 157.48 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+12V" (at 144.78 157.48 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 144.78 161.29 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Datasheet" "" (at 144.78 161.29 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (property "Description" "Power symbol creates a global label with name \"+12V\"" (at 144.78 161.29 0) (hide yes) (effects (font (size 1.27 1.27)) (justify left))) (pin "1" (uuid "19a7eb8f-46df-5bf1-8774-16d93e29391f")) (instances (project "Gauge_Motor_Board" (path "/989cdc97-899d-4e9b-981f-8f7d65a15d37" (reference "#PWR46") (unit 1)))))
+	(junction (at 30.48 180.34) (diameter 0) (color 0 0 0 0) (uuid "f3edbb7d-b840-5c76-9c93-227b6c16d778"))
+	(junction (at 144.78 165.1) (diameter 0) (color 0 0 0 0) (uuid "cf7548cf-fc74-58bf-9387-524d028d4ffa"))
+	(wire (pts (xy 30.48 180.34) (xy 30.48 185.42)) (stroke (width 0) (type default)) (uuid "fb477b09-08e9-5d0e-a75e-445b7edc9071"))
+	(wire (pts (xy 30.48 185.42) (xy 19.05 185.42)) (stroke (width 0) (type default)) (uuid "8174744b-e1b2-5cbe-bafc-c73f66fe7e2c"))
+	(label "BL_RETURN" (at 19.05 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ea026dda-073c-51ac-88a5-3026ade91e8c"))
+	(text "BL_RETURN is switched to ground by the panel group (gauge light line).\n240 ohm per string is calculated, not bench tested." (exclude_from_sim no) (at 152.4 157.48 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a2197647-cbd1-5056-ade3-95361e2a2f3b"))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)
