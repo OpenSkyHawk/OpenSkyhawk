@@ -10,7 +10,7 @@ which boards the release contains, at which version, and what changed in each �
 
   * minimum firmware, and a table of every board: version, and whether it is new,
     unchanged, or moved since the previous hardware release;
-  * per board: fab order ID, errata, the commit the boards were made from, and git-cliff's
+  * per board: errata, the commit the boards were made from, and git-cliff's
     list (``cliff.toml``) of the commits that touched the board folder up to that commit —
     since the board's previous release, or since release-please's ``bootstrap-sha`` for a
     board's first release.
@@ -91,11 +91,7 @@ def board_section(entry: dict, before: dict | None, start: str, ref: str, releas
     if f'(rev "{version}")' not in git("show", f"{fabricated}:{sch}"):
         raise ReleaseError(f"{board}: title-block revision at {short(fabricated)} is not {version}")
 
-    lines = [f"## {board} {version}", ""]
-    facts = [f"Made from `{short(fabricated)}`"]
-    if entry.get("order"):
-        facts.insert(0, f"Order {entry['order']}")
-    lines.append(" · ".join(facts))
+    lines = [f"## {board} {version}", "", f"Made from `{short(fabricated)}`"]
     if entry.get("errata"):
         lines += ["", f"**Errata:** {entry['errata']}"]
     if not git_ok("diff", "--quiet", fabricated, ref, "--", path, f":!{path}/README.md"):

@@ -303,8 +303,8 @@ can be merged by accident.
 
 - **A hardware release means the boards in it are ready** — built, brought up, and verified. Which
   boards, at which version, is the **manifest** `PCB/manifest.yaml`: a board is listed only once
-  it passes bring-up, with the commit it was made from, its fab order ID, and any rework it needed
-  (errata). A revision that fails bring-up is never listed.
+  it passes bring-up, with the commit it was made from and any rework it needed (errata).
+  A revision that fails bring-up is never listed.
 - Each board keeps the semver in its KiCad title block and back-silk `REVISION x.y.z` text
   ([Hardware Standards](../hardware/standards.md)); it must match the manifest at the commit the
   board was made from. Commits never bump a board — a revision is a human decision.

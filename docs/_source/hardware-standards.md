@@ -420,8 +420,8 @@ design decision D10 ([Design Decisions](../architecture/design-decisions.md)).
   bump. Before 1.0 a break bumps the minor version, anything else the patch.
 - Merging the release PR tags **`hardware-vX.Y.Z`** and publishes the GitHub Release. A follow-up job
   adds the **boards**: minimum firmware, a table of every board (new / unchanged / moved since the
-  previous release), and per board its order ID, errata, the commit it was made from, and what
-  changed in it.
+  previous release), and per board its errata, the commit it was made from, and what changed
+  in it.
 - In-progress boards' commits appear in the changelog too; the board table says what is released.
 
 ### The manifest — `PCB/manifest.yaml`
@@ -436,7 +436,6 @@ boards:
     path: PCB/Base/PanelGroup_Base
     version: 0.2.0                    # matches its title block at `fabricated`
     fabricated: a4e75ff9              # commit the boards were made from
-    order: JLC W2026093021050394
     errata: ""                        # rework needed to pass bring-up, if any
 ```
 
