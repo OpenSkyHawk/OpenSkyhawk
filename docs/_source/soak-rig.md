@@ -95,12 +95,12 @@ move board A's to the rack's board.
 | Pot 1 | `PA0`, `J11` pin 4 | 1 kΩ + 100 nF filter |
 | 12-position switch, 11 × 1 kΩ ladder | `PA1`, `J11` pin 6 | 1 kΩ + 100 nF filter |
 | Encoder 1, A and B | `PA2` and `PA3`, `J11` pins 8 and 10 | Pull-ups |
-| Encoder 1's push button | `PA5`, `J11` pin 9 | Pull-up. **Not read yet** |
+| Encoder 1's push button | `PA5`, `J11` pin 9 | Pull-up |
 | Pushbutton | `PA4`, `J11` pin 12 | Pull-up |
 | Pushbutton's lamp | `PB0`, `J11` pin 3 | 1 kΩ in series |
 | Encoder 2, A and B | MCP23017 `GPA0`, `GPA1` | Pull-ups |
 | Toggle | MCP23017 `GPA2` | Pull-up |
-| Encoder 2's push button | MCP23017 `GPA3` | Pull-up. **Not read yet** |
+| Encoder 2's push button | MCP23017 `GPA3` | Pull-up |
 | 5-position switch | MCP23017 `GPB0`–`GPB4` | Pull-ups |
 | 5 mm LED | MCP23017 `GPB7` | 1 kΩ in series |
 | Pot 2 | ADS1115 `A0` | 1 kΩ + 100 nF filter |
@@ -131,7 +131,7 @@ panel adds none.
 | Item | Pin |
 |---|---|
 | Encoder A, B | First 74HC165, inputs A, B |
-| Encoder's push button | First 74HC165, input C. **Not read yet** |
+| Encoder's push button | First 74HC165, input C |
 | ON-OFF-ON toggle | Second 74HC165, inputs A, B |
 | LEDs 1, 2 | First 74HC595, outputs A, B |
 | LEDs 3, 4 | Second 74HC595, outputs A, B |
@@ -151,15 +151,16 @@ panel adds none.
 | 6 | First 74HC165, SH/LD |
 | 7 | First 74HC595, RCLK |
 
-## Firmware still owed
+## Firmware
 
-The rig runs the `SoakRig` sketches from PR #339. The owner decided to leave firmware alone until the
-wiring is done, so these are open:
+The rig runs the `SoakRig` sketches from PR #339. They match the wiring on this page and compile, but
+haven't run on the boards yet.
 
-- Read the three encoder push buttons listed above.
-- **The right gauge doesn't home.** The sketch uses `HomeMode::SENSOR`, but no home switch is fitted.
-  Also, `PanelGroup::setup()` homes gauges before it starts the ShiftBus, so the switch would read as
-  already pressed. Until this is settled, turn that needle to its low stop by hand before power-up.
+- **Homing:** all three gauges run to their stops at start-up. The panel has no home switch, so
+  `HomeMode::SENSOR` isn't tested here.
+- **Workaround on board B:** `PanelGroup::setup()` homes gauges before it starts the ShiftBus, so a
+  74HC595 gauge would never move while homing. The sketch starts the bus first. The library still has
+  this problem.
 
 ## Measure before printing
 
