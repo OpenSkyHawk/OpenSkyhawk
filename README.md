@@ -62,8 +62,8 @@ DCS communication: DCS-BIOS cockpit state flows PC → USB CDC → RP2040 bridge
 | Size | Use |
 |------|-----|
 | M2 | PCB mounts, small standoffs |
-| M3 | Placards, light rings, small brackets |
-| M4 | Instrument bezels, gauge mounting — clearance Ø4.3–4.5 mm |
+| M3 | Instrument bezels, gauge mounting, placards, light rings, small brackets — clearance Ø3.4 mm |
+| M4 | ADI bezel (the largest gauge) — clearance Ø4.3–4.5 mm |
 | M5 | Panel-to-subpanel, corner mounts — clearance Ø5.3–5.5 mm |
 
 ### Switch Sizing
