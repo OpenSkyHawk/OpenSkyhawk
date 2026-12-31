@@ -5838,6 +5838,10 @@ fabricated), or the adopted proposal (dual-BL).</p>
 </tbody>
 </table>
 <ul>
+<li><strong>PDU inputs (4-pin 2×2 Mini-Fit Jr, PDU only):</strong> <code>PSU IN</code> (J1) 1=+12V · 2=+5V · 3,4=GND; <code>CAN IN</code> (J3, from
+  PDU 0.3.0) 1=CANH · 2=CANL · 3,4=GND. Both mate with each other and with the dual-zone backlight cable, so
+  pin count does not protect them: check the silkscreen label before plugging in. PDU 0.2.0 has CAN IN as
+  1=CANH · 2,3=GND · 4=CANL and needs a harness adapter.</li>
 <li><strong>Backlight pin-1 convention differs by connector type</strong> (matches the fabbed boards): single-zone <code>J_BL</code> = <strong>+12V on pin 1</strong> (per PanelGroup_Base <code>J_BL1/2</code>); the 2×2 dual-zone = <strong>RET on pin 1</strong>. Not interchangeable — keep the two keyed/labeled distinct so a cable can't cross-plug.</li>
 <li><strong>Layer scope:</strong> trunk terminates at host boards only; a sub-panel's full interface =
   one signal leg + a backlight cable. Hosts may carry multiple parallel connectors of a

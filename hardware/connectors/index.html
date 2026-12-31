@@ -2057,6 +2057,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#pdu-inputs-psu-in-and-can-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDU inputs — PSU IN and CAN IN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#backlight-single-zone-j_bl" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4898,6 +4909,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#pdu-inputs-psu-in-and-can-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PDU inputs — PSU IN and CAN IN
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#backlight-single-zone-j_bl" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4995,7 +5017,8 @@ introduced — every harness in the aircraft crimps with two tools
 <p>Harnesses standardize at the <strong>connector, not the silicon</strong>: a sub-panel that presents a
 clean I²C leg is a standard device whatever chips live inside it, and the same goes for an
 SPI leg. Each interface class has a unique pin count within its connector family, so a
-cable physically cannot mate with the wrong socket.</p>
+cable physically cannot mate with the wrong socket. The one exception is the 4-pin Mini-Fit Jr:
+the <a href="#pdu-inputs-psu-in-and-can-in">PDU inputs</a> use the same connector as the dual-zone backlight.</p>
 <table>
 <thead>
 <tr>
@@ -5064,6 +5087,44 @@ carries the per-console power feed. CANH/CANL share a row for clean differential
 View: into the cable-housing mating face, latch up; numbering per the Molex 5557 drawing.
 <strong>The housing and header number mirror each other</strong> — build one harness and buzz it out end to
 end before crimping the rest.</em></p>
+<h2 id="pdu-inputs-psu-in-and-can-in">PDU inputs — <code>PSU IN</code> and <code>CAN IN</code></h2>
+<p>Two identical Molex Mini-Fit Jr 2×2 connectors, side by side on the <a href="../pdu/">PDU</a> only.</p>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th><code>PSU IN</code> (J1)</th>
+<th><code>CAN IN</code> (J3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>+12 V</td>
+<td>CANH</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+5 V</td>
+<td>CANL</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>4</td>
+<td>GND</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">These two plugs fit each other's sockets</p>
+<p>Check the silkscreen label before plugging in. On PDU 0.2.0, <code>CAN IN</code> is CANH / GND / GND / CANL
+instead, and a power plug in it shorts 5 V to ground — see <a href="../pdu/">PDU</a>.</p>
+</div>
 <h2 id="backlight-single-zone-j_bl">Backlight single-zone — <code>J_BL</code></h2>
 <p>Molex Mini-Fit Jr 1×2 (<code>5566-02A2</code>), one per lighting zone, never mixed into a signal
 harness.</p>

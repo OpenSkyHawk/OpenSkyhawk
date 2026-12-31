@@ -4930,7 +4930,7 @@ out over CAN to the host app about once a second, and at once when something goe
 </tr>
 <tr>
 <td><strong>Revision</strong></td>
-<td>0.2.0</td>
+<td>0.3.0</td>
 </tr>
 </tbody>
 </table>
@@ -4972,6 +4972,21 @@ assumptions on <a href="../../architecture/power/">Power</a>.</p>
 <p>The 4-pin Mini-Fit Jr power input is <strong>pin 1 = +12 V · pin 2 = +5 V · pin 3 = GND ·
 pin 4 = GND</strong>. +12 V and +5 V sit side by side — check the harness against this before
 first power-up.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">CAN-in uses the same plug as power-in</p>
+<p>The CAN input next to it is <strong>pin 1 = CANH · pin 2 = CANL · pin 3 = GND · pin 4 = GND</strong>. A power
+plug pushed into it by mistake doesn't short the supply, but it puts 12 V and 5 V on the CAN
+lines and can overheat the termination resistor. Unplug it at once.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Revision 0.2.0 boards</p>
+<ul>
+<li><strong>CAN-in pinout is different:</strong> CANH / GND / GND / CANL. Use a harness adapter with a cable
+  made for 0.3.0. On this revision a power plug in the CAN input shorts 5 V to ground.</li>
+<li><strong>A wire is needed for the crystal:</strong> join the shared ends of C21 and C22 to ground. Without it
+  the board runs on its internal clock and CAN doesn't work at the normal 500 kbps.</li>
+</ul>
 </div>
 <p>A blown <strong>5 V</strong> fuse powers the PDU itself down, so the host app shows that node going offline
 rather than a fuse alert. The Gateway/Bridge head node also takes its power from one of the PDUs —
