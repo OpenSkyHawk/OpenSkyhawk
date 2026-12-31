@@ -31,6 +31,7 @@ an object registers it — `PanelGroup::setup()` and `PanelGroup::loop()` find i
 | Output (`OutputBase`) | Called |
 |---|---|
 | `configure()` | once, at start-up — set your pins up here |
+| `home()` | optional; once, after every control's pins are set up and any shift registers are running — move a motor to its zero here, not in `configure()`; it may block |
 | `onControlPacket(controlId, value)` | for every value DCS sends — keep the ones whose `controlId` is yours, store them, return |
 | `update()` | optional; every `loop()` — do the continuous work (stepping, fading) here, not in `onControlPacket` |
 

@@ -171,6 +171,9 @@ Lifecycle:
    that keeps `Wire.begin()` sketch-owned — but here PanelGroup can own the begin, because the
    MISO-dedication rule means no other library ever shares this bus (the Wire limitation was a
    shared-resource problem; the shift bus is structurally un-shared).
+   Only then does `setup()` call `home()` on the outputs, so a `'595` gauge can move and a `'165`
+   home switch reads its real level (#423). After homing, one more `transfer()` refreshes the
+   inputs, and ISR sampling starts if enabled. `tests/setup_homing` checks this order.
 4. **`PanelGroup::loop()` step 1** (with the MCP cache refresh): `transfer()` once per iteration —
    refreshes the input cache for the InputBase polls *and* pushes output bits dirtied in the
    previous iteration. Loop-rate polling is the base mode; ISR sampling is opt-in on top.

@@ -55,7 +55,8 @@ void setup() {
     STM32Board::setDebug(true);
     STM32Board::begin();
     STM32Board::diagSerial().println("=== APN-153 DRIFT gauge sim v2 (fast, smooth) ===");
-    drift.configure();                         // homes (seat stop), then parks at centre (480)
+    drift.configure();                         // pins only
+    drift.home();                              // homes (seat stop), then parks at centre (480)
     STM32Board::diagSerial().println(driftMotor.homed() ? "homed + centred" : "HOME FAILED");
 }
 

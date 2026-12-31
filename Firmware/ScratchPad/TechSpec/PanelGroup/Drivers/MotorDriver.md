@@ -69,8 +69,9 @@ None. Positions are `int32_t` in **driver-native units** — steps for `StepperM
   through `PinRef` with no heavy per-backend library, runtime selection costs zero flash (the vtable
   is one pointer) — this resolves the ticket's compile-time-vs-runtime open question in favour of
   runtime.
-- **Lifecycle:** `configure()` → `home()` once at boot (from the owner's `configure()`), then
-  `moveTo()` on each new value and `update()` every loop.
+- **Lifecycle:** `configure()` → `home()` once at boot, from the owner's `configure()` and `home()`
+  (`PanelGroup::setup()` starts any ShiftBus between the two, #423), then `moveTo()` on
+  each new value and `update()` every loop.
 
 ---
 

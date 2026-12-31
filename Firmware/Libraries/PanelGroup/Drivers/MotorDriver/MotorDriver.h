@@ -42,7 +42,8 @@ public:
 
     /**
      * @brief Establish the zero reference (mechanical stop, home sensor, or absolute read).
-     * @note May block (boot-time homing). Call once, after configure().
+     * @note May block (boot-time homing). Call once from the owner's home(): after configure(), and
+     *       once any ShiftBus the motor uses has begun.
      */
     virtual void home() = 0;
 

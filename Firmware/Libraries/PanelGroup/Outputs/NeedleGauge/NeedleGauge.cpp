@@ -9,6 +9,9 @@ OpenSkyhawk::NeedleGauge::NeedleGauge(uint16_t controlId, uint16_t mask,
 
 void OpenSkyhawk::NeedleGauge::configure() {
     _motor->configure();
+}
+
+void OpenSkyhawk::NeedleGauge::home() {
     _motor->home();
 }
 
