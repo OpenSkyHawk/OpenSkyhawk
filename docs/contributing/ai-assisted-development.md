@@ -19,7 +19,7 @@ source of truth:
 - firmware spec: `Firmware/ScratchPad/FirmwarePlan/` (the *what*) and `TechSpec/` (the *how*)
 - project rules + tracking: `CLAUDE.md` (and `AGENTS.md` for other agents)
 
-## The five skills
+## The skills
 
 | Skill | Loads when you're… | Points to |
 |-------|--------------------|-----------|
@@ -27,7 +27,9 @@ source of truth:
 | `pcb-design` | capturing a schematic or laying out a PCB — parts, packages, connectors, net classes, DRC, wiring an MCP23017/ADS1115, board review | `docs/_source/hardware-standards.md`, `pcb-design-rules.md`, `kicad.md` |
 | `firmware` | writing firmware — PanelGroup / PanelBridge / SimGateway, CAN, NODE_ID, DCS-BIOS, HID, libraries and their tests | `FirmwarePlan/`, `TechSpec/` |
 | `full-stack` | tracing or debugging across layers, or onboarding — how a control flows from panel to DCS and back | `FirmwarePlan/01-system-overview.md`, the [Architecture](../architecture/index.md) pages |
-| `cad` | modeling a panel or bezel, exporting STL/STEP, checking mechanical fit | [CAD Workflow](../hardware/cad-workflow.md) (tooling pending — see [D8](../architecture/design-decisions.md)) |
+| `cad` | modeling a panel or bezel, exporting STL/STEP, checking mechanical fit, choosing insert holes, lips and clearances | [CAD Workflow](../hardware/cad-workflow.md) (tooling pending — see [D8](../architecture/design-decisions.md)), plus the skill's own `references/building-blocks.md` |
+| `number-wheels` | testing or changing the motor-driven digit drums, a prototype alternative to the OLED readouts | the skill's own `references/` (test log, electronics, parts and files) |
+| `panel-pipeline` | taking a panel or controller through the whole build, or resuming one that is partly built | GitHub Projects, and the skills above for each stage |
 
 ## The per-panel pipeline
 
