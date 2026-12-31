@@ -243,9 +243,17 @@ public:
      *        after all chip init() calls, before the boot EVT burst.
      *
      * Implementations call _pin.configureAsOutput(). Default is a no-op.
-     * Override in every output class that owns a PinRef.
+     * Override in every output class that owns a PinRef. ShiftBus pins can't be driven or read
+     * yet: move hardware in home(), not here.
      */
     virtual void configure() {}
+
+    /**
+     * @brief Move this output to its start position. Called once by PanelGroup::setup(), after
+     *        every configure() and once every ShiftBus is running. May block; CAN has not
+     *        started yet. Default is a no-op.
+     */
+    virtual void home() {}
 
     /**
      * @brief Called for every non-null ControlPacket in a CTRL_BCAST frame.
@@ -329,9 +337,10 @@ namespace PanelGroup {
      *   1. STM32Board::begin() — status LED, DiagSerial, CAN HAL.
      *   2. begin() each registered ADC; for each registered expander: init chip, configure
      *      IOCON (MIRROR / open-drain as needed).
-     *   3. configure() every InputBase / OutputBase, then begin() each ShiftBus they announced;
-     *      then per expander: enable interrupt-on-change, read baseline port state into cache,
-     *      call attachInterrupt() (after configure(), so IODIR is set).
+     *   3. configure() every InputBase / OutputBase, begin() each ShiftBus they announced, then
+     *      home() every OutputBase (#423); then per expander: enable interrupt-on-change, read
+     *      baseline port state into cache, call attachInterrupt() (after configure(), so IODIR
+     *      is set).
      *   4. Register CAN callbacks; CANProtocol::start(). Mandatory CTRL_BCAST, TEST_SEQ, and
      *      SYNC_REQ filters are included by CANProtocol automatically.
      *   5. forceReport() every registered InputBase; EVTs go via
@@ -696,7 +705,15 @@ for (OutputBase* p = OutputBase::head(); p; p = p->next()) { p->configure(); }
 //     it primes the '165 cache so the step-5 burst reads real input state.
 for (ShiftBus* b : _shiftBuses) { b->begin(); }
 
-// 3c (step 2d). Enable interrupt-on-change on input pins only; read baseline; attach ISRs.
+// 3c. Home the motors. This must follow 3b: until its bus has begun, a '595 coil write goes
+//     nowhere and a '165 home switch reads 0 (#423). Blocks for seconds, before CAN starts.
+for (OutputBase* p = OutputBase::head(); p; p = p->next()) { p->home(); }
+
+// 3d. Re-read the '165 inputs (a switch may have moved during homing), then start timer
+//     sampling when SHIFTBUS_ISR_HZ is defined.
+for (ShiftBus* b : _shiftBuses) { b->transfer(); /* + addIsrConsumer(), beginIsrSampling() */ }
+
+// 3e (step 2d). Enable interrupt-on-change on input pins only; read baseline; attach ISRs.
 //     Must run AFTER configure() so IODIR is set correctly.
 //     GPA7/GPB7 excluded from GPINTEN (MCP23017 silicon erratum Rev D — SDA corruption).
 //     If MAX_INT_PINS (8) is exceeded, chip falls back to 20 ms polling and a warning

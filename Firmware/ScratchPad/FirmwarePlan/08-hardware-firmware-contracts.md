@@ -91,7 +91,8 @@ point.
 
 The `StepperMotor` driver (composed by `NeedleGauge`) owns the `~SLEEP` / enable line.
 `PanelGroup::setup()` → `NeedleGauge::configure()` → `motor.configure()` drives it HIGH before the
-homing sequence (`motor.home()`).
+homing sequence (`NeedleGauge::home()` → `motor.home()`). An enable line on a `'595` goes HIGH when
+its ShiftBus begins, which is also before homing.
 
 **Correct behaviour:** HIGH from `setup()` for homing torque. `hardware-standards.md` has
 been updated to reflect this.

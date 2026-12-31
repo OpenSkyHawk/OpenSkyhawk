@@ -226,8 +226,17 @@ void setup() {
     // SR PinRefs self-announced via noteShiftBus). begin() zeros the '595 frame and primes
     // the '165 cache so the step-6 forceReport() burst reads real input state. A node with
     // no SR pins never reaches here — the bus stays dormant, SPI.begin() is never called.
+    for (uint8_t i = 0; i < _shiftBusCount; i++) _shiftBuses[i]->begin();
+
+    // Step 3c — home the motors. Only now can every backend move one: a '595 coil write goes
+    // nowhere, and a '165 home switch reads 0, until its bus has begun (#423). Homing blocks for
+    // seconds, so it also stays ahead of the sampling timer.
+    for (auto* p = OpenSkyhawk::OutputBase::head(); p; p = p->next()) p->home();
+
+    // Step 3d — re-read the '165 inputs, since a switch may have moved during homing, then start
+    // timer sampling if the build asks for it.
     for (uint8_t i = 0; i < _shiftBusCount; i++) {
-        _shiftBuses[i]->begin();
+        _shiftBuses[i]->transfer();
 #ifdef SHIFTBUS_ISR_HZ
 #ifndef SHIFTBUS_ISR_TIM
 #define SHIFTBUS_ISR_TIM TIM2   // free on this variant: tone=TIM3, servo=TIM4, backlight=TIM3
