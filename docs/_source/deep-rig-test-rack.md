@@ -23,15 +23,16 @@ owner). STL files go in `work/deep-rig-rack/`, which is gitignored.
 
 | Units from the bottom (0–19) | Fitted |
 |---|---|
-| 0–5 | Free, above board C |
-| 6–11 | Number wheel drums behind a 6-unit face without knobs |
-| 12 | Free |
+| 0–6 | One gauge on a 7-unit panel (the cabin gauge has the homing sensor) |
+| 7–12 | Number wheel drums behind a 6-unit face without knobs |
 | 13–18 | AS5600/MT6701 sensor rig (6 units) |
 | 19 | Free |
 
-- The closest gap between the drum housing and the sensor rig is about 12 mm. Plugs, wires and hand
-  access weren't modeled.
-- **The gauge prototype panel doesn't fit this frame as drawn.** See [Gauge panel](#gauge-panel).
+- All three rigs fit at once in the model. The gaps are small: about 2.6 mm between the drum housing and
+  the sensor rig's shelf, 2.6 mm between the drum housing and the gauge, and 0.7 mm between the gauge
+  and the frame's lower bar. Plugs, wires, screw ends under the shelf and hand access weren't modeled.
+- Without the gauge, the drums can go one unit lower (6–11), which gives about 12 mm to the sensor rig.
+- **The four-gauge prototype panel doesn't fit this frame.** See [Four-gauge panel](#four-gauge-panel).
 
 Depths, from the design files:
 
@@ -39,7 +40,8 @@ Depths, from the design files:
 |---|---|
 | Drums | about 155 mm to the housing rim, 174 mm to its power plug |
 | Sensor rig | shelf reaches 75 mm behind the panel's front face, 62 mm behind the frame |
-| Gauge panel | 63.4 mm behind the panel's back face, plus room for the cable to bend |
+| Cabin gauge | 29.3 mm behind the panel's back face, plus its cable |
+| Four-gauge panel | 63.4 mm behind the panel's back face, plus room for the cable to bend |
 
 ## Drum face without knobs
 
@@ -57,7 +59,24 @@ to turn them.
 It lives in the rack's own design; the radio's design is unchanged. The fit to the real housing comes
 from that design's sizes and hasn't been tried in plastic.
 
-## Gauge panel
+## One-gauge panel
+
+One printed piece in place of the gauge design's three acrylic layers.
+
+| Item | Value |
+|---|---|
+| Size | 146.05 × 66.68 × 7.94 mm (7 units), about 28 g in PLA |
+| Hole | 53.4 mm, its middle 38.4 mm above the panel's lower edge |
+| Mounting | four M5 screws, in the frame's 1st and 5th holes from the bottom |
+| Print | front side down, no supports |
+
+- It is 7 units because a 6-unit panel's lower screws would need the holes that hold the frame to the walls.
+- It takes gauges made for the round holes in the "Gauge motor prototypes" panel. Only the **cabin
+  gauge** was checked, using its outer sizes.
+- The **drum gauge doesn't fit**: its case would hit the frame's lower bar.
+- Being one black piece, the panel itself doesn't glow around the gauge as the layered one does.
+
+## Four-gauge panel
 
 Worked out from the outlines in the "Gauge motor prototypes" design (13 units, four gauges). Not
 tried in CAD or plastic.
@@ -68,10 +87,7 @@ tried in CAD or plastic.
 - **Must sit alone:** the drum gauge's case ends 0.2 mm above the panel's bottom edge, but the opening
   starts 10 mm above the bottom of the stack. The gauges clear the opening only with the panel's
   bottom edge 2 to 6 units up, which leaves no room for the sensor rig or the drum panel.
-- **A one-gauge panel could go below the drums,** 6 units high at units 1–6. The drums then move up to
-  units 7–12, and their gap to the sensor rig drops to about 2.6 mm. The gauge would clear the opening
-  by only about 0.4 mm at the bottom. That panel isn't drawn yet.
-- **To fix the four-gauge panel,** either change that panel's gauges or give it a frame with a wider opening. Undecided.
+- The one-gauge panel above is used instead.
 
 ## Bus cable and power
 
@@ -87,7 +103,7 @@ One cable, box to box, from the main stand to the rack.
 | Exit from the main stand | Right side wall, seen from the front |
 | Strain relief | Tied to the tray at two points behind board C |
 
-- **Fuses:** the main stand's PDU fuses 12 V at 5 A and 5 V at 2 A. Both rigs share those limits.
+- **Fuses:** the main stand's PDU fuses 12 V at 5 A and 5 V at 2 A. All the rigs share those limits.
 - **CAN termination:** the 120 Ω belongs only at the two ends of the bus. With the rack connected,
   fit board C's `J_CAN_TERM` jumper (J5) and remove board A's. CANH to CANL should read about 60 Ω
   with the power off.
@@ -127,28 +143,30 @@ six M5 × 10 screws.
 
 ## Estimated checks
 
-Rig weights are **estimates from each rig's own design**. Nothing has been weighed. Both include four
+Rig weights are **estimates from each rig's own design**. Nothing has been weighed. Each includes four
 M5 mounting screws. A lighter rig makes the rack easier to tip, so rounding these up isn't cautious.
 
 | Rig | Weight | Balance point |
 |---|---|---|
 | Drums, with the face without knobs | about 421 g | about 67 mm behind the panel, in line with the numbers |
 | Sensor rig | 131 g | 13 mm behind the panel, 23 mm above its bottom edge |
-| Gauge panel | 486 g (450–600 g suggested as a range) | about 12 mm behind the panel |
+| Cabin gauge with its one-gauge panel | about 108 g | about 3 mm behind the panel, 37 mm above its bottom edge |
+| Four-gauge panel | 486 g (450–600 g suggested as a range) | about 12 mm behind the panel |
 
-The motors and driver board in the drums' weight are themselves guesses.
+The cabin gauge's weight is worked out from its model's volumes. The motors and driver board in the drums' weight are themselves guesses.
 
 Push at the top edge that tips the unclamped rack:
 
 | Fitted | Forward | Back | Sideways |
 |---|---|---|---|
-| Both rigs | 3.5 N | 5.3 N | 3.3 N |
+| All three rigs | 3.7 N | 6.2 N | 3.7 N |
+| Drums and sensor rig | 3.5 N | 5.2 N | 3.3 N |
 | Drums only | 3.2 N | 4.3 N | 2.8 N |
 | Sensor rig only | 1.6 N | 3.0 N | 1.7 N |
-| Gauge panel only, once it fits, 3 units up | 2.3 N | 5.8 N | 3.1 N |
+| One gauge only | 1.5 N | 3.0 N | 1.7 N |
 
-With both rigs fitted, a backward push tips it at about 6.6 N at the sensor knob and 13.6 N at the drum
-face. The twist from turning a knob wasn't calculated.
+With all three fitted, a backward push tips it at about 7.7 N at the sensor knob and 16 N lower down, at
+86 mm above the bench. The twist from turning a knob wasn't calculated.
 
 Strength, against a target margin of 3 for brief loads (PETG, 2 walls, 15 % infill):
 
@@ -173,7 +191,7 @@ The last three treat the screwed joints as solid.
 ## Still open
 
 - Measured weights of the drum panel, sensor rig and gauge panel.
-- Whether to draw a one-gauge panel, and how to make the four-gauge one fit.
+- Trial fit of the gauge in its one-gauge panel, and of its flange above the frame's lower bar.
 - Trial fit of the drum face on the real housing.
 - Wire size for the bus cable.
 - PETG for the printed parts (recommended over PLA near warm motors and under a clamp).

@@ -219,8 +219,8 @@ accepted. Real measurement lands with E2E (#137).
 | Screw | Use |
 |---|---|
 | M2 | PCB mounts, small standoffs |
-| M3 | Placards, light rings, small brackets |
-| M4 | Instrument bezels, gauge mounts — clearance Ø4.3–4.5 mm |
+| M3 | Instrument bezels, gauge mounts, placards, light rings, small brackets — clearance Ø3.4 mm |
+| M4 | ADI bezel (the largest gauge) — clearance Ø4.3–4.5 mm |
 | M5 | Panel mounting (the default, socket cap, Ø8.5 head) — clearance Ø5.6 mm; panel-to-subpanel, corner mounts — clearance Ø5.3–5.5 mm |
 
 ## Connectors
