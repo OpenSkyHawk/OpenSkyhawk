@@ -255,6 +255,7 @@ void StepperMotor::home() {
 // time to pull the rotor back in line; stepping straight from "off" could lose a step.
 void StepperMotor::wake() {
     if (!_stopped) return;
+    if (_cfg.releaseAfterMs && !_homed) return;          // no home found: the coils stay off
     _stopped    = false;
     _microDelay = 0;
     if (_released) {
@@ -324,10 +325,10 @@ void StepperMotor::serviceRecal() {
     _recalPending = false;
     if ((uint32_t)(now - _lastRecalMs) <= _cfg.recalDebounceMs) return;
 
-    // How far off the count was at the edge. A wrapping motor may have made any number of whole
-    // turns, and _targetStep counts them too, so only the part within one turn is error.
+    // How far off the count was at the edge. The motor may have made any number of whole turns
+    // since home, and _targetStep counts them too, so only the part within one turn is error.
     int32_t error = _recalEdgeStep - _cfg.homePosition;
-    if (_cfg.wrap && _cfg.stepsPerRev > 0) {
+    if (_cfg.stepsPerRev > 0) {
         const int32_t rev = (int32_t)_cfg.stepsPerRev;
         error %= rev;
         if (error > rev / 2)       error -= rev;

@@ -105,7 +105,7 @@ struct StepperConfig {
     uint32_t          recalDebounceMs   = 0;      ///< minimum interval between auto-recals
     uint32_t          rangeSteps        = 945;    ///< mechanical stop-to-stop travel in steps; STALL home drives this (+margin). 945 = X27.589 ~315°; 0 → stepsPerRev
     uint16_t          homeStepUs        = 0;      ///< homing seek rate µs/step; MUST stay under the motor start-stop rate or the seek slips. 0 → library default (2000)
-    uint32_t          releaseAfterMs    = 0;      ///< coils off after this long at rest. 0 = never: REQUIRED for the X27 family, whose pointer drops without current. When set, coils are also off until home() and after a failed one
+    uint32_t          releaseAfterMs    = 0;      ///< coils off after this long at rest. 0 = never: REQUIRED for the X27 family, whose pointer drops without current. When set, coils are also off until home() and, whatever moveTo() asks, after a failed one
 };
 
 /**

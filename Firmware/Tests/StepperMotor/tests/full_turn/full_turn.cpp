@@ -25,12 +25,19 @@ static StepperConfig cfg(StepperConfig c) {
     c.accel             = FAST;
     c.accelN            = 1;
     c.homeStepUs        = 20;
-    c.sensor.debounceMs = 1;
+    c.sensor.debounceMs = 3;            // longer than the last few steps of a move
     c.deadband          = 0;
     return c;
 }
 static const StepperConfig X27   = cfg(StepperConfig());
 static const StepperConfig GEARED = cfg(make28byjConfig());
+static StepperConfig limited() {                    // several turns, but not endless: no wrap
+    StepperConfig c = cfg(make28byjConfig());
+    c.wrap   = false;
+    c.maxPos = 10000;
+    return c;
+}
+static const StepperConfig LIMITED = limited();
 static const StepperConfig HALF  = cfg(make28byjConfig(1.0, StepPattern::UNIPOLAR_HALFSTEP));
 
 struct Run {
@@ -111,8 +118,22 @@ void setup() {
         r.go(2 * (r.rev / 3));
         check("  a backward pass corrects nothing", r.dial() == 2 * (r.rev / 3) - 9);
 
+        // Stopping just past the edge: the correction lands after the motor has stopped, and must
+        // start it again.
+        r.go(r.rev - 100);                          // one more pass clears the 9 steps above...
+        r.go(100);
+        r.go(r.rev - 100);
+        r.m.debugSetShaft(r.m.debugShaft() + 3);    // ...and 3 steps too far this time
+        r.go(1);
+        check("  corrected after stopping on the edge", r.dial() == 1);
+
         check("  never more than one step per update()", r.oneStep);
     }
+
+    Run l(LIMITED);
+    const int32_t from = l.m.debugShaft();
+    check("no wrap: stops after 5,000 steps, past two sensor passes",
+          l.go(5000) && l.m.debugShaft() - from == 5000);
 
     STM32Board::diagSerial().println(pass ? "=== ALL PASS ===" : "=== FAIL ===");
 }

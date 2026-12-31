@@ -69,6 +69,10 @@ void setup() {
     bad.configure();
     bad.home();
     check("off after a failed home", !bad.homed() && bad.debugCoils() == 0);
+    const int32_t badShaft = bad.debugShaft();
+    bad.moveTo(200);                        // a gauge value arrives anyway
+    pump(bad, RELEASE_MS);
+    check("and stays off when told to move", bad.debugCoils() == 0 && bad.debugShaft() == badShaft);
 
     StepperMotor x(PinRef(), PinRef(), PinRef(), PinRef(), HOLD);
     x.debugSetSensorZone(500, 560, 1080);

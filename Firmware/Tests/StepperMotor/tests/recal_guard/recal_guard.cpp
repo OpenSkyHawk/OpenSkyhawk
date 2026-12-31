@@ -78,10 +78,14 @@ void setup() {
     gAborted.home();
     check("aborted home: homed() false      ", !gAborted.homed());
 
-    gAborted.debugSetSensorOverride(0);     // sensor now reads asserted
-    gAborted.debugSetCurrentStep(123);
+    // Moving over the sensor in the homing direction, which would correct a homed motor.
+    gAborted.moveTo(700);
+    gAborted.update();                      // clear, and moving
+    const int32_t lost0 = gAborted.debugShaft() - gAborted.debugCurrentStep();
+    gAborted.debugSetSensorOverride(0);
     pumpAsserted(gAborted, DEBOUNCE_MS * 3);
-    check("aborted home: no phantom re-zero ", gAborted.debugCurrentStep() == 123);
+    check("aborted home: no phantom re-zero ", !gAborted.debugStopped()
+          && gAborted.debugShaft() - gAborted.debugCurrentStep() == lost0);
 
     // ── 2. a successful home allows recal, but only after the debounce window ──
     gHomed.debugSetSensorZone(20, 60, 720); // a magnet to home on
@@ -112,7 +116,7 @@ void setup() {
     check("single read does not re-zero     ", taken() == 0);
 
     // A glitch mid-window must restart the wait, not count toward it.
-    delay(DEBOUNCE_MS / 2);
+    delay(DEBOUNCE_MS * 3 / 4);
     gHomed.debugSetSensorOverride(1);       // sensor drops out
     gHomed.update();
     gHomed.debugSetSensorOverride(0);       // and comes back
@@ -120,9 +124,9 @@ void setup() {
     shaft0 = gHomed.debugShaft() - gHomed.debugCurrentStep();
     gHomed.debugHoldStep();
     gHomed.update();
-    delay(DEBOUNCE_MS / 2);
+    delay(DEBOUNCE_MS * 3 / 4);
     gHomed.debugHoldStep();
-    gHomed.update();                        // only ~half a window since the restart
+    gHomed.update();                        // under one window since the restart, over one in all
     check("glitch restarts the window       ", taken() == 0);
 
     pumpAsserted(gHomed, DEBOUNCE_MS * 2);  // now hold it steady past the window

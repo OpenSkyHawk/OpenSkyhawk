@@ -357,8 +357,8 @@ Calibrate every axis on the bench and record the mapping here.
 
 ## Firmware
 
-No new class is needed for the ball, but `StepperMotor` needs changes first (see
-`autoRecal` and homing below). Each axis is a `StepperMotor`
+No new class is needed for the ball: `StepperMotor` has what it needs since #228
+(`make28byjConfig()`, wide-zone homing, coils off at rest). Each axis is a `StepperMotor`
 (`StepPattern::FULL_4STATE`, `HomeMode::SENSOR`, `wrap`) under a `NeedleGauge`. Full step is **Decided**. The gears change these settings, all
 **Modeled** until the bench run:
 
@@ -380,13 +380,11 @@ No new class is needed for the ball, but `StepperMotor` needs changes first (see
   another, **last constructed first**. As the code stands, pitch must therefore
   be constructed *after* yaw, and must park level. Homing blocks: a full turn at
   400 steps/s takes about 15 s for roll or pitch and 10 s for yaw.
-- **Keep `autoRecal` off on these axes for now.** It was meant to absorb the
-  rounding in `stepsPerRev`, but it resets the position without correcting a
-  target that has gone past one turn, so a wrapped axis can keep spinning. It
-  also resets repeatedly while the ball rests on a sensor, which is level flight.
-  Found by reading the code, not on hardware. Until `StepperMotor` handles both,
-  drift is corrected only at boot. For yaw, a re-zero can work only near level
-  pitch.
+- **Keep `autoRecal` off on these axes for now.** It would absorb the rounding in
+  `stepsPerRev`. #228 fixed the two faults that ruled it out (a wrapped axis that
+  never stopped, and resets while resting on a sensor), but that has not run on a
+  motor: #436 checks it. Until then drift is corrected only at boot. For yaw, a
+  re-zero can work only near level pitch.
 - **Coil order:** wire the constructor as **IN1, IN3, IN2, IN4**, because
   `FULL_4STATE` pairs non-adjacent coils.
 

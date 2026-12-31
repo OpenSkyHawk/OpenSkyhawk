@@ -50,7 +50,7 @@ No new 3rd-party dependency (own PinRef stepping) — so it stays inside PanelGr
 | `home_zone`      | CI | the same zero from every start, inside a magnet zone wider than the back-off margin included, seeking either way (#228) |
 | `deadband`       | CI | sub-deadband target changes ignored |
 | `wrap`           | CI | continuous-rotation shortest signed path; `position()` wraps |
-| `full_turn`      | CI | with `wrap` + `autoRecal`, X27 and 28BYJ-48: whole turns both ways stop on target, lost steps are recovered on the next pass, at most one step per `update()` (#228) |
+| `full_turn`      | CI | with `wrap` + `autoRecal`, X27 and 28BYJ-48: whole turns both ways stop on target, lost steps are recovered on the next pass, a correction that lands after stopping, travel past one turn without `wrap`, at most one step per `update()` (#228) |
 | `step_pattern`   | CI | every pattern reaches target; the half-step coil order, and that it contains the full-step one |
 | `coil_release`   | CI | `releaseAfterMs`: off before homing, at rest and after a failed home; back on before the first step; 0 never releases (#228) |
 | `geared_config`  | CI | `make28byjConfig` step counts at compile time; travel and loops beyond 16 bits (#228) |
@@ -219,12 +219,13 @@ lives in `PinRef`):
      adds no error. A clear read drops the pass. `sensorSteady()` busy-waits, so only homing uses it.
   4. **`recalDebounceMs` has elapsed since the last recal.**
 
-  The correction is the count at the edge minus `homePosition`. **With `wrap` it is taken within one turn**:
+  The correction is the count at the edge minus `homePosition`, **taken within one turn**:
   `_currentStep` and `_targetStep` both keep counting past a full turn, and zeroing only the first left the
   motor chasing a target it never reached. On an MCP23017 the cached read can be ~20 ms old, so a sensor
   used for auto-recal belongs on GPIO or a ShiftBus input.
 - **coil release** — with `releaseAfterMs` set, all four coils go off once the motor has rested that long.
-  They are also off from `configure()` until `home()`, and after a failed home. A released motor first
+  They are also off from `configure()` until `home()`, and after a failed home, when `moveTo()` no
+  longer moves the motor. A released motor first
   energises the state it stopped on for one slow step time, then steps. **Leave it 0 for the X27 family.**
 - **stepping rate** — `update()` takes at most one step per call, so a long move never holds up the node's
   loop. Only `home()` blocks, at start-up.
