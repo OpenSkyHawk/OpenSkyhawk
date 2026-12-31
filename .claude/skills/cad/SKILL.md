@@ -1,6 +1,6 @@
 ---
 name: cad
-description: OpenSkyhawk CAD / mechanical work — panel and bezel 3D models, enclosures, mechanical fit. Use when modeling a panel in Fusion 360 or FreeCAD, working with .f3d/.FCStd source, exporting STL/STEP, preparing parts for 3D printing, or checking mechanical fit against a PCB. Consumes panel dimensions from the panel-mapping skill.
+description: OpenSkyhawk CAD / mechanical work — panel and bezel 3D models, enclosures, mechanical fit. Use when modeling a panel in Fusion 360 or FreeCAD, working with .f3d/.FCStd source, exporting STL/STEP, preparing parts for 3D printing, checking mechanical fit against a PCB, or choosing insert holes, lips, clearances, cable tie slots, motor seats and other reusable building blocks. Consumes panel dimensions from the panel-mapping skill.
 ---
 
 # CAD / Mechanical
@@ -63,6 +63,14 @@ Sub-Shape Binders, then pocketed inside the Plate Stack layer Bodies, after each
 Export the board outline from KiCad (`kicad-cli pcb export step`) to check the panel model
 against the actual PCB — see `docs/_source/kicad.md` for the CLI. Confirm screw clearances
 against the hardware-standards screw table (M2 PCB mounts … M5 corner mounts).
+
+## Building blocks and preferences
+
+**Before drawing a housing, bracket, front panel or small mechanism, read
+[references/building-blocks.md](references/building-blocks.md).** It holds the owner's preferences and
+reusable sizes: the three-layer front panel, heat-set inserts, housing lip, cable tie slots, running
+fits, the 28BYJ-48 seat, LED pockets, two-color parts and support-free printing. Each entry says
+whether it is proven in plastic or only drawn. Update it when a print settles one.
 
 > This skill is intentionally thin until D8 lands and the first panels are modeled — fill in
 > the chosen-tool workflow then.
