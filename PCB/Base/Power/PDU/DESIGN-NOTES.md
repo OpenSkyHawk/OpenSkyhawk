@@ -163,7 +163,7 @@ Blocks drawn (PDU-specific; standard STM32 block imported separately):
 
 ## BOM — LCSC part numbers  [CLOSED 2026-07-04, all verified]
 
-> **InvenTree = source of truth for LCSC on reused parts** (http://192.168.85.85). On conflict the InvenTree SupplierPart SKU wins. AMS1117 corrected C6186→**C347222** per InvenTree pk13. Every new-part LCSC below datasheet-verified this session.
+> **InvenTree = source of truth for LCSC on reused parts**. On conflict the InvenTree SupplierPart SKU wins. AMS1117 corrected C6186→**C347222** per InvenTree pk13. Every new-part LCSC below datasheet-verified this session.
 
 **Active / new-sourced:**
 | Ref | Function | MPN | Pkg | LCSC | Qty |
