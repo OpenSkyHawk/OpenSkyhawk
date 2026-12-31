@@ -15,8 +15,8 @@ verified through) and is not changed by this.
 | `NODE_ID` | 1 | 2 |
 | Base revision | 0.1.0 **or** 0.2.0 | **0.2.0** — it holds the ShiftBus stations |
 | MCU | `genericSTM32F103C8` | `genericSTM32F103C8` — `-flto`, see below |
-| Flash | 48,884 B — 79.6 % | 55,296 B — **90.0 %** |
-| RAM | 19.0 % | 27.5 % |
+| Flash | 48,952 B — 79.7 % | 56,792 B — **92.4 %** |
+| RAM | 19.4 % | 32.7 % |
 
 Flash is measured against the **61,440 B app region**, not the chip's 64 KB: the 4 KB bootloader
 (#362–#367) owns `0x08000000` and apps start at `0x08001000`. PlatformIO still prints a
@@ -54,8 +54,8 @@ input stack. Re-measure after any move; both projects build in a few seconds.
 ## Board B is a C8 with `-flto`
 
 The assembled 0.2.0 base carries an STM32F103**C8**, and once the bootloader took the app region
-to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **55,764 B**,
-90.8 % of the region, with 5,676 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
+to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **56,792 B**,
+92.4 % of the region, with 4,648 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
 which needs its own U8g2 driver beside the two 0.91" SSD1306 panels.
 
 **LTO was chosen to buy margin, not to clear 2.3 KB once.** None of board B's growth is this
@@ -125,8 +125,8 @@ Board B's bare 0x3C panel sits on `J_I2C2`, the **non-default** trunk, and that 
 `DrumDisplay` gained a `(U8G2&, const DrumReadout&, TwoWire&, DrumFont, …)` overload in #318
 (`c37f475b`), alongside the no-bus constructor that probes the first trunk. Putting the bare panel
 on `Wire` would select the no-bus form and leave the new overload unexercised against hardware —
-the same "frozen API that nothing runs" trap that `StepPattern::FULL_4STATE` and
-`HomeMode::SENSOR` are on this rig to close before #295 freezes the API at 1.0.0. So the mux and
+the same "frozen API that nothing runs" trap that the `StepPattern::FULL_4STATE` build is on this
+rig to avoid. So the mux and
 its two panels take `J_I2C1` and the bare panel takes `J_I2C2`.
 
 `hardware-standards` only requires that a bare 0x3C device not share a trunk with 0x3C behind a
@@ -149,7 +149,12 @@ Firmware-only differences are `#if 0` blocks in the sketches rather than duplica
 | `AnalogMultiPos` on a pot | board A — reflash of the `J11` pot; disable `instrPot` and `tacanMaj` first |
 | `EncoderMode::Rel` on a plain `RotaryEncoder` | board A — reflash of the `J11` encoder; disable `brightKnob` first |
 | `StepPattern::FULL_4STATE` | board B — reflash of the direct-GPIO needle |
+| `HomeMode::SENSOR` | board B — the `'595` needle. **Also needs a home switch**, which the panel doesn't have |
 | `AngleSensorInput` (#294) | board A — **not a rig station**; see below |
+
+The three encoder push buttons are live stations: `ActionButton` on GPIO (`PA5`, taxi light) and on
+the MCP23017 (`GPA3`, ARC-51 squelch), and `Switch2Pos` on the ShiftBus (`'165` chip 0 input C, the
+ASN-41 latitude knob's push-to-set button).
 
 `ActionButton` and `Switch2Pos` are **siblings** off `InputBase`, not a hierarchy — edge-triggered
 `EVT_ACTION` versus absolute 0/1 from the level — so they cannot share a pin and the second one
@@ -182,7 +187,10 @@ per-pin map is in the header comment of each `src/main.cpp`; the panel-level dra
 station list live on #291.
 
 `ShiftBus1` needs no setup code: declaring an SR-backed `PinRef` is the whole opt-in, and
-`PanelGroup::setup()` begins the bus.
+`PanelGroup::setup()` begins the bus. **Board B begins it itself, first thing in `setup()`**:
+`PanelGroup::setup()` homes each gauge while configuring it and starts the ShiftBus only afterwards,
+so without this the `'595` needle would never move while homing. Drop the three lines once the
+library starts the bus first.
 
 **Both ShiftBus chains are two chips deep**, and both chips in each chain carry live bits. The
 chain auto-sizes — `configureAsInput()` / `configureAsOutput()` call `noteInput(chip)` /
@@ -191,15 +199,14 @@ direction) — so a chip-1 `PinRef` is the entire opt-in.
 
 | | chip 0 | chip 1 |
 |---|---|---|
-| `'165` | encoder, stepper home switch | ON-OFF-ON |
+| `'165` | encoder and its push button | ON-OFF-ON |
 | `'595` | X27 coils, 2 caution LEDs | 2 caution LEDs |
 
 The caution ladder is split deliberately. All four lamps come from one broadcast word, so a single
 `MASTER_TEST` press has to fan out across the cascade hop inside one transfer; a tidy
 chip-per-function split would not test that. The coils stay together on chip 0 so a step is still
-one atomic four-bit flip. The ON-OFF-ON rather than the home microswitch goes on the far chip
-because it is polled every loop — a dead `QH->SER` hop shows up at once, whereas the home switch
-is only read during the boot seek and a fault there would hide until the next reset.
+one atomic four-bit flip. The ON-OFF-ON goes on the far
+`'165`, so a dead `QH->SER` hop shows up at once.
 
 Note this is *not* the first exercise of the cascade: `Firmware/Tests/ShiftBus` already has
 `bench_probe595` and `bench_probe165`, both two-chip walking-bit probes, and `frame_map` spans

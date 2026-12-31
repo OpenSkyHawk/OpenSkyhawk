@@ -4,7 +4,7 @@
 // drift is the class-to-backend pairing: that is the coverage contract #291's gate checks.
 //
 // One of the two permanent nodes behind the #291 soak test panel. Between them the two boards
-// carry one instance of every v1 control class on every PinRef backend — 24 stations, 12 here.
+// carry one instance of every v1 control class on every PinRef backend — 27 stations, 14 here.
 // This is a TEST INSTRUMENT, not a replica panel: each station is bound to whichever DCS control
 // is easiest to drive and confirm, which is mostly lighting, because those switches work cold and
 // parked and read back from the cockpit or an F2 external view. Nothing here needs to be airborne.
@@ -19,7 +19,7 @@
 //   * Analog RC (1 kΩ + 100 nF) at the connector end of each pot/ladder leg.
 //   * MCP23017 GPA7/GPB7 are output-only (silicon erratum) → the LED lives on GPB7.
 //
-//   J11 (6 of 10 GPIO)      PA0 pot · PA1 resistor ladder · PA2/PA3 encoder
+//   J11 (7 of 10 GPIO)      PA0 pot · PA1 resistor ladder · PA2/PA3 encoder · PA5 its push button
 //                           PA4 + PB0 = ONE R16-503 illuminated pushbutton (SW-PUSH-R16503-*):
 //                                     PA4 the momentary, PB0 its built-in LED. One 16 mm hole,
 //                                     but still two independent stations — the lamp is driven
@@ -28,6 +28,8 @@
 //                                     reflashed as a Dimmer without rewiring.
 //   J_BL1                   PA6 = PWM_BL1 → Q2 → 12 V LED string
 //   J_I2C1  (PB6/PB7)       MCP23017 @0x20, INT_A→PB12  INT_B→PB13
+//                           GPA0/1 encoder · GPA2 toggle · GPA3 the encoder's push button
+//                           GPB0–4 5-position switch · GPB7 LED
 //   J_I2C2  (PB11/PB10)     ADS1115 @0x48 — the second trunk; see setup()
 //
 // Reflash variants are kept as `#if 0` blocks rather than extra hardware — see the ticket.
@@ -80,6 +82,9 @@ RotaryEncoder  brightKnob(DCSIN_LIGHT_INT_BRIGHT, PinRef(PA2), PinRef(PA3),
 RotaryEncoder  destLon(DCSIN_DEST_LON_KNB, PinRef(PA2), PinRef(PA3),
                        EncoderStepsPerDetent::Four, EncoderMode::Rel, /*step=*/1600);
 #endif
+
+// The encoder's own push button → taxi light. TOGGLE per press; the switch moves in the cockpit.
+ActionButton   taxiLight(DCSIN_LIGHT_EXT_TAXI, PinRef(PA5));
 
 // Momentary → master test. One sim toggle per press, nothing on release (#116).
 // The contact half of the R16-503 illuminated pushbutton; its lamp is spoilerCaution below.
@@ -135,6 +140,9 @@ IntegerOutput  canopyPos(A_4E_C_CANOPY_POS, logCanopy);
 // Needs the radio powered to see the readout — the only station here that is not ramp-confirmable.
 RotaryEncoder  freq1Mhz (DCSIN_ARC51_FREQ_1MHZ, PinRef(exp1, 0, 0), PinRef(exp1, 0, 1),
                          EncoderStepsPerDetent::Four, EncoderMode::Dir);
+
+// That encoder's push button → ARC-51 squelch. This is ActionButton on the expander backend.
+ActionButton   squelch  (DCSIN_ARC51_SQUELCH, PinRef(exp1, 0, 3));
 
 // 2-pos toggle → anti-collision lights. Confirm in F2.
 // This station doubles as the SwitchWithCover2Pos check (#293) — see the note below.

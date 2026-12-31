@@ -3,11 +3,11 @@
 // below are provisional and expected to move once the panel is physically wired. What must NOT
 // drift is the class-to-backend pairing: that is the coverage contract #291's gate checks.
 //
-// The second of the two permanent nodes behind the #291 soak test panel: 12 of the 24 stations.
+// The second of the two permanent nodes behind the #291 soak test panel: 13 of the 27 stations.
 // Board B REQUIRES a 0.2.0 base — J_SR does not exist on 0.1.0, and everything ShiftBus lives
 // here. The rest of the rig's classes are on board A.
 //
-// Three X27.589 needles, one per PinRef backend, each answering a different question:
+// Three X27.168 needles, one per PinRef backend, each answering a different question:
 //   * MCP23017  — the only stepper configuration that SHIPS today (APN-153's DRIFT needle, chosen
 //                 because that needle is slow: hardware-standards puts slow needles ≈163 °/s on
 //                 I²C-class). This is the one to put under the soak.
@@ -20,8 +20,9 @@
 //                 to cut if those pins are ever needed.
 //
 // Wiring assumptions, from #291's construction notes:
-//   * EXTERNAL 10 kΩ pull-ups on every input; bussed 10 k bias on ALL eight '165 inputs.
-//   * 33 Ω series on SCK / LOAD / LATCH. '595 LEDs ≤ 4 mA direct with series R.
+//   * EXTERNAL 10 kΩ pull-ups on every used input; unused '165 inputs tie to 3.3 V.
+//   * 33 Ω series on SCK / LOAD / LATCH is on the 0.2.0 base; the panel adds none.
+//   * '595 LEDs ≤ 4 mA direct with series R.
 //   * DRV8833 VM = 5 V (absolute max 10.8 V — never the 12 V rail). Fit the module's EEP→VCC
 //     jumper: the generic board's silk is backwards and nSLEEP floats otherwise.
 //   * J11 position 11 is PC14 on 0.2.0 — an OSC32 pin with ~3 mA of drive. No outputs there; the
@@ -32,14 +33,14 @@
 //   J_I2C1  (PB6/PB7)       MCP23017 @0x20 (X27 coils on port B) + TCA9548A @0x70
 //                           + 0.91" SSD1306 (ch 0) + 1.3" SH1106 (ch 1), both @0x3C behind the mux
 //   J_I2C2  (PB10/PB11)     1× SSD1306 @0x3C direct — bare 0x3C may not share the mux's trunk
-//   J_SR    (PB3/4/5/8/9)   '165 chip 0: encoder, stepper home switch
+//   J_SR    (PB3/4/5/8/9)   '165 chip 0: encoder and its push button
 //                           '165 chip 1: ON-OFF-ON
 //                           '595 chip 0: X27 coils + 2 caution LEDs
 //                           '595 chip 1: 2 caution LEDs
 //
-// ShiftBus needs no setup code at all: declaring an SR-backed PinRef is the whole opt-in, and
+// Declaring an SR-backed PinRef is normally the whole ShiftBus opt-in, and
 // PanelGroup::setup() begin()s the bus. '165 inputs and '595 outputs are indexed separately, so
-// chip 0 bit 4 as an input (home switch) and chip 0 bit 4 as an output (a coil) are different pins.
+// chip 0 bit 0 as an input (encoder A) and chip 0 bit 0 as an output (an LED) are different pins.
 //
 // BOTH chains are TWO chips deep. The chain auto-sizes: configureAsInput()/configureAsOutput()
 // call noteInput(chip)/noteOutput(chip), which grow _nIn/_nOut to cover the highest chip declared
@@ -105,15 +106,26 @@ StepperMotor hookMotor(PinRef(exp1, 1, 0), PinRef(exp1, 1, 1),
 static const GaugeCal HOOK_CAL = { 0, 300, /*reverse=*/false, nullptr, nullptr, 0 };
 NeedleGauge  hookNeedle(A_4E_C_EXT_HOOK, A_4E_C_EXT_HOOK_AM, hookMotor, HOOK_CAL);
 
-// ── Needle 3 — '595 ShiftBus, homed on a '165 microswitch ─────────────────────
-// The fast path, and the only station that exercises HomeMode::SENSOR — the other enum member
-// #295 would otherwise freeze unproven. The home switch is NOT a faceplate feature: it mounts
-// behind this needle and is wired back to the '165.
+// ── Needle 3 — '595 ShiftBus ──────────────────────────────────────────────────
+// The fast path. STALL homing: the panel has no home switch. setup() starts the ShiftBus early
+// so that this motor's homing steps reach the coils; see the note there.
+static const StepperConfig FLAPS_MOTOR =
+    makeX27Config(/*home*/0, /*park*/0, /*minPos*/0, /*maxPos*/300);
+StepperMotor flapsMotor(PinRef(ShiftBus1, 0, 4), PinRef(ShiftBus1, 0, 5),
+                        PinRef(ShiftBus1, 0, 6), PinRef(ShiftBus1, 0, 7), FLAPS_MOTOR);
+
+#if 0
+// ── HomeMode::SENSOR — reflash of the needle above, and it NEEDS A SWITCH FITTED ──
+// Disable FLAPS_MOTOR and flapsMotor first. '165 chip 0 input E (bit 4) is tied to 3.3 V on the
+// panel: free it, then add a switch to ground and a 10 kΩ pull-up. Without this build,
+// HomeMode::SENSOR is not exercised on this rig.
 static const StepperConfig FLAPS_MOTOR =
     makeX27Config(/*home*/0, /*park*/0, /*minPos*/0, /*maxPos*/300, HomeMode::SENSOR);
 StepperMotor flapsMotor(PinRef(ShiftBus1, 0, 4), PinRef(ShiftBus1, 0, 5),
                         PinRef(ShiftBus1, 0, 6), PinRef(ShiftBus1, 0, 7), FLAPS_MOTOR,
                         /*homeSense=*/PinRef(ShiftBus1, 0, 4));   // '165 bit 4 — separate chain
+#endif
+
 static const GaugeCal FLAPS_CAL = { 0, 300, /*reverse=*/false, nullptr, nullptr, 0 };
 NeedleGauge  flapsNeedle(A_4E_C_D_FLAPS_IND, A_4E_C_D_FLAPS_IND_AM, flapsMotor, FLAPS_CAL);
 
@@ -127,13 +139,14 @@ RotaryAcceleratedEncoder destLat(DCSIN_DEST_LAT_KNB, PinRef(ShiftBus1, 0, 0),
                                  PinRef(ShiftBus1, 0, 1), EncoderStepsPerDetent::Four,
                                  /*step=*/1600, /*fastStep=*/6400);
 
+// The encoder's push button → the same knob's push-to-set button. It is momentary in the
+// cockpit, so Switch2Pos (level) fits: hold it, turn the knob, let go.
+Switch2Pos destLatPush(DCSIN_DEST_LAT_BTN, PinRef(ShiftBus1, 0, 2));
+
 // ON-OFF-ON → navigation lights. LIGHT_EXT_NAV's 2-bit mask (0x00c0) is a genuine 3-state
 // switch, so this is a real class fit rather than a position left unused. Confirm in F2.
 //
-// On '165 CHIP 1 — the far side of the cascade hop. The ON-OFF-ON rather than the home
-// microswitch, because this one is polled every loop and can be thrown at any time: a cascade
-// fault shows immediately. The home switch is read only during the boot homing seek, so a chip-1
-// fault there would hide until the next reset.
+// On '165 CHIP 1 — the far side of the cascade hop, so a cascade fault shows as a dead toggle.
 Switch3Pos navLights(DCSIN_LIGHT_EXT_NAV, PinRef(ShiftBus1, 1, 0), PinRef(ShiftBus1, 1, 1));
 
 // ── J_SR '595 — outputs ───────────────────────────────────────────────────────
@@ -205,6 +218,14 @@ U8G2_SSD1306_128X32_UNIVISION_F_2ND_HW_I2C oledInstr(U8G2_R0, U8X8_PIN_NONE);
 DrumDisplay instrDrum(oledInstr, INSTR_READOUT, Wire1, DrumFont::LARGE);
 
 void setup() {
+    // Start the ShiftBus before PanelGroup::setup(). That function homes each gauge as it
+    // configures it, and only starts the bus afterwards, so the '595 needle's homing steps would
+    // go nowhere and wherever it sat would become zero. Both chains are 2 chips long.
+    // Keep this ahead of setDebug(true): begin() logs when debug is on, and DiagSerial isn't up yet.
+    ShiftBus1.noteInput(1);
+    ShiftBus1.noteOutput(1);
+    ShiftBus1.begin();
+
     STM32Board::setDebug(true);
 
     // I2C1 = PB6/PB7 on the PanelGroup base — the STM32 default, no remap. (E2E_DCS_Test remaps
