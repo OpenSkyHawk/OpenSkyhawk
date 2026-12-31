@@ -467,8 +467,6 @@ status does.
 3. On the draft **`release hardware X.Y.Z`** PR: mark it ready, check the version and changelog,
    merge it. The release publishes itself; the board table follows a minute later.
 4. Check the release notes, and that **Latest** still points at the firmware release.
-5. **After the first hardware release only:** remove `"release-as": "0.1.0"` from the `PCB` package in
-   `release-please-config.json`, or every later release stays at 0.1.0.
 
 ## Switches & Controls
 
