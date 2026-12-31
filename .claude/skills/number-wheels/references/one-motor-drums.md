@@ -39,7 +39,8 @@ Calculated at 400 steps/s, which is itself an _estimate_ until test T4.
 |---|---|---|
 | One count | 50.95 | 0.13 s |
 | 100 counts | 5,095 | 13 s |
-| 0 to 600 | 30,568 | 76 s |
+| 0 to 600, counting up | 30,568 | 76 s |
+| 0 to 600, back through 999 | 20,379 | 51 s |
 | Longest search for zero, all 1,000 counts | 50,947 | 127 s |
 
 **The owner accepts this (2026-12-31).** The largest jump comes when the sim starts, and the rig is on
@@ -49,10 +50,13 @@ before the sim, so a slow zero search is fine.
 
 Read from the code on `main`; nothing has been run with these drums.
 
-- **Counts stop at about 643.** `StepperConfig::maxPos` and `GaugeCal::maxTravel` are 16-bit signed
-  numbers, sized for needle gauges that move under about 1,100 steps. They end at 32,767 steps, and one count is
-  50.95. The motor's own position is already 32-bit, so the fix is to widen the travel settings to 32-bit.
-- `wrap` mode does fit 50,947 full steps, but it may roll through 999 to 000, so it isn't a substitute.
+- **Use `wrap` mode for a 0 to 999 readout.** All three drums carry ten digits, so 999 rolls on to 000.
+  `wrap` treats the 1,000 counts as one loop of 50,947 full steps, which fits `stepsPerRev`, and takes the
+  shorter way round. No move is then longer than 500 counts, about 64 s; 0 to 600 goes back through 999 in
+  about 51 s. This needs the carry to work in both directions (test T12).
+- **Without `wrap`, counts stop at about 643.** `StepperConfig::maxPos` is a 16-bit signed number, sized
+  for needle gauges, and ends at 32,767 steps. `GaugeCal::maxTravel` has the same limit, so a direct
+  `NeedleGauge` mapping needs a curve or wider settings even with `wrap`.
 - `sensor.maxSeekSteps` defaults to 2,000, about 39 counts. Set it above one full search.
 - **Homing holds up the whole node.** `PanelGroup` homes its motors before it joins the CAN bus, so
   every control on that node waits until the search ends. That is fine at power-up. If the node
