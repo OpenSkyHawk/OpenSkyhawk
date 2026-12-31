@@ -13,8 +13,8 @@ that reserves space. Tests T3–T9 in [test-log.md](test-log.md) come first.
   drivers' COM pin go to **+12 V**.
 - The 28BYJ-48 uses a **ULN2803** (or ULN2003 on the bench), never a DRV8833. The "steppers never on
   12 V" row in `hardware-standards.md` is about the DRV8833 and doesn't apply here.
-- [#228](https://github.com/OpenSkyHawk/OpenSkyhawk/issues/228) covers this driver but still says
-  +5 V for the motor and COM. The owner uses 12 V. Ask before editing the ticket.
+- [#228](https://github.com/OpenSkyHawk/OpenSkyhawk/issues/228) is the ticket for this driver and its
+  firmware, including the number multiplier below. It starts with a bench test of one 12 V motor.
 - Closest precedent: `Firmware/ScratchPad/ADI/adi-3axis-design.md` on `main` (same motor, driver and
   sensor). Its magnet sizes and gaps are estimates too.
 - Hall sensors: A3144, powered from +12 V. Its output is open-collector and gets a 10 kΩ pull-up to
