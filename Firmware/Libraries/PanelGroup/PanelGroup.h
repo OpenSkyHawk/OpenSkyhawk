@@ -133,8 +133,19 @@ public:
      *
      * Called by PanelGroup::setup() after chip.init() completes. Call
      * _pin.configureAsOutput() here. Default is a no-op.
+     *
+     * @note ShiftBus pins can't be driven or read yet; their bus starts after every
+     *       configure() has run. Move hardware in home(), not here.
      */
     virtual void configure() {}
+
+    /**
+     * @brief Move this output to its start position. Called once by PanelGroup::setup(), after
+     *        every configure() and once every ShiftBus is running.
+     *
+     * Default is a no-op. May block; CAN has not started yet.
+     */
+    virtual void home() {}
 
     /**
      * @brief Called for every non-null ControlPacket in a CTRL_BCAST frame.
@@ -242,9 +253,10 @@ namespace PanelGroup {
      *   1. STM32Board::begin()
      *   2. For each registered ADC: begin(addr, wire). For each registered expander:
      *      init(), configure IOCON.
-     *   3. configure() on all InputBase and OutputBase objects; then begin() every ShiftBus
-     *      they announced. Then, for each expander: enable interrupt-on-change on input pins,
-     *      read baseline port state, attach STM32 ISR (after configure(), so IODIR is set).
+     *   3. configure() on all InputBase and OutputBase objects; begin() every ShiftBus they
+     *      announced; home() on all OutputBase objects (#423). Then, for each expander: enable
+     *      interrupt-on-change on input pins, read baseline port state, attach STM32 ISR (after
+     *      configure(), so IODIR is set).
      *   4. Register CAN callbacks.
      *   5. CANProtocol::start().
      *   6. forceReport() burst — each input's current state (none from an input without one).

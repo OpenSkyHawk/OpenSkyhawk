@@ -62,7 +62,7 @@ actually does.
 
 | Flag | Default | Set where | Read at |
 |---|---|---|---|
-| `NODE_ID` | none — omitting it fails to compile | every STM32 env that links our libraries; `WiringCheck` omits it deliberately | `CANProtocol.cpp:297`, `PanelGroup.cpp:304`, `STM32Board.h:29`, `FirmwareImage.h:61` (the image identity block) |
+| `NODE_ID` | none — omitting it fails to compile | every STM32 env that links our libraries; `WiringCheck` omits it deliberately | `CANProtocol.cpp:297`, `PanelGroup.cpp:313`, `STM32Board.h:29`, `FirmwareImage.h:61` (the image identity block) |
 | `PANELBRIDGE_NODE_STATUS` | **on** | `=0` in `Tests/PanelBridge` `test_input_dispatch_dcs` / `_hid` | `PanelBridge.h:38` (default), `PanelBridge.cpp:47` + ~10 more |
 | `NODE_HEALTH_TELEM` | **on** | never set | `CANProtocol.cpp:587` (`serviceNodeStatus`, every node) |
 | `NODE_OVERHEAT_C` | **unset — by design** | bench envs only | `CANProtocol.cpp:518`, `CANProtocol.cpp:604` |
@@ -73,8 +73,8 @@ actually does.
 | `SHIFTBUS_MOSI` | `PB5` | never set | `ShiftBus.cpp:19` |
 | `SHIFTBUS_LOAD` | `PB8` | never set | `ShiftBus.cpp:22` |
 | `SHIFTBUS_LATCH` | `PB9` | never set | `ShiftBus.cpp:25` |
-| `SHIFTBUS_ISR_HZ` | unset → polled sampling | `Tests/ShiftBus`, `=1000` | `PanelGroup.cpp:116,231` |
-| `SHIFTBUS_ISR_TIM` | `TIM2` | never set | `PanelGroup.cpp:232` |
+| `SHIFTBUS_ISR_HZ` | unset → polled sampling | `Tests/ShiftBus`, `=1000` | `PanelGroup.cpp:116,240` |
+| `SHIFTBUS_ISR_TIM` | `TIM2` | never set | `PanelGroup.cpp:241` |
 | `CAN_TX_RING_SIZE` | 64 frames on PanelBridge, 16 on a node | never set | `CANProtocol.cpp:37` |
 | `CAN_RX_RING_SIZE` | 128 frames on PanelBridge, 8 on a node | never set | `CANProtocol.cpp:43` |
 | `OSH_BOOT_BRIDGE` | off — the CAN bootloader | `Firmware/Bootloader` env `bridge` | `Bootloader/src/main.cpp:77` |
@@ -224,7 +224,7 @@ is set only by its own `Firmware/Tests/<Library>/platformio.ini`.
 | `DRUMDISPLAY_TEST` | DrumDisplay | `DrumDisplay/DrumDisplay.h:278` |
 | `LED_TEST` | LED | `Outputs/LED/LED.h:67` |
 | `MULTIPOS_TEST` | MultiPosInput | `Inputs/MultiPosInput/MultiPosInput.h:59` |
-| `NEEDLEGAUGE_TEST` | NeedleGauge | `Outputs/NeedleGauge/NeedleGauge.h:77` |
+| `NEEDLEGAUGE_TEST` | NeedleGauge | `Outputs/NeedleGauge/NeedleGauge.h:80` |
 | `PANELBRIDGE_TEST` | PanelBridge | `PanelBridge/PanelBridge.h:96` |
 | `ROTARYENCODER_TEST` | RotaryEncoder | `Inputs/RotaryEncoder/RotaryEncoder.h:108` |
 | `SHIFTBUS_TEST` | ShiftBus | `Helpers/ShiftBus/ShiftBus.h:141` |

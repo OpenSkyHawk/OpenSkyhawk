@@ -66,7 +66,8 @@ struct GaugeCal {
 class NeedleGauge : public OutputBase {
 public:
     NeedleGauge(uint16_t controlId, uint16_t mask, MotorDriver& motor, const GaugeCal& cal);
-    void configure() override;                                  // motor.configure() + motor.home()
+    void configure() override;                                  // motor.configure() — pins only
+    void home() override;                                       // motor.home() — may block
     void onControlPacket(uint16_t controlId, uint16_t value) override;  // store-only: motor.moveTo()
     void update() override;                                     // motor.update()
 };
@@ -97,8 +98,9 @@ A sketch may author them as degrees and convert `round(deg·stepsPerRev/360)`.
 - **`onControlPacket()` stores only** — it computes the target and calls `motor.moveTo()`, never
   stepping. The slow coil-drive happens in `update()` (mirrors `LED.cpp`'s off-the-packet-path
   rule). The `mask` is applied before mapping; gauges normally use `0xFFFF` (whole-word value).
-- **`configure()` homes the motor** (`motor.configure()` then `motor.home()`), so the needle has
-  a known zero before the first packet. Homing may block (boot only).
+- **`home()` homes the motor**, so the needle has a known zero before the first packet. It is
+  separate from `configure()` because a motor on a ShiftBus can't move until every pin is
+  configured and the bus has begun (#423). Homing may block (boot only).
 - **Composition, not inheritance** — the sketch builds the `MotorDriver` (with its pins, accel
   table, homing mode) and passes it by reference, exactly like `DrumDisplay` takes a `U8G2&`.
   This is what lets one class serve every backend without per-backend bloat.
@@ -120,7 +122,7 @@ StepperMotor driftMotor(PinRef(PA0), PinRef(PA1), PinRef(PA4), PinRef(PA5), DRIF
 static const GaugeCal DRIFT_CAL = { -150, 150, false, nullptr, nullptr, 0 };
 NeedleGauge drift(A_4E_C_APN153_DRIFT_GAUGE, A_4E_C_APN153_DRIFT_GAUGE_AM, driftMotor, DRIFT_CAL);
 
-// PanelGroup::setup() calls configure() (homes the needle); PanelGroup::loop() ticks update().
+// PanelGroup::setup() calls configure(), then home() (homes the needle); PanelGroup::loop() ticks update().
 ```
 
 ---

@@ -526,8 +526,10 @@ NeedleGauge(uint16_t controlId, uint16_t mask, MotorDriver& motor, const GaugeCa
   a centre-zero gauge (DRIFT) sit mid-range. **Piecewise** (`curveN ≥ 2`): binary-search `curveIn`,
   interpolate `curveOut` (non-linear dials). `reverse` flips the input before either path.
 - `onControlPacket()` **stores only** — computes the target and calls `motor.moveTo()`, never steps;
-  the coil drive happens in `update()` (off the packet path, like `LED`). `configure()` homes the
-  motor (may block — boot only). `update()` runs every `PanelGroup::loop()` iteration (non-blocking).
+  the coil drive happens in `update()` (off the packet path, like `LED`). `home()` homes the
+  motor (may block — boot only); `PanelGroup::setup()` calls it after every `configure()` and once
+  the ShiftBus has begun, so it works on every backend (#423). `update()` runs every
+  `PanelGroup::loop()` iteration (non-blocking).
 
 #### Motor-driver layer — `PanelGroup/Drivers/`
 

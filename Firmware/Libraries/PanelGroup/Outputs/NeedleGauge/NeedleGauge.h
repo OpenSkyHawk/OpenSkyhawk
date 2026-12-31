@@ -61,8 +61,11 @@ public:
      */
     NeedleGauge(uint16_t controlId, uint16_t mask, MotorDriver& motor, const GaugeCal& cal);
 
-    /** @brief Configure and home the motor (PanelGroup::setup()). */
+    /** @brief Configure the motor's pins. Does not move it (PanelGroup::setup()). */
     void configure() override;
+
+    /** @brief Home the motor. Blocks until done (PanelGroup::setup(), once every bus is up). */
+    void home() override;
 
     /**
      * @brief Retarget the motor from a CTRL_BCAST packet. Stores only — never steps here.
