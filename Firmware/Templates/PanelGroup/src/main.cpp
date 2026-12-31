@@ -82,9 +82,9 @@
 // defaults give 64 ms; the stick config above gives 32 ms. ewmaShift 4 at the default 8 ms
 // poll would give 128 ms, which is unusable. Change one, check the other.
 //
-// For a DCS-BIOS-routed pot (DCSIN_*) leave pollMs at the default — those values cross
-// PanelBridge as ASCII on the shared 250000-baud host link (~1250 lines/s for the whole
-// cockpit), and one pot at 500 Hz would eat ~40% of it.
+// For a DCS-BIOS-routed pot (DCSIN_*) leave pollMs at the default. Its reports are limited to one
+// every 20 ms (reportMs), because they cross PanelBridge as ASCII on the shared 250000-baud host
+// link (~1450 lines/s for the whole cockpit), so reading it faster only shortens the filter.
 //
 // Not fitting the RC? hysteresis 64 is the safe HID value — it halves the motion step size
 // and still calibrates cleanly (measured on the bench rig; 8 does not, at any rate — rest
