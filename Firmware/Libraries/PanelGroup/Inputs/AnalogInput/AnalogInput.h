@@ -31,6 +31,11 @@ struct AnalogConfig {
     static constexpr uint8_t  DEFAULT_EWMA_SHIFT = 3;    ///< EWMA α = 1/2^3 = 1/8.
     static constexpr uint8_t  MAX_EWMA_SHIFT     = 15;   ///< cap: scaled<<shift must fit int32 at full scale.
     static constexpr uint16_t DEFAULT_POLL_MS    = 8;    ///< default min interval between ADC reads (ms).
+    /// `reportMs` default: chosen from the controlId's route, like HYSTERESIS_AUTO — DCS_REPORT_MS
+    /// for a DCSIN_* id, no limit for a CTRL_* (HID) id. Any other value is used as given.
+    static constexpr uint16_t REPORT_AUTO        = 0xFFFF;
+    /// DCS-BIOS route: at most 50 reports/s, so one noisy or floating pot can't crowd the link (D35).
+    static constexpr uint16_t DCS_REPORT_MS      = 20;
 
     /// false: minRaw → 0, maxRaw → 65535. true: inverted.
     bool     reverse    = false;
@@ -48,6 +53,9 @@ struct AnalogConfig {
     /// quantity. An ADS1115 PinRef blocks ~8 ms per conversion whatever this says, so keep those at
     /// the default or higher.
     uint16_t pollMs     = DEFAULT_POLL_MS;
+    /// Min interval between reports, ms (REPORT_AUTO: by route; 0 = no limit). Reading and smoothing
+    /// go on at pollMs in between, and a change that had to wait goes out with the latest value.
+    uint16_t reportMs   = REPORT_AUTO;
 };
 
 /**
@@ -76,6 +84,12 @@ struct AnalogConfig {
  * `pollMs` — the defaults give 2^3 × 8 = 64 ms. Halving `pollMs` halves τ unless `ewmaShift` rises
  * to match, so the two are chosen together, never one alone.
  *
+ * Reports are spaced at least `reportMs` apart — by default 20 ms for a DCS-BIOS control and no
+ * limit for a HID axis (D35). The first movement after a quiet moment is sent at once; only the ones
+ * right behind it wait, and what is then sent is the latest value, so the final position always
+ * arrives. The check runs once per ADC read, so the real spacing is rounded up to a multiple of
+ * `pollMs`: 20 ms at the default 8 ms poll is one report every 24 ms (~41/s).
+ *
  * configure() does not enable internal pull-ups; the wiper drives the pin directly.
  *
  * Used by: AN/ARC-51A VOL (volume potentiometer).
@@ -92,7 +106,8 @@ public:
      */
     AnalogInput(uint16_t controlId, PinRef pin, const AnalogConfig& cfg = {});
 
-    /** @brief Throttled ADC read + EWMA; emit when the value clears the hysteresis or a rail. */
+    /** @brief Throttled ADC read + EWMA; emit when the value clears the hysteresis or a rail and
+     *         `reportMs` has passed since the last report. */
     void poll() override;
 
     /** @brief Sample fresh (bypassing the throttle) and emit the current value as the baseline. */
@@ -104,8 +119,8 @@ public:
 #ifdef ANALOGINPUT_TEST
     /** @brief Test seam — inject the next raw ADC reading (overrides the hardware read). */
     void debugSetRaw(uint16_t raw) { _testRaw = raw; _testRawSet = true; }
-    /** @brief Test seam — run one read + EWMA step, bypassing the pollMs throttle. */
-    void debugStep() { sample(); }
+    /** @brief Test seam — run one read + EWMA step, bypassing the pollMs and reportMs throttles. */
+    void debugStep() { sample(true); }
     /** @brief Test seam — last emitted 16-bit value. */
     uint16_t value() const { return _lastSent; }
     /** @brief Test seam — current EWMA-smoothed value (pre-hysteresis). */
@@ -132,7 +147,7 @@ protected:
     virtual uint16_t readRaw();
 
 private:
-    void     sample();                       ///< one read + EWMA step + conditional emit (no throttle).
+    void     sample(bool mayEmit);           ///< one read + EWMA step; emits a change if mayEmit.
     uint16_t readScaled();                   ///< readRaw(), clamp [min,max], map → 0..65535.
     bool     shouldEmit(uint16_t v) const;   ///< hysteresis + near-rail test vs _lastSent.
     void     emit(uint16_t v, bool init = false);
@@ -149,6 +164,8 @@ private:
     uint16_t _smoothed;     ///< current EWMA output.
     uint16_t _lastSent;     ///< last emitted value.
     uint32_t _lastReadMs;
+    uint32_t _lastEmitMs;
+    uint16_t _reportMs;     ///< min ms between reports; 0 = no limit.
     bool     _initialized;  ///< false until forceReport(); poll() no-op before this.
 #ifdef ANALOGINPUT_TEST
     uint16_t _emitCount  = 0;

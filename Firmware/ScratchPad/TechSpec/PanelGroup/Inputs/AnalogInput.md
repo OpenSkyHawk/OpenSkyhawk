@@ -28,7 +28,9 @@ Handles:
   reached and a settled pot is silent);
 - a **per-instance ADC read throttle** — `pollMs`, default `AnalogConfig::DEFAULT_POLL_MS` (8 ms),
   an `AnalogConfig` field rather than a class constant, so two AnalogInputs on one node may read at different
-  rates (`forceReport()` bypasses it for the boot/SYNC baseline).
+  rates (`forceReport()` bypasses it for the boot/SYNC baseline);
+- a **per-instance report interval** — `reportMs`, by route: `DCS_REPORT_MS` (20 ms) for a `DCSIN_*`
+  id, no limit for a `CTRL_*` id (D35).
 
 Does **not** interpret `controlId`, drive a position index, or enable internal pull-ups.
 
@@ -61,6 +63,7 @@ CAN runs in **normal mode** so the node ACKs the PanelBridge. No jumpers or pot 
 | `test_force_report` | boot read emits the current value once; repeats on a second call |
 | `test_shift_bounds` | `ewmaShift` capped at 15 — a full-scale seed does not overflow the int32 acc |
 | `test_poll_rate` | two instances with different `pollMs` each hold their own read rate over one wall-clock window (~4:1) — per instance, not per node. The ratio is what fails if `poll()` still compares a class constant |
+| `test_report_interval` | a noisy raw value reports ~41/s on a DCS id, on every read on a HID id, and at an explicit `reportMs`; the first movement goes out at once; a change that lands inside the interval goes out once it ends, and the final value arrives. *Not run on hardware yet* |
 
 ---
 
@@ -77,6 +80,8 @@ struct AnalogConfig {
     static constexpr uint8_t  DEFAULT_EWMA_SHIFT = 3;      // α = 1/8
     static constexpr uint8_t  MAX_EWMA_SHIFT     = 15;     // scaled << shift must fit int32
     static constexpr uint16_t DEFAULT_POLL_MS    = 8;      // min ms between ADC reads
+    static constexpr uint16_t REPORT_AUTO        = 0xFFFF; // pick by route at construction
+    static constexpr uint16_t DCS_REPORT_MS      = 20;     // DCSIN_*; CTRL_* has no limit (D35)
 
     bool     reverse    = false;            // minRaw → 0, maxRaw → 65535; true: inverted
     uint16_t minRaw     = 0;                // raw value mapping to 0; below is clamped
@@ -84,6 +89,7 @@ struct AnalogConfig {
     uint16_t hysteresis = HYSTERESIS_AUTO;  // output counts before a new value is emitted
     uint8_t  ewmaShift  = DEFAULT_EWMA_SHIFT;  // α = 1/2^ewmaShift, capped to MAX_EWMA_SHIFT
     uint16_t pollMs     = DEFAULT_POLL_MS;  // per instance; not clamped — 0 = every loop
+    uint16_t reportMs   = REPORT_AUTO;      // min ms between reports; 0 = no limit
 };
 
 class AnalogInput : public InputBase {
@@ -105,11 +111,11 @@ protected:
     virtual uint16_t readRaw();    // the source value — the one hook a family member overrides
                                    // (#294: AngleSensorInput re-centres it). Default: the PinRef.
 private:
-    void     sample();             // one read + EWMA step + conditional emit
+    void     sample(bool mayEmit); // one read + EWMA step; emits a change if mayEmit
     uint16_t readScaled();         // readRaw(), clamp, map → 0..65535
     bool     shouldEmit(uint16_t v) const;
     void     emit(uint16_t v, bool init = false);
-    // _pin, _reverse, _minRaw, _maxRaw, _hysteresis, _ewmaShift, _pollMs, _acc, _smoothed, ...
+    // _pin, _reverse, _minRaw, _maxRaw, _hysteresis, _ewmaShift, _pollMs, _reportMs, _lastEmitMs, _acc, ...
 };
 ```
 
@@ -158,11 +164,11 @@ its intermediate `value * (toHigh - toLow)` overflows `long` for full-range 16-b
 ### Integer EWMA + emit gate
 
 ```cpp
-void AnalogInput::sample() {
+void AnalogInput::sample(bool mayEmit) {
     uint16_t scaled = readScaled();
     _acc     += (int32_t)scaled - (_acc >> _ewmaShift);  // α = 1/2^ewmaShift
     _smoothed = (uint16_t)(_acc >> _ewmaShift);
-    if (shouldEmit(_smoothed)) emit(_smoothed);
+    if (mayEmit && shouldEmit(_smoothed)) emit(_smoothed);
 }
 
 bool AnalogInput::shouldEmit(uint16_t v) const {         // ports DcsBios PotentiometerEWMA
@@ -176,7 +182,17 @@ bool AnalogInput::shouldEmit(uint16_t v) const {         // ports DcsBios Potent
 `_acc` holds the smoothed value `<< ewmaShift`; in steady state `_acc = scaled << ewmaShift`, so
 `_smoothed == scaled`. `forceReport()` seeds `_acc = scaled << ewmaShift` so the boot baseline is the
 actual reading (no ramp-from-zero), then emits unconditionally. `poll()` throttles reads to the
-instance's `pollMs` and delegates to `sample()`.
+instance's `pollMs` and delegates to `sample()`, with `mayEmit` = `reportMs` has passed since the last
+report.
+
+### Report interval
+
+`emit()` stamps `_lastEmitMs`; `poll()` lets `sample()` report only once `reportMs` has passed since then.
+A held change needs no state of its own: `shouldEmit()` compares with the last value *sent*, so it stays
+true until the value goes out, and what goes out is the value at that moment. A change that returns within
+the hysteresis before the interval ends is not reported. The check runs once per ADC read, so the spacing
+rounds up to a multiple of `pollMs`: 24 ms (~41/s) with the defaults. `forceReport()` ignores the interval
+and restarts it.
 
 ### Read throttle, and the τ coupling
 
@@ -213,8 +229,9 @@ below even the shipped 125 Hz, so a faster poll buys up to ~6 ms less sampling d
 movement rather than more updates.
 
 **`pollMs < 8` is a HID-axis setting.** A DCS-BIOS-routed value crosses PanelBridge as an ASCII line
-on the shared 250000-baud host UART (~1250 lines/s for the whole cockpit); one pot at 500 Hz would
-consume roughly 40% of that budget alone. Leave DCS-BIOS-routed pots at the default.
+on the shared 250000-baud host UART (~1,450 lines/s for the whole cockpit, #389), which is why its
+reports are limited to one per 20 ms (D35). Reading it faster only shortens τ. Leave DCS-BIOS-routed
+pots at the default.
 
 **`pollMs` is not clamped.** 0 means "read every loop iteration" — `now - _lastReadMs < 0` is never
 true for unsigned — which is legal but makes τ track the loop rate, not a controlled quantity.

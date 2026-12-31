@@ -944,3 +944,24 @@ runs only from `yield()` after every `loop()`, as the core already does.
   own, so the claimed, enabled user IRQ with a handler is TinyUSB's.
 
 **Affects:** `SimGateway.cpp`, `07-simgateway-api.md`, TechSpec `SimGateway`.
+
+---
+
+## D35 — A DCS analog input reports at most every 20 ms; a HID axis is not limited (#391)
+
+**Decision:** `AnalogConfig` / `AngleConfig` get `reportMs`, the minimum time between two reports of one
+input, separate from the read interval `pollMs`. Its default follows the route, like `hysteresis`:
+20 ms for a `DCSIN_*` id, no limit for a `CTRL_*` id. What goes out after the wait is the latest value.
+
+**Rationale:**
+- *One bad pot could take a large share of the link.* A floating wiper can clear the hysteresis on every
+  read: 125 reports/s at the default 8 ms poll, for as long as the wire is broken. The bridge → Gateway
+  UART carries ~1,450 DCS lines/s for the whole cockpit (#389).
+- *A knob loses nothing.* The first movement is sent at once, about 41 updates/s follow while it turns,
+  and the final position always arrives, because the check compares with the last value *sent*.
+- *A stick would lose something.* 20 ms between updates is delay the pilot can feel, and an axis costs
+  6 bytes on that link where a DCS line costs 15–20. So HID axes keep their full rate.
+- *Not a clamp.* An explicit `reportMs` is used as given; 0 removes the limit.
+
+**Affects:** `AnalogInput`, `AngleSensorInput`, `05`, `03`, TechSpec `AnalogInput` + `AngleSensorInput` +
+`PanelGroup`, `docs/getting-started/controls/inputs/analoginput.md`.

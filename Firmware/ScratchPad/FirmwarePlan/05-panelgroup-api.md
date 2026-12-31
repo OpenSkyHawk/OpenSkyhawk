@@ -403,8 +403,18 @@ name (`{ .hysteresis = 32, .pollMs = 2 }`): `reverse`, `[minRaw, maxRaw]`, `hyst
 `HYSTERESIS_AUTO` — route-aware: `DCS_HYSTERESIS` 1024 for a `DCSIN_*` id, so a sweep doesn't flood
 DCS-BIOS import, and `HID_HYSTERESIS` 128 for a `CTRL_*` id, the value the axis calibration was
 validated with; an explicit value always wins), `ewmaShift` (default 3; **valid 0–15**, capped so
-the `int32` accumulator `scaled << ewmaShift` cannot overflow at full scale), and `pollMs` (default
-8; **not** capped — 0 means read every loop iteration). Fields are only ever appended. `pollMs` and `ewmaShift` are **coupled**: the filter time constant is
+the `int32` accumulator `scaled << ewmaShift` cannot overflow at full scale), `pollMs` (default
+8; **not** capped — 0 means read every loop iteration), and `reportMs` (default `REPORT_AUTO` —
+route-aware: `DCS_REPORT_MS` 20 for a `DCSIN_*` id, no limit for a `CTRL_*` id; an explicit value
+always wins). Fields are only ever appended.
+
+**Report interval (D35):** reports are at least `reportMs` apart, separately from the read throttle.
+Reading and smoothing go on at `pollMs`; a change held back goes out at the first read after the
+interval, with the value it has by then, so the final position always arrives and the first movement
+after a quiet moment goes out at once. The interval is checked once per read, so 20 ms at the default
+8 ms poll is a report every 24 ms (~41/s).
+
+`pollMs` and `ewmaShift` are **coupled**: the filter time constant is
 τ ≈ 2^`ewmaShift` × `pollMs`, so halving the read interval halves τ unless the shift rises with it.
 A *linear* class — it sends an absolute value on `EVT_n` (ABS) like the selector classes, but the
 value is continuous, not a position index.
@@ -433,13 +443,13 @@ Design (D16) — **`AngleSensorInput : AnalogInput`**, not a sibling class:
 - **Takes a `PinRef`** like every control class: the sensor's analog output pin, read through an
   STM32 ADC pin or an ADS1115 channel. It calls `AnalogInput`'s existing public constructor, with
   `centerDeg` / `travelDeg` converted to `[minRaw, maxRaw]`. Its own tuning is an `AngleConfig`
-  (#295) — `hysteresis` (route-aware by default, like `AnalogInput`), `ewmaShift`, `pollMs` — the
+  (#295) — `hysteresis` (route-aware by default, like `AnalogInput`), `ewmaShift`, `pollMs`, `reportMs` — the
   `AnalogConfig` fields that still mean something once the window comes from the angle. No
   `reverse`: the sensor's DIR pin sets direction.
 - `AnalogInput` gains one protected virtual `readRaw()` (default: `_pin.readAnalog()`);
   `AngleSensorInput` overrides it to **re-centre** the reading so `centerDeg` lands at mid-scale —
   the 0°/360° seam then only matters for travel wider than ±180°. Everything else is inherited —
-  EWMA, hysteresis, per-instance `pollMs`, and **routing by `controlId`**: `DCSIN_*` → ABS
+  EWMA, hysteresis, per-instance `pollMs` and `reportMs`, and **routing by `controlId`**: `DCSIN_*` → ABS
   `set_state` through PanelBridge, `CTRL_*` → HID through SimGateway.
 - Reading the angle register over I²C (higher resolution, no ADC noise) is a later **`PinRef`
   backend** (`PinRef(as5600)`, like the ADS1115's), carrying its own `I2cHealth` + `FaultSource`

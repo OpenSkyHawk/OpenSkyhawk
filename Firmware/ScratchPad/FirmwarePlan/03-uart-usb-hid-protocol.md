@@ -560,7 +560,7 @@ agreed", which would never complete on a stick held still.
 **Do not assume an update rate.** `AnalogInput`'s read throttle is **per instance** — the `pollMs`
 field of its `AnalogConfig`, default `AnalogConfig::DEFAULT_POLL_MS` = 8 ms — so it is a per-axis build choice, not a
 constant you can read off the class, and two axes on one node may differ. Whatever it is set to
-bounds only that axis's ADC sampling; hysteresis, `PanelGroup::loop()` timing, CAN, and PanelBridge
+bounds only that axis's ADC sampling; `reportMs` (no limit by default on a HID axis), hysteresis, `PanelGroup::loop()` timing, CAN, and PanelBridge
 all reduce it further. Measure it.
 
 **The near-rail case needs care.** `shouldEmit()` has a rule for reaching 0 or 65535 that cannot

@@ -22,7 +22,7 @@ through any analog-capable `PinRef` — an STM32 ADC pin or an ADS1115 channel o
 never touches a pin or an I²C bus directly; the `PinRef` backend does.
 
 Everything `AnalogInput` already does is inherited — integer EWMA, hysteresis, per-instance
-`pollMs`, and routing by `controlId` (`DCSIN_*` → ABS `set_state` through PanelBridge; `CTRL_*` →
+`pollMs` and `reportMs`, and routing by `controlId` (`DCSIN_*` → ABS `set_state` through PanelBridge; `CTRL_*` →
 HID through SimGateway, where `AxisCal` applies per-axis calibration). The subclass adds only the
 **angle meaning**: degrees → raw range, and the 0°/360° wrap.
 
@@ -104,6 +104,7 @@ struct AngleConfig {
     uint16_t hysteresis = AnalogConfig::HYSTERESIS_AUTO;   // route-aware, like AnalogInput
     uint8_t  ewmaShift  = AnalogConfig::DEFAULT_EWMA_SHIFT;
     uint16_t pollMs     = AnalogConfig::DEFAULT_POLL_MS;
+    uint16_t reportMs   = AnalogConfig::REPORT_AUTO;       // route-aware (D35)
 };
 
 class AngleSensorInput : public AnalogInput {
