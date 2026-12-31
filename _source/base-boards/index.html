@@ -5100,7 +5100,7 @@ RP2040-Zero module symbol is user-supplied and is the only part not already in t
 </tr>
 <tr>
 <td>Status / power LEDs</td>
-<td><strong>0805</strong> discrete, <strong>dim</strong> (series R ≈ 2.2 k–3.3 k). Red = PB14, Green = PB15 (firmware-driven) + always-on power LED off <code>+3V3</code>. <strong>All board-mounted, grouped in one front-face cluster, each silk-labeled</strong> (<code>PWR</code>, <code>BRIDGE</code> R/G, <code>SIMGW</code> R/G, …); no module-onboard LEDs. <strong>Low-Vf colors only on the 3.3 V rail — red (~1.9 V) + yellow-green (~2.1 V); avoid blue / white / pure-green (Vf ≈ 3 V, no headroom).</strong> Power LED = yellow-green. All GPIO-source / rail-tie — no 5 V, no transistor.</td>
+<td><strong>0805</strong> discrete, series R = <strong>1 kΩ</strong> (<code>RES-1K-1PCT-0805</code>, ~1.2–1.4 mA; same as the PDU). Red = PB14, Green = PB15 (firmware-driven) + always-on power LED off <code>+3V3</code>. <strong>All board-mounted, grouped in one front-face cluster, each silk-labeled</strong> (<code>PWR</code>, <code>BRIDGE</code> R/G, <code>SIMGW</code> R/G, …); no module-onboard LEDs. <strong>Low-Vf colors only on the 3.3 V rail — red (~1.9 V) + yellow-green (~2.1 V); avoid blue / white / pure-green (Vf ≈ 3 V, no headroom).</strong> Power LED = yellow-green. All GPIO-source / rail-tie — no 5 V, no transistor.</td>
 </tr>
 <tr>
 <td>SWD programming header</td>
@@ -5660,7 +5660,7 @@ stay free here and return to breakout header <strong>J3</strong>.</p>
 </tr>
 <tr>
 <td>status / power LEDs</td>
-<td><strong>5× 0805</strong>, board-mounted + grouped + silk-labeled, dim (high-value R)</td>
+<td><strong>5× 0805</strong>, board-mounted + grouped + silk-labeled, 1 kΩ series R</td>
 <td>Cluster order: <strong>1 <code>PWR</code></strong> (off +3V3) · <strong>2/3 <code>SIMGW</code></strong> red (GP3) / grn (GP2) · <strong>4/5 <code>BRIDGE</code></strong> red (PB14) / grn (PB15). Module WS2812 <strong>not used</strong>.</td>
 </tr>
 <tr>
@@ -5701,7 +5701,7 @@ edge GPIO are PWM-capable; GP26–GP29 are the 4× 12-bit ADC. The module's <cod
 </tr>
 <tr>
 <td>GP2</td>
-<td><strong>SimGateway status — GREEN</strong> (<code>SIMGW</code>, 0805, board-mounted, high-value R) — driven by the status-LED state machine (active-high)</td>
+<td><strong>SimGateway status — GREEN</strong> (<code>SIMGW</code>, 0805, board-mounted, 1 kΩ series R) — driven by the status-LED state machine (active-high)</td>
 </tr>
 <tr>
 <td>GP3</td>
@@ -5843,9 +5843,9 @@ vocabulary, not the engine.</p>
 </tr>
 <tr>
 <td>R_led</td>
-<td>≈2.2 k–10 k ×5</td>
+<td>1 kΩ ×5 (R1, R7–R10)</td>
 <td><code>Device:R</code></td>
-<td>status/power LEDs, dim (PB R/G + PWR + SimGW R/G)</td>
+<td>status/power LED series (PWR + SimGW R/G + PB R/G), <code>RES-1K-1PCT-0805</code> / C844939. 3.3 kΩ on built 0.2.0 boards</td>
 </tr>
 <tr>
 <td>C_xtal</td>
@@ -5887,7 +5887,7 @@ vocabulary, not the engine.</p>
 <td>D1–D5</td>
 <td>LEDs (<strong>0805</strong>, low-Vf)</td>
 <td><code>Device:LED</code></td>
-<td>power yellow-green (<code>PWR</code>) + SimGateway red (GP3) / yellow-grn (GP2) + PanelBridge red (PB14) / yellow-grn (PB15) — grouped + silk-labeled, dim. No blue/white/pure-green.</td>
+<td>power yellow-green (<code>PWR</code>) + SimGateway red (GP3) / yellow-grn (GP2) + PanelBridge red (PB14) / yellow-grn (PB15) — grouped + silk-labeled. No blue/white/pure-green.</td>
 </tr>
 <tr>
 <td>J_BUS_IN/OUT</td>
@@ -5936,9 +5936,10 @@ vocabulary, not the engine.</p>
 <hr />
 <h2 id="board-2-panelgroup-base">Board 2 — PanelGroup base</h2>
 <p><strong>Path:</strong> <code>PCB/Base/PanelGroup_Base/</code> · <strong>STM32:</strong> STM32F103<strong>C8</strong>T6 (64 KB default; drop-in CB for
-flash-heavy variants) · <strong>NODE_ID</strong> set per build via <code>platformio.ini</code> · <strong>Rev 0.2.0</strong> — adds the
-74HC ShiftBus connector <code>J_SR</code> and the pin re-map that goes with it (#209). Everything below is
-transcribed from the 0.2.0 netlist.</p>
+flash-heavy variants) · <strong>NODE_ID</strong> set per build via <code>platformio.ini</code> · <strong>Rev 0.2.1</strong> — status-LED
+resistors 3.3 kΩ → 1 kΩ (#382), otherwise identical to 0.2.0, which added the 74HC ShiftBus
+connector <code>J_SR</code> and the pin re-map that goes with it (#209). Everything below is transcribed from
+the 0.2.0 netlist, plus that value change.</p>
 <h3 id="i2c-buses-both-pre-wired-on-this-board">I²C buses (both pre-wired on this board)</h3>
 <table>
 <thead>
@@ -6665,10 +6666,10 @@ pin order on <strong>every</strong> backlight connector for harness consistency.
 </tr>
 <tr>
 <td>R1, R9, R10</td>
-<td>3.3 kΩ</td>
-<td><code>RES-3K3-1PCT-0805</code></td>
-<td>C844412</td>
-<td>LED series</td>
+<td>1 kΩ</td>
+<td><code>RES-1K-1PCT-0805</code></td>
+<td>C844939</td>
+<td>LED series (3.3 kΩ on built 0.2.0 boards)</td>
 </tr>
 <tr>
 <td>C1–C6, C9, C12, C14</td>
