@@ -944,3 +944,25 @@ runs only from `yield()` after every `loop()`, as the core already does.
   own, so the claimed, enabled user IRQ with a handler is TinyUSB's.
 
 **Affects:** `SimGateway.cpp`, `07-simgateway-api.md`, TechSpec `SimGateway`.
+
+---
+
+## D34 — The bridge reports a missing node; the client judges it (#393)
+
+**Decision:** PanelBridge's dead-node WARNING is a local hint, "a node dropped recently". It rises at
+once on a death and ends `DEAD_WARN_MS` (default 2 min) after the last one. The node stays tracked as
+dead and in the host's roster as offline. The client alone decides whether a missing board is a
+problem, against the user's cockpit layout.
+
+**Rationale:**
+- *The bridge can't know.* It knows only which NODE_IDs it has heard since it booted. A panel unplugged
+  on purpose, a board being reflashed or a bench node held the LED on until someone cleared it by hand.
+- *Nothing is lost.* `_NODE_STATUS` still carries every death, and DCS needs the PC, so the client is
+  running whenever the cockpit flies.
+- *Only this cause times out.* A bridge overheat or clock fault keeps its WARNING.
+
+**Rejected:** the client pushing the expected NODE_ID set to the bridge. It needs a new message, state
+re-sent on every connect and reboot, and a second copy of who belongs to the cockpit.
+
+**Affects:** `06-panelbridge-api.md`, `08-hardware-firmware-contracts.md`, TechSpec `PanelBridge`,
+`docs/firmware/debugging.md`.

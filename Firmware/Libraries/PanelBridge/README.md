@@ -83,8 +83,10 @@ It makes the DCS-BIOS library own `Serial` (UART2). `PanelBridge.h` must be incl
 ## Node tracking
 
 PanelBridge tracks up to 63 PanelGroup nodes. A node is marked alive on first heartbeat
-or READY frame; dead after 3 s without a heartbeat. On each alive transition, and on a boot
-READY, PanelBridge queues the node for a sync: it sends `SYNC_REQ` naming one node at a time, and
+or READY frame; dead after 3 s without a heartbeat. A death shows WARNING on the status LED until
+2 minutes (`DEAD_WARN_MS`) after the last one; the node stays tracked as dead (#393).
+
+On each alive transition, and on a boot READY, PanelBridge queues the node for a sync: it sends `SYNC_REQ` naming one node at a time, and
 the node re-reports its current input state and ends with READY(RESYNC) (#383, #387). A DCS session
 change queues every alive node.
 

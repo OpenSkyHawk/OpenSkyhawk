@@ -63,6 +63,14 @@ The bridge is a dumb relay between the host and the boards' bootloaders (`12-boo
   `handleDcsBiosExport()`) calls `STM32Board::enterBootloader(TRANSPORT_SERIAL)`, and the `bridge`
   bootloader takes it from there (`12-bootloader.md`).
 
+**Dead-node WARNING (#393, D34).** A tracked node's death raises the status LED's WARNING at once. It ends:
+- `DEAD_WARN_MS` (default 120000) after the last death — each new death raises it again and restarts
+  the time;
+- at once, when no tracked node is dead any more (the last one returned or was forgotten).
+
+Only the LED times out: the node stays dead in tracking and `present 00` in the roster. The bridge's own
+overheat (`NODE_OVERHEAT_C` builds) shares the LED latch and is left up while it is true.
+
 **Forgetting a node (#384).** A node that is gone on purpose stops counting as dead: its tracking
 is cleared, a WARNING it held clears, and the roster leaves it out.
 - **Automatic on an ID change:** `onBootRsp()` sees the bootloader's `NODE_SET` reply with status OK

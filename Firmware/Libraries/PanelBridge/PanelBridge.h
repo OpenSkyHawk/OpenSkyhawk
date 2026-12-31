@@ -39,6 +39,12 @@
 #define PANELBRIDGE_NODE_STATUS 1
 #endif
 
+// How long the status LED shows WARNING after the last node death (#393), in ms. Then it goes back to
+// green; the node stays in the roster as offline. Override with `-DDEAD_WARN_MS=N`.
+#ifndef DEAD_WARN_MS
+#define DEAD_WARN_MS 120000
+#endif
+
 namespace PanelBridge {
 
     /** @brief Callback type for node liveness events. Parameter is PanelGroup node ID (1–63). */
@@ -79,8 +85,8 @@ namespace PanelBridge {
      * @brief Run PanelBridge work not owned by DcsBios::loop().
      *
      * Drains CANProtocol RX, dispatches EVT packets, services CANProtocol batching deadlines,
-     * checks node heartbeat timeouts (3 s), sends the next queued SYNC_REQ (one node at a time,
-     * #387), writes the next roster row when the UART has room (#388), sends its own HB_0 /
+     * checks node heartbeat timeouts (3 s; a death shows WARNING for DEAD_WARN_MS, #393),
+     * sends the next queued SYNC_REQ (one node at a time, #387), writes the next roster row when the UART has room (#388), sends its own HB_0 /
      * HEALTH_0 through CANProtocol::serviceNodeStatus() (#340), and handles DiagSerial 'T' bytes
      * for TEST_SEQ.
      *
