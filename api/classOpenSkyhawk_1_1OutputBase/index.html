@@ -4797,6 +4797,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-home" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function home
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-next" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4931,6 +4942,10 @@
 <td style="text-align: left;"><a href="#function-configure"><strong>configure</strong></a> () <br><em>Configure hardware pins for this output.</em></td>
 </tr>
 <tr>
+<td style="text-align: right;">virtual void</td>
+<td style="text-align: left;"><a href="#function-home"><strong>home</strong></a> () <br><em>Move this output to its start position. Called once by</em> <a href="../namespacePanelGroup/#function-setup"><em><strong>PanelGroup::setup()</strong></em></a> <em>, after every</em><a href="./#function-configure"><em><strong>configure()</strong></em></a> <em>and once every</em><a href="../classOpenSkyhawk_1_1ShiftBus/"><em><strong>ShiftBus</strong></em></a> <em>is running.</em></td>
+</tr>
+<tr>
 <td style="text-align: right;"><a href="./#function-outputbase"><strong>OutputBase</strong></a> *</td>
 <td style="text-align: left;"><a href="#function-next"><strong>next</strong></a> () const<br><em>Next output in the list; nullptr at end.</em></td>
 </tr>
@@ -4981,7 +4996,16 @@
 <p><em>Configure hardware pins for this output.</em> 
 <div class="highlight"><pre><span></span><code><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">OutputBase</span><span class="o">::</span><span class="n">configure</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Called by <a href="../namespacePanelGroup/#function-setup"><strong>PanelGroup::setup()</strong></a> after chip.init() completes. Call _pin.configureAsOutput() here. Default is a no-op. </p>
+<p>Called by <a href="../namespacePanelGroup/#function-setup"><strong>PanelGroup::setup()</strong></a> after chip.init() completes. Call _pin.configureAsOutput() here. Default is a no-op.</p>
+<p><strong>Note:</strong></p>
+<p><a href="../classOpenSkyhawk_1_1ShiftBus/"><strong>ShiftBus</strong></a> pins can't be driven or read yet; their bus starts after every <a href="./#function-configure"><strong>configure()</strong></a> has run. Move hardware in <a href="./#function-home"><strong>home()</strong></a>, not here. </p>
+<hr>
+
+<h3 id="function-home">function home</h3>
+<p><em>Move this output to its start position. Called once by</em> <a href="../namespacePanelGroup/#function-setup"><em><strong>PanelGroup::setup()</strong></em></a> <em>, after every</em><a href="./#function-configure"><em><strong>configure()</strong></em></a> <em>and once every</em><a href="../classOpenSkyhawk_1_1ShiftBus/"><em><strong>ShiftBus</strong></em></a> <em>is running.</em>
+<div class="highlight"><pre><span></span><code><span class="kr">inline</span><span class="w"> </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">OutputBase</span><span class="o">::</span><span class="n">home</span><span class="w"> </span><span class="p">()</span><span class="w"> </span>
+</code></pre></div></p>
+<p>Default is a no-op. May block; CAN has not started yet. </p>
 <hr>
 
 <h3 id="function-next">function next</h3>

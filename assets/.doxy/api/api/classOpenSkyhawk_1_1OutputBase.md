@@ -54,6 +54,7 @@ Inherited by the following classes: [OpenSkyhawk::AnalogOutput](classOpenSkyhawk
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**configure**](#function-configure) () <br>_Configure hardware pins for this output._  |
+| virtual void | [**home**](#function-home) () <br>_Move this output to its start position. Called once by_ [_**PanelGroup::setup()**_](namespacePanelGroup.md#function-setup) _, after every_[_**configure()**_](classOpenSkyhawk_1_1OutputBase.md#function-configure) _and once every_[_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _is running._ |
 |  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md#function-outputbase) \* | [**next**](#function-next) () const<br>_Next output in the list; nullptr at end._  |
 | virtual void | [**onControlPacket**](#function-oncontrolpacket) (uint16\_t controlId, uint16\_t value) = 0<br>_Called for every non-null ControlPacket in a CTRL\_BCAST frame._  |
 | virtual void | [**update**](#function-update) () <br>_Called every_ [_**PanelGroup::loop()**_](namespacePanelGroup.md#function-loop) _iteration._ |
@@ -116,7 +117,35 @@ inline virtual void OpenSkyhawk::OutputBase::configure ()
 
 
 
-Called by [**PanelGroup::setup()**](namespacePanelGroup.md#function-setup) after chip.init() completes. Call \_pin.configureAsOutput() here. Default is a no-op. 
+Called by [**PanelGroup::setup()**](namespacePanelGroup.md#function-setup) after chip.init() completes. Call \_pin.configureAsOutput() here. Default is a no-op.
+
+
+
+
+**Note:**
+
+[**ShiftBus**](classOpenSkyhawk_1_1ShiftBus.md) pins can't be driven or read yet; their bus starts after every [**configure()**](classOpenSkyhawk_1_1OutputBase.md#function-configure) has run. Move hardware in [**home()**](classOpenSkyhawk_1_1OutputBase.md#function-home), not here. 
+
+
+
+
+
+        
+
+<hr>
+
+
+
+### function home 
+
+_Move this output to its start position. Called once by_ [_**PanelGroup::setup()**_](namespacePanelGroup.md#function-setup) _, after every_[_**configure()**_](classOpenSkyhawk_1_1OutputBase.md#function-configure) _and once every_[_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _is running._
+```C++
+inline virtual void OpenSkyhawk::OutputBase::home () 
+```
+
+
+
+Default is a no-op. May block; CAN has not started yet. 
 
 
         

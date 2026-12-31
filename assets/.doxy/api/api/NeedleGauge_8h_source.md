@@ -33,6 +33,8 @@ public:
 
     void configure() override;
 
+    void home() override;
+
     void onControlPacket(uint16_t controlId, uint16_t value) override;
 
     void update() override;

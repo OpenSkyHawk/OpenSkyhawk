@@ -394,7 +394,7 @@ void PanelGroup::setup ()
 Performs the boot sequence, in this order:
 * [**STM32Board::begin()**](namespaceSTM32Board.md#function-begin)
 * For each registered ADC: begin(addr, wire). For each registered expander: init(), configure IOCON.
-* configure() on all InputBase and OutputBase objects; then begin() every ShiftBus they announced. Then, for each expander: enable interrupt-on-change on input pins, read baseline port state, attach STM32 ISR (after configure(), so IODIR is set).
+* configure() on all InputBase and OutputBase objects; begin() every ShiftBus they announced; home() on all OutputBase objects (#423). Then, for each expander: enable interrupt-on-change on input pins, read baseline port state, attach STM32 ISR (after configure(), so IODIR is set).
 * Register CAN callbacks.
 * [**CANProtocol::start()**](namespaceCANProtocol.md#function-start).
 * forceReport() burst — each input's current state (none from an input without one).

@@ -4953,6 +4953,10 @@ an object registers it — <code>PanelGroup::setup()</code> and <code>PanelGroup
 <td>once, at start-up — set your pins up here</td>
 </tr>
 <tr>
+<td><code>home()</code></td>
+<td>optional; once, after every control's pins are set up and any shift registers are running — move a motor to its zero here, not in <code>configure()</code>; it may block</td>
+</tr>
+<tr>
 <td><code>onControlPacket(controlId, value)</code></td>
 <td>for every value DCS sends — keep the ones whose <code>controlId</code> is yours, store them, return</td>
 </tr>

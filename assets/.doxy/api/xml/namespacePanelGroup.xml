@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="146" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="146" bodyend="155" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="205" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="146" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="146" bodyend="155" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="216" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1a94edaa385234b8678e9dab702db44eb5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -120,7 +120,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="157" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="157" bodyend="169" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="226" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="157" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="157" bodyend="169" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="237" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1a71d0e62897c1db5e39ce932ea8455ca6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -150,7 +150,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="171" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="171" bodyend="173" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="236" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="171" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="171" bodyend="173" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="247" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1a54bf0702b5027fc15906ca378515ad0b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -165,7 +165,7 @@
 <para>Performs the boot sequence, in this order:<orderedlist>
 <listitem><para><ref refid="namespaceSTM32Board_1a3785a13cc5ed58de231b71fd5e143f00" kindref="member">STM32Board::begin()</ref></para>
 </listitem><listitem><para>For each registered ADC: begin(addr, wire). For each registered expander: init(), configure IOCON.</para>
-</listitem><listitem><para>configure() on all InputBase and OutputBase objects; then begin() every ShiftBus they announced. Then, for each expander: enable interrupt-on-change on input pins, read baseline port state, attach STM32 ISR (after configure(), so IODIR is set).</para>
+</listitem><listitem><para>configure() on all InputBase and OutputBase objects; begin() every ShiftBus they announced; home() on all OutputBase objects (#423). Then, for each expander: enable interrupt-on-change on input pins, read baseline port state, attach STM32 ISR (after configure(), so IODIR is set).</para>
 </listitem><listitem><para>Register CAN callbacks.</para>
 </listitem><listitem><para><ref refid="namespaceCANProtocol_1a88802da4205140719f9714cb416f1b2c" kindref="member">CANProtocol::start()</ref>.</para>
 </listitem><listitem><para>forceReport() burst — each input&apos;s current state (none from an input without one).</para>
@@ -180,7 +180,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="177" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="177" bodyend="311" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="259" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="177" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="177" bodyend="320" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="271" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1ab31c183f1fe58194e9c6e512fd9a0371" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -204,7 +204,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="315" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="315" bodyend="382" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="275" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="324" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="324" bodyend="391" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="287" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1ae901405cd77bc1596e8894df9cd3e662" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -259,7 +259,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="386" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="386" bodyend="395" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="20" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="395" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="395" bodyend="404" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="20" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1ae8692730dbfd3bce4ea3c7dcff6e8141" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -324,7 +324,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="397" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="397" bodyend="407" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="21" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="406" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="406" bodyend="416" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="21" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1af2310707319e7fc952ed42f012e4a5d2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -358,7 +358,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="413" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="413" bodyend="424" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="22" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="422" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="422" bodyend="433" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="22" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1a6fd20dab9d69da52144a1e8d24ac6b56" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -376,7 +376,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="430" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="430" bodyend="439" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="317" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="439" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="439" bodyend="448" declfile="Firmware/Libraries/PanelGroup/PanelGroup.h" declline="329" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1a311ffdd9e1637bdc133ec29760716eeb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -396,7 +396,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="441" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="441" bodyend="449" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="24" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="450" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="450" bodyend="458" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="24" declcolumn="10"/>
       </memberdef>
       <memberdef kind="function" id="namespacePanelGroup_1aae9c2ee79d4f68b5e0882d14972e1685" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>bool</type>
@@ -453,7 +453,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="451" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="451" bodyend="460" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="23" declcolumn="10"/>
+        <location file="Firmware/Libraries/PanelGroup/PanelGroup.cpp" line="460" column="6" bodyfile="Firmware/Libraries/PanelGroup/PanelGroup.cpp" bodystart="460" bodyend="469" declfile="Firmware/Libraries/PanelGroup/PinRef.cpp" declline="23" declcolumn="10"/>
       </memberdef>
     </sectiondef>
     <briefdescription>

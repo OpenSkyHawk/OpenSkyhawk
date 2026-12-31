@@ -137,7 +137,7 @@ virtual void OpenSkyhawk::MotorDriver::home () = 0
 
 **Note:**
 
-May block (boot-time homing). Call once, after [**configure()**](classOpenSkyhawk_1_1MotorDriver.md#function-configure). 
+May block (boot-time homing). Call once from the owner's [**home()**](classOpenSkyhawk_1_1MotorDriver.md#function-home): after [**configure()**](classOpenSkyhawk_1_1MotorDriver.md#function-configure), and once any [**ShiftBus**](classOpenSkyhawk_1_1ShiftBus.md) the motor uses has begun. 
 
 
 

@@ -84,6 +84,7 @@ See [OpenSkyhawk::OutputBase](classOpenSkyhawk_1_1OutputBase.md)
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1OutputBase.md#function-configure) () <br>_Configure hardware pins for this output._  |
+| virtual void | [**home**](classOpenSkyhawk_1_1OutputBase.md#function-home) () <br>_Move this output to its start position. Called once by_ [_**PanelGroup::setup()**_](namespacePanelGroup.md#function-setup) _, after every_[_**configure()**_](classOpenSkyhawk_1_1OutputBase.md#function-configure) _and once every_[_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _is running._ |
 |  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md#function-outputbase) \* | [**next**](classOpenSkyhawk_1_1OutputBase.md#function-next) () const<br>_Next output in the list; nullptr at end._  |
 | virtual void | [**onControlPacket**](classOpenSkyhawk_1_1OutputBase.md#function-oncontrolpacket) (uint16\_t controlId, uint16\_t value) = 0<br>_Called for every non-null ControlPacket in a CTRL\_BCAST frame._  |
 | virtual void | [**update**](classOpenSkyhawk_1_1OutputBase.md#function-update) () <br>_Called every_ [_**PanelGroup::loop()**_](namespacePanelGroup.md#function-loop) _iteration._ |

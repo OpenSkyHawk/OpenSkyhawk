@@ -51,6 +51,8 @@ class OutputBase {
 public:
     virtual void configure() {}
 
+    virtual void home() {}
+
     virtual void onControlPacket(uint16_t controlId, uint16_t value) = 0;
 
     virtual void update() {}

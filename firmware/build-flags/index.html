@@ -5212,7 +5212,7 @@ actually does.</p>
 <td><code>NODE_ID</code></td>
 <td>none — omitting it fails to compile</td>
 <td>every STM32 env that links our libraries; <code>WiringCheck</code> omits it deliberately</td>
-<td><code>CANProtocol.cpp:297</code>, <code>PanelGroup.cpp:304</code>, <code>STM32Board.h:29</code>, <code>FirmwareImage.h:61</code> (the image identity block)</td>
+<td><code>CANProtocol.cpp:297</code>, <code>PanelGroup.cpp:313</code>, <code>STM32Board.h:29</code>, <code>FirmwareImage.h:61</code> (the image identity block)</td>
 </tr>
 <tr>
 <td><code>PANELBRIDGE_NODE_STATUS</code></td>
@@ -5278,13 +5278,13 @@ actually does.</p>
 <td><code>SHIFTBUS_ISR_HZ</code></td>
 <td>unset → polled sampling</td>
 <td><code>Tests/ShiftBus</code>, <code>=1000</code></td>
-<td><code>PanelGroup.cpp:116,231</code></td>
+<td><code>PanelGroup.cpp:116,240</code></td>
 </tr>
 <tr>
 <td><code>SHIFTBUS_ISR_TIM</code></td>
 <td><code>TIM2</code></td>
 <td>never set</td>
-<td><code>PanelGroup.cpp:232</code></td>
+<td><code>PanelGroup.cpp:241</code></td>
 </tr>
 <tr>
 <td><code>CAN_TX_RING_SIZE</code></td>
@@ -5575,7 +5575,7 @@ is set only by its own <code>Firmware/Tests/&lt;Library&gt;/platformio.ini</code
 <tr>
 <td><code>NEEDLEGAUGE_TEST</code></td>
 <td>NeedleGauge</td>
-<td><code>Outputs/NeedleGauge/NeedleGauge.h:77</code></td>
+<td><code>Outputs/NeedleGauge/NeedleGauge.h:80</code></td>
 </tr>
 <tr>
 <td><code>PANELBRIDGE_TEST</code></td>
