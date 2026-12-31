@@ -33,8 +33,9 @@ PCB/
 | Symbol | Footprint | Status | Notes |
 |--------|-----------|--------|-------|
 | `OpenSkyhawk:LED_5050_Red` | `OpenSkyhawk:LED_5050_Red` | Ready | 6-pad RGB 5050 package, all R/G/B tied together as single colour. K=pad1 (right, x=2.4), A=pad2 (left, x=-2.4). Symbol matches standard `Device:LED` convention (K=pin1, A=pin2). Polarity marker (silkscreen triangle) is on the pad2/anode side — **the notched/chamfered corner of this specific LED is the anode** (verified with multimeter). Place LED with notch at the marker. 3D model from KiCad default lib. |
-| `OpenSkyhawk:X27.589_Stepper` | `OpenSkyhawk:X27.589_Stepper` | Ready | From MH_Motors:X27-589. Polygon body outline. Shaft NPTH 4.6 mm at (0,−6), 4 NPTH mounts. 3D model: `OS_3DModels/x27168.step`. |
+| `OpenSkyhawk:X27.589_Stepper` | `OpenSkyhawk:X27.589_Stepper` | Ready | From MH_Motors:X27-589. Polygon body outline. Shaft NPTH 4.6 mm at (0,−6), 4 NPTH mounts. 3D model: `OS_3DModels/x27168.step`; `Gauge_Motor_Board` uses the motor's own `OS_3DModels/x27589.step`. |
 | `OpenSkyhawk:X27.168_Stepper` | `OpenSkyhawk:X27.168_Stepper` | Ready | From MH_Motors:X27-168. Circle body outline. Shaft clearance 4 mm at (0,−10.2), 1 NPTH mount. Same 3D model: `OS_3DModels/x27168.step`. |
+| `OpenSkyhawk:ITR20403` | `OpenSkyhawk:Everlight_ITR20403` | Ready | Slotted photointerrupter (IR LED + phototransistor, 3 mm slot), through-hole. Gauge zero sensor on `Gauge_Motor_Board`. |
 | `OpenSkyhawk:DRV8835` | — | ❌ Removed | DRV8835 is only available in WSON-12 (bottom-terminated, not inspectable). Use `Driver_Motor:DRV8833PW` (KiCad built-in) instead — same capability, HTSSOP-16 package. |
 | `OpenSkyhawk:AP63205WU` | `OpenSkyhawk:AP63205WU` | Pending | 12V→5V switching buck, SOT-23-6. Not used on standard MCU/breakout boards — only for future high-5V-current boards. Add symbol + footprint when needed. |
 | `OpenSkyhawk:SN65HVD230` | — | N/A | Use KiCad built-in `Interface_CAN_LIN:SN65HVD230` directly — no custom entry needed. |
