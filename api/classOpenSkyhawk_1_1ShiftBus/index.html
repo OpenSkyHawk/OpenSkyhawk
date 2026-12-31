@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5019,12 +5019,12 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-max_chain"><strong>MAX_CHAIN</strong></a>   = <code>8</code><br><em>chips per direction (64 in + 64 out)</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
-<td style="text-align: left;"><a href="#variable-max_isr_consumers"><strong>MAX_ISR_CONSUMERS</strong></a>   = <code>16</code><br><em>ISR hooks per bus (</em> <a href="../namespacePanelGroup/"><em><strong>PanelGroup</strong></em></a> <em>uses one)</em></td>
+<td style="text-align: right;">uint8_t</td>
+<td style="text-align: left;"><a href="#variable-max_isr_consumers"><strong>MAX_ISR_CONSUMERS</strong></a>   = <code>16</code><br><em>ISR hooks per bus (</em> <a href="../namespacePanelGroup/"><em><strong>PanelGroup</strong></em></a> <em>uses one).</em></td>
 </tr>
 </tbody>
 </table>
@@ -5104,13 +5104,13 @@
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-max_chain">variable MAX_CHAIN</h3>
 <p><em>chips per direction (64 in + 64 out)</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ShiftBus</span><span class="o">::</span><span class="n">MAX_CHAIN</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ShiftBus</span><span class="o">::</span><span class="n">MAX_CHAIN</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-max_isr_consumers">variable MAX_ISR_CONSUMERS</h3>
-<p><em>ISR hooks per bus (</em> <a href="../namespacePanelGroup/"><em><strong>PanelGroup</strong></em></a> <em>uses one)</em>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ShiftBus</span><span class="o">::</span><span class="n">MAX_ISR_CONSUMERS</span><span class="p">;</span>
+<p><em>ISR hooks per bus (</em> <a href="../namespacePanelGroup/"><em><strong>PanelGroup</strong></em></a> <em>uses one).</em>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ShiftBus</span><span class="o">::</span><span class="n">MAX_ISR_CONSUMERS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>

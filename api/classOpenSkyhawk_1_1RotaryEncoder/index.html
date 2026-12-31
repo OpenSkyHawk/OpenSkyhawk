@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5016,19 +5016,19 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr int16_t</td>
+<td style="text-align: right;">int16_t</td>
 <td style="text-align: left;"><a href="#variable-default_step"><strong>DEFAULT_STEP</strong></a>   = <code>3200</code><br><em>REL per-detent magnitude (DCS suggested_step).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-fast_threshold_ms"><strong>FAST_THRESHOLD_MS</strong></a>   = <code>175</code><br><em>A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr int8_t</td>
+<td style="text-align: right;">int8_t</td>
 <td style="text-align: left;"><a href="#variable-max_momentum"><strong>MAX_MOMENTUM</strong></a>   = <code>4</code><br><em>Momentum cap, in detents' worth of transitions (± MAX_MOMENTUM × stepsPerDetent). DCS-BIOS value.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-stopped_threshold_ms"><strong>STOPPED_THRESHOLD_MS</strong></a>   = <code>500</code><br><em>With no detent for this long, momentum resets to zero (ms). DCS-BIOS value.</em></td>
 </tr>
 </tbody>
@@ -5083,7 +5083,7 @@
 <td style="text-align: left;"><a href="../classOpenSkyhawk_1_1InputBase/#function-forcereport"><strong>forceReport</strong></a> () = 0<br><em>Re-assert the control's current absolute state, or emit nothing.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/"><strong>InputBase</strong></a> *</td>
+<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/#function-inputbase"><strong>InputBase</strong></a> *</td>
 <td style="text-align: left;"><a href="../classOpenSkyhawk_1_1InputBase/#function-next"><strong>next</strong></a> () const<br><em>Next input in the list; nullptr at end.</em></td>
 </tr>
 <tr>
@@ -5107,7 +5107,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/"><strong>InputBase</strong></a> *</td>
+<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/#function-inputbase"><strong>InputBase</strong></a> *</td>
 <td style="text-align: left;"><a href="../classOpenSkyhawk_1_1InputBase/#function-head"><strong>head</strong></a> () <br><em>Head of the self-registered linked list.</em></td>
 </tr>
 </tbody>
@@ -5149,7 +5149,7 @@
 </table>
 <h2 id="detailed-description">Detailed Description</h2>
 <p>A <em>relative</em> control — it reports motion, not an absolute position. Ports <a href="../namespaceDcsBios/"><strong>DcsBios</strong></a> <code>RotaryEncoder</code>: each poll reads the 2-bit Gray state <code>(A&lt;&lt;1)|B</code>, a transition table accumulates a signed delta, and when <code>|delta| &gt;= stepsPerDetent</code> one detent fires (CW positive / CCW negative) and the delta is reduced by one detent. <code>stepsPerDetent</code> sets how many quadrature transitions make one emitted click — set it to the encoder's transitions-per-detent so one physical click = one EVT.</p>
-<p>Two modes, chosen at construction (see EncoderMode):
+<p>Two modes, chosen at construction (see <a href="../namespaceOpenSkyhawk/#enum-encodermode"><strong>EncoderMode</strong></a>):
 * <strong>REL</strong> (variable_step knob, e.g. ASN-41 nav): emits <code>±step</code> on <code>canIdEvtRel</code>; the bridge sends <code>%+d</code> (e.g. <code>"+3200"</code>). <code>step</code> is build-side feel (default 3200 ≈ DCS suggested_step, ~20 detents per full throw); lower it for a finer knob. The magnitude lives here on the node, so retuning needs only a node reflash — never a bridge rebuild.
 * <strong>DIR</strong> (fixed_step selector with no indicator, e.g. ARC-51 freq): emits <code>±1</code> on <code>canIdEvtDir</code>; the bridge sends <code>INC</code>/<code>DEC</code>. Stateless — DCS owns the position and clamps at the band edges.</p>
 <p>Both modes are preset-safe: <a href="./#function-forcereport"><strong>forceReport()</strong></a> resyncs the last Gray state and emits <strong>nothing</strong> — a relative control has no baseline to assert at boot / SYNC, so it never clobbers a mission preset. <a href="./#function-configure"><strong>configure()</strong></a> does not enable internal pull-ups; the schematic biases both pins (external pull-ups; the encoder commons to GND).</p>
@@ -5159,25 +5159,25 @@
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-default_step">variable DEFAULT_STEP</h3>
 <p><em>REL per-detent magnitude (DCS suggested_step).</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">DEFAULT_STEP</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">int16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">DEFAULT_STEP</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-fast_threshold_ms">variable FAST_THRESHOLD_MS</h3>
 <p><em>A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">FAST_THRESHOLD_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">FAST_THRESHOLD_MS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-max_momentum">variable MAX_MOMENTUM</h3>
 <p><em>Momentum cap, in detents' worth of transitions (± MAX_MOMENTUM × stepsPerDetent). DCS-BIOS value.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">MAX_MOMENTUM</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">int8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">MAX_MOMENTUM</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-stopped_threshold_ms">variable STOPPED_THRESHOLD_MS</h3>
 <p><em>With no detent for this long, momentum resets to zero (ms). DCS-BIOS value.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">STOPPED_THRESHOLD_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">RotaryEncoder</span><span class="o">::</span><span class="n">STOPPED_THRESHOLD_MS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
@@ -5198,7 +5198,7 @@
 <li><code>pinA</code> quadrature channel A. </li>
 <li><code>pinB</code> quadrature channel B (swap A/B to reverse the sensed direction). </li>
 <li><code>stepsPerDetent</code> quadrature transitions per emitted click (default One; match the encoder). </li>
-<li><code>mode</code> EncoderMode::Rel (variable_step, ±step) or Dir (fixed_step, ±1). Default Rel. </li>
+<li><code>mode</code> EncoderMode::Rel (variable_step, ±step) or ::Dir (fixed_step, ±1). Default Rel. </li>
 <li><code>step</code> REL magnitude emitted per detent (default DEFAULT_STEP). Ignored in DIR. </li>
 </ul>
 <hr>

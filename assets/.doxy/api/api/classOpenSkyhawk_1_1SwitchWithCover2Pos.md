@@ -51,7 +51,7 @@ Inherits the following classes: [OpenSkyhawk::Switch2Pos](classOpenSkyhawk_1_1Sw
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**COVER\_DELAY\_MS**](#variable-cover_delay_ms)   = `200`<br>_Minimum gap between the cover frame and the switch frame, ms._  |
+|  uint16\_t | [**COVER\_DELAY\_MS**](#variable-cover_delay_ms)   = `200`<br>_Minimum gap between the cover frame and the switch frame, ms._  |
 
 
 ## Public Static Attributes inherited from OpenSkyhawk::Switch2Pos
@@ -60,7 +60,7 @@ See [OpenSkyhawk::Switch2Pos](classOpenSkyhawk_1_1Switch2Pos.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**DEBOUNCE\_MS**](classOpenSkyhawk_1_1Switch2Pos.md#variable-debounce_ms)   = `20`<br> |
+|  uint16\_t | [**DEBOUNCE\_MS**](classOpenSkyhawk_1_1Switch2Pos.md#variable-debounce_ms)   = `20`<br> |
 
 
 
@@ -130,7 +130,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1InputBase.md#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](classOpenSkyhawk_1_1InputBase.md#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](classOpenSkyhawk_1_1InputBase.md#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](classOpenSkyhawk_1_1InputBase.md#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -145,7 +145,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 
@@ -256,10 +256,10 @@ The cover is **not sensed**. There is one switch on the panel, and this class se
 
 
 
-|Physical switch   |Frames, each COVER\_DELAY\_MS apart   |End state    |
+|Physical switch  |Frames, each COVER\_DELAY\_MS apart  |End state  |
 |-----|-----|-----|
-|flips **on**   |cover `1` (open) → switch `1`   |cover open, switch on    |
-|flips **off**   |switch `0` → cover `0` (close)   |cover closed, switch off   |
+|flips **on**  |cover `1` (open) → switch `1`  |cover open, switch on  |
+|flips **off**  |switch `0` → cover `0` (close)  |cover closed, switch off  |
 
 
 
@@ -285,7 +285,7 @@ Does **not** read a cover microswitch: a builder with a sensed cover wires it as
 
 _Minimum gap between the cover frame and the switch frame, ms._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::SwitchWithCover2Pos::COVER_DELAY_MS;
+uint16_t OpenSkyhawk::SwitchWithCover2Pos::COVER_DELAY_MS;
 ```
 
 

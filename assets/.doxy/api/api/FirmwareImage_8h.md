@@ -100,7 +100,7 @@ _The image identity block every production STM32 image carries (#362)._ [More...
 32 bytes, little-endian, at a fixed offset from the app's start (IDENTITY\_OFFSET). The bootloader (#363) checks it at every boot and before it commits an update; the Gateway uploader (#366) and the client (SkyHawkClient#177) read it from an image file before anything is sent. The shared linker script (Firmware/shared/stm32f103.ld) places the block; Firmware/shared/osh\_image.py fills in imageLength and imageCrc after linking. Everything else is set at compile time.
 
 
-The block is defined by the role library — [**PanelGroup**](namespacePanelGroup.md), [**PduNode**](namespacePduNode.md), [**PanelBridge**](namespacePanelBridge.md) — with its NodeKind, through [**OSH\_FIRMWARE\_IDENTITY()**](FirmwareImage_8h.md#define-osh_firmware_identity). A sketch without a role has no block. 
+The block is defined by the role library — [**PanelGroup**](namespacePanelGroup.md), [**PduNode**](namespacePduNode.md), [**PanelBridge**](namespacePanelBridge.md) — with its [**NodeKind**](NodeStatus_8h.md#enum-nodekind), through [**OSH\_FIRMWARE\_IDENTITY()**](FirmwareImage_8h.md#define-osh_firmware_identity). A sketch without a role has no block. 
 
 
     

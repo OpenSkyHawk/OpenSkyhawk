@@ -82,7 +82,7 @@ Inherits the following classes: [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1F
 |  TelemPayload | [**buildPage**](#function-buildpage) (bool resetWindow) <br>_Build this rail's PDU\_RAIL\_\* page from the current window._  |
 | virtual [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) | [**faultCode**](#function-faultcode) () override const<br>_Current fault code (_ NodeFaultCode::NONE _when healthy). Cheap/const, cached state only._ |
 | virtual const char \* | [**faultDetail**](#function-faultdetail) () override const<br>_Human-readable fault detail for the local DiagSerial tap only — never on the wire._  |
-|  uint8\_t | [**flags**](#function-flags) () const<br>_Current PduRailFlag bits (all zero = healthy)._  |
+|  uint8\_t | [**flags**](#function-flags) () const<br>_Current_ [_**PduRailFlag**_](NodeStatus_8h.md#enum-pdurailflag) _bits (all zero = healthy)._ |
 |  int32\_t | [**lastMa**](#function-lastma) () const<br>_Last converted current, mA — DiagSerial / bring-up._  |
 |  uint16\_t | [**lastMv**](#function-lastmv) () const<br>_Last converted voltage, mV — DiagSerial / bring-up._  |
 |  uint16\_t | [**peakMa**](#function-peakma) () const<br>_Peak current since the last reset, mA (≥ 0)._  |
@@ -98,7 +98,7 @@ See [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1FaultSource.md)
 | ---: | :--- |
 | virtual [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) | [**faultCode**](classOpenSkyhawk_1_1FaultSource.md#function-faultcode) () const<br>_Current fault code (_ NodeFaultCode::NONE _when healthy). Cheap/const, cached state only._ |
 | virtual const char \* | [**faultDetail**](classOpenSkyhawk_1_1FaultSource.md#function-faultdetail) () const<br>_Human-readable fault detail for the local DiagSerial tap only — never on the wire._  |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**next**](classOpenSkyhawk_1_1FaultSource.md#function-next) () const<br>_Next fault source; nullptr at end._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**next**](classOpenSkyhawk_1_1FaultSource.md#function-next) () const<br>_Next fault source; nullptr at end._  |
 
 
 
@@ -109,7 +109,7 @@ See [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1FaultSource.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**head**](classOpenSkyhawk_1_1FaultSource.md#function-head) () <br>_Head of the self-registered fault-source list._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**head**](classOpenSkyhawk_1_1FaultSource.md#function-head) () <br>_Head of the self-registered fault-source list._  |
 
 
 
@@ -249,7 +249,7 @@ Implements [*OpenSkyhawk::FaultSource::faultDetail*](classOpenSkyhawk_1_1FaultSo
 
 ### function flags 
 
-_Current PduRailFlag bits (all zero = healthy)._ 
+_Current_ [_**PduRailFlag**_](NodeStatus_8h.md#enum-pdurailflag) _bits (all zero = healthy)._
 ```C++
 uint8_t OpenSkyhawk::RailMonitor::flags () const
 ```

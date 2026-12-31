@@ -95,7 +95,7 @@ _PDU monitoring node — one supply rail: condition flags, window statistics, pa
 
 
 Fed one converted sample per scan (rail mV, current mA). Keeps:
-* condition flags (PduRailFlag) with set persistence, clear persistence and hysteresis, so a brief blip neither raises nor drops a flag;
+* condition flags ([**PduRailFlag**](NodeStatus_8h.md#enum-pdurailflag)) with set persistence, clear persistence and hysteresis, so a brief blip neither raises nor drops a flag;
 * window statistics for its PDU\_RAIL\_\* page — average + minimum voltage, average current — reset each time the page is sent periodically;
 * the peak current for the PDU\_STATUS page, reset each time that page is sent periodically. It is a FaultSource, so its worst condition reaches HEALTH\_n.faultId through aggregateFaults().
 

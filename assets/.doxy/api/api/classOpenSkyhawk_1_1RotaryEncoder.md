@@ -46,10 +46,10 @@ Inherited by the following classes: [OpenSkyhawk::RotaryAcceleratedEncoder](clas
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr int16\_t | [**DEFAULT\_STEP**](#variable-default_step)   = `3200`<br>_REL per-detent magnitude (DCS suggested\_step)._  |
-|  constexpr uint32\_t | [**FAST\_THRESHOLD\_MS**](#variable-fast_threshold_ms)   = `175`<br>_A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value._  |
-|  constexpr int8\_t | [**MAX\_MOMENTUM**](#variable-max_momentum)   = `4`<br>_Momentum cap, in detents' worth of transitions (± MAX\_MOMENTUM × stepsPerDetent). DCS-BIOS value._  |
-|  constexpr uint32\_t | [**STOPPED\_THRESHOLD\_MS**](#variable-stopped_threshold_ms)   = `500`<br>_With no detent for this long, momentum resets to zero (ms). DCS-BIOS value._  |
+|  int16\_t | [**DEFAULT\_STEP**](#variable-default_step)   = `3200`<br>_REL per-detent magnitude (DCS suggested\_step)._  |
+|  uint32\_t | [**FAST\_THRESHOLD\_MS**](#variable-fast_threshold_ms)   = `175`<br>_A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value._  |
+|  int8\_t | [**MAX\_MOMENTUM**](#variable-max_momentum)   = `4`<br>_Momentum cap, in detents' worth of transitions (± MAX\_MOMENTUM × stepsPerDetent). DCS-BIOS value._  |
+|  uint32\_t | [**STOPPED\_THRESHOLD\_MS**](#variable-stopped_threshold_ms)   = `500`<br>_With no detent for this long, momentum resets to zero (ms). DCS-BIOS value._  |
 
 
 
@@ -97,7 +97,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1InputBase.md#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](classOpenSkyhawk_1_1InputBase.md#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](classOpenSkyhawk_1_1InputBase.md#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](classOpenSkyhawk_1_1InputBase.md#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -110,7 +110,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 
@@ -180,7 +180,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 A _relative_ control — it reports motion, not an absolute position. Ports [**DcsBios**](namespaceDcsBios.md) `RotaryEncoder`: each poll reads the 2-bit Gray state `(A<<1)|B`, a transition table accumulates a signed delta, and when `|delta| >= stepsPerDetent` one detent fires (CW positive / CCW negative) and the delta is reduced by one detent. `stepsPerDetent` sets how many quadrature transitions make one emitted click — set it to the encoder's transitions-per-detent so one physical click = one EVT.
 
 
-Two modes, chosen at construction (see EncoderMode):
+Two modes, chosen at construction (see [**EncoderMode**](namespaceOpenSkyhawk.md#enum-encodermode)):
 * **REL** (variable\_step knob, e.g. ASN-41 nav): emits `±step` on `canIdEvtRel`; the bridge sends `%+d` (e.g. `"+3200"`). `step` is build-side feel (default 3200 ≈ DCS suggested\_step, ~20 detents per full throw); lower it for a finer knob. The magnitude lives here on the node, so retuning needs only a node reflash — never a bridge rebuild.
 * **DIR** (fixed\_step selector with no indicator, e.g. ARC-51 freq): emits `±1` on `canIdEvtDir`; the bridge sends `INC`/`DEC`. Stateless — DCS owns the position and clamps at the band edges.
 
@@ -209,7 +209,7 @@ Dispatch is sourced from the class (the CAN frame), not the input map — see #1
 
 _REL per-detent magnitude (DCS suggested\_step)._ 
 ```C++
-constexpr int16_t OpenSkyhawk::RotaryEncoder::DEFAULT_STEP;
+int16_t OpenSkyhawk::RotaryEncoder::DEFAULT_STEP;
 ```
 
 
@@ -223,7 +223,7 @@ constexpr int16_t OpenSkyhawk::RotaryEncoder::DEFAULT_STEP;
 
 _A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value._ 
 ```C++
-constexpr uint32_t OpenSkyhawk::RotaryEncoder::FAST_THRESHOLD_MS;
+uint32_t OpenSkyhawk::RotaryEncoder::FAST_THRESHOLD_MS;
 ```
 
 
@@ -237,7 +237,7 @@ constexpr uint32_t OpenSkyhawk::RotaryEncoder::FAST_THRESHOLD_MS;
 
 _Momentum cap, in detents' worth of transitions (± MAX\_MOMENTUM × stepsPerDetent). DCS-BIOS value._ 
 ```C++
-constexpr int8_t OpenSkyhawk::RotaryEncoder::MAX_MOMENTUM;
+int8_t OpenSkyhawk::RotaryEncoder::MAX_MOMENTUM;
 ```
 
 
@@ -251,7 +251,7 @@ constexpr int8_t OpenSkyhawk::RotaryEncoder::MAX_MOMENTUM;
 
 _With no detent for this long, momentum resets to zero (ms). DCS-BIOS value._ 
 ```C++
-constexpr uint32_t OpenSkyhawk::RotaryEncoder::STOPPED_THRESHOLD_MS;
+uint32_t OpenSkyhawk::RotaryEncoder::STOPPED_THRESHOLD_MS;
 ```
 
 
@@ -288,7 +288,7 @@ OpenSkyhawk::RotaryEncoder::RotaryEncoder (
 * `pinA` quadrature channel A. 
 * `pinB` quadrature channel B (swap A/B to reverse the sensed direction). 
 * `stepsPerDetent` quadrature transitions per emitted click (default One; match the encoder). 
-* `mode` EncoderMode::Rel (variable\_step, ±step) or Dir (fixed\_step, ±1). Default Rel. 
+* `mode` EncoderMode::Rel (variable\_step, ±step) or ::Dir (fixed\_step, ±1). Default Rel. 
 * `step` REL magnitude emitted per detent (default DEFAULT\_STEP). Ignored in DIR. 
 
 

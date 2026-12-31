@@ -28,7 +28,7 @@
 
 ## o
 
-* **OSH\_FIRMWARE\_IDENTITY** ([**PanelBridge.cpp**](PanelBridge_8cpp.md), [**PanelGroup.cpp**](PanelGroup_8cpp.md), [**PduNode.cpp**](PduNode_8cpp.md))
+* **OSH\_FIRMWARE\_IDENTITY** ([**PanelGroup.cpp**](PanelGroup_8cpp.md), [**PduNode.cpp**](PduNode_8cpp.md))
 
 
 ## s
@@ -53,7 +53,7 @@
 * **\_settleMailbox** ([**CANProtocol.cpp**](CANProtocol_8cpp.md))
 * **\_startInternal** ([**CANProtocol.cpp**](CANProtocol_8cpp.md))
 * **\_updateStatus** ([**CANProtocol.cpp**](CANProtocol_8cpp.md))
-* **\_\_attribute\_\_** ([**CANProtocol.h**](CANProtocol_8h.md), [**Uploader.cpp**](Uploader_8cpp.md))
+* **\_\_attribute\_\_** ([**CANProtocol.h**](CANProtocol_8h.md), [**PanelBridge.cpp**](PanelBridge_8cpp.md), [**Uploader.cpp**](Uploader_8cpp.md))
 * **\_applyLed** ([**STM32Board.cpp**](STM32Board_8cpp.md))
 * **\_blinkPeriodFor** ([**STM32Board.cpp**](STM32Board_8cpp.md))
 * **\_configAdcClock** ([**STM32Board.cpp**](STM32Board_8cpp.md))

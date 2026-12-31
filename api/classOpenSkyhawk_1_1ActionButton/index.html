@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -4921,7 +4921,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-debounce_ms"><strong>DEBOUNCE_MS</strong></a>   = <code>20</code><br></td>
 </tr>
 </tbody>
@@ -4945,7 +4945,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
-<td style="text-align: left;"><a href="#function-forcereport"><strong>forceReport</strong></a> () override<br><em>Establish the current pin state as the baseline.</em> <strong>Emits nothing.</strong> __</td>
+<td style="text-align: left;"><a href="#function-forcereport"><strong>forceReport</strong></a> () override<br><em>Establish the current pin state as the baseline.</em> <strong>Emits nothing.</strong> <em>.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">virtual void</td>
@@ -4972,7 +4972,7 @@
 <td style="text-align: left;"><a href="../classOpenSkyhawk_1_1InputBase/#function-forcereport"><strong>forceReport</strong></a> () = 0<br><em>Re-assert the control's current absolute state, or emit nothing.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/"><strong>InputBase</strong></a> *</td>
+<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/#function-inputbase"><strong>InputBase</strong></a> *</td>
 <td style="text-align: left;"><a href="../classOpenSkyhawk_1_1InputBase/#function-next"><strong>next</strong></a> () const<br><em>Next input in the list; nullptr at end.</em></td>
 </tr>
 <tr>
@@ -4996,7 +4996,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/"><strong>InputBase</strong></a> *</td>
+<td style="text-align: right;"><a href="../classOpenSkyhawk_1_1InputBase/#function-inputbase"><strong>InputBase</strong></a> *</td>
 <td style="text-align: left;"><a href="../classOpenSkyhawk_1_1InputBase/#function-head"><strong>head</strong></a> () <br><em>Head of the self-registered linked list.</em></td>
 </tr>
 </tbody>
@@ -5027,7 +5027,7 @@
 <p><a href="./#function-forcereport"><strong>forceReport()</strong></a> deliberately emits <strong>nothing</strong> — see its documentation. </p>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-debounce_ms">variable DEBOUNCE_MS</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ActionButton</span><span class="o">::</span><span class="n">DEBOUNCE_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ActionButton</span><span class="o">::</span><span class="n">DEBOUNCE_MS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
@@ -5058,7 +5058,7 @@
 <hr>
 
 <h3 id="function-forcereport">function forceReport</h3>
-<p><em>Establish the current pin state as the baseline.</em> <strong>Emits nothing.</strong> __
+<p><em>Establish the current pin state as the baseline.</em> <strong>Emits nothing.</strong> <em>.</em>
 <div class="highlight"><pre><span></span><code><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">ActionButton</span><span class="o">::</span><span class="n">forceReport</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div></p>
 <p>Called by <a href="../namespacePanelGroup/"><strong>PanelGroup</strong></a> during the boot EVT burst and on every SYNC_REQ. Every other input class emits its current position here, which is idempotent for a switch — re-sending position 1 leaves the sim at 1. An action is not idempotent: emitting a TOGGLE would flip the sim switch on every resync, so this method is silent by design.</p>

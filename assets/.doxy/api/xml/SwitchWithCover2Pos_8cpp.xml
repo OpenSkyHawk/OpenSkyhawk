@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="SwitchWithCover2Pos_8cpp" kind="file" language="C++">
     <compoundname>SwitchWithCover2Pos.cpp</compoundname>
     <includes refid="SwitchWithCover2Pos_8h" local="yes">SwitchWithCover2Pos.h</includes>
@@ -128,6 +128,7 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="SwitchWithCover2Pos_8h" kindref="compound">SwitchWithCover2Pos.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
@@ -136,9 +137,9 @@
 <codeline lineno="11"><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref><sp/>{</highlight></codeline>
 <codeline lineno="13"><highlight class="normal"></highlight></codeline>
-<codeline lineno="14"><highlight class="normal"><ref refid="classOpenSkyhawk_1_1SwitchWithCover2Pos_1a9385c4fa236cb39289e413cb4073baf8" kindref="member">SwitchWithCover2Pos::SwitchWithCover2Pos</ref>(uint16_t<sp/>switchId,<sp/>uint16_t<sp/>coverId,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>pin,</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><ref refid="classOpenSkyhawk_1_1SwitchWithCover2Pos_1a9385c4fa236cb39289e413cb4073baf8" kindref="member">SwitchWithCover2Pos::SwitchWithCover2Pos</ref>(uint16_t<sp/>switchId,<sp/>uint16_t<sp/>coverId,<sp/>PinRef<sp/>pin,</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>reverse)</highlight></codeline>
-<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>Switch2Pos(switchId,<sp/>pin,<sp/>reverse),</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/><ref refid="classOpenSkyhawk_1_1Switch2Pos" kindref="compound">Switch2Pos</ref>(switchId,<sp/>pin,<sp/>reverse),</highlight></codeline>
 <codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_coverId(coverId),</highlight></codeline>
 <codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="STM32Board_8cpp_1ac757c1f5d5f99e06935697c5f72369e0" kindref="member">_state</ref>(Cover::OFF_CLOSED),</highlight></codeline>
 <codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_target(Cover::OFF_CLOSED),</highlight></codeline>

@@ -47,7 +47,7 @@ _Complete description of one rolling readout: its sources, geometry, glyphs, fla
 |  uint8\_t | [**nDigits**](#variable-ndigits)  <br>_total digit columns in the combined number (1..6)_  |
 |  uint8\_t | [**nGlyphs**](#variable-nglyphs)   = `0`<br>_element count of_ `glyphs` __ |
 |  uint8\_t | [**nSources**](#variable-nsources)  <br>_element count of_ `sources` __ |
-|  [**DrumScroll**](namespaceOpenSkyhawk.md#enum-drumscroll) | [**scroll**](#variable-scroll)   = `DrumScroll::SNAP\_SETTLE`<br>_EASE\_ONLY or SNAP\_SETTLE (default)_  |
+|  [**DrumScroll**](namespaceOpenSkyhawk.md#enum-drumscroll) | [**scroll**](#variable-scroll)   = `DrumScroll::SNAP\_SETTLE`<br>_EASE\_ONLY or SNAP\_SETTLE (default)._  |
 |  float | [**snapThreshold**](#variable-snapthreshold)   = `3.0f`<br>_\|target−pos\| (digit units) above which SNAP\_SETTLE teleports_  |
 |  const [**DrumSource**](structOpenSkyhawk_1_1DrumSource.md) \* | [**sources**](#variable-sources)  <br>_array of digit sources_  |
 
@@ -269,7 +269,7 @@ uint8_t OpenSkyhawk::DrumReadout::nSources;
 
 ### variable scroll 
 
-_EASE\_ONLY or SNAP\_SETTLE (default)_ 
+_EASE\_ONLY or SNAP\_SETTLE (default)._ 
 ```C++
 DrumScroll OpenSkyhawk::DrumReadout::scroll;
 ```

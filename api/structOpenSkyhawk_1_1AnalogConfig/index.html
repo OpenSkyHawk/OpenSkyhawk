@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -4950,7 +4950,7 @@
 
 <h1 id="struct-openskyhawkanalogconfig">Struct OpenSkyhawk::AnalogConfig</h1>
 <p><a href="../annotated/"><strong>ClassList</strong></a> <strong>&gt;</strong> <a href="../namespaceOpenSkyhawk/"><strong>OpenSkyhawk</strong></a> <strong>&gt;</strong> <a href="./"><strong>AnalogConfig</strong></a></p>
-<p><em>Tuning for an</em> <a href="../classOpenSkyhawk_1_1AnalogInput/"><em><strong>AnalogInput</strong></em></a> <em>. Every field has a default, so a sketch sets only what differs, by name:</em><code>{ .hysteresis = 32, .ewmaShift = 4, .pollMs = 2 }</code> <em>(#295).</em><a href="#detailed-description">More...</a></p>
+<p><em>Tuning for an</em> <a href="../classOpenSkyhawk_1_1AnalogInput/"><em><strong>AnalogInput</strong></em></a> <em>. Every field has a default, so a sketch sets only what differs, by name:</em><code>{ . hysteresis = 32, . ewmaShift = 4, . pollMs = 2 }</code> <em>(#295).</em><a href="#detailed-description">More...</a></p>
 <ul>
 <li><code>#include &lt;AnalogInput.h&gt;</code></li>
 </ul>
@@ -4999,27 +4999,27 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint16_t</td>
+<td style="text-align: right;">uint16_t</td>
 <td style="text-align: left;"><a href="#variable-dcs_hysteresis"><strong>DCS_HYSTERESIS</strong></a>   = <code>1024</code><br><em>DCS-BIOS route: 1024 keeps a sweep from flooding DCS-BIOS import (SoakRig and E2E use it).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-default_ewma_shift"><strong>DEFAULT_EWMA_SHIFT</strong></a>   = <code>3</code><br><em>EWMA α = 1/2^3 = 1/8.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint16_t</td>
+<td style="text-align: right;">uint16_t</td>
 <td style="text-align: left;"><a href="#variable-default_poll_ms"><strong>DEFAULT_POLL_MS</strong></a>   = <code>8</code><br><em>default min interval between ADC reads (ms).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint16_t</td>
+<td style="text-align: right;">uint16_t</td>
 <td style="text-align: left;"><a href="#variable-hid_hysteresis"><strong>HID_HYSTERESIS</strong></a>   = <code>128</code><br><em>HID route: 128 — the value the axis calibration was validated with (#46/#251).</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint16_t</td>
+<td style="text-align: right;">uint16_t</td>
 <td style="text-align: left;"><a href="#variable-hysteresis_auto"><strong>HYSTERESIS_AUTO</strong></a>   = <code>0xFFFF</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-max_ewma_shift"><strong>MAX_EWMA_SHIFT</strong></a>   = <code>15</code><br><em>cap: scaled&lt;&lt;shift must fit int32 at full scale.</em></td>
 </tr>
 </tbody>
@@ -5065,37 +5065,37 @@
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-dcs_hysteresis">variable DCS_HYSTERESIS</h3>
 <p><em>DCS-BIOS route: 1024 keeps a sweep from flooding DCS-BIOS import (SoakRig and E2E use it).</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">DCS_HYSTERESIS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">DCS_HYSTERESIS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-default_ewma_shift">variable DEFAULT_EWMA_SHIFT</h3>
 <p><em>EWMA α = 1/2^3 = 1/8.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">DEFAULT_EWMA_SHIFT</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">DEFAULT_EWMA_SHIFT</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-default_poll_ms">variable DEFAULT_POLL_MS</h3>
 <p><em>default min interval between ADC reads (ms).</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">DEFAULT_POLL_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">DEFAULT_POLL_MS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-hid_hysteresis">variable HID_HYSTERESIS</h3>
 <p><em>HID route: 128 — the value the axis calibration was validated with (#46/#251).</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">HID_HYSTERESIS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">HID_HYSTERESIS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-hysteresis_auto">variable HYSTERESIS_AUTO</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">HYSTERESIS_AUTO</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint16_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">HYSTERESIS_AUTO</span><span class="p">;</span>
 </code></pre></div>
 <p><code>hysteresis</code> default: chosen from the controlId's route when the input is constructed — DCS_HYSTERESIS for a DCSIN_* (DCS-BIOS) id, HID_HYSTERESIS for a CTRL_* (HID) id. Any other value is used as given. </p>
 <hr>
 
 <h3 id="variable-max_ewma_shift">variable MAX_EWMA_SHIFT</h3>
 <p><em>cap: scaled&lt;&lt;shift must fit int32 at full scale.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">MAX_EWMA_SHIFT</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">OpenSkyhawk</span><span class="o">::</span><span class="n">AnalogConfig</span><span class="o">::</span><span class="n">MAX_EWMA_SHIFT</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 

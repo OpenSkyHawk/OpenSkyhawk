@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceSTM32Board" kind="namespace" language="C++">
     <compoundname>STM32Board</compoundname>
     <sectiondef kind="var">
       <memberdef kind="variable" id="namespaceSTM32Board_1ac34d2a80fcc3118d7382c1fbd16a25b8" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t STM32Board::PIN_LED_RED</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t STM32Board::PIN_LED_RED</definition>
         <argsstring></argsstring>
         <name>PIN_LED_RED</name>
         <qualifiedname>STM32Board::PIN_LED_RED</qualifiedname>
@@ -20,8 +20,8 @@
         <location file="Firmware/Libraries/STM32Board/STM32Board.h" line="48" column="30" bodyfile="Firmware/Libraries/STM32Board/STM32Board.h" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceSTM32Board_1a9ce5145bb16341d75e8055efe52b5dae" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t STM32Board::PIN_LED_GREEN</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t STM32Board::PIN_LED_GREEN</definition>
         <argsstring></argsstring>
         <name>PIN_LED_GREEN</name>
         <qualifiedname>STM32Board::PIN_LED_GREEN</qualifiedname>
@@ -146,7 +146,7 @@
           <declname>status</declname>
         </param>
         <briefdescription>
-<para>CAN bus status event handler — maps CanStatus to LED state. </para>
+<para>CAN bus status event handler — maps <ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728" kindref="member">CanStatus</ref> to LED state. </para>
         </briefdescription>
         <detaileddescription>
 <para>Register with CANProtocol::onStatusChange(STM32Board::onCanStatus) in setup(). Never call directly from sketch code.</para>
@@ -180,7 +180,7 @@
 <para>Raise or clear the WARNING condition — red/green alternating at 500 ms. </para>
         </briefdescription>
         <detaileddescription>
-<para>Call when a degraded condition is detected that is not represented by CanStatus (e.g. SYNC timeout, dead <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> node, lost master heartbeat). WARNING outranks CONNECTED/NORMAL but is masked by any CAN fault (CAN_ERROR/BUS_OFF). Clear it with setWarning(false) once the condition recovers.</para>
+<para>Call when a degraded condition is detected that is not represented by <ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728" kindref="member">CanStatus</ref> (e.g. SYNC timeout, dead <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> node, lost master heartbeat). WARNING outranks CONNECTED/NORMAL but is masked by any CAN fault (CAN_ERROR/BUS_OFF). Clear it with setWarning(false) once the condition recovers.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>on</parametername>
@@ -380,7 +380,7 @@
 <parametername>fault</parametername>
 </parameternamelist>
 <parameterdescription>
-<para>The node&apos;s current aggregated NodeFaultCode (from <ref refid="namespaceOpenSkyhawk_1a5b42e68d949a4a79f1e1e16d0f3b2c34" kindref="member">OpenSkyhawk::aggregateFaults()</ref>). </para>
+<para>The node&apos;s current aggregated <ref refid="NodeStatus_8h_1ad46bdfb956f3738768ac20fb36e8daf1" kindref="member">NodeFaultCode</ref> (from <ref refid="namespaceOpenSkyhawk_1a5b42e68d949a4a79f1e1e16d0f3b2c34" kindref="member">OpenSkyhawk::aggregateFaults()</ref>). </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>

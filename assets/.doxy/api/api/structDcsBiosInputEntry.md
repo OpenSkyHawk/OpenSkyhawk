@@ -37,7 +37,7 @@
 | Type | Name |
 | ---: | :--- |
 |  uint16\_t | [**cmdId**](#variable-cmdid)  <br>_DCSIN\_\* compact ID — matches_ [_**A4EC\_CmdIds.h**_](A4EC__CmdIds_8h.md) _constant._ |
-|  const char \* | [**name**](#variable-name)  <br>_DCS-BIOS control name for sendDcsBiosMessage()_  |
+|  const char \* | [**name**](#variable-name)  <br>_DCS-BIOS control name for sendDcsBiosMessage()._  |
 
 
 
@@ -103,7 +103,7 @@ uint16_t DcsBiosInputEntry::cmdId;
 
 ### variable name 
 
-_DCS-BIOS control name for sendDcsBiosMessage()_ 
+_DCS-BIOS control name for sendDcsBiosMessage()._ 
 ```C++
 const char* DcsBiosInputEntry::name;
 ```

@@ -85,7 +85,7 @@ See [OpenSkyhawk::OutputBase](classOpenSkyhawk_1_1OutputBase.md)
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1OutputBase.md#function-configure) () <br>_Configure hardware pins for this output._  |
-|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md) \* | [**next**](classOpenSkyhawk_1_1OutputBase.md#function-next) () const<br>_Next output in the list; nullptr at end._  |
+|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md#function-outputbase) \* | [**next**](classOpenSkyhawk_1_1OutputBase.md#function-next) () const<br>_Next output in the list; nullptr at end._  |
 | virtual void | [**onControlPacket**](classOpenSkyhawk_1_1OutputBase.md#function-oncontrolpacket) (uint16\_t controlId, uint16\_t value) = 0<br>_Called for every non-null ControlPacket in a CTRL\_BCAST frame._  |
 | virtual void | [**update**](classOpenSkyhawk_1_1OutputBase.md#function-update) () <br>_Called every_ [_**PanelGroup::loop()**_](namespacePanelGroup.md#function-loop) _iteration._ |
 
@@ -98,7 +98,7 @@ See [OpenSkyhawk::OutputBase](classOpenSkyhawk_1_1OutputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md) \* | [**head**](classOpenSkyhawk_1_1OutputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md#function-outputbase) \* | [**head**](classOpenSkyhawk_1_1OutputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 

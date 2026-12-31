@@ -50,7 +50,7 @@ _Full per-instance stepper configuration. Authored per sketch (panel wiring)._ [
 |  [**StepPattern**](namespaceOpenSkyhawk.md#enum-steppattern) | [**pattern**](#variable-pattern)   = `StepPattern::SWITEC\_6STATE`<br>_coil drive sequence_  |
 |  uint16\_t | [**rangeSteps**](#variable-rangesteps)   = `945`<br>_mechanical stop-to-stop travel in steps; STALL home drives this (+margin). 945 = X27.589 ~315°; 0 → stepsPerRev_  |
 |  uint32\_t | [**recalDebounceMs**](#variable-recaldebouncems)   = `0`<br>_minimum interval between auto-recals_  |
-|  [**HomeSensor**](structOpenSkyhawk_1_1HomeSensor.md) | [**sensor**](#variable-sensor)   = `{ true, 5, 2000 }`<br>_SENSOR-mode params (ignored for STALL)_  |
+|  [**HomeSensor**](structOpenSkyhawk_1_1HomeSensor.md) | [**sensor**](#variable-sensor)   = `{ true, 5, 2000 }`<br>_SENSOR-mode params (ignored for STALL)._  |
 |  uint16\_t | [**stepsPerRev**](#variable-stepsperrev)   = `1080`<br>_steps per full revolution (X27/BKA datasheet, 1/3°/step; calibrate empirically)_  |
 |  bool | [**wrap**](#variable-wrap)   = `false`<br>_continuous-rotation gauge (shortest-path, no clamp)_  |
 
@@ -321,7 +321,7 @@ uint32_t OpenSkyhawk::StepperConfig::recalDebounceMs;
 
 ### variable sensor 
 
-_SENSOR-mode params (ignored for STALL)_ 
+_SENSOR-mode params (ignored for STALL)._ 
 ```C++
 HomeSensor OpenSkyhawk::StepperConfig::sensor;
 ```

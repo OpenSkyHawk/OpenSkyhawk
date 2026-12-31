@@ -49,39 +49,39 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**ANNOUNCE\_INTERVAL\_MS**](#variable-announce_interval_ms)   = `1000`<br> |
-|  constexpr uint8\_t | [**ANNOUNCE\_LEN**](#variable-announce_len)   = `8`<br> |
-|  constexpr uint32\_t | [**APP\_OFFSET**](#variable-app_offset)   = `[**BOOTLOADER\_SIZE**](namespaceOpenSkyhawk_1_1Boot.md#variable-bootloader_size)`<br> |
-|  constexpr uint8\_t | [**ATTEMPTS\_BKP\_REGISTER**](#variable-attempts_bkp_register)   = `2`<br> |
-|  constexpr uint8\_t | [**ATTEMPT\_LIMIT**](#variable-attempt_limit)   = `3`<br> |
-|  constexpr uint16\_t | [**BLOCK\_SIZE**](#variable-block_size)   = `64`<br> |
-|  constexpr uint32\_t | [**BOOTLOADER\_SIZE**](#variable-bootloader_size)   = `0x1000`<br>_4 KB = one F103 write-protect block; apps start here_  |
-|  constexpr uint16\_t | [**BRIDGE\_ENTER\_EXPORT\_ADDRESS**](#variable-bridge_enter_export_address)   = `0xFF02`<br> |
-|  constexpr uint16\_t | [**CATCH\_WINDOW\_MS**](#variable-catch_window_ms)   = `200`<br>_after every reset, a CONNECT on BOOT\_CMD\_n keeps the board here (#364)_  |
-|  constexpr uint16\_t | [**CMD\_ID\_BASE**](#variable-cmd_id_base)   = `0x740`<br>_BOOT\_CMD\_n = 0x740 + n — host (bridge) → node n's bootloader._  |
-|  constexpr uint8\_t | [**DATA\_BYTES**](#variable-data_bytes)   = `7`<br>_payload bytes per DATA frame (byte 0 = Cmd::DATA\_k)_  |
-|  constexpr uint8\_t | [**DATA\_FRAMES**](#variable-data_frames)   = `10`<br>_DATA frames per block (70 bytes carried, 64 used)_  |
-|  constexpr uint8\_t | [**ENTRY\_BKP\_REGISTER**](#variable-entry_bkp_register)   = `1`<br> |
-|  constexpr uint16\_t | [**ENTRY\_MAGIC**](#variable-entry_magic)   = `0xB007`<br> |
-|  constexpr uint16\_t | [**IDLE\_TIMEOUT\_MS**](#variable-idle_timeout_ms)   = `30000`<br>_REQUESTED / CAUGHT with no command this long → back to the app (#364)_  |
-|  constexpr uint32\_t | [**INFO\_ADDRESS**](#variable-info_address)   = `0x08000FF0`<br> |
-|  constexpr uint32\_t | [**INFO\_MAGIC**](#variable-info_magic)   = `0x4C42534Fu`<br>_"OSBL" in memory order_  |
-|  constexpr uint8\_t | [**PROTOCOL\_VERSION**](#variable-protocol_version)   = `1`<br>_Bumped on any change to the frames below. A board reports it in READY\_n byte 3 (#365); 0 = no bootloader._  |
-|  constexpr uint8\_t | [**RELAY\_ESCAPE**](#variable-relay_escape)   = `0x56`<br> |
-|  constexpr uint8\_t | [**RELAY\_ESC\_55**](#variable-relay_esc_55)   = `0x01`<br>_after RELAY\_ESCAPE: decodes to 0x55_  |
-|  constexpr uint8\_t | [**RELAY\_ESC\_56**](#variable-relay_esc_56)   = `0x02`<br>_after RELAY\_ESCAPE: decodes to 0x56_  |
-|  constexpr uint16\_t | [**RELAY\_EXPORT\_ADDRESS**](#variable-relay_export_address)   = `0xFF10`<br> |
-|  constexpr uint8\_t | [**RELAY\_EXPORT\_WORDS**](#variable-relay_export_words)   = `32`<br>_0xFF10-0xFF4F: 64 bytes per record_  |
-|  constexpr uint8\_t | [**RELAY\_FRAME\_MARK**](#variable-relay_frame_mark)   = `0xE0`<br>_\| len: a frame starts_  |
-|  constexpr uint16\_t | [**RSP\_ID\_BASE**](#variable-rsp_id_base)   = `0x780`<br>_BOOT\_RSP\_n = 0x780 + n — node n's bootloader → host._  |
-|  constexpr uint32\_t | [**SERIAL\_BAUD**](#variable-serial_baud)   = `250000`<br> |
-|  constexpr uint8\_t | [**SERIAL\_FRAME\_START**](#variable-serial_frame_start)   = `0xAA`<br> |
-|  constexpr uint8\_t | [**TRANSPORT\_CAN**](#variable-transport_can)   = `0x01`<br>_BOOT\_CMD\_n / BOOT\_RSP\_n — the node build._  |
-|  constexpr uint8\_t | [**TRANSPORT\_SERIAL**](#variable-transport_serial)   = `0x02`<br>_USART2 to the Gateway's RP2040 — the bridge build._  |
-|  constexpr uint32\_t | [**UID\_ADDRESS**](#variable-uid_address)   = `0x1FFFF7E8`<br>_the F103's 96-bit unique ID_  |
-|  constexpr uint16\_t | [**UNCONFIGURED\_CMD\_ID**](#variable-unconfigured_cmd_id)   = `0x7C0`<br> |
-|  constexpr uint16\_t | [**UNCONFIGURED\_RSP\_ID**](#variable-unconfigured_rsp_id)   = `0x7C1`<br>_A bootloader with no NODE\_ID yet (option byte Data0 = 0xFF, no valid app) announces here._  |
-|  constexpr uint8\_t | [**WINDOW\_BLOCKS**](#variable-window_blocks)   = `4`<br> |
+|  uint16\_t | [**ANNOUNCE\_INTERVAL\_MS**](#variable-announce_interval_ms)   = `1000`<br> |
+|  uint8\_t | [**ANNOUNCE\_LEN**](#variable-announce_len)   = `8`<br> |
+|  uint32\_t | [**APP\_OFFSET**](#variable-app_offset)   = `[**BOOTLOADER\_SIZE**](namespaceOpenSkyhawk_1_1Boot.md#variable-bootloader_size)`<br> |
+|  uint8\_t | [**ATTEMPTS\_BKP\_REGISTER**](#variable-attempts_bkp_register)   = `2`<br> |
+|  uint8\_t | [**ATTEMPT\_LIMIT**](#variable-attempt_limit)   = `3`<br> |
+|  uint16\_t | [**BLOCK\_SIZE**](#variable-block_size)   = `64`<br> |
+|  uint32\_t | [**BOOTLOADER\_SIZE**](#variable-bootloader_size)   = `0x1000`<br>_4 KB = one F103 write-protect block; apps start here_  |
+|  uint16\_t | [**BRIDGE\_ENTER\_EXPORT\_ADDRESS**](#variable-bridge_enter_export_address)   = `0xFF02`<br> |
+|  uint16\_t | [**CATCH\_WINDOW\_MS**](#variable-catch_window_ms)   = `200`<br>_after every reset, a CONNECT on BOOT\_CMD\_n keeps the board here (#364)_  |
+|  uint16\_t | [**CMD\_ID\_BASE**](#variable-cmd_id_base)   = `0x740`<br>_BOOT\_CMD\_n = 0x740 + n — host (bridge) → node n's bootloader._  |
+|  uint8\_t | [**DATA\_BYTES**](#variable-data_bytes)   = `7`<br>_payload bytes per DATA frame (byte 0 = Cmd::DATA\_k)_  |
+|  uint8\_t | [**DATA\_FRAMES**](#variable-data_frames)   = `10`<br>_DATA frames per block (70 bytes carried, 64 used)._  |
+|  uint8\_t | [**ENTRY\_BKP\_REGISTER**](#variable-entry_bkp_register)   = `1`<br> |
+|  uint16\_t | [**ENTRY\_MAGIC**](#variable-entry_magic)   = `0xB007`<br> |
+|  uint16\_t | [**IDLE\_TIMEOUT\_MS**](#variable-idle_timeout_ms)   = `30000`<br>_REQUESTED / CAUGHT with no command this long → back to the app (#364)._  |
+|  uint32\_t | [**INFO\_ADDRESS**](#variable-info_address)   = `0x08000FF0`<br> |
+|  uint32\_t | [**INFO\_MAGIC**](#variable-info_magic)   = `0x4C42534Fu`<br>_"OSBL" in memory order_  |
+|  uint8\_t | [**PROTOCOL\_VERSION**](#variable-protocol_version)   = `1`<br>_Bumped on any change to the frames below. A board reports it in READY\_n byte 3 (#365); 0 = no bootloader._  |
+|  uint8\_t | [**RELAY\_ESCAPE**](#variable-relay_escape)   = `0x56`<br> |
+|  uint8\_t | [**RELAY\_ESC\_55**](#variable-relay_esc_55)   = `0x01`<br>_after RELAY\_ESCAPE: decodes to 0x55_  |
+|  uint8\_t | [**RELAY\_ESC\_56**](#variable-relay_esc_56)   = `0x02`<br>_after RELAY\_ESCAPE: decodes to 0x56_  |
+|  uint16\_t | [**RELAY\_EXPORT\_ADDRESS**](#variable-relay_export_address)   = `0xFF10`<br> |
+|  uint8\_t | [**RELAY\_EXPORT\_WORDS**](#variable-relay_export_words)   = `32`<br>_0xFF10-0xFF4F: 64 bytes per record_  |
+|  uint8\_t | [**RELAY\_FRAME\_MARK**](#variable-relay_frame_mark)   = `0xE0`<br>_\| len: a frame starts_  |
+|  uint16\_t | [**RSP\_ID\_BASE**](#variable-rsp_id_base)   = `0x780`<br>_BOOT\_RSP\_n = 0x780 + n — node n's bootloader → host._  |
+|  uint32\_t | [**SERIAL\_BAUD**](#variable-serial_baud)   = `250000`<br> |
+|  uint8\_t | [**SERIAL\_FRAME\_START**](#variable-serial_frame_start)   = `0xAA`<br> |
+|  uint8\_t | [**TRANSPORT\_CAN**](#variable-transport_can)   = `0x01`<br>_BOOT\_CMD\_n / BOOT\_RSP\_n — the node build._  |
+|  uint8\_t | [**TRANSPORT\_SERIAL**](#variable-transport_serial)   = `0x02`<br>_USART2 to the Gateway's RP2040 — the bridge build._  |
+|  uint32\_t | [**UID\_ADDRESS**](#variable-uid_address)   = `0x1FFFF7E8`<br>_the F103's 96-bit unique ID_  |
+|  uint16\_t | [**UNCONFIGURED\_CMD\_ID**](#variable-unconfigured_cmd_id)   = `0x7C0`<br> |
+|  uint16\_t | [**UNCONFIGURED\_RSP\_ID**](#variable-unconfigured_rsp_id)   = `0x7C1`<br>_A bootloader with no NODE\_ID yet (option byte Data0 = 0xFF, no valid app) announces here._  |
+|  uint8\_t | [**WINDOW\_BLOCKS**](#variable-window_blocks)   = `4`<br> |
 
 
 
@@ -102,8 +102,8 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**canIdBootCmd**](#function-canidbootcmd) (uint8\_t n) <br>_BOOT\_CMD\_n for node n (0x740-0x77F)._  |
-|  constexpr uint16\_t | [**canIdBootRsp**](#function-canidbootrsp) (uint8\_t n) <br>_BOOT\_RSP\_n for node n (0x780-0x7BF)._  |
+|  uint16\_t | [**canIdBootCmd**](#function-canidbootcmd) (uint8\_t n) <br>_BOOT\_CMD\_n for node n (0x740-0x77F)._  |
+|  uint16\_t | [**canIdBootRsp**](#function-canidbootrsp) (uint8\_t n) <br>_BOOT\_RSP\_n for node n (0x780-0x7BF)._  |
 
 
 
@@ -251,7 +251,7 @@ enum OpenSkyhawk::Boot::Status {
 ### variable ANNOUNCE\_INTERVAL\_MS 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::ANNOUNCE_INTERVAL_MS;
+uint16_t OpenSkyhawk::Boot::ANNOUNCE_INTERVAL_MS;
 ```
 
 
@@ -264,7 +264,7 @@ constexpr uint16_t OpenSkyhawk::Boot::ANNOUNCE_INTERVAL_MS;
 ### variable ANNOUNCE\_LEN 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::ANNOUNCE_LEN;
+uint8_t OpenSkyhawk::Boot::ANNOUNCE_LEN;
 ```
 
 
@@ -277,7 +277,7 @@ constexpr uint8_t OpenSkyhawk::Boot::ANNOUNCE_LEN;
 ### variable APP\_OFFSET 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Boot::APP_OFFSET;
+uint32_t OpenSkyhawk::Boot::APP_OFFSET;
 ```
 
 
@@ -290,7 +290,7 @@ constexpr uint32_t OpenSkyhawk::Boot::APP_OFFSET;
 ### variable ATTEMPTS\_BKP\_REGISTER 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::ATTEMPTS_BKP_REGISTER;
+uint8_t OpenSkyhawk::Boot::ATTEMPTS_BKP_REGISTER;
 ```
 
 
@@ -307,7 +307,7 @@ Crash-loop counter (#364): the bootloader adds one before every jump to the app;
 ### variable ATTEMPT\_LIMIT 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::ATTEMPT_LIMIT;
+uint8_t OpenSkyhawk::Boot::ATTEMPT_LIMIT;
 ```
 
 
@@ -320,7 +320,7 @@ constexpr uint8_t OpenSkyhawk::Boot::ATTEMPT_LIMIT;
 ### variable BLOCK\_SIZE 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::BLOCK_SIZE;
+uint16_t OpenSkyhawk::Boot::BLOCK_SIZE;
 ```
 
 
@@ -338,7 +338,7 @@ bytes per block; the image is padded with 0xFF to a whole block
 
 _4 KB = one F103 write-protect block; apps start here_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Boot::BOOTLOADER_SIZE;
+uint32_t OpenSkyhawk::Boot::BOOTLOADER_SIZE;
 ```
 
 
@@ -351,7 +351,7 @@ constexpr uint32_t OpenSkyhawk::Boot::BOOTLOADER_SIZE;
 ### variable BRIDGE\_ENTER\_EXPORT\_ADDRESS 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::BRIDGE_ENTER_EXPORT_ADDRESS;
+uint16_t OpenSkyhawk::Boot::BRIDGE_ENTER_EXPORT_ADDRESS;
 ```
 
 
@@ -369,7 +369,7 @@ A host writes this export address (any value) to ask the bridge's app to reset i
 
 _after every reset, a CONNECT on BOOT\_CMD\_n keeps the board here (#364)_ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::CATCH_WINDOW_MS;
+uint16_t OpenSkyhawk::Boot::CATCH_WINDOW_MS;
 ```
 
 
@@ -383,7 +383,7 @@ constexpr uint16_t OpenSkyhawk::Boot::CATCH_WINDOW_MS;
 
 _BOOT\_CMD\_n = 0x740 + n — host (bridge) → node n's bootloader._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::CMD_ID_BASE;
+uint16_t OpenSkyhawk::Boot::CMD_ID_BASE;
 ```
 
 
@@ -397,7 +397,7 @@ constexpr uint16_t OpenSkyhawk::Boot::CMD_ID_BASE;
 
 _payload bytes per DATA frame (byte 0 = Cmd::DATA\_k)_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::DATA_BYTES;
+uint8_t OpenSkyhawk::Boot::DATA_BYTES;
 ```
 
 
@@ -409,9 +409,9 @@ constexpr uint8_t OpenSkyhawk::Boot::DATA_BYTES;
 
 ### variable DATA\_FRAMES 
 
-_DATA frames per block (70 bytes carried, 64 used)_ 
+_DATA frames per block (70 bytes carried, 64 used)._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::DATA_FRAMES;
+uint8_t OpenSkyhawk::Boot::DATA_FRAMES;
 ```
 
 
@@ -424,7 +424,7 @@ constexpr uint8_t OpenSkyhawk::Boot::DATA_FRAMES;
 ### variable ENTRY\_BKP\_REGISTER 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::ENTRY_BKP_REGISTER;
+uint8_t OpenSkyhawk::Boot::ENTRY_BKP_REGISTER;
 ```
 
 
@@ -441,7 +441,7 @@ The app sets backup register DR1 to ENTRY\_MAGIC and resets to enter the bootloa
 ### variable ENTRY\_MAGIC 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::ENTRY_MAGIC;
+uint16_t OpenSkyhawk::Boot::ENTRY_MAGIC;
 ```
 
 
@@ -453,9 +453,9 @@ constexpr uint16_t OpenSkyhawk::Boot::ENTRY_MAGIC;
 
 ### variable IDLE\_TIMEOUT\_MS 
 
-_REQUESTED / CAUGHT with no command this long → back to the app (#364)_ 
+_REQUESTED / CAUGHT with no command this long → back to the app (#364)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::IDLE_TIMEOUT_MS;
+uint16_t OpenSkyhawk::Boot::IDLE_TIMEOUT_MS;
 ```
 
 
@@ -468,7 +468,7 @@ constexpr uint16_t OpenSkyhawk::Boot::IDLE_TIMEOUT_MS;
 ### variable INFO\_ADDRESS 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Boot::INFO_ADDRESS;
+uint32_t OpenSkyhawk::Boot::INFO_ADDRESS;
 ```
 
 
@@ -486,7 +486,7 @@ The last 16 bytes of the bootloader's 4 KB. A running app reads it to know a boo
 
 _"OSBL" in memory order_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Boot::INFO_MAGIC;
+uint32_t OpenSkyhawk::Boot::INFO_MAGIC;
 ```
 
 
@@ -500,7 +500,7 @@ constexpr uint32_t OpenSkyhawk::Boot::INFO_MAGIC;
 
 _Bumped on any change to the frames below. A board reports it in READY\_n byte 3 (#365); 0 = no bootloader._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::PROTOCOL_VERSION;
+uint8_t OpenSkyhawk::Boot::PROTOCOL_VERSION;
 ```
 
 
@@ -513,7 +513,7 @@ constexpr uint8_t OpenSkyhawk::Boot::PROTOCOL_VERSION;
 ### variable RELAY\_ESCAPE 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::RELAY_ESCAPE;
+uint8_t OpenSkyhawk::Boot::RELAY_ESCAPE;
 ```
 
 
@@ -527,7 +527,7 @@ constexpr uint8_t OpenSkyhawk::Boot::RELAY_ESCAPE;
 
 _after RELAY\_ESCAPE: decodes to 0x55_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::RELAY_ESC_55;
+uint8_t OpenSkyhawk::Boot::RELAY_ESC_55;
 ```
 
 
@@ -541,7 +541,7 @@ constexpr uint8_t OpenSkyhawk::Boot::RELAY_ESC_55;
 
 _after RELAY\_ESCAPE: decodes to 0x56_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::RELAY_ESC_56;
+uint8_t OpenSkyhawk::Boot::RELAY_ESC_56;
 ```
 
 
@@ -554,7 +554,7 @@ constexpr uint8_t OpenSkyhawk::Boot::RELAY_ESC_56;
 ### variable RELAY\_EXPORT\_ADDRESS 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::RELAY_EXPORT_ADDRESS;
+uint16_t OpenSkyhawk::Boot::RELAY_EXPORT_ADDRESS;
 ```
 
 
@@ -568,7 +568,7 @@ constexpr uint16_t OpenSkyhawk::Boot::RELAY_EXPORT_ADDRESS;
 
 _0xFF10-0xFF4F: 64 bytes per record_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::RELAY_EXPORT_WORDS;
+uint8_t OpenSkyhawk::Boot::RELAY_EXPORT_WORDS;
 ```
 
 
@@ -582,7 +582,7 @@ constexpr uint8_t OpenSkyhawk::Boot::RELAY_EXPORT_WORDS;
 
 _\| len: a frame starts_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::RELAY_FRAME_MARK;
+uint8_t OpenSkyhawk::Boot::RELAY_FRAME_MARK;
 ```
 
 
@@ -596,7 +596,7 @@ constexpr uint8_t OpenSkyhawk::Boot::RELAY_FRAME_MARK;
 
 _BOOT\_RSP\_n = 0x780 + n — node n's bootloader → host._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::RSP_ID_BASE;
+uint16_t OpenSkyhawk::Boot::RSP_ID_BASE;
 ```
 
 
@@ -609,7 +609,7 @@ constexpr uint16_t OpenSkyhawk::Boot::RSP_ID_BASE;
 ### variable SERIAL\_BAUD 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Boot::SERIAL_BAUD;
+uint32_t OpenSkyhawk::Boot::SERIAL_BAUD;
 ```
 
 
@@ -626,7 +626,7 @@ the Gateway link's rate (FirmwarePlan/03)
 ### variable SERIAL\_FRAME\_START 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::SERIAL_FRAME_START;
+uint8_t OpenSkyhawk::Boot::SERIAL_FRAME_START;
 ```
 
 
@@ -640,7 +640,7 @@ constexpr uint8_t OpenSkyhawk::Boot::SERIAL_FRAME_START;
 
 _BOOT\_CMD\_n / BOOT\_RSP\_n — the node build._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::TRANSPORT_CAN;
+uint8_t OpenSkyhawk::Boot::TRANSPORT_CAN;
 ```
 
 
@@ -658,7 +658,7 @@ constexpr uint8_t OpenSkyhawk::Boot::TRANSPORT_CAN;
 
 _USART2 to the Gateway's RP2040 — the bridge build._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::TRANSPORT_SERIAL;
+uint8_t OpenSkyhawk::Boot::TRANSPORT_SERIAL;
 ```
 
 
@@ -672,7 +672,7 @@ constexpr uint8_t OpenSkyhawk::Boot::TRANSPORT_SERIAL;
 
 _the F103's 96-bit unique ID_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Boot::UID_ADDRESS;
+uint32_t OpenSkyhawk::Boot::UID_ADDRESS;
 ```
 
 
@@ -685,7 +685,7 @@ constexpr uint32_t OpenSkyhawk::Boot::UID_ADDRESS;
 ### variable UNCONFIGURED\_CMD\_ID 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::UNCONFIGURED_CMD_ID;
+uint16_t OpenSkyhawk::Boot::UNCONFIGURED_CMD_ID;
 ```
 
 
@@ -703,7 +703,7 @@ Commands to an unconfigured bootloader (#364). CONNECT names the board's UID has
 
 _A bootloader with no NODE\_ID yet (option byte Data0 = 0xFF, no valid app) announces here._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::UNCONFIGURED_RSP_ID;
+uint16_t OpenSkyhawk::Boot::UNCONFIGURED_RSP_ID;
 ```
 
 
@@ -716,7 +716,7 @@ constexpr uint16_t OpenSkyhawk::Boot::UNCONFIGURED_RSP_ID;
 ### variable WINDOW\_BLOCKS 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Boot::WINDOW_BLOCKS;
+uint8_t OpenSkyhawk::Boot::WINDOW_BLOCKS;
 ```
 
 
@@ -736,7 +736,7 @@ Blocks a host may send ahead of the last ack (#366). The bootloader buffers thei
 
 _BOOT\_CMD\_n for node n (0x740-0x77F)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::canIdBootCmd (
+uint16_t OpenSkyhawk::Boot::canIdBootCmd (
     uint8_t n
 ) 
 ```
@@ -752,7 +752,7 @@ constexpr uint16_t OpenSkyhawk::Boot::canIdBootCmd (
 
 _BOOT\_RSP\_n for node n (0x780-0x7BF)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Boot::canIdBootRsp (
+uint16_t OpenSkyhawk::Boot::canIdBootRsp (
     uint8_t n
 ) 
 ```

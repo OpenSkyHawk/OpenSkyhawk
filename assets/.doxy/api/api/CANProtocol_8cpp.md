@@ -55,18 +55,18 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**BATCH\_HOLD\_MS**](#variable-batch_hold_ms)   = `(NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 2 : 0`<br> |
-|  constexpr uint32\_t | [**HB\_PERIOD\_MS**](#variable-hb_period_ms)   = `500`<br> |
-|  constexpr uint32\_t | [**HEALTH\_PERIOD\_MS**](#variable-health_period_ms)   = `1000`<br> |
-|  constexpr uint8\_t | [**MAX\_FILTER\_IDS**](#variable-max_filter_ids)   = `16`<br> |
-|  constexpr uint8\_t | [**MAX\_TX\_ATTEMPTS**](#variable-max_tx_attempts)   = `3`<br> |
-|  constexpr uint8\_t | [**RX\_RING\_SIZE**](#variable-rx_ring_size)   = `((NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 128 : 8)`<br> |
+|  uint32\_t | [**BATCH\_HOLD\_MS**](#variable-batch_hold_ms)   = `(NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 2 : 0`<br> |
+|  uint32\_t | [**HB\_PERIOD\_MS**](#variable-hb_period_ms)   = `500`<br> |
+|  uint32\_t | [**HEALTH\_PERIOD\_MS**](#variable-health_period_ms)   = `1000`<br> |
+|  uint8\_t | [**MAX\_FILTER\_IDS**](#variable-max_filter_ids)   = `16`<br> |
+|  uint8\_t | [**MAX\_TX\_ATTEMPTS**](#variable-max_tx_attempts)   = `3`<br> |
+|  uint8\_t | [**RX\_RING\_SIZE**](#variable-rx_ring_size)   = `((NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 128 : 8)`<br> |
 |  const uint32\_t | [**TSR\_ALST**](#variable-tsr_alst)   = `{ CAN\_TSR\_ALST0, CAN\_TSR\_ALST1, CAN\_TSR\_ALST2 }`<br> |
 |  const uint32\_t | [**TSR\_RQCP**](#variable-tsr_rqcp)   = `{ CAN\_TSR\_RQCP0, CAN\_TSR\_RQCP1, CAN\_TSR\_RQCP2 }`<br> |
 |  const uint32\_t | [**TSR\_TERR**](#variable-tsr_terr)   = `{ CAN\_TSR\_TERR0, CAN\_TSR\_TERR1, CAN\_TSR\_TERR2 }`<br> |
 |  const uint32\_t | [**TSR\_TME**](#variable-tsr_tme)   = `{ CAN\_TSR\_TME0,  CAN\_TSR\_TME1,  CAN\_TSR\_TME2  }`<br> |
 |  const uint32\_t | [**TSR\_TXOK**](#variable-tsr_txok)   = `{ CAN\_TSR\_TXOK0, CAN\_TSR\_TXOK1, CAN\_TSR\_TXOK2 }`<br> |
-|  constexpr uint8\_t | [**TX\_RING\_SIZE**](#variable-tx_ring_size)   = `((NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 64 : 16)`<br> |
+|  uint8\_t | [**TX\_RING\_SIZE**](#variable-tx_ring_size)   = `((NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 64 : 16)`<br> |
 |  [**BatchState**](structBatchState.md) | [**\_batches**](#variable-_batches)  <br> |
 |  bool | [**\_dupSeen**](#variable-_dupseen)   = `false`<br> |
 |  bool | [**\_everSawMaster**](#variable-_eversawmaster)   = `false`<br> |
@@ -177,7 +177,7 @@
 ### variable BATCH\_HOLD\_MS 
 
 ```C++
-constexpr uint32_t BATCH_HOLD_MS;
+uint32_t BATCH_HOLD_MS;
 ```
 
 
@@ -190,7 +190,7 @@ constexpr uint32_t BATCH_HOLD_MS;
 ### variable HB\_PERIOD\_MS 
 
 ```C++
-constexpr uint32_t HB_PERIOD_MS;
+uint32_t HB_PERIOD_MS;
 ```
 
 
@@ -203,7 +203,7 @@ constexpr uint32_t HB_PERIOD_MS;
 ### variable HEALTH\_PERIOD\_MS 
 
 ```C++
-constexpr uint32_t HEALTH_PERIOD_MS;
+uint32_t HEALTH_PERIOD_MS;
 ```
 
 
@@ -216,7 +216,7 @@ constexpr uint32_t HEALTH_PERIOD_MS;
 ### variable MAX\_FILTER\_IDS 
 
 ```C++
-constexpr uint8_t MAX_FILTER_IDS;
+uint8_t MAX_FILTER_IDS;
 ```
 
 
@@ -229,7 +229,7 @@ constexpr uint8_t MAX_FILTER_IDS;
 ### variable MAX\_TX\_ATTEMPTS 
 
 ```C++
-constexpr uint8_t MAX_TX_ATTEMPTS;
+uint8_t MAX_TX_ATTEMPTS;
 ```
 
 
@@ -242,7 +242,7 @@ constexpr uint8_t MAX_TX_ATTEMPTS;
 ### variable RX\_RING\_SIZE 
 
 ```C++
-constexpr uint8_t RX_RING_SIZE;
+uint8_t RX_RING_SIZE;
 ```
 
 
@@ -320,7 +320,7 @@ const uint32_t TSR_TXOK[3];
 ### variable TX\_RING\_SIZE 
 
 ```C++
-constexpr uint8_t TX_RING_SIZE;
+uint8_t TX_RING_SIZE;
 ```
 
 

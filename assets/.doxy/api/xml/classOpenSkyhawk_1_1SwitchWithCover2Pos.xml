@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1SwitchWithCover2Pos" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::SwitchWithCover2Pos</compoundname>
     <basecompoundref refid="classOpenSkyhawk_1_1Switch2Pos" prot="public" virt="non-virtual">OpenSkyhawk::Switch2Pos</basecompoundref>
@@ -45,8 +45,8 @@
     </sectiondef>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1SwitchWithCover2Pos_1a01f4fe8f9a427e214aeaa1f590de14d2" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::SwitchWithCover2Pos::COVER_DELAY_MS</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::SwitchWithCover2Pos::COVER_DELAY_MS</definition>
         <argsstring></argsstring>
         <name>COVER_DELAY_MS</name>
         <qualifiedname>OpenSkyhawk::SwitchWithCover2Pos::COVER_DELAY_MS</qualifiedname>
@@ -292,19 +292,19 @@
     <detaileddescription>
 <para>The cover is <bold>not sensed</bold>. There is one switch on the panel, and this class sequences the pair so the sim&apos;s cover animates and any sim logic gated on the cover is satisfied:</para>
 <para><table rows="3" cols="3"><row>
-<entry thead="yes"><para>Physical switch   </para>
-</entry><entry thead="yes"><para>Frames, each COVER_DELAY_MS apart   </para>
-</entry><entry thead="yes"><para>End state    </para>
+<entry thead="yes"><para>Physical switch  </para>
+</entry><entry thead="yes"><para>Frames, each COVER_DELAY_MS apart  </para>
+</entry><entry thead="yes"><para>End state  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>flips <bold>on</bold>   </para>
-</entry><entry thead="no"><para>cover <computeroutput>1</computeroutput> (open) → switch <computeroutput>1</computeroutput>   </para>
-</entry><entry thead="no"><para>cover open, switch on    </para>
+<entry thead="no"><para>flips <bold>on</bold>  </para>
+</entry><entry thead="no"><para>cover <computeroutput>1</computeroutput> (open) → switch <computeroutput>1</computeroutput>  </para>
+</entry><entry thead="no"><para>cover open, switch on  </para>
 </entry></row>
 <row>
-<entry thead="no"><para>flips <bold>off</bold>   </para>
-</entry><entry thead="no"><para>switch <computeroutput>0</computeroutput> → cover <computeroutput>0</computeroutput> (close)   </para>
-</entry><entry thead="no"><para>cover closed, switch off   </para>
+<entry thead="no"><para>flips <bold>off</bold>  </para>
+</entry><entry thead="no"><para>switch <computeroutput>0</computeroutput> → cover <computeroutput>0</computeroutput> (close)  </para>
+</entry><entry thead="no"><para>cover closed, switch off  </para>
 </entry></row>
 </table>
 </para>

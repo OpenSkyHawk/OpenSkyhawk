@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespaceOpenSkyhawk_1_1Pdu" kind="namespace" language="C++">
     <compoundname>OpenSkyhawk::Pdu</compoundname>
     <innerclass refid="classOpenSkyhawk_1_1Pdu_1_1CalStore" prot="public">OpenSkyhawk::Pdu::CalStore</innerclass>
@@ -42,7 +42,7 @@
           <name>CAL_NTC</name>
           <initializer>= 0x08</initializer>
           <briefdescription>
-<para>NTC one-point offset set (optional) </para>
+<para>NTC one-point offset set (optional). </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -59,8 +59,8 @@
     </sectiondef>
     <sectiondef kind="var">
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a1cd793325c86115608c569d5ad227441" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::CAL_MAGIC</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::CAL_MAGIC</definition>
         <argsstring></argsstring>
         <name>CAL_MAGIC</name>
         <qualifiedname>OpenSkyhawk::Pdu::CAL_MAGIC</qualifiedname>
@@ -75,8 +75,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduCalStore.h" line="53" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduCalStore.h" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1ade9868c326909a7c38af61e18603e73b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t OpenSkyhawk::Pdu::CAL_VERSION</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t OpenSkyhawk::Pdu::CAL_VERSION</definition>
         <argsstring></argsstring>
         <name>CAL_VERSION</name>
         <qualifiedname>OpenSkyhawk::Pdu::CAL_VERSION</qualifiedname>
@@ -90,8 +90,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduCalStore.h" line="54" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduCalStore.h" bodystart="54" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a419899fda3791410f2c043926fd26112" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::CAL_PAGE_SIZE</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::CAL_PAGE_SIZE</definition>
         <argsstring></argsstring>
         <name>CAL_PAGE_SIZE</name>
         <qualifiedname>OpenSkyhawk::Pdu::CAL_PAGE_SIZE</qualifiedname>
@@ -105,8 +105,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduCalStore.h" line="55" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduCalStore.h" bodystart="55" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1ab662df2566338cb50098e0838cc0c816" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t OpenSkyhawk::Pdu::CAL_SLOTS</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t OpenSkyhawk::Pdu::CAL_SLOTS</definition>
         <argsstring></argsstring>
         <name>CAL_SLOTS</name>
         <qualifiedname>OpenSkyhawk::Pdu::CAL_SLOTS</qualifiedname>
@@ -120,8 +120,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduCalStore.h" line="56" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduCalStore.h" bodystart="56" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1ac1e844225212d47e531cb203901672a1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::ADC_FULL</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::ADC_FULL</definition>
         <argsstring></argsstring>
         <name>ADC_FULL</name>
         <qualifiedname>OpenSkyhawk::Pdu::ADC_FULL</qualifiedname>
@@ -136,8 +136,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="39" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="39" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a2e5177068bb221299732d5ee4310b3d0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::Pdu::VDDA_NOMINAL_MV</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::Pdu::VDDA_NOMINAL_MV</definition>
         <argsstring></argsstring>
         <name>VDDA_NOMINAL_MV</name>
         <qualifiedname>OpenSkyhawk::Pdu::VDDA_NOMINAL_MV</qualifiedname>
@@ -152,14 +152,14 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="40" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="40" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a3053a40f97e8ea01a8fdfb75441a3679" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::Pdu::VREFINT_TYP_MV</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::Pdu::VREFINT_TYP_MV</definition>
         <argsstring></argsstring>
         <name>VREFINT_TYP_MV</name>
         <qualifiedname>OpenSkyhawk::Pdu::VREFINT_TYP_MV</qualifiedname>
         <initializer>= 1200</initializer>
         <briefdescription>
-<para>F103 Vrefint typical (untrimmed, ±~3 %) </para>
+<para>F103 Vrefint typical (untrimmed, ±~3 %). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -168,8 +168,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="41" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="41" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a73f37d4efdc53fa4ec985012262366b8" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::V12_DIV_NUM</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::V12_DIV_NUM</definition>
         <argsstring></argsstring>
         <name>V12_DIV_NUM</name>
         <qualifiedname>OpenSkyhawk::Pdu::V12_DIV_NUM</qualifiedname>
@@ -184,8 +184,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="44" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a89f83025b7ea1670c47a8236ed2b8a12" prot="public" static="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::V12_DIV_DEN</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::V12_DIV_DEN</definition>
         <argsstring></argsstring>
         <name>V12_DIV_DEN</name>
         <qualifiedname>OpenSkyhawk::Pdu::V12_DIV_DEN</qualifiedname>
@@ -199,8 +199,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="44" column="40" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="44" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a5286428d87473c6c9996964837874452" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::V5_DIV_NUM</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::V5_DIV_NUM</definition>
         <argsstring></argsstring>
         <name>V5_DIV_NUM</name>
         <qualifiedname>OpenSkyhawk::Pdu::V5_DIV_NUM</qualifiedname>
@@ -214,8 +214,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="45" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1af4d816a46ca5719dcf16174ef5664600" prot="public" static="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::V5_DIV_DEN</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::V5_DIV_DEN</definition>
         <argsstring></argsstring>
         <name>V5_DIV_DEN</name>
         <qualifiedname>OpenSkyhawk::Pdu::V5_DIV_DEN</qualifiedname>
@@ -229,8 +229,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="45" column="40" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="45" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a4b964aa2e1c4e6c109bfac48355181c6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::Pdu::I_MA_PER_MV</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::Pdu::I_MA_PER_MV</definition>
         <argsstring></argsstring>
         <name>I_MA_PER_MV</name>
         <qualifiedname>OpenSkyhawk::Pdu::I_MA_PER_MV</qualifiedname>
@@ -245,8 +245,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="48" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a80870d6e07bdb3ce3df3c9a2705f62b8" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr float</type>
-        <definition>constexpr float OpenSkyhawk::Pdu::NTC_R0_OHM</definition>
+        <type>float</type>
+        <definition>float OpenSkyhawk::Pdu::NTC_R0_OHM</definition>
         <argsstring></argsstring>
         <name>NTC_R0_OHM</name>
         <qualifiedname>OpenSkyhawk::Pdu::NTC_R0_OHM</qualifiedname>
@@ -261,8 +261,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="51" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="51" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a36357ac0fef4d056c35ecd3f66e0b803" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr float</type>
-        <definition>constexpr float OpenSkyhawk::Pdu::NTC_BETA_K</definition>
+        <type>float</type>
+        <definition>float OpenSkyhawk::Pdu::NTC_BETA_K</definition>
         <argsstring></argsstring>
         <name>NTC_BETA_K</name>
         <qualifiedname>OpenSkyhawk::Pdu::NTC_BETA_K</qualifiedname>
@@ -276,8 +276,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="52" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="52" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a6380fa00e6e09cde078ea827d5f7a16c" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr float</type>
-        <definition>constexpr float OpenSkyhawk::Pdu::NTC_T0_K</definition>
+        <type>float</type>
+        <definition>float OpenSkyhawk::Pdu::NTC_T0_K</definition>
         <argsstring></argsstring>
         <name>NTC_T0_K</name>
         <qualifiedname>OpenSkyhawk::Pdu::NTC_T0_K</qualifiedname>
@@ -291,8 +291,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="53" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="53" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1a6da5afd24c804a6c4b14acd3fa1ba74d" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr float</type>
-        <definition>constexpr float OpenSkyhawk::Pdu::NTC_BIAS_OHM</definition>
+        <type>float</type>
+        <definition>float OpenSkyhawk::Pdu::NTC_BIAS_OHM</definition>
         <argsstring></argsstring>
         <name>NTC_BIAS_OHM</name>
         <qualifiedname>OpenSkyhawk::Pdu::NTC_BIAS_OHM</qualifiedname>
@@ -306,8 +306,8 @@
         <location file="Firmware/Libraries/PowerMonitor/PduConfig.h" line="54" column="27" bodyfile="Firmware/Libraries/PowerMonitor/PduConfig.h" bodystart="54" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="namespaceOpenSkyhawk_1_1Pdu_1ae8f0ec244359b3ee128086bcf2cfcafd" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::Pdu::GAIN_UNITY</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::Pdu::GAIN_UNITY</definition>
         <argsstring></argsstring>
         <name>GAIN_UNITY</name>
         <qualifiedname>OpenSkyhawk::Pdu::GAIN_UNITY</qualifiedname>
@@ -430,7 +430,7 @@
         <inbodydescription>
 <para>&lt; 0x00: CAL_MAGIC</para>
 <para>&lt; 0x04: CAL_VERSION</para>
-<para>&lt; 0x05: CalFlag bits</para>
+<para>&lt; 0x05: <ref refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220" kindref="member">CalFlag</ref> bits</para>
 <para>&lt; 0x06: this chip&apos;s Vrefint, mV (0 = uncalibrated)</para>
 <para>&lt; 0x08: 12 V current zero offset, 0.1 mA</para>
 <para>&lt; 0x0A: 5 V current zero offset, 0.1 mA</para>

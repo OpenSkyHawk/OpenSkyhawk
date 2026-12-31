@@ -61,16 +61,16 @@ _Neutral node-status contract for every_ [_**OpenSkyhawk**_](namespaceOpenSkyhaw
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr int8\_t | [**DIE\_TEMP\_UNAVAILABLE**](#variable-die_temp_unavailable)   = `-128`<br>_HEALTH\_n_ `dieTempC` _meaning "unavailable / not yet seen" (_`80` _on the wire)._ |
-|  constexpr uint8\_t | [**GATEWAY\_NODE\_ID**](#variable-gateway_node_id)   = `0`<br>_Node ID of the Gateway board's_ [_**PanelBridge**_](namespacePanelBridge.md) _MCU — the CAN master._ |
-|  constexpr uint8\_t | [**HB\_ESR\_REC\_SHIFT**](#variable-hb_esr_rec_shift)   = `8`<br>_HB\_n_ `esr` _field: bit position of the receive error counter (REC, high byte)._ |
-|  constexpr uint8\_t | [**HB\_ESR\_TEC\_SHIFT**](#variable-hb_esr_tec_shift)   = `0`<br>_HB\_n_ `esr` _field: bit position of the transmit error counter (TEC, low byte)._ |
-|  constexpr uint8\_t | [**NODE\_BOOT\_STATE\_APP**](#variable-node_boot_state_app)   = `0x00`<br>`BOOT_STATE` _values (#365): the app is running; any other value is the bootloader's BootState._ |
-|  constexpr uint8\_t | [**NODE\_BOOT\_STATE\_UPDATING**](#variable-node_boot_state_updating)   = `0x80`<br> |
-|  constexpr uint16\_t | [**NODE\_BOOT\_UPDATING\_MS**](#variable-node_boot_updating_ms)   = `3000`<br> |
-|  constexpr uint8\_t | [**NODE\_STATUS\_ROW\_BYTES**](#variable-node_status_row_bytes)   = `19`<br> |
-|  constexpr uint8\_t | [**NODE\_TELEM\_ROW\_BYTES**](#variable-node_telem_row_bytes)   = `9`<br>`_NODE_TELEM` _row length in bytes, sent as twice as many hex chars (9 → 18 hex)._ |
-|  constexpr int16\_t | [**NTC\_TEMP\_UNAVAILABLE**](#variable-ntc_temp_unavailable)   = `-32768`<br>_PDU\_STATUS_ `ntcTempDC` _meaning "unavailable" — no reading yet, or the NTC is open/shorted._ |
+|  int8\_t | [**DIE\_TEMP\_UNAVAILABLE**](#variable-die_temp_unavailable)   = `-128`<br>_HEALTH\_n_ `dieTempC` _meaning "unavailable / not yet seen" (_`80` _on the wire)._ |
+|  uint8\_t | [**GATEWAY\_NODE\_ID**](#variable-gateway_node_id)   = `0`<br>_Node ID of the Gateway board's_ [_**PanelBridge**_](namespacePanelBridge.md) _MCU — the CAN master._ |
+|  uint8\_t | [**HB\_ESR\_REC\_SHIFT**](#variable-hb_esr_rec_shift)   = `8`<br>_HB\_n_ `esr` _field: bit position of the receive error counter (REC, high byte)._ |
+|  uint8\_t | [**HB\_ESR\_TEC\_SHIFT**](#variable-hb_esr_tec_shift)   = `0`<br>_HB\_n_ `esr` _field: bit position of the transmit error counter (TEC, low byte)._ |
+|  uint8\_t | [**NODE\_BOOT\_STATE\_APP**](#variable-node_boot_state_app)   = `0x00`<br>`BOOT_STATE` _values (#365): the app is running; any other value is the bootloader's BootState._ |
+|  uint8\_t | [**NODE\_BOOT\_STATE\_UPDATING**](#variable-node_boot_state_updating)   = `0x80`<br> |
+|  uint16\_t | [**NODE\_BOOT\_UPDATING\_MS**](#variable-node_boot_updating_ms)   = `3000`<br> |
+|  uint8\_t | [**NODE\_STATUS\_ROW\_BYTES**](#variable-node_status_row_bytes)   = `19`<br> |
+|  uint8\_t | [**NODE\_TELEM\_ROW\_BYTES**](#variable-node_telem_row_bytes)   = `9`<br>`_NODE_TELEM` _row length in bytes, sent as twice as many hex chars (9 → 18 hex)._ |
+|  int16\_t | [**NTC\_TEMP\_UNAVAILABLE**](#variable-ntc_temp_unavailable)   = `-32768`<br>_PDU\_STATUS_ `ntcTempDC` _meaning "unavailable" — no reading yet, or the NTC is open/shorted._ |
 
 
 
@@ -316,7 +316,7 @@ enum PduRailField {
 
 
 
-Byte 0 is the TelemPage; a field runs to the next offset, the last to byte 7. Little-endian. 
+Byte 0 is the [**TelemPage**](NodeStatus_8h.md#enum-telempage); a field runs to the next offset, the last to byte 7. Little-endian. 
 
 
         
@@ -359,7 +359,7 @@ enum PduStatusField {
 
 
 
-Byte 0 is the TelemPage; a field runs to the next offset, the last to byte 7. Little-endian. 
+Byte 0 is the [**TelemPage**](NodeStatus_8h.md#enum-telempage); a field runs to the next offset, the last to byte 7. Little-endian. 
 
 
         
@@ -402,7 +402,7 @@ enum TelemPage {
 
 
 
-Global and append-only: a page id means the same layout whichever node sends it, so the client decodes by page, not by node type. 0x00 is invalid. Each page's layout is its field-offset enum below (PDU\_RAIL\_\* → PduRailField, PDU\_STATUS → PduStatusField); multi-byte fields little-endian. 
+Global and append-only: a page id means the same layout whichever node sends it, so the client decodes by page, not by node type. 0x00 is invalid. Each page's layout is its field-offset enum below (PDU\_RAIL\_\* → [**PduRailField**](NodeStatus_8h.md#enum-pdurailfield), PDU\_STATUS → [**PduStatusField**](NodeStatus_8h.md#enum-pdustatusfield)); multi-byte fields little-endian. 
 
 
         
@@ -417,7 +417,7 @@ Global and append-only: a page id means the same layout whichever node sends it,
 
 _HEALTH\_n_ `dieTempC` _meaning "unavailable / not yet seen" (_`80` _on the wire)._
 ```C++
-constexpr int8_t DIE_TEMP_UNAVAILABLE;
+int8_t DIE_TEMP_UNAVAILABLE;
 ```
 
 
@@ -435,7 +435,7 @@ Sent when the die sensor can't be read, and cached by [**PanelBridge**](namespac
 
 _Node ID of the Gateway board's_ [_**PanelBridge**_](namespacePanelBridge.md) _MCU — the CAN master._
 ```C++
-constexpr uint8_t GATEWAY_NODE_ID;
+uint8_t GATEWAY_NODE_ID;
 ```
 
 
@@ -453,7 +453,7 @@ It sends HB\_0 / HEALTH\_0, and its own row leads every `_NODE_STATUS` roster re
 
 _HB\_n_ `esr` _field: bit position of the receive error counter (REC, high byte)._
 ```C++
-constexpr uint8_t HB_ESR_REC_SHIFT;
+uint8_t HB_ESR_REC_SHIFT;
 ```
 
 
@@ -467,7 +467,7 @@ constexpr uint8_t HB_ESR_REC_SHIFT;
 
 _HB\_n_ `esr` _field: bit position of the transmit error counter (TEC, low byte)._
 ```C++
-constexpr uint8_t HB_ESR_TEC_SHIFT;
+uint8_t HB_ESR_TEC_SHIFT;
 ```
 
 
@@ -481,7 +481,7 @@ constexpr uint8_t HB_ESR_TEC_SHIFT;
 
 `BOOT_STATE` _values (#365): the app is running; any other value is the bootloader's BootState._
 ```C++
-constexpr uint8_t NODE_BOOT_STATE_APP;
+uint8_t NODE_BOOT_STATE_APP;
 ```
 
 
@@ -494,7 +494,7 @@ constexpr uint8_t NODE_BOOT_STATE_APP;
 ### variable NODE\_BOOT\_STATE\_UPDATING 
 
 ```C++
-constexpr uint8_t NODE_BOOT_STATE_UPDATING;
+uint8_t NODE_BOOT_STATE_UPDATING;
 ```
 
 
@@ -511,7 +511,7 @@ constexpr uint8_t NODE_BOOT_STATE_UPDATING;
 ### variable NODE\_BOOT\_UPDATING\_MS 
 
 ```C++
-constexpr uint16_t NODE_BOOT_UPDATING_MS;
+uint16_t NODE_BOOT_UPDATING_MS;
 ```
 
 
@@ -524,7 +524,7 @@ constexpr uint16_t NODE_BOOT_UPDATING_MS;
 ### variable NODE\_STATUS\_ROW\_BYTES 
 
 ```C++
-constexpr uint8_t NODE_STATUS_ROW_BYTES;
+uint8_t NODE_STATUS_ROW_BYTES;
 ```
 
 
@@ -542,7 +542,7 @@ constexpr uint8_t NODE_STATUS_ROW_BYTES;
 
 `_NODE_TELEM` _row length in bytes, sent as twice as many hex chars (9 → 18 hex)._
 ```C++
-constexpr uint8_t NODE_TELEM_ROW_BYTES;
+uint8_t NODE_TELEM_ROW_BYTES;
 ```
 
 
@@ -556,7 +556,7 @@ constexpr uint8_t NODE_TELEM_ROW_BYTES;
 
 _PDU\_STATUS_ `ntcTempDC` _meaning "unavailable" — no reading yet, or the NTC is open/shorted._
 ```C++
-constexpr int16_t NTC_TEMP_UNAVAILABLE;
+int16_t NTC_TEMP_UNAVAILABLE;
 ```
 
 

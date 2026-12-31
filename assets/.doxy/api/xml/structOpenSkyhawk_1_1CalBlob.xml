@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structOpenSkyhawk_1_1CalBlob" kind="struct" language="C++" prot="public">
     <compoundname>OpenSkyhawk::CalBlob</compoundname>
     <includes refid="AxisCal_8h" local="no">AxisCal.h</includes>
@@ -69,7 +69,7 @@
 <para>The whole persisted calibration set, written and erased as one unit. </para>
     </briefdescription>
     <detaileddescription>
-<para>Offsets are natural-alignment under ARM EABI and happen to pack tight with no padding. That is luck rather than design, which is why the static_asserts below are load-bearing — <computeroutput>crc</computeroutput> is computed over <computeroutput>offsetof(CalBlob, crc)</computeroutput> bytes, so a layout change silently invalidates every stored blob unless CAL_VERSION moves with it.</para>
+<para>Offsets are natural-alignment under ARM EABI and happen to pack tight with no padding. That is luck rather than design, which is why the static_asserts below are load-bearing — <computeroutput><ref refid="structOpenSkyhawk_1_1CalBlob_1aaf0f67cdc6ab8f35d08b9560f9ddad7c" kindref="member">crc</ref></computeroutput> is computed over <computeroutput>offsetof(CalBlob, crc)</computeroutput> bytes, so a layout change silently invalidates every stored blob unless CAL_VERSION moves with it.</para>
 <para><simplesect kind="note"><para>Not <computeroutput><ref refid="CANProtocol_8h_1a67126b6bd393981156eacf9a47da539b" kindref="member">__attribute__((packed))</ref></computeroutput>. There is no padding to remove, and packing would make every field access unaligned on a Cortex-M0+, which has no unaligned load/store. </para>
 </simplesect>
 </para>

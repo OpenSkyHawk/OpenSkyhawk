@@ -19,7 +19,7 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **class** [**OpenSkyhawk::OutputBase**](classOpenSkyhawk_1_1OutputBase.md) _Abstract base for all DCS-driven output objects._     
     * **class** [**OpenSkyhawk::AnalogOutput**](classOpenSkyhawk_1_1AnalogOutput.md) _Abstract base for outputs driven by one 16-bit DCS-BIOS value (FirmwarePlan D16)._     
         * **class** [**OpenSkyhawk::Dimmer**](classOpenSkyhawk_1_1Dimmer.md) _PWM dimmer output — the DcsBios::Dimmer equivalent. Maps a 16-bit DCS-BIOS value to PWM duty on a direct GPIO timer pin._ 
-        * **class** [**OpenSkyhawk::IntegerOutput**](classOpenSkyhawk_1_1IntegerOutput.md) _Callback output — the DcsBios::IntegerBuffer equivalent, for outputs no built-in class covers (a custom display, an LCD, a bespoke actuator)._ 
+        * **class** [**OpenSkyhawk::IntegerOutput**](classOpenSkyhawk_1_1IntegerOutput.md) [_**Callback**_](classOpenSkyhawk_1_1IntegerOutput.md#typedef-callback) _output — the DcsBios::IntegerBuffer equivalent, for outputs no built-in class covers (a custom display, an LCD, a bespoke actuator)._
     * **class** [**OpenSkyhawk::DrumDisplay**](classOpenSkyhawk_1_1DrumDisplay.md) _Rolling-drum OLED readout. One instance == one OLED panel._ 
     * **class** [**OpenSkyhawk::LED**](classOpenSkyhawk_1_1LED.md) _Digital_ [_**LED**_](classOpenSkyhawk_1_1LED.md) _output. Drives a pin based on a DCS-BIOS state value._
     * **class** [**OpenSkyhawk::NeedleGauge**](classOpenSkyhawk_1_1NeedleGauge.md) _DCS-driven pointer gauge over any_ [_**MotorDriver**_](classOpenSkyhawk_1_1MotorDriver.md) _backend._
@@ -42,8 +42,8 @@ This inheritance list is sorted roughly, but not completely, alphabetically:
 * **struct** [**BatchState**](structBatchState.md) 
 * **struct** [**DcsBiosInputEntry**](structDcsBiosInputEntry.md) 
 * **struct** [**OpenSkyhawk::AccelPoint**](structOpenSkyhawk_1_1AccelPoint.md) _One point on the acceleration curve (SwitecX25 form)._ 
-* **struct** [**OpenSkyhawk::AnalogConfig**](structOpenSkyhawk_1_1AnalogConfig.md) _Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every field has a default, so a sketch sets only what differs, by name:_`{ .hysteresis = 32, .ewmaShift = 4, .pollMs = 2 }` _(#295)._
-* **struct** [**OpenSkyhawk::AngleConfig**](structOpenSkyhawk_1_1AngleConfig.md) _Tuning for an_ [_**AngleSensorInput**_](classOpenSkyhawk_1_1AngleSensorInput.md) _— the_[_**AnalogConfig**_](structOpenSkyhawk_1_1AnalogConfig.md) _fields that still mean something once the raw window comes from the centre and travel (#295). Set by name:_`{ .hysteresis = 512 }` _. Fields are only ever appended, each with a default._
+* **struct** [**OpenSkyhawk::AnalogConfig**](structOpenSkyhawk_1_1AnalogConfig.md) _Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every field has a default, so a sketch sets only what differs, by name:_`{ . hysteresis = 32, . ewmaShift = 4, . pollMs = 2 }` _(#295)._
+* **struct** [**OpenSkyhawk::AngleConfig**](structOpenSkyhawk_1_1AngleConfig.md) _Tuning for an_ [_**AngleSensorInput**_](classOpenSkyhawk_1_1AngleSensorInput.md) _— the_[_**AnalogConfig**_](structOpenSkyhawk_1_1AnalogConfig.md) _fields that still mean something once the raw window comes from the centre and travel (#295). Set by name:_`{ . hysteresis = 512 }` _. Fields are only ever appended, each with a default._
 * **struct** [**OpenSkyhawk::AxisCal**](structOpenSkyhawk_1_1AxisCal.md) _Captured endpoints for one axis, unsigned 0–65535 throughout._ 
 * **struct** [**OpenSkyhawk::Boot::BootloaderInfo**](structOpenSkyhawk_1_1Boot_1_1BootloaderInfo.md) 
 * **struct** [**OpenSkyhawk::CalBlob**](structOpenSkyhawk_1_1CalBlob.md) _The whole persisted calibration set, written and erased as one unit._ 

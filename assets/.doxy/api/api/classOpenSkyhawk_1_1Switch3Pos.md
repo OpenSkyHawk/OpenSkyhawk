@@ -51,7 +51,7 @@ Inherits the following classes: [OpenSkyhawk::MultiPosInput](classOpenSkyhawk_1_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**DEBOUNCE\_MS**](#variable-debounce_ms)   = `20`<br>_index stability window (ms)._  |
+|  uint16\_t | [**DEBOUNCE\_MS**](#variable-debounce_ms)   = `20`<br>_index stability window (ms)._  |
 
 
 ## Public Static Attributes inherited from OpenSkyhawk::MultiPosInput
@@ -60,7 +60,7 @@ See [OpenSkyhawk::MultiPosInput](classOpenSkyhawk_1_1MultiPosInput.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**NO\_POSITION**](classOpenSkyhawk_1_1MultiPosInput.md#variable-no_position)   = `0xFFFF`<br>[_**readRaw()**_](classOpenSkyhawk_1_1MultiPosInput.md#function-readraw) _sentinel: "nothing active right now — hold the last position"._ |
+|  uint16\_t | [**NO\_POSITION**](classOpenSkyhawk_1_1MultiPosInput.md#variable-no_position)   = `0xFFFF`<br>[_**readRaw()**_](classOpenSkyhawk_1_1MultiPosInput.md#function-readraw) _sentinel: "nothing active right now — hold the last position"._ |
 
 
 
@@ -128,7 +128,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1InputBase.md#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](classOpenSkyhawk_1_1InputBase.md#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](classOpenSkyhawk_1_1InputBase.md#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](classOpenSkyhawk_1_1InputBase.md#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -143,7 +143,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 
@@ -279,7 +279,7 @@ Used by: AN/ASN-41 LAT/LON slew (spring-centred momentary L / centre / R).
 
 _index stability window (ms)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Switch3Pos::DEBOUNCE_MS;
+uint16_t OpenSkyhawk::Switch3Pos::DEBOUNCE_MS;
 ```
 
 

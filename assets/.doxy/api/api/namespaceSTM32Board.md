@@ -37,8 +37,8 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint8\_t | [**PIN\_LED\_GREEN**](#variable-pin_led_green)   = `PB15`<br>_Green LED pin — same on all STM32 boards._  |
-|  constexpr uint8\_t | [**PIN\_LED\_RED**](#variable-pin_led_red)   = `PB14`<br>_Red LED pin — same on all STM32 boards._  |
+|  uint8\_t | [**PIN\_LED\_GREEN**](#variable-pin_led_green)   = `PB15`<br>_Green LED pin — same on all STM32 boards._  |
+|  uint8\_t | [**PIN\_LED\_RED**](#variable-pin_led_red)   = `PB14`<br>_Red LED pin — same on all STM32 boards._  |
 
 
 
@@ -67,7 +67,7 @@
 |  void | [**log**](#function-log) (const char \* msg) <br>_Print a line to DiagSerial if debug is enabled; no-op otherwise._  |
 |  void | [**logNodeFaultEdge**](#function-lognodefaultedge) (const char \* tag, [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) fault, const char \* detail) <br>_Edge-log a node's fault transition to DiagSerial (#163)._  |
 |  void | [**markBootHealthy**](#function-markboothealthy) () <br>_Tell the bootloader this boot made it — clears its crash-loop counter (#364)._  |
-|  void | [**onCanStatus**](#function-oncanstatus) ([**CanStatus**](CANProtocol_8h.md#enum-canstatus) status) <br>_CAN bus status event handler — maps CanStatus to LED state._  |
+|  void | [**onCanStatus**](#function-oncanstatus) ([**CanStatus**](CANProtocol_8h.md#enum-canstatus) status) <br>_CAN bus status event handler — maps_ [_**CanStatus**_](CANProtocol_8h.md#enum-canstatus) _to LED state._ |
 |  int8\_t | [**readDieTempC**](#function-readdietempc) () <br>_Read the MCU's built-in internal temperature sensor (ADC ch16)._  |
 |  uint16\_t | [**readVddMv**](#function-readvddmv) () <br>_Estimate MCU Vdd from the internal reference (Vrefint, ADC ch17)._  |
 |  void | [**setDebug**](#function-setdebug) (bool on) <br>_Enable or disable DiagSerial output._  |
@@ -116,7 +116,7 @@
 
 _Green LED pin — same on all STM32 boards._ 
 ```C++
-constexpr uint8_t STM32Board::PIN_LED_GREEN;
+uint8_t STM32Board::PIN_LED_GREEN;
 ```
 
 
@@ -130,7 +130,7 @@ constexpr uint8_t STM32Board::PIN_LED_GREEN;
 
 _Red LED pin — same on all STM32 boards._ 
 ```C++
-constexpr uint8_t STM32Board::PIN_LED_RED;
+uint8_t STM32Board::PIN_LED_RED;
 ```
 
 
@@ -360,7 +360,7 @@ Holds its own static prev-fault state. A firmware binary has exactly ONE node id
 
 
 * `tag` Short node tag for the log line, e.g. "NODE" or "BRIDGE". 
-* `fault` The node's current aggregated NodeFaultCode (from [**OpenSkyhawk::aggregateFaults()**](namespaceOpenSkyhawk.md#function-aggregatefaults)). 
+* `fault` The node's current aggregated [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) (from [**OpenSkyhawk::aggregateFaults()**](namespaceOpenSkyhawk.md#function-aggregatefaults)). 
 * `detail` That fault's faultDetail() (non-null; ignored when fault == NONE). 
 
 
@@ -406,7 +406,7 @@ Library-internal: the node libraries call it. Not sketch API — not covered by 
 
 ### function onCanStatus 
 
-_CAN bus status event handler — maps CanStatus to LED state._ 
+_CAN bus status event handler — maps_ [_**CanStatus**_](CANProtocol_8h.md#enum-canstatus) _to LED state._
 ```C++
 void STM32Board::onCanStatus (
     CanStatus status
@@ -593,7 +593,7 @@ void STM32Board::setWarning (
 
 
 
-Call when a degraded condition is detected that is not represented by CanStatus (e.g. SYNC timeout, dead [**PanelGroup**](namespacePanelGroup.md) node, lost master heartbeat). WARNING outranks CONNECTED/NORMAL but is masked by any CAN fault (CAN\_ERROR/BUS\_OFF). Clear it with setWarning(false) once the condition recovers.
+Call when a degraded condition is detected that is not represented by [**CanStatus**](CANProtocol_8h.md#enum-canstatus) (e.g. SYNC timeout, dead [**PanelGroup**](namespacePanelGroup.md) node, lost master heartbeat). WARNING outranks CONNECTED/NORMAL but is masked by any CAN fault (CAN\_ERROR/BUS\_OFF). Clear it with setWarning(false) once the condition recovers.
 
 
 

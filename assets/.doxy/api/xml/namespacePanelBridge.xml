@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="namespacePanelBridge" kind="namespace" language="C++">
     <compoundname>PanelBridge</compoundname>
     <sectiondef kind="typedef">
-      <memberdef kind="typedef" id="namespacePanelBridge_1aa4d303af811bcf25628d8086b6087a4e" prot="public" static="no">
+      <memberdef kind="typedef" id="namespacePanelBridge_1a0cdf24bc821fbd48b95db5fbbc29d917" prot="public" static="no">
         <type>void(*)(uint8_t nodeId)</type>
-        <definition>using PanelBridge::NodeCallback = typedef void(*)(uint8_t nodeId)</definition>
+        <definition>using PanelBridge::NodeCallback =  void(*)(uint8_t nodeId)</definition>
         <argsstring></argsstring>
         <name>NodeCallback</name>
         <qualifiedname>PanelBridge::NodeCallback</qualifiedname>
@@ -20,21 +20,21 @@
       </memberdef>
     </sectiondef>
     <sectiondef kind="func">
-      <memberdef kind="function" id="namespacePanelBridge_1af631fc44c480752ac8e151b39eaea23b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacePanelBridge_1af631fc44c480752ac8e151b39eaea23b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void PanelBridge::onNodeAlive</definition>
         <argsstring>(NodeCallback cb)</argsstring>
         <name>onNodeAlive</name>
         <qualifiedname>PanelBridge::onNodeAlive</qualifiedname>
         <param>
-          <type><ref refid="namespacePanelBridge_1aa4d303af811bcf25628d8086b6087a4e" kindref="member">NodeCallback</ref></type>
+          <type><ref refid="namespacePanelBridge_1a0cdf24bc821fbd48b95db5fbbc29d917" kindref="member">NodeCallback</ref></type>
           <declname>cb</declname>
         </param>
         <briefdescription>
 <para>Register a callback fired when a node transitions from dead/unseen to alive. </para>
         </briefdescription>
         <detaileddescription>
-<para>Passing nullptr clears the callback. Set before calling setup().</para>
+<para>Passing nullptr clears the callback. Set before calling <ref refid="namespacePanelBridge_1aa69b6d1d3413c31bbfa31a304fdeaa1c" kindref="member">setup()</ref>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>cb</parametername>
@@ -50,21 +50,21 @@
         </inbodydescription>
         <location file="Firmware/Libraries/PanelBridge/PanelBridge.cpp" line="829" column="6" bodyfile="Firmware/Libraries/PanelBridge/PanelBridge.cpp" bodystart="829" bodyend="829" declfile="Firmware/Libraries/PanelBridge/PanelBridge.h" declline="54" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="namespacePanelBridge_1a3a0fe29ddc7ed31cb7b8d099908060bb" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacePanelBridge_1a3a0fe29ddc7ed31cb7b8d099908060bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void PanelBridge::onNodeDead</definition>
         <argsstring>(NodeCallback cb)</argsstring>
         <name>onNodeDead</name>
         <qualifiedname>PanelBridge::onNodeDead</qualifiedname>
         <param>
-          <type><ref refid="namespacePanelBridge_1aa4d303af811bcf25628d8086b6087a4e" kindref="member">NodeCallback</ref></type>
+          <type><ref refid="namespacePanelBridge_1a0cdf24bc821fbd48b95db5fbbc29d917" kindref="member">NodeCallback</ref></type>
           <declname>cb</declname>
         </param>
         <briefdescription>
 <para>Register a callback fired when a live node misses the heartbeat timeout (3 s). </para>
         </briefdescription>
         <detaileddescription>
-<para>Passing nullptr clears the callback. Set before calling setup().</para>
+<para>Passing nullptr clears the callback. Set before calling <ref refid="namespacePanelBridge_1aa69b6d1d3413c31bbfa31a304fdeaa1c" kindref="member">setup()</ref>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>cb</parametername>
@@ -80,7 +80,7 @@
         </inbodydescription>
         <location file="Firmware/Libraries/PanelBridge/PanelBridge.cpp" line="830" column="6" bodyfile="Firmware/Libraries/PanelBridge/PanelBridge.cpp" bodystart="830" bodyend="830" declfile="Firmware/Libraries/PanelBridge/PanelBridge.h" declline="63" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="namespacePanelBridge_1aa69b6d1d3413c31bbfa31a304fdeaa1c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacePanelBridge_1aa69b6d1d3413c31bbfa31a304fdeaa1c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void PanelBridge::setup</definition>
         <argsstring>()</argsstring>
@@ -90,7 +90,7 @@
 <para>Initialise STM32 board services, UART2, <ref refid="namespaceCANProtocol" kindref="compound">CANProtocol</ref>, and <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> internals. </para>
         </briefdescription>
         <detaileddescription>
-<para>Performs in order: <ref refid="namespaceSTM32Board_1a3785a13cc5ed58de231b71fd5e143f00" kindref="member">STM32Board::begin()</ref>, Serial.begin(250000), <ref refid="namespaceCANProtocol_1a438f275b91eb5d34ae85eeaa2a3505ea" kindref="member">CANProtocol::onStatusChange()</ref>, <ref refid="namespaceCANProtocol_1a0eb16415ae3e69aa8fc8601744219a87" kindref="member">CANProtocol::filterAcceptAll()</ref>, <ref refid="namespaceCANProtocol_1ab9d0d6bb169c659d369e630d1630c0e1" kindref="member">CANProtocol::onReceive()</ref> registration, <ref refid="namespaceCANProtocol_1a88802da4205140719f9714cb416f1b2c" kindref="member">CANProtocol::start()</ref>, arming the boot roster reply (written from loop()), and <ref refid="namespaceSTM32Board_1a5bd5eca4fdf29f15d237a990aa52fbf1" kindref="member">STM32Board::markBootHealthy()</ref> (#364). No SYNC_REQ: each node is queued for a sync as its first heartbeat arrives (#387). The DCS-BIOS export listener is a file-scope object, registered before setup() runs.</para>
+<para>Performs in order: <ref refid="namespaceSTM32Board_1a3785a13cc5ed58de231b71fd5e143f00" kindref="member">STM32Board::begin()</ref>, Serial.begin(250000), <ref refid="namespaceCANProtocol_1a438f275b91eb5d34ae85eeaa2a3505ea" kindref="member">CANProtocol::onStatusChange()</ref>, <ref refid="namespaceCANProtocol_1a0eb16415ae3e69aa8fc8601744219a87" kindref="member">CANProtocol::filterAcceptAll()</ref>, <ref refid="namespaceCANProtocol_1ab9d0d6bb169c659d369e630d1630c0e1" kindref="member">CANProtocol::onReceive()</ref> registration, <ref refid="namespaceCANProtocol_1a88802da4205140719f9714cb416f1b2c" kindref="member">CANProtocol::start()</ref>, arming the boot roster reply (written from <ref refid="namespacePanelBridge_1a25e0848858cec102349b882193e20efe" kindref="member">loop()</ref>), and <ref refid="namespaceSTM32Board_1a5bd5eca4fdf29f15d237a990aa52fbf1" kindref="member">STM32Board::markBootHealthy()</ref> (#364). No SYNC_REQ: each node is queued for a sync as its first heartbeat arrives (#387). The DCS-BIOS export listener is a file-scope object, registered before <ref refid="namespacePanelBridge_1aa69b6d1d3413c31bbfa31a304fdeaa1c" kindref="member">setup()</ref> runs.</para>
 <para><simplesect kind="note"><para>Sketch must call DcsBios::setup() immediately after this. </para>
 </simplesect>
 </para>
@@ -99,7 +99,7 @@
         </inbodydescription>
         <location file="Firmware/Libraries/PanelBridge/PanelBridge.cpp" line="832" column="6" bodyfile="Firmware/Libraries/PanelBridge/PanelBridge.cpp" bodystart="832" bodyend="852" declfile="Firmware/Libraries/PanelBridge/PanelBridge.h" declline="76" declcolumn="10"/>
       </memberdef>
-      <memberdef kind="function" id="namespacePanelBridge_1a25e0848858cec102349b882193e20efe" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+      <memberdef kind="function" id="namespacePanelBridge_1a25e0848858cec102349b882193e20efe" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
         <definition>void PanelBridge::loop</definition>
         <argsstring>()</argsstring>

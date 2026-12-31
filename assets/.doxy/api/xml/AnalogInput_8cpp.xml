@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="AnalogInput_8cpp" kind="file" language="C++">
     <compoundname>AnalogInput.cpp</compoundname>
     <includes refid="AnalogInput_8h" local="yes">AnalogInput.h</includes>
@@ -122,6 +122,7 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
 <codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="7"><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AnalogInput_8h" kindref="compound">AnalogInput.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
@@ -142,14 +143,14 @@
 <codeline lineno="23"><highlight class="normal"></highlight></codeline>
 <codeline lineno="24"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight></codeline>
-<codeline lineno="26"><highlight class="normal"><ref refid="classOpenSkyhawk_1_1AnalogInput_1ae85d93b9dc40eaf22ec3407e48ebcd7e" kindref="member">AnalogInput::AnalogInput</ref>(uint16_t<sp/>controlId,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>pin,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AnalogConfig&amp;<sp/>cfg)</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><ref refid="classOpenSkyhawk_1_1AnalogInput_1ae85d93b9dc40eaf22ec3407e48ebcd7e" kindref="member">AnalogInput::AnalogInput</ref>(uint16_t<sp/>controlId,<sp/>PinRef<sp/>pin,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structOpenSkyhawk_1_1AnalogConfig" kindref="compound">AnalogConfig</ref>&amp;<sp/>cfg)</highlight></codeline>
 <codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>_controlId(controlId),</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_pin(pin),</highlight></codeline>
 <codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_reverse(cfg.reverse),</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_minRaw(cfg.minRaw),</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_maxRaw(cfg.maxRaw),</highlight></codeline>
 <codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_hysteresis(resolveHysteresis(controlId,<sp/>cfg.hysteresis)),</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_ewmaShift(cfg.ewmaShift<sp/>&gt;<sp/>AnalogConfig::MAX_EWMA_SHIFT<sp/>?<sp/>AnalogConfig::MAX_EWMA_SHIFT</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_ewmaShift(cfg.ewmaShift<sp/>&gt;<sp/><ref refid="structOpenSkyhawk_1_1AnalogConfig" kindref="compound">AnalogConfig</ref>::MAX_EWMA_SHIFT<sp/>?<sp/><ref refid="structOpenSkyhawk_1_1AnalogConfig" kindref="compound">AnalogConfig</ref>::MAX_EWMA_SHIFT</highlight></codeline>
 <codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>cfg.ewmaShift),</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_pollMs(cfg.pollMs),<sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>not<sp/>clamped:<sp/>0<sp/>=<sp/>read<sp/>every<sp/>loop<sp/>iteration<sp/>(see<sp/>AnalogConfig)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_acc(0),</highlight></codeline>

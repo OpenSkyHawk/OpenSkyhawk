@@ -45,7 +45,7 @@
 |  uint16\_t | [**layoutVersion**](#variable-layoutversion)  <br>_4 LAYOUT\_VERSION_  |
 |  uint32\_t | [**magic**](#variable-magic)  <br>_0 MAGIC_  |
 |  uint8\_t | [**nodeId**](#variable-nodeid)  <br>_16 NODE\_ID (the build flag, D10)_  |
-|  uint8\_t | [**nodeKind**](#variable-nodekind)  <br>_17 NodeKind of the role_  |
+|  uint8\_t | [**nodeKind**](#variable-nodekind)  <br>_17_ [_**NodeKind**_](NodeStatus_8h.md#enum-nodekind) _of the role_ |
 |  uint8\_t | [**reserved**](#variable-reserved)  <br>_21 0_  |
 
 
@@ -224,7 +224,7 @@ uint8_t OpenSkyhawk::FirmwareImage::Identity::nodeId;
 
 ### variable nodeKind 
 
-_17 NodeKind of the role_ 
+_17_ [_**NodeKind**_](NodeStatus_8h.md#enum-nodekind) _of the role_
 ```C++
 uint8_t OpenSkyhawk::FirmwareImage::Identity::nodeKind;
 ```

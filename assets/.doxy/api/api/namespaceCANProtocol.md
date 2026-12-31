@@ -37,8 +37,8 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**DUP\_NODE\_TIMEOUT\_MS**](#variable-dup_node_timeout_ms)   = `3000`<br>_Duplicate NODE\_ID clear time (#344): DUPLICATE\_NODE\_ID drops this long after the last foreign frame on our own_ `HB_NODE_ID` _— 6× the 500 ms HB cadence, matching_[_**PanelBridge**_](namespacePanelBridge.md) _'s own node timeout. A live duplicate re-raises within one HB period._ |
-|  constexpr uint32\_t | [**MASTER\_TIMEOUT\_MS**](#variable-master_timeout_ms)   = `1500`<br>_Master-loss timeout: 3× the 500 ms_ `HB_0` _cadence, matching_[_**PanelBridge**_](namespacePanelBridge.md) _'s own node timeout ratio (3000 ms / 500 ms)._ |
+|  uint32\_t | [**DUP\_NODE\_TIMEOUT\_MS**](#variable-dup_node_timeout_ms)   = `3000`<br>_Duplicate NODE\_ID clear time (#344): DUPLICATE\_NODE\_ID drops this long after the last foreign frame on our own_ `HB_NODE_ID` _— 6× the 500 ms HB cadence, matching_[_**PanelBridge**_](namespacePanelBridge.md) _'s own node timeout. A live duplicate re-raises within one HB period._ |
+|  uint32\_t | [**MASTER\_TIMEOUT\_MS**](#variable-master_timeout_ms)   = `1500`<br>_Master-loss timeout: 3× the 500 ms_ `HB_0` _cadence, matching_[_**PanelBridge**_](namespacePanelBridge.md) _'s own node timeout ratio (3000 ms / 500 ms)._ |
 
 
 
@@ -118,7 +118,7 @@
 
 _Duplicate NODE\_ID clear time (#344): DUPLICATE\_NODE\_ID drops this long after the last foreign frame on our own_ `HB_NODE_ID` _— 6× the 500 ms HB cadence, matching_[_**PanelBridge**_](namespacePanelBridge.md) _'s own node timeout. A live duplicate re-raises within one HB period._
 ```C++
-constexpr uint32_t CANProtocol::DUP_NODE_TIMEOUT_MS;
+uint32_t CANProtocol::DUP_NODE_TIMEOUT_MS;
 ```
 
 
@@ -132,7 +132,7 @@ constexpr uint32_t CANProtocol::DUP_NODE_TIMEOUT_MS;
 
 _Master-loss timeout: 3× the 500 ms_ `HB_0` _cadence, matching_[_**PanelBridge**_](namespacePanelBridge.md) _'s own node timeout ratio (3000 ms / 500 ms)._
 ```C++
-constexpr uint32_t CANProtocol::MASTER_TIMEOUT_MS;
+uint32_t CANProtocol::MASTER_TIMEOUT_MS;
 ```
 
 
@@ -381,7 +381,7 @@ ReadyPayload CANProtocol::makeReadyPayload (
 **Parameters:**
 
 
-* `flags` ReadyFlag bits — 0 for the boot READY. 
+* `flags` [**ReadyFlag**](CANProtocol_8h.md#enum-readyflag) bits — 0 for the boot READY. 
 
 
 
@@ -448,7 +448,7 @@ Fires immediately with the current status upon registration (STARTING before [**
 **Parameters:**
 
 
-* `cb` Callback to invoke with the new CanStatus. 
+* `cb` Callback to invoke with the new [**CanStatus**](CANProtocol_8h.md#enum-canstatus). 
 
 
 

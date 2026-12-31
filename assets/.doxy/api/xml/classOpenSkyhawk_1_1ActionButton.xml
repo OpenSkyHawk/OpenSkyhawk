@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1ActionButton" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::ActionButton</compoundname>
     <basecompoundref refid="classOpenSkyhawk_1_1InputBase" prot="public" virt="non-virtual">OpenSkyhawk::InputBase</basecompoundref>
     <includes refid="ActionButton_8h" local="no">ActionButton.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1ActionButton_1a1423f22fd2b284d0326d9ce058b7411f" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::ActionButton::DEBOUNCE_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::ActionButton::DEBOUNCE_MS</definition>
         <argsstring></argsstring>
         <name>DEBOUNCE_MS</name>
         <qualifiedname>OpenSkyhawk::ActionButton::DEBOUNCE_MS</qualifiedname>
@@ -187,7 +187,7 @@
         <qualifiedname>OpenSkyhawk::ActionButton::forceReport</qualifiedname>
         <reimplements refid="classOpenSkyhawk_1_1InputBase_1a9e8a36653bdad44ba8fcf005a2f1cf92">forceReport</reimplements>
         <briefdescription>
-<para>Establish the current pin state as the baseline. <bold>Emits nothing.</bold> </para>
+<para>Establish the current pin state as the baseline. <bold>Emits nothing.</bold>. </para>
         </briefdescription>
         <detaileddescription>
 <para>Called by <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> during the boot EVT burst and on every SYNC_REQ. Every other input class emits its current position here, which is idempotent for a switch — re-sending position 1 leaves the sim at 1. An action is not idempotent: emitting a TOGGLE would flip the sim switch on every resync, so this method is silent by design.</para>

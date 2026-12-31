@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="IntegerOutput_8h" kind="file" language="C++">
     <compoundname>IntegerOutput.h</compoundname>
     <includes refid="AnalogOutput_8h" local="no">Outputs/AnalogOutput/AnalogOutput.h</includes>
@@ -125,6 +125,7 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
@@ -132,11 +133,11 @@
 <codeline lineno="12"><highlight class="normal"></highlight></codeline>
 <codeline lineno="13"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref><sp/>{</highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight></codeline>
-<codeline lineno="27" refid="classOpenSkyhawk_1_1IntegerOutput" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1IntegerOutput" kindref="compound">IntegerOutput</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1AnalogOutput" kindref="compound">AnalogOutput</ref><sp/>{</highlight></codeline>
+<codeline lineno="27" refid="classOpenSkyhawk_1_1IntegerOutput" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1IntegerOutput_1ad40b74e6a634429ed0db1a45dd942037" kindref="member">IntegerOutput</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1AnalogOutput_1a16b686f5912fb6d4b9c4c1ba4c3b1dad" kindref="member">AnalogOutput</ref><sp/>{</highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="30" refid="classOpenSkyhawk_1_1IntegerOutput_1a8e4ddc17bccad886c4ec98865b9b9cca" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1IntegerOutput_1a8e4ddc17bccad886c4ec98865b9b9cca" kindref="member">Callback</ref><sp/>=<sp/>void<sp/>(*)(uint16_t<sp/>value);</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classOpenSkyhawk_1_1IntegerOutput" kindref="compound">IntegerOutput</ref>(uint16_t<sp/>controlId,<sp/><ref refid="classOpenSkyhawk_1_1IntegerOutput_1a8e4ddc17bccad886c4ec98865b9b9cca" kindref="member">Callback</ref><sp/>callback,<sp/>uint16_t<sp/>mask<sp/>=<sp/>0xFFFF,<sp/>uint8_t<sp/>shift<sp/>=<sp/>0);</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classOpenSkyhawk_1_1IntegerOutput_1ad40b74e6a634429ed0db1a45dd942037" kindref="member">IntegerOutput</ref>(uint16_t<sp/>controlId,<sp/><ref refid="classOpenSkyhawk_1_1IntegerOutput_1a8e4ddc17bccad886c4ec98865b9b9cca" kindref="member">Callback</ref><sp/>callback,<sp/>uint16_t<sp/>mask<sp/>=<sp/>0xFFFF,<sp/>uint8_t<sp/>shift<sp/>=<sp/>0);</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"></highlight></codeline>
 <codeline lineno="42"><highlight class="normal"></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1IntegerOutput_1aefa2659082f28599750ee643bb1c6061" kindref="member">apply</ref>(uint16_t<sp/>value)<sp/></highlight><highlight class="keyword">override</highlight><highlight class="normal">;</highlight></codeline>

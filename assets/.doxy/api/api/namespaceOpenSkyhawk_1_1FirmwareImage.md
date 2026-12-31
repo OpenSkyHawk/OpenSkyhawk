@@ -40,22 +40,22 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**CRC\_VECTOR\_BYTES\_00\_0F**](#variable-crc_vector_bytes_00_0f)   = `0x081B46CAu`<br>_bytes 0x00..0x0F (four words)_  |
-|  constexpr uint32\_t | [**CRC\_VECTOR\_WORD\_12345678**](#variable-crc_vector_word_12345678)   = `0xDF8A8A2Bu`<br>_one word, 0x12345678_  |
-|  constexpr uint32\_t | [**IDENTITY\_OFFSET**](#variable-identity_offset)   = `0x200`<br>_from the app's start (the vector table's address)_  |
-|  constexpr uint16\_t | [**LAYOUT\_VERSION**](#variable-layout_version)   = `1`<br> |
-|  constexpr uint32\_t | [**MAGIC**](#variable-magic)   = `0x594B534Fu`<br>_"OSKY" in memory order_  |
-|  constexpr uint32\_t | [**OFF\_CRC**](#variable-off_crc)   = `12`<br> |
-|  constexpr uint32\_t | [**OFF\_FW\_MAJOR**](#variable-off_fw_major)   = `18`<br> |
-|  constexpr uint32\_t | [**OFF\_FW\_MINOR**](#variable-off_fw_minor)   = `19`<br> |
-|  constexpr uint32\_t | [**OFF\_FW\_PATCH**](#variable-off_fw_patch)   = `20`<br> |
-|  constexpr uint32\_t | [**OFF\_LAYOUT**](#variable-off_layout)   = `4`<br> |
-|  constexpr uint32\_t | [**OFF\_LENGTH**](#variable-off_length)   = `8`<br> |
-|  constexpr uint32\_t | [**OFF\_MAGIC**](#variable-off_magic)   = `0`<br> |
-|  constexpr uint32\_t | [**OFF\_NODE\_ID**](#variable-off_node_id)   = `16`<br> |
-|  constexpr uint32\_t | [**OFF\_NODE\_KIND**](#variable-off_node_kind)   = `17`<br> |
-|  constexpr uint32\_t | [**OFF\_SIZE**](#variable-off_size)   = `6`<br> |
-|  constexpr uint32\_t | [**UNSTAMPED**](#variable-unstamped)   = `0xFFFFFFFFu`<br>_imageLength / imageCrc before osh\_image.py runs_  |
+|  uint32\_t | [**CRC\_VECTOR\_BYTES\_00\_0F**](#variable-crc_vector_bytes_00_0f)   = `0x081B46CAu`<br>_bytes 0x00..0x0F (four words)_  |
+|  uint32\_t | [**CRC\_VECTOR\_WORD\_12345678**](#variable-crc_vector_word_12345678)   = `0xDF8A8A2Bu`<br>_one word, 0x12345678_  |
+|  uint32\_t | [**IDENTITY\_OFFSET**](#variable-identity_offset)   = `0x200`<br>_from the app's start (the vector table's address)_  |
+|  uint16\_t | [**LAYOUT\_VERSION**](#variable-layout_version)   = `1`<br> |
+|  uint32\_t | [**MAGIC**](#variable-magic)   = `0x594B534Fu`<br>_"OSKY" in memory order_  |
+|  uint32\_t | [**OFF\_CRC**](#variable-off_crc)   = `12`<br> |
+|  uint32\_t | [**OFF\_FW\_MAJOR**](#variable-off_fw_major)   = `18`<br> |
+|  uint32\_t | [**OFF\_FW\_MINOR**](#variable-off_fw_minor)   = `19`<br> |
+|  uint32\_t | [**OFF\_FW\_PATCH**](#variable-off_fw_patch)   = `20`<br> |
+|  uint32\_t | [**OFF\_LAYOUT**](#variable-off_layout)   = `4`<br> |
+|  uint32\_t | [**OFF\_LENGTH**](#variable-off_length)   = `8`<br> |
+|  uint32\_t | [**OFF\_MAGIC**](#variable-off_magic)   = `0`<br> |
+|  uint32\_t | [**OFF\_NODE\_ID**](#variable-off_node_id)   = `16`<br> |
+|  uint32\_t | [**OFF\_NODE\_KIND**](#variable-off_node_kind)   = `17`<br> |
+|  uint32\_t | [**OFF\_SIZE**](#variable-off_size)   = `6`<br> |
+|  uint32\_t | [**UNSTAMPED**](#variable-unstamped)   = `0xFFFFFFFFu`<br>_imageLength / imageCrc before osh\_image.py runs_  |
 
 
 
@@ -109,7 +109,7 @@
 
 _bytes 0x00..0x0F (four words)_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::CRC_VECTOR_BYTES_00_0F;
+uint32_t OpenSkyhawk::FirmwareImage::CRC_VECTOR_BYTES_00_0F;
 ```
 
 
@@ -123,7 +123,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::CRC_VECTOR_BYTES_00_0F;
 
 _one word, 0x12345678_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::CRC_VECTOR_WORD_12345678;
+uint32_t OpenSkyhawk::FirmwareImage::CRC_VECTOR_WORD_12345678;
 ```
 
 
@@ -137,7 +137,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::CRC_VECTOR_WORD_12345678;
 
 _from the app's start (the vector table's address)_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::IDENTITY_OFFSET;
+uint32_t OpenSkyhawk::FirmwareImage::IDENTITY_OFFSET;
 ```
 
 
@@ -150,7 +150,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::IDENTITY_OFFSET;
 ### variable LAYOUT\_VERSION 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::FirmwareImage::LAYOUT_VERSION;
+uint16_t OpenSkyhawk::FirmwareImage::LAYOUT_VERSION;
 ```
 
 
@@ -164,7 +164,7 @@ constexpr uint16_t OpenSkyhawk::FirmwareImage::LAYOUT_VERSION;
 
 _"OSKY" in memory order_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::MAGIC;
+uint32_t OpenSkyhawk::FirmwareImage::MAGIC;
 ```
 
 
@@ -177,7 +177,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::MAGIC;
 ### variable OFF\_CRC 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_CRC;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_CRC;
 ```
 
 
@@ -190,7 +190,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_CRC;
 ### variable OFF\_FW\_MAJOR 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_MAJOR;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_MAJOR;
 ```
 
 
@@ -203,7 +203,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_MAJOR;
 ### variable OFF\_FW\_MINOR 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_MINOR;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_MINOR;
 ```
 
 
@@ -216,7 +216,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_MINOR;
 ### variable OFF\_FW\_PATCH 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_PATCH;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_PATCH;
 ```
 
 
@@ -229,7 +229,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_FW_PATCH;
 ### variable OFF\_LAYOUT 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_LAYOUT;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_LAYOUT;
 ```
 
 
@@ -242,7 +242,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_LAYOUT;
 ### variable OFF\_LENGTH 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_LENGTH;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_LENGTH;
 ```
 
 
@@ -255,7 +255,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_LENGTH;
 ### variable OFF\_MAGIC 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_MAGIC;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_MAGIC;
 ```
 
 
@@ -268,7 +268,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_MAGIC;
 ### variable OFF\_NODE\_ID 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_NODE_ID;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_NODE_ID;
 ```
 
 
@@ -281,7 +281,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_NODE_ID;
 ### variable OFF\_NODE\_KIND 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_NODE_KIND;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_NODE_KIND;
 ```
 
 
@@ -294,7 +294,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_NODE_KIND;
 ### variable OFF\_SIZE 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_SIZE;
+uint32_t OpenSkyhawk::FirmwareImage::OFF_SIZE;
 ```
 
 
@@ -308,7 +308,7 @@ constexpr uint32_t OpenSkyhawk::FirmwareImage::OFF_SIZE;
 
 _imageLength / imageCrc before osh\_image.py runs_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::FirmwareImage::UNSTAMPED;
+uint32_t OpenSkyhawk::FirmwareImage::UNSTAMPED;
 ```
 
 

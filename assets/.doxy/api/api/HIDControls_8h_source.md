@@ -9,6 +9,7 @@
 
 ```C++
 
+
 #pragma once
 
 // ── HID axes — controlId range 0x0010–0x001F (16 slots) ──────────────────────

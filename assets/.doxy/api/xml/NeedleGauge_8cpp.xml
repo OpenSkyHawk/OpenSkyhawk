@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="NeedleGauge_8cpp" kind="file" language="C++">
     <compoundname>NeedleGauge.cpp</compoundname>
     <includes refid="NeedleGauge_8h" local="yes">NeedleGauge.h</includes>
@@ -132,8 +132,8 @@
 <codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>_controlId(controlId),<sp/>_mask(mask),<sp/>_motor(&amp;motor),<sp/>_cal(&amp;cal)<sp/>{}</highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1NeedleGauge_1a5ed2454f76ca7d0f9c4c57796b3a831a" kindref="member">OpenSkyhawk::NeedleGauge::configure</ref>()<sp/>{</highlight></codeline>
-<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>_motor-&gt;<ref refid="classOpenSkyhawk_1_1MotorDriver_1a863747fb6a5b322682f9f01819cfc328" kindref="member">configure</ref>();</highlight></codeline>
-<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/>_motor-&gt;<ref refid="classOpenSkyhawk_1_1MotorDriver_1abf40a9749ee1b48406de581e07025fcf" kindref="member">home</ref>();</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>_motor-&gt;configure();</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/>_motor-&gt;home();</highlight></codeline>
 <codeline lineno="13"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight></codeline>
 <codeline lineno="15"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1NeedleGauge_1a187471a0f4be78da62b242b7d278f37d" kindref="member">OpenSkyhawk::NeedleGauge::onControlPacket</ref>(uint16_t<sp/>controlId,<sp/>uint16_t<sp/>value)<sp/>{</highlight></codeline>

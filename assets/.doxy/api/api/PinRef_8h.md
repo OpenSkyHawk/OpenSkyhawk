@@ -53,8 +53,8 @@ _Hardware pin abstraction for_ [_**OpenSkyhawk**_](namespaceOpenSkyhawk.md) _pan
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint8\_t | [**PORT\_A**](#variable-port_a)   = `0`<br>_&lt; 74HC165/'595 SPI shift-register bus_  |
-|  constexpr uint8\_t | [**PORT\_B**](#variable-port_b)   = `1`<br>_MCP23017 GPB port constant for constructors._  |
+|  uint8\_t | [**PORT\_A**](#variable-port_a)   = `0`<br>_&lt; 74HC165/'595 SPI shift-register bus_  |
+|  uint8\_t | [**PORT\_B**](#variable-port_b)   = `1`<br>_MCP23017 GPB port constant for constructors._  |
 
 
 
@@ -134,7 +134,7 @@ const PinRef PIN_NC;
 All reads return false / 0; all writes are no-ops. Provided as a named constant for readability in wiring maps.
 
 
-Usage: `PinRef pins[] = { PinRef(exp1, PORT_A, 0) , PIN_NC, PinRef(exp1, PORT_A, 2) };`
+Usage: `PinRef pins[] = { PinRef(exp1, PORT_A, 0) , PIN_NC , PinRef(exp1, PORT_A, 2) };`
 
 
 See also: ANALOG\_NC (0xFFFF) for AnalogMultiPos unused voltage levels. 
@@ -152,7 +152,7 @@ See also: ANALOG\_NC (0xFFFF) for AnalogMultiPos unused voltage levels.
 
 _&lt; 74HC165/'595 SPI shift-register bus_ 
 ```C++
-constexpr uint8_t PORT_A;
+uint8_t PORT_A;
 ```
 
 
@@ -170,7 +170,7 @@ MCP23017 GPA port constant for constructors
 
 _MCP23017 GPB port constant for constructors._ 
 ```C++
-constexpr uint8_t PORT_B;
+uint8_t PORT_B;
 ```
 
 

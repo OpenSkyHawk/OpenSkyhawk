@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="PduCalStore_8h" kind="file" language="C++">
     <compoundname>PduCalStore.h</compoundname>
     <includes local="no">stdint.h</includes>
@@ -78,13 +78,14 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1" refid="namespaceOpenSkyhawk_1_1Pdu_1a0f35f2f382fc0b6ea6a7e8e2360092b3" refkind="member"><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="PduConfig_8h" kindref="compound">PduConfig.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="PduMath_8h" kindref="compound">PduMath.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="22"><highlight class="normal"></highlight></codeline>
 <codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref><sp/>{</highlight></codeline>
-<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">Pdu<sp/>{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk_1_1Pdu" kindref="compound">Pdu</ref><sp/>{</highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight></codeline>
 <codeline lineno="27" refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/><ref refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220" kindref="member">CalFlag</ref><sp/>:<sp/>uint8_t<sp/>{</highlight></codeline>
 <codeline lineno="28" refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220ac78855cbdf91e14c067b03a1fb147a78" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220ac78855cbdf91e14c067b03a1fb147a78" kindref="member">CAL_VDDA</ref><sp/>=<sp/>0x01,<sp/><sp/></highlight></codeline>
@@ -93,7 +94,7 @@
 <codeline lineno="31" refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220a5a98d6a0a41118af06540da20ef987d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="namespaceOpenSkyhawk_1_1Pdu_1ae0da93030631bb57a8136b645249c220a5a98d6a0a41118af06540da20ef987d8" kindref="member">CAL_NTC</ref><sp/><sp/>=<sp/>0x08,<sp/><sp/></highlight></codeline>
 <codeline lineno="32"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="33"><highlight class="normal"></highlight></codeline>
-<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk_1_1Pdu_1a0f35f2f382fc0b6ea6a7e8e2360092b3" kindref="member">__attribute__</ref>((packed))<sp/>CalRecord<sp/>{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="CANProtocol_8h_1a67126b6bd393981156eacf9a47da539b" kindref="member">__attribute__</ref>((packed))<sp/>CalRecord<sp/>{</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>magic;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><sp/>version;<sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><sp/>calFlags;<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
@@ -121,7 +122,7 @@
 <codeline lineno="63"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="namespaceOpenSkyhawk_1_1Pdu_1a314173e9358821d2ce791b6f7c129865" kindref="member">calValid</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CalRecord&amp;<sp/>rec);</highlight></codeline>
 <codeline lineno="65"><highlight class="normal"><ref refid="structOpenSkyhawk_1_1Pdu_1_1CalValues" kindref="compound">CalValues</ref><sp/><ref refid="namespaceOpenSkyhawk_1_1Pdu_1ace649d6674f5b1a07b0cc61eb496ad06" kindref="member">calValues</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>CalRecord&amp;<sp/>rec);</highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight></codeline>
-<codeline lineno="68" refid="classOpenSkyhawk_1_1Pdu_1_1CalStore" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1Pdu_1_1CalStore" kindref="compound">CalStore</ref><sp/>{</highlight></codeline>
+<codeline lineno="68" refid="classOpenSkyhawk_1_1Pdu_1_1CalStore" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1Pdu_1_1CalStore_1ac4c4a9d018c2dd1aae23d86f4d3ee39a" kindref="member">CalStore</ref><sp/>{</highlight></codeline>
 <codeline lineno="69"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="70" refid="classOpenSkyhawk_1_1Pdu_1_1CalStore_1ac4c4a9d018c2dd1aae23d86f4d3ee39a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">explicit</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1Pdu_1_1CalStore_1ac4c4a9d018c2dd1aae23d86f4d3ee39a" kindref="member">CalStore</ref>(uint32_t<sp/>pageAddr<sp/>=<sp/><ref refid="PduConfig_8h_1a905044c724d00f008d7cdb4183d3bdf0" kindref="member">PDU_CAL_PAGE_ADDR</ref>)<sp/>:<sp/>_page(pageAddr)<sp/>{}</highlight></codeline>
 <codeline lineno="71"><highlight class="normal"></highlight></codeline>

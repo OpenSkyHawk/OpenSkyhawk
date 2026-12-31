@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="CANProtocol_8cpp" kind="file" language="C++">
     <compoundname>CANProtocol.cpp</compoundname>
     <includes refid="CANProtocol_8h" local="yes">CANProtocol.h</includes>
@@ -108,11 +108,11 @@
     </sectiondef>
     <sectiondef kind="var">
       <memberdef kind="variable" id="CANProtocol_8cpp_1ab8c2b1490b083600ae5be831959f2b46" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t TX_RING_SIZE</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t TX_RING_SIZE</definition>
         <argsstring></argsstring>
         <name>TX_RING_SIZE</name>
-        <initializer>=  ((NODE_ID) == <ref refid="NodeStatus_8h_1a4ed9c421fe79c8e7b64e7dfcbf7c0784" kindref="member">GATEWAY_NODE_ID</ref> ? 64 : 16)</initializer>
+        <initializer>= ((NODE_ID) == <ref refid="NodeStatus_8h_1a4ed9c421fe79c8e7b64e7dfcbf7c0784" kindref="member">GATEWAY_NODE_ID</ref> ? 64 : 16)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -122,11 +122,11 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.cpp" line="40" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.cpp" bodystart="40" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8cpp_1a6ed548630a5d43db6305235cce94116a" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t RX_RING_SIZE</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t RX_RING_SIZE</definition>
         <argsstring></argsstring>
         <name>RX_RING_SIZE</name>
-        <initializer>=  ((NODE_ID) == <ref refid="NodeStatus_8h_1a4ed9c421fe79c8e7b64e7dfcbf7c0784" kindref="member">GATEWAY_NODE_ID</ref> ? 128 : 8)</initializer>
+        <initializer>= ((NODE_ID) == <ref refid="NodeStatus_8h_1a4ed9c421fe79c8e7b64e7dfcbf7c0784" kindref="member">GATEWAY_NODE_ID</ref> ? 128 : 8)</initializer>
         <briefdescription>
         </briefdescription>
         <detaileddescription>
@@ -136,8 +136,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.cpp" line="46" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.cpp" bodystart="46" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8cpp_1afe36626a88c1e9b2220f955e2396eaf0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t MAX_FILTER_IDS</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t MAX_FILTER_IDS</definition>
         <argsstring></argsstring>
         <name>MAX_FILTER_IDS</name>
         <initializer>= 16</initializer>
@@ -150,8 +150,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.cpp" line="47" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.cpp" bodystart="47" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8cpp_1ad94a2a956940702ac4f942c1f9bc70a4" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t MAX_TX_ATTEMPTS</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t MAX_TX_ATTEMPTS</definition>
         <argsstring></argsstring>
         <name>MAX_TX_ATTEMPTS</name>
         <initializer>= 3</initializer>
@@ -164,8 +164,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.cpp" line="48" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.cpp" bodystart="48" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8cpp_1a3b7b1c5781bb26a361306b7cb99c0de1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t BATCH_HOLD_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t BATCH_HOLD_MS</definition>
         <argsstring></argsstring>
         <name>BATCH_HOLD_MS</name>
         <initializer>= (NODE_ID) == <ref refid="NodeStatus_8h_1a4ed9c421fe79c8e7b64e7dfcbf7c0784" kindref="member">GATEWAY_NODE_ID</ref> ? 2 : 0</initializer>
@@ -481,8 +481,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.cpp" line="83" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.cpp" bodystart="83" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8cpp_1a8ce9da869d86fce132156606c4d16918" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t HB_PERIOD_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t HB_PERIOD_MS</definition>
         <argsstring></argsstring>
         <name>HB_PERIOD_MS</name>
         <initializer>= 500</initializer>
@@ -495,8 +495,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.cpp" line="86" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.cpp" bodystart="86" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8cpp_1ad64b817dc82764a51d9a3cc0815a11f0" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t HEALTH_PERIOD_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t HEALTH_PERIOD_MS</definition>
         <argsstring></argsstring>
         <name>HEALTH_PERIOD_MS</name>
         <initializer>= 1000</initializer>
@@ -1190,8 +1190,8 @@
 <codeline lineno="243"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>next<sp/>=<sp/>(<ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref><sp/>+<sp/>1)<sp/>%<sp/><ref refid="CANProtocol_8cpp_1a6ed548630a5d43db6305235cce94116a" kindref="member">RX_RING_SIZE</ref>;</highlight></codeline>
 <codeline lineno="244"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(next<sp/>==<sp/><ref refid="CANProtocol_8cpp_1affe906eef67f71ca3d6d265cdc0a3d67" kindref="member">_rxHead</ref>)<sp/>{<sp/><ref refid="CANProtocol_8cpp_1a5aec1af63a4b742769ca539d1df32e13" kindref="member">_rxDrops</ref>++;<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;<sp/>}<sp/><sp/></highlight><highlight class="comment">//<sp/>software<sp/>RX<sp/>ring<sp/>full<sp/>—<sp/>drop,<sp/>counted<sp/>(#387)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="245"><highlight class="normal"></highlight></codeline>
-<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a9ed7b2fea647e9a1dea3f3ec42585d9c" kindref="member">_rxRing</ref>[<ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref>].<ref refid="structRxQueueEntry_1a758987839532de7c7ef2e059f552b033" kindref="member">canId</ref><sp/>=<sp/>canId;</highlight></codeline>
-<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a9ed7b2fea647e9a1dea3f3ec42585d9c" kindref="member">_rxRing</ref>[<ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref>].<ref refid="structRxQueueEntry_1ad7f337951df4e0a7075dd47a8ca93d7c" kindref="member">len</ref><sp/><sp/><sp/>=<sp/>len;</highlight></codeline>
+<codeline lineno="246"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a9ed7b2fea647e9a1dea3f3ec42585d9c" kindref="member">_rxRing</ref>[<ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref>].canId<sp/>=<sp/>canId;</highlight></codeline>
+<codeline lineno="247"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a9ed7b2fea647e9a1dea3f3ec42585d9c" kindref="member">_rxRing</ref>[<ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref>].len<sp/><sp/><sp/>=<sp/>len;</highlight></codeline>
 <codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/>memcpy(<ref refid="CANProtocol_8cpp_1a9ed7b2fea647e9a1dea3f3ec42585d9c" kindref="member">_rxRing</ref>[<ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref>].data,<sp/>data,<sp/>len);</highlight></codeline>
 <codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a3a5a18863444e1f2b3857b697442e399" kindref="member">_rxTail</ref><sp/>=<sp/>next;</highlight></codeline>
 <codeline lineno="250"><highlight class="normal">}</highlight></codeline>
@@ -1384,9 +1384,9 @@
 <codeline lineno="437"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(next<sp/>==<sp/><ref refid="CANProtocol_8cpp_1ac9ed5662be19eaa305259ef38e108bd6" kindref="member">_txHead</ref>)<sp/>{</highlight></codeline>
 <codeline lineno="438"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1ae18bc05d725d5b3c6ecfbdb005c6797e" kindref="member">_txDrops</ref>++;</highlight></codeline>
 <codeline lineno="439"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
-<codeline lineno="440"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].<ref refid="structTxQueueEntry_1aa218a9b070cfc094584bbfcf398b6f29" kindref="member">canId</ref><sp/><sp/><sp/><sp/>=<sp/>canId;</highlight></codeline>
-<codeline lineno="441"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].<ref refid="structTxQueueEntry_1ac97d64f73e4b53529f3cb74ecf432d47" kindref="member">len</ref><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>len;</highlight></codeline>
-<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].<ref refid="structTxQueueEntry_1ae277cd9de810f9e68be409bad6ae3627" kindref="member">attempts</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="440"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].canId<sp/><sp/><sp/><sp/>=<sp/>canId;</highlight></codeline>
+<codeline lineno="441"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].len<sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>len;</highlight></codeline>
+<codeline lineno="442"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].attempts<sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="443"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memcpy(<ref refid="CANProtocol_8cpp_1a286f62108a8908edee9cb56d064a8b27" kindref="member">_txRing</ref>[<ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref>].data,<sp/>data,<sp/>len);</highlight></codeline>
 <codeline lineno="444"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1ab74538438a87fffa6737f11bd7ec247e" kindref="member">_txTail</ref><sp/>=<sp/>next;</highlight></codeline>
 <codeline lineno="445"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8cpp_1a30f93eb192e2bcc94a7223591c4d4554" kindref="member">_drainTxQueue</ref>();</highlight></codeline>

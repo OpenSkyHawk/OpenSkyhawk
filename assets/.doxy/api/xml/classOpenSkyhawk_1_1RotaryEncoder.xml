@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1RotaryEncoder" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::RotaryEncoder</compoundname>
     <basecompoundref refid="classOpenSkyhawk_1_1InputBase" prot="public" virt="non-virtual">OpenSkyhawk::InputBase</basecompoundref>
@@ -7,8 +7,8 @@
     <includes refid="RotaryEncoder_8h" local="no">RotaryEncoder.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1RotaryEncoder_1a52c4bb5db9a1dceed90deb7dbd03ebf6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr int16_t</type>
-        <definition>constexpr int16_t OpenSkyhawk::RotaryEncoder::DEFAULT_STEP</definition>
+        <type>int16_t</type>
+        <definition>int16_t OpenSkyhawk::RotaryEncoder::DEFAULT_STEP</definition>
         <argsstring></argsstring>
         <name>DEFAULT_STEP</name>
         <qualifiedname>OpenSkyhawk::RotaryEncoder::DEFAULT_STEP</qualifiedname>
@@ -23,8 +23,8 @@
         <location file="Firmware/Libraries/PanelGroup/Inputs/RotaryEncoder/RotaryEncoder.h" line="72" column="30" bodyfile="Firmware/Libraries/PanelGroup/Inputs/RotaryEncoder/RotaryEncoder.h" bodystart="72" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classOpenSkyhawk_1_1RotaryEncoder_1ac9a967faa0b2569573b8945ae0c43821" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr int8_t</type>
-        <definition>constexpr int8_t OpenSkyhawk::RotaryEncoder::MAX_MOMENTUM</definition>
+        <type>int8_t</type>
+        <definition>int8_t OpenSkyhawk::RotaryEncoder::MAX_MOMENTUM</definition>
         <argsstring></argsstring>
         <name>MAX_MOMENTUM</name>
         <qualifiedname>OpenSkyhawk::RotaryEncoder::MAX_MOMENTUM</qualifiedname>
@@ -39,8 +39,8 @@
         <location file="Firmware/Libraries/PanelGroup/Inputs/RotaryEncoder/RotaryEncoder.h" line="102" column="31" bodyfile="Firmware/Libraries/PanelGroup/Inputs/RotaryEncoder/RotaryEncoder.h" bodystart="102" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classOpenSkyhawk_1_1RotaryEncoder_1aba48c1b67d7a4d9d3513d10bb42f23d6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::RotaryEncoder::FAST_THRESHOLD_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::RotaryEncoder::FAST_THRESHOLD_MS</definition>
         <argsstring></argsstring>
         <name>FAST_THRESHOLD_MS</name>
         <qualifiedname>OpenSkyhawk::RotaryEncoder::FAST_THRESHOLD_MS</qualifiedname>
@@ -55,8 +55,8 @@
         <location file="Firmware/Libraries/PanelGroup/Inputs/RotaryEncoder/RotaryEncoder.h" line="104" column="31" bodyfile="Firmware/Libraries/PanelGroup/Inputs/RotaryEncoder/RotaryEncoder.h" bodystart="104" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classOpenSkyhawk_1_1RotaryEncoder_1a86b1416531a27c1a5b4ca3c7a5c5457b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t OpenSkyhawk::RotaryEncoder::STOPPED_THRESHOLD_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t OpenSkyhawk::RotaryEncoder::STOPPED_THRESHOLD_MS</definition>
         <argsstring></argsstring>
         <name>STOPPED_THRESHOLD_MS</name>
         <qualifiedname>OpenSkyhawk::RotaryEncoder::STOPPED_THRESHOLD_MS</qualifiedname>
@@ -398,7 +398,7 @@
 <parametername>mode</parametername>
 </parameternamelist>
 <parameterdescription>
-<para><ref refid="namespaceOpenSkyhawk_1a37a6ae1d794d8c3a166703b9250301c6aeba991d56b1be0b940d722211bab87bc" kindref="member">EncoderMode::Rel</ref> (variable_step, ±step) or <ref refid="namespaceOpenSkyhawk_1a37a6ae1d794d8c3a166703b9250301c6a3c4e6dbf3e1df93a734d9959bac9ee94" kindref="member">Dir</ref> (fixed_step, ±1). Default Rel. </para>
+<para><ref refid="namespaceOpenSkyhawk_1a37a6ae1d794d8c3a166703b9250301c6aeba991d56b1be0b940d722211bab87bc" kindref="member">EncoderMode::Rel</ref> (variable_step, ±step) or ::Dir (fixed_step, ±1). Default Rel. </para>
 </parameterdescription>
 </parameteritem>
 <parameteritem>
@@ -642,9 +642,9 @@
     </briefdescription>
     <detaileddescription>
 <para>A <emphasis>relative</emphasis> control — it reports motion, not an absolute position. Ports <ref refid="namespaceDcsBios" kindref="compound">DcsBios</ref> <computeroutput><ref refid="classOpenSkyhawk_1_1RotaryEncoder" kindref="compound">RotaryEncoder</ref></computeroutput>: each poll reads the 2-bit Gray state <computeroutput>(A&lt;&lt;1)|B</computeroutput>, a transition table accumulates a signed delta, and when <computeroutput>|delta| &gt;= stepsPerDetent</computeroutput> one detent fires (CW positive / CCW negative) and the delta is reduced by one detent. <computeroutput>stepsPerDetent</computeroutput> sets how many quadrature transitions make one emitted click — set it to the encoder&apos;s transitions-per-detent so one physical click = one EVT.</para>
-<para>Two modes, chosen at construction (see EncoderMode):<itemizedlist>
-<listitem><para><bold>REL</bold> (variable_step knob, e.g. ASN-41 nav): emits <computeroutput>±step</computeroutput> on <computeroutput>canIdEvtRel</computeroutput>; the bridge sends <computeroutput>%+d</computeroutput> (e.g. <computeroutput>&quot;+3200&quot;</computeroutput>). <computeroutput>step</computeroutput> is build-side feel (default 3200 ≈ DCS suggested_step, ~20 detents per full throw); lower it for a finer knob. The magnitude lives here on the node, so retuning needs only a node reflash — never a bridge rebuild.</para>
-</listitem><listitem><para><bold>DIR</bold> (fixed_step selector with no indicator, e.g. ARC-51 freq): emits <computeroutput>±1</computeroutput> on <computeroutput>canIdEvtDir</computeroutput>; the bridge sends <computeroutput>INC</computeroutput>/<computeroutput>DEC</computeroutput>. Stateless — DCS owns the position and clamps at the band edges.</para>
+<para>Two modes, chosen at construction (see <ref refid="namespaceOpenSkyhawk_1a37a6ae1d794d8c3a166703b9250301c6" kindref="member">EncoderMode</ref>):<itemizedlist>
+<listitem><para><bold>REL</bold> (variable_step knob, e.g. ASN-41 nav): emits <computeroutput>±step</computeroutput> on <computeroutput><ref refid="CANProtocol_8h_1a1740e9719c5533fe84a86eb5bb397796" kindref="member">canIdEvtRel</ref></computeroutput>; the bridge sends <computeroutput>%+d</computeroutput> (e.g. <computeroutput>"+3200"</computeroutput>). <computeroutput>step</computeroutput> is build-side feel (default 3200 ≈ DCS suggested_step, ~20 detents per full throw); lower it for a finer knob. The magnitude lives here on the node, so retuning needs only a node reflash — never a bridge rebuild.</para>
+</listitem><listitem><para><bold>DIR</bold> (fixed_step selector with no indicator, e.g. ARC-51 freq): emits <computeroutput>±1</computeroutput> on <computeroutput><ref refid="CANProtocol_8h_1a98b697562e283c54c1b03cb3b1886cc3" kindref="member">canIdEvtDir</ref></computeroutput>; the bridge sends <computeroutput>INC</computeroutput>/<computeroutput>DEC</computeroutput>. Stateless — DCS owns the position and clamps at the band edges.</para>
 </listitem></itemizedlist>
 </para>
 <para>Both modes are preset-safe: <ref refid="classOpenSkyhawk_1_1RotaryEncoder_1a6f413e07cb12e63b5a51c6fdd5054c13" kindref="member">forceReport()</ref> resyncs the last Gray state and emits <bold>nothing</bold> — a relative control has no baseline to assert at boot / SYNC, so it never clobbers a mission preset. <ref refid="classOpenSkyhawk_1_1RotaryEncoder_1a17a2769eb991dc8e90f3a67468effa33" kindref="member">configure()</ref> does not enable internal pull-ups; the schematic biases both pins (external pull-ups; the encoder commons to GND).</para>

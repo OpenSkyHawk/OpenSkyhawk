@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="ShiftBus_8h" kind="file" language="C++">
     <compoundname>ShiftBus.h</compoundname>
     <includes local="no">Arduino.h</includes>
@@ -332,7 +332,7 @@
     </briefdescription>
     <detaileddescription>
 <para>One ShiftBus instance owns one SPI bus carrying both chains: &apos;165 (parallel-in/serial-out) on MISO and &apos;595 (serial-in/parallel-out) on MOSI, sharing SCK. A &apos;165 read clocks the shared SCK and scrambles the &apos;595 shift stage (latched outputs are unaffected), so every transaction is one full-duplex transfer(): pulse LOAD to capture the &apos;165 inputs, shift the complete output frame while receiving the complete input frame, pulse LATCH to publish the &apos;595 outputs. There is no partial read and no partial write.</para>
-<para>Sketches normally use the pre-defined global instance <computeroutput>ShiftBus1</computeroutput> (the TwoWire/Wire pattern) and perform no setup at all — declaring an SR-backed <ref refid="classPinRef" kindref="compound">PinRef</ref> is the only opt-in. <ref refid="classPinRef_1ad51eae7d77cc3ec606471f314aa8dd57" kindref="member">PinRef::configureAsInput()</ref>/configureAsOutput() notify the bus (direction, chain length); <ref refid="namespacePanelGroup_1a54bf0702b5027fc15906ca378515ad0b" kindref="member">PanelGroup::setup()</ref> then begin()s every active bus. A bus with no SR pins stays dormant: SPI.begin() is never called.</para>
+<para>Sketches normally use the pre-defined global instance <computeroutput><ref refid="ShiftBus_8h_1a7caf40ee58bccc9ab50fe3508190cc34" kindref="member">ShiftBus1</ref></computeroutput> (the TwoWire/Wire pattern) and perform no setup at all — declaring an SR-backed <ref refid="classPinRef" kindref="compound">PinRef</ref> is the only opt-in. <ref refid="classPinRef_1ad51eae7d77cc3ec606471f314aa8dd57" kindref="member">PinRef::configureAsInput()</ref>/configureAsOutput() notify the bus (direction, chain length); <ref refid="namespacePanelGroup_1a54bf0702b5027fc15906ca378515ad0b" kindref="member">PanelGroup::setup()</ref> then begin()s every active bus. A bus with no SR pins stays dormant: SPI.begin() is never called.</para>
 <para>TechSpec: Firmware/ScratchPad/TechSpec/PanelGroup/Helpers/ShiftBus.md (issues #197 / #133).</para>
 <para><simplesect kind="copyright"><para>GPL-2.0-only — see Firmware/LICENSE </para>
 </simplesect>
@@ -340,6 +340,7 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
 <codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="26"><highlight class="normal"></highlight></codeline>
@@ -348,12 +349,12 @@
 <codeline lineno="29"><highlight class="normal"></highlight></codeline>
 <codeline lineno="30"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref><sp/>{</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="39" refid="classOpenSkyhawk_1_1ShiftBus" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">ShiftBus</ref><sp/>{</highlight></codeline>
+<codeline lineno="39" refid="classOpenSkyhawk_1_1ShiftBus" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1ShiftBus_1ab4716ed602bf2089907b0237d1d44d54" kindref="member">ShiftBus</ref><sp/>{</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="41" refid="classOpenSkyhawk_1_1ShiftBus_1a7a21d2480a5c8340a9612b14f92f1d67" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="classOpenSkyhawk_1_1ShiftBus_1a7a21d2480a5c8340a9612b14f92f1d67" kindref="member">MAX_CHAIN</ref><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>=<sp/>8;<sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="42" refid="classOpenSkyhawk_1_1ShiftBus_1a28a246d6b47e2e4a01db863531f0776d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="classOpenSkyhawk_1_1ShiftBus_1a28a246d6b47e2e4a01db863531f0776d" kindref="member">MAX_ISR_CONSUMERS</ref><sp/>=<sp/>16;<sp/><sp/></highlight></codeline>
 <codeline lineno="43"><highlight class="normal"></highlight></codeline>
-<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">ShiftBus</ref>(SPIClass&amp;<sp/>spi,<sp/>uint8_t<sp/>sckPin,<sp/>uint8_t<sp/>misoPin,<sp/>uint8_t<sp/>mosiPin,</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classOpenSkyhawk_1_1ShiftBus_1ab4716ed602bf2089907b0237d1d44d54" kindref="member">ShiftBus</ref>(SPIClass&amp;<sp/>spi,<sp/>uint8_t<sp/>sckPin,<sp/>uint8_t<sp/>misoPin,<sp/>uint8_t<sp/>mosiPin,</highlight></codeline>
 <codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>loadPin,<sp/>uint8_t<sp/>latchPin);</highlight></codeline>
 <codeline lineno="56"><highlight class="normal"></highlight></codeline>
 <codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>──<sp/>PinRef<sp/>backend<sp/>—<sp/>package-internal,<sp/>mirrors<sp/>the<sp/>MCP<sp/>cache<sp/>bridge<sp/>─────────</highlight><highlight class="normal"></highlight></codeline>
@@ -391,7 +392,7 @@
 <codeline lineno="139" refid="classOpenSkyhawk_1_1ShiftBus_1a010b76f8dec12440850227fcf7007f13" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1ShiftBus_1a010b76f8dec12440850227fcf7007f13" kindref="member">isrActive</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>_isrActive;<sp/>}</highlight></codeline>
 <codeline lineno="140"><highlight class="normal"></highlight></codeline>
 <codeline lineno="141"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>SHIFTBUS_TEST</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>──<sp/>Test<sp/>seams<sp/>—<sp/>chip-less<sp/>logic<sp/>tests<sp/>(no<sp/>SPI,<sp/>no<sp/>strobe<sp/>pins)<sp/>──────────────</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>──<sp/>Test<sp/>seams<sp/>—<sp/>chip-less<sp/>logic<sp/>tests<sp/>(no<sp/>SPI,<sp/>no<sp/>strobe<sp/>pins)<sp/>──────────────</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>testSetBypass(</highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>on)<sp/>{<sp/>_testBypass<sp/>=<sp/>on;<sp/>}</highlight></codeline>
 <codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>testInjectIn(uint8_t<sp/>chip,<sp/>uint8_t<sp/>value)<sp/>{<sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(chip<sp/>&lt;<sp/><ref refid="classOpenSkyhawk_1_1ShiftBus_1a7a21d2480a5c8340a9612b14f92f1d67" kindref="member">MAX_CHAIN</ref>)<sp/>_testIn[chip]<sp/>=<sp/>value;<sp/>}</highlight></codeline>
 <codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>testOutFrame(uint8_t<sp/>chip)</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(chip<sp/>&lt;<sp/><ref refid="classOpenSkyhawk_1_1ShiftBus_1a7a21d2480a5c8340a9612b14f92f1d67" kindref="member">MAX_CHAIN</ref>)<sp/>?<sp/>_outFrame[chip]<sp/>:<sp/>0;<sp/>}</highlight></codeline>
@@ -447,7 +448,7 @@
 <codeline lineno="201"><highlight class="normal"></highlight></codeline>
 <codeline lineno="202"><highlight class="normal">}<sp/><sp/></highlight><highlight class="comment">//<sp/>namespace<sp/>OpenSkyhawk</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="203"><highlight class="normal"></highlight></codeline>
-<codeline lineno="211"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">OpenSkyhawk::ShiftBus</ref><sp/><ref refid="ShiftBus_8h_1a7caf40ee58bccc9ab50fe3508190cc34" kindref="member">ShiftBus1</ref>;</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">OpenSkyhawk::ShiftBus</ref><sp/><ref refid="ShiftBus_8cpp_1af10ae0980631927896b51a2b7cf9555e" kindref="member">ShiftBus1</ref>;</highlight></codeline>
 <codeline lineno="212"><highlight class="normal"></highlight></codeline>
 <codeline lineno="213"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/></highlight><highlight class="comment">//<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="structOpenSkyhawk_1_1StepperConfig" kind="struct" language="C++" prot="public">
     <compoundname>OpenSkyhawk::StepperConfig</compoundname>
     <includes refid="StepperMotor_8h" local="no">StepperMotor.h</includes>
@@ -108,7 +108,7 @@
         <qualifiedname>OpenSkyhawk::StepperConfig::sensor</qualifiedname>
         <initializer>= { true, 5, 2000 }</initializer>
         <briefdescription>
-<para>SENSOR-mode params (ignored for STALL) </para>
+<para>SENSOR-mode params (ignored for STALL). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -281,7 +281,7 @@
 <para>Full per-instance stepper configuration. Authored per sketch (panel wiring). </para>
     </briefdescription>
     <detaileddescription>
-<para>Every field has a default — the X27 / VID-29 / BKA-30 air-core family&apos;s — so a sketch sets only what differs, by name (#295): <programlisting><codeline><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structOpenSkyhawk_1_1StepperConfig" kindref="compound">OpenSkyhawk::StepperConfig</ref><sp/>OIL_MOTOR<sp/>=<sp/>{<sp/>.<ref refid="structOpenSkyhawk_1_1StepperConfig_1a1a5c5aef7debf6f295151683f297ad5e" kindref="member">maxPos</ref><sp/>=<sp/>960,<sp/>.rangeSteps<sp/>=<sp/>960<sp/>};<sp/><sp/></highlight><highlight class="comment">//<sp/>320°<sp/>BKA-30</highlight></codeline>
+<para>Every field has a default — the X27 / VID-29 / BKA-30 air-core family&apos;s — so a sketch sets only what differs, by name (#295): <programlisting><codeline><highlight class="keyword">const</highlight><highlight class="normal"><sp/>OpenSkyhawk::StepperConfig<sp/>OIL_MOTOR<sp/>=<sp/>{<sp/>.maxPos<sp/>=<sp/>960,<sp/>.rangeSteps<sp/>=<sp/>960<sp/>};<sp/><sp/></highlight><highlight class="comment">//<sp/>320°<sp/>BKA-30</highlight></codeline>
 </programlisting> Fields are only ever appended, each with a default, so a new setting never breaks a sketch; a positional <computeroutput>{…}</computeroutput> initialiser that stops early gets the defaults for the rest.</para>
 <para><simplesect kind="note"><para><computeroutput>accel</computeroutput> must point at storage that outlives the <ref refid="classOpenSkyhawk_1_1StepperMotor" kindref="compound">StepperMotor</ref> (e.g. a static const table). <computeroutput>homePosition</computeroutput> / <computeroutput>parkPosition</computeroutput> / <computeroutput>minPos</computeroutput> / <computeroutput>maxPos</computeroutput> are in steps; a sketch may compute them from degrees as <computeroutput>round</computeroutput>(deg*stepsPerRev/360). </para>
 </simplesect>

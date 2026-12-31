@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="AngleSensorInput_8h" kind="file" language="C++">
     <compoundname>AngleSensorInput.h</compoundname>
     <includes refid="AnalogInput_8h" local="no">Inputs/AnalogInput/AnalogInput.h</includes>
@@ -126,6 +126,7 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="10"><highlight class="normal"></highlight></codeline>
@@ -139,11 +140,11 @@
 <codeline lineno="30" refid="structOpenSkyhawk_1_1AngleConfig_1aa2440ebc0098cf89824506788a435e60" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structOpenSkyhawk_1_1AngleConfig_1aa2440ebc0098cf89824506788a435e60" kindref="member">pollMs</ref><sp/><sp/><sp/><sp/><sp/>=<sp/><ref refid="structOpenSkyhawk_1_1AnalogConfig_1a226e615f3a00cb2dc70f35d97db3fa95" kindref="member">AnalogConfig::DEFAULT_POLL_MS</ref>;</highlight></codeline>
 <codeline lineno="31"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="32"><highlight class="normal"></highlight></codeline>
-<codeline lineno="65" refid="classOpenSkyhawk_1_1AngleSensorInput" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1AngleSensorInput" kindref="compound">AngleSensorInput</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1AnalogInput" kindref="compound">AnalogInput</ref><sp/>{</highlight></codeline>
+<codeline lineno="65" refid="classOpenSkyhawk_1_1AngleSensorInput" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1AngleSensorInput_1aa6b043d56ce1652982a0a92ebba5d8e6" kindref="member">AngleSensorInput</ref><sp/>:<sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1AnalogInput_1ae85d93b9dc40eaf22ec3407e48ebcd7e" kindref="member">AnalogInput</ref><sp/>{</highlight></codeline>
 <codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="68" refid="classOpenSkyhawk_1_1AngleSensorInput_1a9299ada172ab5c7a2b3c086730a673d6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1AngleSensorInput_1a9299ada172ab5c7a2b3c086730a673d6" kindref="member">COUNTS_PER_DEG</ref><sp/>=<sp/>65536.0f<sp/>/<sp/>360.0f;</highlight></codeline>
 <codeline lineno="69"><highlight class="normal"></highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classOpenSkyhawk_1_1AngleSensorInput" kindref="compound">AngleSensorInput</ref>(uint16_t<sp/>controlId,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>pin,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>centerDeg,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>travelDeg,</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classOpenSkyhawk_1_1AngleSensorInput_1aa6b043d56ce1652982a0a92ebba5d8e6" kindref="member">AngleSensorInput</ref>(uint16_t<sp/>controlId,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>pin,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>centerDeg,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>travelDeg,</highlight></codeline>
 <codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structOpenSkyhawk_1_1AngleConfig" kindref="compound">AngleConfig</ref>&amp;<sp/>cfg<sp/>=<sp/>{});</highlight></codeline>
 <codeline lineno="85"><highlight class="normal"></highlight></codeline>
 <codeline lineno="86"><highlight class="normal"></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>

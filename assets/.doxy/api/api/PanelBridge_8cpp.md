@@ -67,7 +67,7 @@
 
 | Type | Name |
 | ---: | :--- |
-|   | [**OSH\_FIRMWARE\_IDENTITY**](#function-osh_firmware_identity) (NodeKind::BRIDGE) <br> |
+|   | [**\_\_attribute\_\_**](#function-__attribute__) ((section(".osh\_identity"), used)) const<br> |
 
 
 
@@ -101,12 +101,12 @@
 
 
 
-### function OSH\_FIRMWARE\_IDENTITY 
+### function \_\_attribute\_\_ 
 
 ```C++
-OSH_FIRMWARE_IDENTITY (
-    NodeKind::BRIDGE
-) 
+__attribute__ (
+    (section(".osh_identity"), used)
+) const
 ```
 
 

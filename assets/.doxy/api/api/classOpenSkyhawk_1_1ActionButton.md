@@ -45,7 +45,7 @@ Inherits the following classes: [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1Inp
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**DEBOUNCE\_MS**](#variable-debounce_ms)   = `20`<br> |
+|  uint32\_t | [**DEBOUNCE\_MS**](#variable-debounce_ms)   = `20`<br> |
 
 
 
@@ -80,7 +80,7 @@ Inherits the following classes: [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1Inp
 | ---: | :--- |
 |   | [**ActionButton**](#function-actionbutton) (uint16\_t controlId, [**PinRef**](classPinRef.md) pin, bool reverse=false) <br>_Construct a momentary action button._  |
 | virtual void | [**configure**](#function-configure) () override<br>_Configure the input pin. Called by_ [_**PanelGroup::setup()**_](namespacePanelGroup.md#function-setup) _after chip.begin()._ |
-| virtual void | [**forceReport**](#function-forcereport) () override<br>_Establish the current pin state as the baseline._ **Emits nothing.** __ |
+| virtual void | [**forceReport**](#function-forcereport) () override<br>_Establish the current pin state as the baseline._ **Emits nothing.** _._ |
 | virtual void | [**poll**](#function-poll) () override<br>_Read the pin and emit one EVT\_ACTION on a debounced press edge._  |
 
 
@@ -92,7 +92,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1InputBase.md#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](classOpenSkyhawk_1_1InputBase.md#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](classOpenSkyhawk_1_1InputBase.md#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](classOpenSkyhawk_1_1InputBase.md#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -105,7 +105,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 
@@ -196,7 +196,7 @@ Debounce: 20 ms of post-fire suppression, not a stability window. An action's fi
 ### variable DEBOUNCE\_MS 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::ActionButton::DEBOUNCE_MS;
+uint32_t OpenSkyhawk::ActionButton::DEBOUNCE_MS;
 ```
 
 
@@ -271,7 +271,7 @@ Implements [*OpenSkyhawk::InputBase::configure*](classOpenSkyhawk_1_1InputBase.m
 
 ### function forceReport 
 
-_Establish the current pin state as the baseline._ **Emits nothing.** __
+_Establish the current pin state as the baseline._ **Emits nothing.** _._
 ```C++
 virtual void OpenSkyhawk::ActionButton::forceReport () override
 ```

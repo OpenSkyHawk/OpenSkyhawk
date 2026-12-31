@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5602,27 +5602,27 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-batch_hold_ms"><strong>BATCH_HOLD_MS</strong></a>   = <code>(NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 2 : 0</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-hb_period_ms"><strong>HB_PERIOD_MS</strong></a>   = <code>500</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-health_period_ms"><strong>HEALTH_PERIOD_MS</strong></a>   = <code>1000</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-max_filter_ids"><strong>MAX_FILTER_IDS</strong></a>   = <code>16</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-max_tx_attempts"><strong>MAX_TX_ATTEMPTS</strong></a>   = <code>3</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-rx_ring_size"><strong>RX_RING_SIZE</strong></a>   = <code>((NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 128 : 8)</code><br></td>
 </tr>
 <tr>
@@ -5646,7 +5646,7 @@
 <td style="text-align: left;"><a href="#variable-tsr_txok"><strong>TSR_TXOK</strong></a>   = <code>{ CAN\_TSR\_TXOK0, CAN\_TSR\_TXOK1, CAN\_TSR\_TXOK2 }</code><br></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-tx_ring_size"><strong>TX_RING_SIZE</strong></a>   = <code>((NODE\_ID) == [**GATEWAY\_NODE\_ID**](NodeStatus_8h.md#variable-gateway_node_id) ? 64 : 16)</code><br></td>
 </tr>
 <tr>
@@ -5878,32 +5878,32 @@
 </table>
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-batch_hold_ms">variable BATCH_HOLD_MS</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">BATCH_HOLD_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">BATCH_HOLD_MS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-hb_period_ms">variable HB_PERIOD_MS</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">HB_PERIOD_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">HB_PERIOD_MS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-health_period_ms">variable HEALTH_PERIOD_MS</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">HEALTH_PERIOD_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">HEALTH_PERIOD_MS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-max_filter_ids">variable MAX_FILTER_IDS</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">MAX_FILTER_IDS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">MAX_FILTER_IDS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-max_tx_attempts">variable MAX_TX_ATTEMPTS</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">MAX_TX_ATTEMPTS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">MAX_TX_ATTEMPTS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
 <h3 id="variable-rx_ring_size">variable RX_RING_SIZE</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">RX_RING_SIZE</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">RX_RING_SIZE</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 
@@ -5933,7 +5933,7 @@
 <hr>
 
 <h3 id="variable-tx_ring_size">variable TX_RING_SIZE</h3>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">TX_RING_SIZE</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">TX_RING_SIZE</span><span class="p">;</span>
 </code></pre></div>
 <hr>
 

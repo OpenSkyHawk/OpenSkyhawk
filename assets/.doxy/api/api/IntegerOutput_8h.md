@@ -35,7 +35,7 @@ _Callback output for_ [_**OpenSkyhawk**_](namespaceOpenSkyhawk.md) __[_**PanelGr
 
 | Type | Name |
 | ---: | :--- |
-| class | [**IntegerOutput**](classOpenSkyhawk_1_1IntegerOutput.md) <br>_Callback output — the DcsBios::IntegerBuffer equivalent, for outputs no built-in class covers (a custom display, an LCD, a bespoke actuator)._  |
+| class | [**IntegerOutput**](classOpenSkyhawk_1_1IntegerOutput.md) <br>[_**Callback**_](classOpenSkyhawk_1_1IntegerOutput.md#typedef-callback) _output — the DcsBios::IntegerBuffer equivalent, for outputs no built-in class covers (a custom display, an LCD, a bespoke actuator)._ |
 
 
 

@@ -50,15 +50,15 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**LINK\_DECAY\_MS**](#variable-link_decay_ms)   = `500`<br>_CONNECTED → NORMAL after this idle gap._  |
+|  uint32\_t | [**LINK\_DECAY\_MS**](#variable-link_decay_ms)   = `500`<br>_CONNECTED → NORMAL after this idle gap._  |
 |  bool | [**\_begun**](#variable-_begun)   = `false`<br>_false → OFF (pre-begin)_  |
 |  bool | [**\_blinkPhase**](#variable-_blinkphase)   = `false`<br> |
-|  [**CanStatus**](CANProtocol_8h.md#enum-canstatus) | [**\_canStatus**](#variable-_canstatus)   = `CanStatus::STARTING`<br>_Last value from onCanStatus()_  |
-|  bool | [**\_clockFault**](#variable-_clockfault)   = `false`<br>_SystemClock\_Config off HSE / wrong freq (issue #245)_  |
+|  [**CanStatus**](CANProtocol_8h.md#enum-canstatus) | [**\_canStatus**](#variable-_canstatus)   = `CanStatus::STARTING`<br>_Last value from onCanStatus()._  |
+|  bool | [**\_clockFault**](#variable-_clockfault)   = `false`<br>_SystemClock\_Config off HSE / wrong freq (issue #245)._  |
 |  bool | [**\_debugOn**](#variable-_debugon)   = `false`<br> |
 |  CAN\_HandleTypeDef | [**\_hcan**](#variable-_hcan)  <br> |
 |  uint32\_t | [**\_ledLastMs**](#variable-_ledlastms)   = `0`<br> |
-|  bool | [**\_linkActive**](#variable-_linkactive)   = `false`<br>_Data flowing (set by setLinkActive)_  |
+|  bool | [**\_linkActive**](#variable-_linkactive)   = `false`<br>_Data flowing (set by setLinkActive)._  |
 |  uint32\_t | [**\_linkLastMs**](#variable-_linklastms)   = `0`<br>_millis() of last setLinkActive(true)_  |
 |  [**LedState**](STM32Board_8cpp.md#enum-ledstate) | [**\_state**](#variable-_state)   = `LedState::OFF`<br> |
 |  bool | [**\_warning**](#variable-_warning)   = `false`<br>_App-layer warning latch._  |
@@ -151,7 +151,7 @@ enum LedState {
 
 _CONNECTED → NORMAL after this idle gap._ 
 ```C++
-constexpr uint32_t LINK_DECAY_MS;
+uint32_t LINK_DECAY_MS;
 ```
 
 
@@ -190,7 +190,7 @@ bool _blinkPhase;
 
 ### variable \_canStatus 
 
-_Last value from onCanStatus()_ 
+_Last value from onCanStatus()._ 
 ```C++
 CanStatus _canStatus;
 ```
@@ -204,7 +204,7 @@ CanStatus _canStatus;
 
 ### variable \_clockFault 
 
-_SystemClock\_Config off HSE / wrong freq (issue #245)_ 
+_SystemClock\_Config off HSE / wrong freq (issue #245)._ 
 ```C++
 bool _clockFault;
 ```
@@ -257,7 +257,7 @@ uint32_t _ledLastMs;
 
 ### variable \_linkActive 
 
-_Data flowing (set by setLinkActive)_ 
+_Data flowing (set by setLinkActive)._ 
 ```C++
 bool _linkActive;
 ```

@@ -137,7 +137,7 @@ See [OpenSkyhawk::OutputBase](classOpenSkyhawk_1_1OutputBase.md)
 | Type | Name |
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1OutputBase.md#function-configure) () <br>_Configure hardware pins for this output._  |
-|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md) \* | [**next**](classOpenSkyhawk_1_1OutputBase.md#function-next) () const<br>_Next output in the list; nullptr at end._  |
+|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md#function-outputbase) \* | [**next**](classOpenSkyhawk_1_1OutputBase.md#function-next) () const<br>_Next output in the list; nullptr at end._  |
 | virtual void | [**onControlPacket**](classOpenSkyhawk_1_1OutputBase.md#function-oncontrolpacket) (uint16\_t controlId, uint16\_t value) = 0<br>_Called for every non-null ControlPacket in a CTRL\_BCAST frame._  |
 | virtual void | [**update**](classOpenSkyhawk_1_1OutputBase.md#function-update) () <br>_Called every_ [_**PanelGroup::loop()**_](namespacePanelGroup.md#function-loop) _iteration._ |
 
@@ -159,7 +159,7 @@ See [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1FaultSource.md)
 | ---: | :--- |
 | virtual [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) | [**faultCode**](classOpenSkyhawk_1_1FaultSource.md#function-faultcode) () const<br>_Current fault code (_ NodeFaultCode::NONE _when healthy). Cheap/const, cached state only._ |
 | virtual const char \* | [**faultDetail**](classOpenSkyhawk_1_1FaultSource.md#function-faultdetail) () const<br>_Human-readable fault detail for the local DiagSerial tap only — never on the wire._  |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**next**](classOpenSkyhawk_1_1FaultSource.md#function-next) () const<br>_Next fault source; nullptr at end._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**next**](classOpenSkyhawk_1_1FaultSource.md#function-next) () const<br>_Next fault source; nullptr at end._  |
 
 
 
@@ -170,7 +170,7 @@ See [OpenSkyhawk::OutputBase](classOpenSkyhawk_1_1OutputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md) \* | [**head**](classOpenSkyhawk_1_1OutputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**OutputBase**](classOpenSkyhawk_1_1OutputBase.md#function-outputbase) \* | [**head**](classOpenSkyhawk_1_1OutputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 
@@ -181,7 +181,7 @@ See [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1FaultSource.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**head**](classOpenSkyhawk_1_1FaultSource.md#function-head) () <br>_Head of the self-registered fault-source list._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**head**](classOpenSkyhawk_1_1FaultSource.md#function-head) () <br>_Head of the self-registered fault-source list._  |
 
 
 
@@ -218,7 +218,7 @@ See [OpenSkyhawk::I2cHealth](classOpenSkyhawk_1_1I2cHealth.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**I2C\_RETRY\_MS**](classOpenSkyhawk_1_1I2cHealth.md#variable-i2c_retry_ms)   = `2000`<br>_Back-off between retries once tripped (ms). A couple of seconds keeps the bus quiet._  |
+|  uint32\_t | [**I2C\_RETRY\_MS**](classOpenSkyhawk_1_1I2cHealth.md#variable-i2c_retry_ms)   = `2000`<br>_Back-off between retries once tripped (ms). A couple of seconds keeps the bus quiet._  |
 
 
 
@@ -596,7 +596,7 @@ void OpenSkyhawk::DrumDisplay::setFontSize (
 **Parameters:**
 
 
-* `font` New DrumFont. Re-fits geometry on the next [**update()**](classOpenSkyhawk_1_1DrumDisplay.md#function-update) so cells re-auto-fit. 
+* `font` New [**DrumFont**](namespaceOpenSkyhawk.md#enum-drumfont). Re-fits geometry on the next [**update()**](classOpenSkyhawk_1_1DrumDisplay.md#function-update) so cells re-auto-fit. 
 
 
 

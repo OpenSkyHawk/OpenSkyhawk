@@ -38,9 +38,9 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**EDGE\_MIN\_MS**](#variable-edge_min_ms)   = `100`<br>_per-page edge-send hold-off_  |
-|  constexpr uint8\_t | [**PAGES**](#variable-pages)   = `3`<br>_PDU\_RAIL\_12V, PDU\_RAIL\_5V, PDU\_STATUS._  |
-|  constexpr uint32\_t | [**TELEM\_PERIOD\_MS**](#variable-telem_period_ms)   = `1000`<br>_one frame per second per node_  |
+|  uint32\_t | [**EDGE\_MIN\_MS**](#variable-edge_min_ms)   = `100`<br>_per-page edge-send hold-off_  |
+|  uint8\_t | [**PAGES**](#variable-pages)   = `3`<br>_PDU\_RAIL\_12V, PDU\_RAIL\_5V, PDU\_STATUS._  |
+|  uint32\_t | [**TELEM\_PERIOD\_MS**](#variable-telem_period_ms)   = `1000`<br>_one frame per second per node_  |
 
 
 
@@ -99,7 +99,7 @@
 
 _per-page edge-send hold-off_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::TelemSchedule::EDGE_MIN_MS;
+uint32_t OpenSkyhawk::Pdu::TelemSchedule::EDGE_MIN_MS;
 ```
 
 
@@ -113,7 +113,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::TelemSchedule::EDGE_MIN_MS;
 
 _PDU\_RAIL\_12V, PDU\_RAIL\_5V, PDU\_STATUS._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::Pdu::TelemSchedule::PAGES;
+uint8_t OpenSkyhawk::Pdu::TelemSchedule::PAGES;
 ```
 
 
@@ -127,7 +127,7 @@ constexpr uint8_t OpenSkyhawk::Pdu::TelemSchedule::PAGES;
 
 _one frame per second per node_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::TelemSchedule::TELEM_PERIOD_MS;
+uint32_t OpenSkyhawk::Pdu::TelemSchedule::TELEM_PERIOD_MS;
 ```
 
 

@@ -54,17 +54,17 @@ _Shared CAN bus types, frame IDs, and runtime API for_ [_**OpenSkyhawk**_](names
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**CAN\_ID\_CTRL\_BCAST**](#variable-can_id_ctrl_bcast)   = `0x7E0`<br> |
-|  constexpr uint32\_t | [**CAN\_ID\_SYNC\_REQ**](#variable-can_id_sync_req)   = `0x012`<br>_Request nodes to re-send their state (see below)_  |
-|  constexpr uint32\_t | [**CAN\_ID\_TEST\_SEQ**](#variable-can_id_test_seq)   = `0x011`<br>_RTT throughput test._  |
-|  constexpr uint16\_t | [**CTRL\_ID\_DCS\_MAX**](#variable-ctrl_id_dcs_max)   = `0x86FF`<br>_DCS-BIOS range end._  |
-|  constexpr uint16\_t | [**CTRL\_ID\_DCS\_MIN**](#variable-ctrl_id_dcs_min)   = `0x8000`<br>_DCS-BIOS range start._  |
-|  constexpr uint8\_t | [**DIAG\_ERR**](#variable-diag_err)   = `0x03`<br>_CAN error counter frame._  |
-|  constexpr uint8\_t | [**DIAG\_EVT**](#variable-diag_evt)   = `0x04`<br>_Sub-node input event forwarded upstream._  |
-|  constexpr uint8\_t | [**DIAG\_HB**](#variable-diag_hb)   = `0x02`<br>_Sub-node heartbeat frame._  |
-|  constexpr uint8\_t | [**DIAG\_MAGIC**](#variable-diag_magic)   = `0xAA`<br>_Frame sync byte._  |
-|  constexpr uint8\_t | [**DIAG\_RTT**](#variable-diag_rtt)   = `0x01`<br>_Round-trip time measurement frame._  |
-|  constexpr uint8\_t | [**SYNC\_REQ\_LEN\_TARGETED**](#variable-sync_req_len_targeted)   = `1`<br> |
+|  uint32\_t | [**CAN\_ID\_CTRL\_BCAST**](#variable-can_id_ctrl_bcast)   = `0x7E0`<br> |
+|  uint32\_t | [**CAN\_ID\_SYNC\_REQ**](#variable-can_id_sync_req)   = `0x012`<br>_Request nodes to re-send their state (see below)._  |
+|  uint32\_t | [**CAN\_ID\_TEST\_SEQ**](#variable-can_id_test_seq)   = `0x011`<br>_RTT throughput test._  |
+|  uint16\_t | [**CTRL\_ID\_DCS\_MAX**](#variable-ctrl_id_dcs_max)   = `0x86FF`<br>_DCS-BIOS range end._  |
+|  uint16\_t | [**CTRL\_ID\_DCS\_MIN**](#variable-ctrl_id_dcs_min)   = `0x8000`<br>_DCS-BIOS range start._  |
+|  uint8\_t | [**DIAG\_ERR**](#variable-diag_err)   = `0x03`<br>_CAN error counter frame._  |
+|  uint8\_t | [**DIAG\_EVT**](#variable-diag_evt)   = `0x04`<br>_Sub-node input event forwarded upstream._  |
+|  uint8\_t | [**DIAG\_HB**](#variable-diag_hb)   = `0x02`<br>_Sub-node heartbeat frame._  |
+|  uint8\_t | [**DIAG\_MAGIC**](#variable-diag_magic)   = `0xAA`<br>_Frame sync byte._  |
+|  uint8\_t | [**DIAG\_RTT**](#variable-diag_rtt)   = `0x01`<br>_Round-trip time measurement frame._  |
+|  uint8\_t | [**SYNC\_REQ\_LEN\_TARGETED**](#variable-sync_req_len_targeted)   = `1`<br> |
 
 
 
@@ -84,15 +84,15 @@ _Shared CAN bus types, frame IDs, and runtime API for_ [_**OpenSkyhawk**_](names
 | Type | Name |
 | ---: | :--- |
 |  struct | [**\_\_attribute\_\_**](#function-__attribute__) ((packed)) <br>_Primary input/output routing packet. 4 bytes; two are batched for CTRL\_BCAST/EVT\_n._  |
-|  constexpr uint32\_t | [**canIdEcho**](#function-canidecho) (uint8\_t n) <br>_TEST\_SEQ echo frame ID for node n. Range 0x301-0x33F._  |
-|  constexpr uint32\_t | [**canIdEvt**](#function-canidevt) (uint8\_t n) <br>_Input event frame ID for node n. Range 0x201-0x23F._  |
-|  constexpr uint32\_t | [**canIdEvtAction**](#function-canidevtaction) (uint8\_t n) <br>_Action-input event frame ID for node n. ActionButton: the payload value is a selector, not a magnitude — 0 means_ `TOGGLE` _, the only argument DCS-BIOS's action interface defines. Any other value is malformed and the bridge drops it. Range 0x701-0x73F._ |
-|  constexpr uint32\_t | [**canIdEvtDir**](#function-canidevtdir) (uint8\_t n) <br>_Directional-input event frame ID for node n. RotaryEncoder DIR mode: payload value is a signed ±1 (int16); the bridge formats it_ `INC` _/_`DEC` _for a DCS-BIOS fixed\_step control. Range 0x601-0x63F._ |
-|  constexpr uint32\_t | [**canIdEvtRel**](#function-canidevtrel) (uint8\_t n) <br>_Relative-input event frame ID for node n. RotaryEncoder REL mode: payload value is a signed ±step (int16); the bridge formats it_ `%+d` _for a DCS-BIOS variable\_step control. Range 0x501-0x53F._ |
-|  constexpr uint32\_t | [**canIdHb**](#function-canidhb) (uint8\_t n) <br>_Heartbeat frame ID for node n. Range 0x100-0x13F; n=GATEWAY\_NODE\_ID (0) is_ [_**PanelBridge**_](namespacePanelBridge.md) _._ |
-|  constexpr uint32\_t | [**canIdHealth**](#function-canidhealth) (uint8\_t n) <br>_Node-health/thermal telemetry frame ID for node n. Range 0x140-0x17F; n=0 is_ [_**PanelBridge**_](namespacePanelBridge.md) _. Carries NodeHealthPayload (internal die temp; degraded/faultId once #163 lands)._ |
-|  constexpr uint32\_t | [**canIdReady**](#function-canidready) (uint8\_t n) <br>_Boot-complete READY frame ID for node n. Range 0x401-0x43F._  |
-|  constexpr uint32\_t | [**canIdTelem**](#function-canidtelem) (uint8\_t n) <br>_Paged node-telemetry frame ID for node n (TelemPayload, #216). Range 0x181-0x1BF. Sits with HB (0x100) and HEALTH (0x140) in the node-status block;_ [_**PanelBridge**_](namespacePanelBridge.md) _forwards it to the host unread as_`_NODE_TELEM` _._ |
+|  uint32\_t | [**canIdEcho**](#function-canidecho) (uint8\_t n) <br>_TEST\_SEQ echo frame ID for node n. Range 0x301-0x33F._  |
+|  uint32\_t | [**canIdEvt**](#function-canidevt) (uint8\_t n) <br>_Input event frame ID for node n. Range 0x201-0x23F._  |
+|  uint32\_t | [**canIdEvtAction**](#function-canidevtaction) (uint8\_t n) <br>_Action-input event frame ID for node n. ActionButton: the payload value is a selector, not a magnitude — 0 means_ `TOGGLE` _, the only argument DCS-BIOS's action interface defines. Any other value is malformed and the bridge drops it. Range 0x701-0x73F._ |
+|  uint32\_t | [**canIdEvtDir**](#function-canidevtdir) (uint8\_t n) <br>_Directional-input event frame ID for node n. RotaryEncoder DIR mode: payload value is a signed ±1 (int16); the bridge formats it_ `INC` _/_`DEC` _for a DCS-BIOS fixed\_step control. Range 0x601-0x63F._ |
+|  uint32\_t | [**canIdEvtRel**](#function-canidevtrel) (uint8\_t n) <br>_Relative-input event frame ID for node n. RotaryEncoder REL mode: payload value is a signed ±step (int16); the bridge formats it_ `%+d` _for a DCS-BIOS variable\_step control. Range 0x501-0x53F._ |
+|  uint32\_t | [**canIdHb**](#function-canidhb) (uint8\_t n) <br>_Heartbeat frame ID for node n. Range 0x100-0x13F; n=GATEWAY\_NODE\_ID (0) is_ [_**PanelBridge**_](namespacePanelBridge.md) _._ |
+|  uint32\_t | [**canIdHealth**](#function-canidhealth) (uint8\_t n) <br>_Node-health/thermal telemetry frame ID for node n. Range 0x140-0x17F; n=0 is_ [_**PanelBridge**_](namespacePanelBridge.md) _. Carries NodeHealthPayload (internal die temp; degraded/faultId once #163 lands)._ |
+|  uint32\_t | [**canIdReady**](#function-canidready) (uint8\_t n) <br>_Boot-complete READY frame ID for node n. Range 0x401-0x43F._  |
+|  uint32\_t | [**canIdTelem**](#function-canidtelem) (uint8\_t n) <br>_Paged node-telemetry frame ID for node n (TelemPayload, #216). Range 0x181-0x1BF. Sits with HB (0x100) and HEALTH (0x140) in the node-status block;_ [_**PanelBridge**_](namespacePanelBridge.md) _forwards it to the host unread as_`_NODE_TELEM` _._ |
 
 
 
@@ -124,7 +124,7 @@ _Shared CAN bus types, frame IDs, and runtime API for_ [_**OpenSkyhawk**_](names
 ## Detailed Description
 
 
-Owns all CAN bus interaction for [**PanelGroup**](namespacePanelGroup.md) and [**PanelBridge**](namespacePanelBridge.md) nodes. Types and constants (ControlPacket, CanStatus, frame IDs, CAN ID functions) are platform-agnostic. The runtime namespace (filters, lifecycle, send, callbacks, diagnostics) is STM32-only and guarded by ARDUINO\_ARCH\_STM32. CAN arbitration IDs (CAN\_ID\_\*, canId\*()) and payload ControlPacket::controlId values are separate namespaces; equal numeric values do not conflict because they occupy different CAN frame fields.
+Owns all CAN bus interaction for [**PanelGroup**](namespacePanelGroup.md) and [**PanelBridge**](namespacePanelBridge.md) nodes. Types and constants (ControlPacket, [**CanStatus**](CANProtocol_8h.md#enum-canstatus), frame IDs, CAN ID functions) are platform-agnostic. The runtime namespace (filters, lifecycle, send, callbacks, diagnostics) is STM32-only and guarded by ARDUINO\_ARCH\_STM32. CAN arbitration IDs (CAN\_ID\_\*, canId\*()) and payload ControlPacket::controlId values are separate namespaces; equal numeric values do not conflict because they occupy different CAN frame fields.
 
 
 Dependency: [**STM32Board::begin()**](namespaceSTM32Board.md#function-begin) must be called before [**CANProtocol::start()**](namespaceCANProtocol.md#function-start). [**CANProtocol**](namespaceCANProtocol.md) owns CAN bus operation; [**STM32Board**](namespaceSTM32Board.md) owns peripheral hardware init.
@@ -228,7 +228,7 @@ enum ReadyFlag {
 ### variable CAN\_ID\_CTRL\_BCAST 
 
 ```C++
-constexpr uint32_t CAN_ID_CTRL_BCAST;
+uint32_t CAN_ID_CTRL_BCAST;
 ```
 
 
@@ -244,9 +244,9 @@ Broadcast ControlPacketPair to all panels: the sim's export stream. The lowest-p
 
 ### variable CAN\_ID\_SYNC\_REQ 
 
-_Request nodes to re-send their state (see below)_ 
+_Request nodes to re-send their state (see below)._ 
 ```C++
-constexpr uint32_t CAN_ID_SYNC_REQ;
+uint32_t CAN_ID_SYNC_REQ;
 ```
 
 
@@ -260,7 +260,7 @@ constexpr uint32_t CAN_ID_SYNC_REQ;
 
 _RTT throughput test._ 
 ```C++
-constexpr uint32_t CAN_ID_TEST_SEQ;
+uint32_t CAN_ID_TEST_SEQ;
 ```
 
 
@@ -274,7 +274,7 @@ constexpr uint32_t CAN_ID_TEST_SEQ;
 
 _DCS-BIOS range end._ 
 ```C++
-constexpr uint16_t CTRL_ID_DCS_MAX;
+uint16_t CTRL_ID_DCS_MAX;
 ```
 
 
@@ -288,7 +288,7 @@ constexpr uint16_t CTRL_ID_DCS_MAX;
 
 _DCS-BIOS range start._ 
 ```C++
-constexpr uint16_t CTRL_ID_DCS_MIN;
+uint16_t CTRL_ID_DCS_MIN;
 ```
 
 
@@ -302,7 +302,7 @@ constexpr uint16_t CTRL_ID_DCS_MIN;
 
 _CAN error counter frame._ 
 ```C++
-constexpr uint8_t DIAG_ERR;
+uint8_t DIAG_ERR;
 ```
 
 
@@ -316,7 +316,7 @@ constexpr uint8_t DIAG_ERR;
 
 _Sub-node input event forwarded upstream._ 
 ```C++
-constexpr uint8_t DIAG_EVT;
+uint8_t DIAG_EVT;
 ```
 
 
@@ -330,7 +330,7 @@ constexpr uint8_t DIAG_EVT;
 
 _Sub-node heartbeat frame._ 
 ```C++
-constexpr uint8_t DIAG_HB;
+uint8_t DIAG_HB;
 ```
 
 
@@ -344,7 +344,7 @@ constexpr uint8_t DIAG_HB;
 
 _Frame sync byte._ 
 ```C++
-constexpr uint8_t DIAG_MAGIC;
+uint8_t DIAG_MAGIC;
 ```
 
 
@@ -358,7 +358,7 @@ constexpr uint8_t DIAG_MAGIC;
 
 _Round-trip time measurement frame._ 
 ```C++
-constexpr uint8_t DIAG_RTT;
+uint8_t DIAG_RTT;
 ```
 
 
@@ -371,7 +371,7 @@ constexpr uint8_t DIAG_RTT;
 ### variable SYNC\_REQ\_LEN\_TARGETED 
 
 ```C++
-constexpr uint8_t SYNC_REQ_LEN_TARGETED;
+uint8_t SYNC_REQ_LEN_TARGETED;
 ```
 
 
@@ -421,8 +421,8 @@ Sent every 500 ms by every node through serviceNodeStatus() (#340). [**PanelBrid
 
 Sent every 1000 ms by every STM32 node. This is the shared node-health wire contract; separate features populate their own fields, all within the fixed 8 bytes:
 * Temperature (#213): dieTempC, flags bit0 — read from the MCU's built-in internal temperature sensor (ADC ch16); no external parts, no PCB change.
-* Degraded state (#163): flags bit1 + faultId — a node that is alive but has a faulted FaultSource reporting a NodeFaultCode ([**NodeStatus.h**](NodeStatus_8h.md)). aggregateFaults() picks the primary faultId, makeNodeHealthPayload derives DEGRADED. faultMask stays 0 (reserved, see below).
-* Board kind (#344): nodeKind — a NodeKind ([**NodeStatus.h**](NodeStatus_8h.md)) set by the node's firmware role, never derived from NODE\_ID. Pre-#344 firmware sends 0 here = NodeKind::UNKNOWN. [**PanelBridge**](namespacePanelBridge.md) caches HEALTH\_1–HEALTH\_63 per node and forwards them in \_NODE\_STATUS, together with its own HEALTH\_0 as the node-0 row.
+* Degraded state (#163): flags bit1 + faultId — a node that is alive but has a faulted FaultSource reporting a [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) ([**NodeStatus.h**](NodeStatus_8h.md)). aggregateFaults() picks the primary faultId, makeNodeHealthPayload derives DEGRADED. faultMask stays 0 (reserved, see below).
+* Board kind (#344): nodeKind — a [**NodeKind**](NodeStatus_8h.md#enum-nodekind) ([**NodeStatus.h**](NodeStatus_8h.md)) set by the node's firmware role, never derived from NODE\_ID. Pre-#344 firmware sends 0 here = NodeKind::UNKNOWN. [**PanelBridge**](namespacePanelBridge.md) caches HEALTH\_1–HEALTH\_63 per node and forwards them in \_NODE\_STATUS, together with its own HEALTH\_0 as the node-0 row.
 
 
 
@@ -441,7 +441,7 @@ The STM32F103 internal sensor is UNCALIBRATED (no factory trim): ~±few °C abso
 Rail voltage/current is intentionally NOT here — that is the PDU's dedicated power telemetry (TELEM\_n / TelemPayload, #216; INA180A2 current sense on #202), not generic per-node health.
 
 
-Byte 0 is a TelemPage ([**NodeStatus.h**](NodeStatus_8h.md)) naming the layout of the other seven bytes; page ids are global and append-only, so a page means the same thing whichever node sends it. Multi-byte fields inside a page are little-endian. [**PanelBridge**](namespacePanelBridge.md) forwards every TELEM\_n frame to the host unread (`_NODE_TELEM`), so a new page type needs no bridge change — the client owns the decode.
+Byte 0 is a [**TelemPage**](NodeStatus_8h.md#enum-telempage) ([**NodeStatus.h**](NodeStatus_8h.md)) naming the layout of the other seven bytes; page ids are global and append-only, so a page means the same thing whichever node sends it. Multi-byte fields inside a page are little-endian. [**PanelBridge**](namespacePanelBridge.md) forwards every TELEM\_n frame to the host unread (`_NODE_TELEM`), so a new page type needs no bridge change — the client owns the decode.
 
 
 First user: the PDU monitoring node — pages PDU\_RAIL\_12V / PDU\_RAIL\_5V / PDU\_STATUS. Generic node health (die temp, fault id) stays in HEALTH\_n and is never repeated here.
@@ -463,7 +463,7 @@ Sent again, flagged ReadyFlag::RESYNC, in answer to every SYNC\_REQ after that (
 
 _TEST\_SEQ echo frame ID for node n. Range 0x301-0x33F._ 
 ```C++
-constexpr uint32_t canIdEcho (
+uint32_t canIdEcho (
     uint8_t n
 ) 
 ```
@@ -479,7 +479,7 @@ constexpr uint32_t canIdEcho (
 
 _Input event frame ID for node n. Range 0x201-0x23F._ 
 ```C++
-constexpr uint32_t canIdEvt (
+uint32_t canIdEvt (
     uint8_t n
 ) 
 ```
@@ -495,7 +495,7 @@ constexpr uint32_t canIdEvt (
 
 _Action-input event frame ID for node n. ActionButton: the payload value is a selector, not a magnitude — 0 means_ `TOGGLE` _, the only argument DCS-BIOS's action interface defines. Any other value is malformed and the bridge drops it. Range 0x701-0x73F._
 ```C++
-constexpr uint32_t canIdEvtAction (
+uint32_t canIdEvtAction (
     uint8_t n
 ) 
 ```
@@ -515,7 +515,7 @@ This frame exists because an action is a _keyword_, not a number: the ABS value 
 
 _Directional-input event frame ID for node n. RotaryEncoder DIR mode: payload value is a signed ±1 (int16); the bridge formats it_ `INC` _/_`DEC` _for a DCS-BIOS fixed\_step control. Range 0x601-0x63F._
 ```C++
-constexpr uint32_t canIdEvtDir (
+uint32_t canIdEvtDir (
     uint8_t n
 ) 
 ```
@@ -531,7 +531,7 @@ constexpr uint32_t canIdEvtDir (
 
 _Relative-input event frame ID for node n. RotaryEncoder REL mode: payload value is a signed ±step (int16); the bridge formats it_ `%+d` _for a DCS-BIOS variable\_step control. Range 0x501-0x53F._
 ```C++
-constexpr uint32_t canIdEvtRel (
+uint32_t canIdEvtRel (
     uint8_t n
 ) 
 ```
@@ -547,7 +547,7 @@ constexpr uint32_t canIdEvtRel (
 
 _Heartbeat frame ID for node n. Range 0x100-0x13F; n=GATEWAY\_NODE\_ID (0) is_ [_**PanelBridge**_](namespacePanelBridge.md) _._
 ```C++
-constexpr uint32_t canIdHb (
+uint32_t canIdHb (
     uint8_t n
 ) 
 ```
@@ -563,7 +563,7 @@ constexpr uint32_t canIdHb (
 
 _Node-health/thermal telemetry frame ID for node n. Range 0x140-0x17F; n=0 is_ [_**PanelBridge**_](namespacePanelBridge.md) _. Carries NodeHealthPayload (internal die temp; degraded/faultId once #163 lands)._
 ```C++
-constexpr uint32_t canIdHealth (
+uint32_t canIdHealth (
     uint8_t n
 ) 
 ```
@@ -579,7 +579,7 @@ constexpr uint32_t canIdHealth (
 
 _Boot-complete READY frame ID for node n. Range 0x401-0x43F._ 
 ```C++
-constexpr uint32_t canIdReady (
+uint32_t canIdReady (
     uint8_t n
 ) 
 ```
@@ -595,7 +595,7 @@ constexpr uint32_t canIdReady (
 
 _Paged node-telemetry frame ID for node n (TelemPayload, #216). Range 0x181-0x1BF. Sits with HB (0x100) and HEALTH (0x140) in the node-status block;_ [_**PanelBridge**_](namespacePanelBridge.md) _forwards it to the host unread as_`_NODE_TELEM` _._
 ```C++
-constexpr uint32_t canIdTelem (
+uint32_t canIdTelem (
     uint8_t n
 ) 
 ```

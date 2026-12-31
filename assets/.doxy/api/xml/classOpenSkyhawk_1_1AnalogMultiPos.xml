@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1AnalogMultiPos" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::AnalogMultiPos</compoundname>
     <basecompoundref refid="classOpenSkyhawk_1_1MultiPosInput" prot="public" virt="non-virtual">OpenSkyhawk::MultiPosInput</basecompoundref>
     <includes refid="AnalogMultiPos_8h" local="no">AnalogMultiPos.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1AnalogMultiPos_1a3d37942061f4202b69553a1ec84961cd" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::AnalogMultiPos::DEFAULT_DEADBAND</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::AnalogMultiPos::DEFAULT_DEADBAND</definition>
         <argsstring></argsstring>
         <name>DEFAULT_DEADBAND</name>
         <qualifiedname>OpenSkyhawk::AnalogMultiPos::DEFAULT_DEADBAND</qualifiedname>
@@ -22,8 +22,8 @@
         <location file="Firmware/Libraries/PanelGroup/Inputs/AnalogMultiPos/AnalogMultiPos.h" line="49" column="31" bodyfile="Firmware/Libraries/PanelGroup/Inputs/AnalogMultiPos/AnalogMultiPos.h" bodystart="49" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classOpenSkyhawk_1_1AnalogMultiPos_1ac23d6656b579506fe49229b85d77b431" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::AnalogMultiPos::NO_DEADBAND</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::AnalogMultiPos::NO_DEADBAND</definition>
         <argsstring></argsstring>
         <name>NO_DEADBAND</name>
         <qualifiedname>OpenSkyhawk::AnalogMultiPos::NO_DEADBAND</qualifiedname>
@@ -38,8 +38,8 @@
         <location file="Firmware/Libraries/PanelGroup/Inputs/AnalogMultiPos/AnalogMultiPos.h" line="52" column="31" bodyfile="Firmware/Libraries/PanelGroup/Inputs/AnalogMultiPos/AnalogMultiPos.h" bodystart="52" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classOpenSkyhawk_1_1AnalogMultiPos_1aafd102fc9ba5d0ce2dda27c4d5d97e04" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::AnalogMultiPos::POLL_MS</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::AnalogMultiPos::POLL_MS</definition>
         <argsstring></argsstring>
         <name>POLL_MS</name>
         <qualifiedname>OpenSkyhawk::AnalogMultiPos::POLL_MS</qualifiedname>
@@ -410,11 +410,11 @@
     <detaileddescription>
 <para>Subclass of <computeroutput><ref refid="classOpenSkyhawk_1_1MultiPosInput" kindref="compound">MultiPosInput</ref></computeroutput> — it shares the debounce / emit-on-change / hold-last / forceReport contract and provides only the analog read: it maps the 16-bit ADC reading to a position via detection bands centred on each position&apos;s expected value.</para>
 <para>Two constructions:<itemizedlist>
-<listitem><para><bold>explicit ladder</bold> — pass <computeroutput>posVals[]</computeroutput>, the expected 16-bit ADC value per position. A position whose entry is <computeroutput>ANALOG_NC</computeroutput> has no detent and is never emitted; its neighbours&apos; bands span its place.</para>
+<listitem><para><bold>explicit ladder</bold> — pass <computeroutput>posVals[]</computeroutput>, the expected 16-bit ADC value per position. A position whose entry is <computeroutput><ref refid="namespaceOpenSkyhawk_1a3f7a386c767655207cbbc1ba71ef5c34" kindref="member">ANALOG_NC</ref></computeroutput> has no detent and is never emitted; its neighbours&apos; bands span its place.</para>
 </listitem><listitem><para><bold>equal-spacing shorthand</bold> — pass only N; positions are evenly spaced 0..65535.</para>
 </listitem></itemizedlist>
 </para>
-<para>Detection bands: each position&apos;s band reaches half-way to its nearest <emphasis>valid</emphasis> neighbours, minus <computeroutput>deadband</computeroutput> counts on each edge (default 1000). A reading in the deadband gap between two bands resolves to <computeroutput>NO_POSITION</computeroutput>, so the base holds the last position — this gives switch hysteresis, no flicker at a boundary. The ADC is re-read at most every <computeroutput>POLL_MS</computeroutput> (8 ms).</para>
+<para>Detection bands: each position&apos;s band reaches half-way to its nearest <emphasis>valid</emphasis> neighbours, minus <computeroutput>deadband</computeroutput> counts on each edge (default 1000). A reading in the deadband gap between two bands resolves to <computeroutput><ref refid="classOpenSkyhawk_1_1MultiPosInput_1a8daba24e79c03f8a83c1043968fc9f2a" kindref="member">NO_POSITION</ref></computeroutput>, so the base holds the last position — this gives switch hysteresis, no flicker at a boundary. The ADC is re-read at most every <computeroutput><ref refid="classOpenSkyhawk_1_1AnalogMultiPos_1aafd102fc9ba5d0ce2dda27c4d5d97e04" kindref="member">POLL_MS</ref></computeroutput> (8 ms).</para>
 <para>The base debounce window is 0: the deadband gaps provide the filtering, not a timer. </para>
     </detaileddescription>
     <inheritancegraph>

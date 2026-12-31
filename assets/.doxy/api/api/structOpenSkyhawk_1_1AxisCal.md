@@ -87,7 +87,7 @@ _Captured endpoints for one axis, unsigned 0–65535 throughout._ [More...](#det
 ## Detailed Description
 
 
-`centre` is always _provided_ data, never derived — the client captures it, and neither the device nor the client substitutes `(min + max) / 2`. Raw midpoint is not physical midpoint whenever the transfer is nonlinear, and for a rotating-magnet hall axis it is nonlinear by construction (the normal field component goes as sin θ). An offset centre is the normal case and is exactly what the second segment exists to absorb. 
+`centre` is always _provided_ data, never derived — the client captures it, and neither the device nor the client substitutes `( min + max ) / 2`. Raw midpoint is not physical midpoint whenever the transfer is nonlinear, and for a rotating-magnet hall axis it is nonlinear by construction (the normal field component goes as sin θ). An offset centre is the normal case and is exactly what the second segment exists to absorb. 
 
 
     

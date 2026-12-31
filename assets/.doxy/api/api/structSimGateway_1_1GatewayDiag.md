@@ -4,12 +4,13 @@
 
 
 
-[**ClassList**](annotated.md) **>** [**GatewayDiag**](structSimGateway_1_1GatewayDiag.md)
+[**ClassList**](annotated.md) **>** [**SimGateway**](namespaceSimGateway.md) **>** [**GatewayDiag**](structSimGateway_1_1GatewayDiag.md)
 
 
 
 _Link-health counters and event times (#355). Reported to the host as_ `DIAG` _._[More...](#detailed-description)
 
+* `#include <SimGateway.h>`
 
 
 

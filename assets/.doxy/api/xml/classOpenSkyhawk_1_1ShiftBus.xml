@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1ShiftBus" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::ShiftBus</compoundname>
     <includes refid="ShiftBus_8h" local="no">ShiftBus.h</includes>
     <innerclass refid="structOpenSkyhawk_1_1ShiftBus_1_1IsrConsumer" prot="private">OpenSkyhawk::ShiftBus::IsrConsumer</innerclass>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1ShiftBus_1a7a21d2480a5c8340a9612b14f92f1d67" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t OpenSkyhawk::ShiftBus::MAX_CHAIN</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t OpenSkyhawk::ShiftBus::MAX_CHAIN</definition>
         <argsstring></argsstring>
         <name>MAX_CHAIN</name>
         <qualifiedname>OpenSkyhawk::ShiftBus::MAX_CHAIN</qualifiedname>
@@ -22,14 +22,14 @@
         <location file="Firmware/Libraries/PanelGroup/Helpers/ShiftBus/ShiftBus.h" line="41" column="30" bodyfile="Firmware/Libraries/PanelGroup/Helpers/ShiftBus/ShiftBus.h" bodystart="41" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="classOpenSkyhawk_1_1ShiftBus_1a28a246d6b47e2e4a01db863531f0776d" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t OpenSkyhawk::ShiftBus::MAX_ISR_CONSUMERS</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t OpenSkyhawk::ShiftBus::MAX_ISR_CONSUMERS</definition>
         <argsstring></argsstring>
         <name>MAX_ISR_CONSUMERS</name>
         <qualifiedname>OpenSkyhawk::ShiftBus::MAX_ISR_CONSUMERS</qualifiedname>
         <initializer>= 16</initializer>
         <briefdescription>
-<para>ISR hooks per bus (<ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> uses one) </para>
+<para>ISR hooks per bus (<ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> uses one). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -305,7 +305,7 @@
     </sectiondef>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1ShiftBus_1a09324827dec930589a1137e35dd76875" prot="private" static="yes" mutable="no">
-        <type><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">ShiftBus</ref> *</type>
+        <type><ref refid="classOpenSkyhawk_1_1ShiftBus_1ab4716ed602bf2089907b0237d1d44d54" kindref="member">ShiftBus</ref> *</type>
         <definition>ShiftBus * OpenSkyhawk::ShiftBus::_isrInstance</definition>
         <argsstring></argsstring>
         <name>_isrInstance</name>

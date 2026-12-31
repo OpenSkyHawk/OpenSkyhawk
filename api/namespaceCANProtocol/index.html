@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5103,11 +5103,11 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-dup_node_timeout_ms"><strong>DUP_NODE_TIMEOUT_MS</strong></a>   = <code>3000</code><br><em>Duplicate NODE_ID clear time (#344): DUPLICATE_NODE_ID drops this long after the last foreign frame on our own</em> <code>HB_NODE_ID</code> <em>— 6× the 500 ms HB cadence, matching</em><a href="../namespacePanelBridge/"><em><strong>PanelBridge</strong></em></a> <em>'s own node timeout. A live duplicate re-raises within one HB period.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-master_timeout_ms"><strong>MASTER_TIMEOUT_MS</strong></a>   = <code>1500</code><br><em>Master-loss timeout: 3× the 500 ms</em> <code>HB_0</code> <em>cadence, matching</em><a href="../namespacePanelBridge/"><em><strong>PanelBridge</strong></em></a> <em>'s own node timeout ratio (3000 ms / 500 ms).</em></td>
 </tr>
 </tbody>
@@ -5222,13 +5222,13 @@
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-dup_node_timeout_ms">variable DUP_NODE_TIMEOUT_MS</h3>
 <p><em>Duplicate NODE_ID clear time (#344): DUPLICATE_NODE_ID drops this long after the last foreign frame on our own</em> <code>HB_NODE_ID</code> <em>— 6× the 500 ms HB cadence, matching</em><a href="../namespacePanelBridge/"><em><strong>PanelBridge</strong></em></a> <em>'s own node timeout. A live duplicate re-raises within one HB period.</em>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">CANProtocol</span><span class="o">::</span><span class="n">DUP_NODE_TIMEOUT_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">CANProtocol</span><span class="o">::</span><span class="n">DUP_NODE_TIMEOUT_MS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-master_timeout_ms">variable MASTER_TIMEOUT_MS</h3>
 <p><em>Master-loss timeout: 3× the 500 ms</em> <code>HB_0</code> <em>cadence, matching</em><a href="../namespacePanelBridge/"><em><strong>PanelBridge</strong></em></a> <em>'s own node timeout ratio (3000 ms / 500 ms).</em>
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">CANProtocol</span><span class="o">::</span><span class="n">MASTER_TIMEOUT_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">CANProtocol</span><span class="o">::</span><span class="n">MASTER_TIMEOUT_MS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
@@ -5338,7 +5338,7 @@
 </code></pre></div></p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>flags</code> ReadyFlag bits — 0 for the boot READY. </li>
+<li><code>flags</code> <a href="../CANProtocol_8h/#enum-readyflag"><strong>ReadyFlag</strong></a> bits — 0 for the boot READY. </li>
 </ul>
 <p><strong>Returns:</strong></p>
 <p>ReadyPayload with fwMajor/fwMinor/fwPatch from <a href="../FirmwareVersion_8h/"><strong>FirmwareVersion.h</strong></a>, the bootloader version (<a href="../namespaceSTM32Board/#function-bootloaderversion"><strong>STM32Board::bootloaderVersion()</strong></a>), <code>flags</code>, reserved bytes 0. </p>
@@ -5366,7 +5366,7 @@
 <p>Fires immediately with the current status upon registration (STARTING before <a href="./#function-start"><strong>start()</strong></a> is called), then on each subsequent status transition.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
-<li><code>cb</code> Callback to invoke with the new CanStatus. </li>
+<li><code>cb</code> Callback to invoke with the new <a href="../CANProtocol_8h/#enum-canstatus"><strong>CanStatus</strong></a>. </li>
 </ul>
 <hr>
 

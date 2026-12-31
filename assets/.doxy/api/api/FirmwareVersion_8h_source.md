@@ -9,6 +9,7 @@
 
 ```C++
 
+
 #pragma once
 
 #define OPENSKYHAWK_FW_MAJOR 0 // x-release-please-major

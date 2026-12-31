@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="STM32Board_8cpp" kind="file" language="C++">
     <compoundname>STM32Board.cpp</compoundname>
     <includes refid="STM32Board_8h" local="yes">STM32Board.h</includes>
@@ -94,7 +94,7 @@
         <enumvalue id="STM32Board_8cpp_1a406de9d429029db9e502b1c78c73d46eaa5afd6edd5336d91316964e493936858" prot="public">
           <name>CONNECTED</name>
           <briefdescription>
-<para>Green solid — CAN healthy and data flowing (DCS exports / CTRL_BCAST) </para>
+<para>Green solid — CAN healthy and data flowing (DCS exports / CTRL_BCAST). </para>
           </briefdescription>
           <detaileddescription>
           </detaileddescription>
@@ -209,7 +209,7 @@
         <name>_canStatus</name>
         <initializer>= <ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a034312d8adc8099c1c6f53aaff745e26" kindref="member">CanStatus::STARTING</ref></initializer>
         <briefdescription>
-<para>Last value from onCanStatus() </para>
+<para>Last value from onCanStatus(). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -224,7 +224,7 @@
         <name>_linkActive</name>
         <initializer>= false</initializer>
         <briefdescription>
-<para>Data flowing (set by setLinkActive) </para>
+<para>Data flowing (set by setLinkActive). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -284,7 +284,7 @@
         <name>_clockFault</name>
         <initializer>= false</initializer>
         <briefdescription>
-<para>SystemClock_Config off HSE / wrong freq (issue #245) </para>
+<para>SystemClock_Config off HSE / wrong freq (issue #245). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -293,8 +293,8 @@
         <location file="Firmware/Libraries/STM32Board/STM32Board.cpp" line="40" column="18" bodyfile="Firmware/Libraries/STM32Board/STM32Board.cpp" bodystart="40" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="STM32Board_8cpp_1ad359be02b3792450318a2400a2e46b22" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t LINK_DECAY_MS</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t LINK_DECAY_MS</definition>
         <argsstring></argsstring>
         <name>LINK_DECAY_MS</name>
         <initializer>= 500</initializer>
@@ -821,9 +821,9 @@
 <codeline lineno="393"><highlight class="normal"></highlight></codeline>
 <codeline lineno="394"><highlight class="normal">uint8_t<sp/><ref refid="namespaceSTM32Board_1a7faffd4bd2514618b228d40014c38efe" kindref="member">bootloaderVersion</ref>()<sp/>{</highlight></codeline>
 <codeline lineno="395"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">using<sp/>namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk_1_1Boot" kindref="compound">OpenSkyhawk::Boot</ref>;</highlight></codeline>
-<codeline lineno="396"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(SCB-&gt;VTOR<sp/>!=<sp/>FLASH_BASE<sp/>+<sp/>APP_OFFSET)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>not<sp/>running<sp/>behind<sp/>a<sp/>bootloader</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>info<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="structOpenSkyhawk_1_1Boot_1_1BootloaderInfo" kindref="compound">BootloaderInfo</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(INFO_ADDRESS);</highlight></codeline>
-<codeline lineno="398"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>info-&gt;<ref refid="structOpenSkyhawk_1_1Boot_1_1BootloaderInfo_1aea0465ff80329abec69e2b5b8b3515a2" kindref="member">magic</ref><sp/>==<sp/>INFO_MAGIC<sp/>?<sp/>info-&gt;protocolVersion<sp/>:<sp/>0;</highlight></codeline>
+<codeline lineno="396"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(SCB-&gt;VTOR<sp/>!=<sp/>FLASH_BASE<sp/>+<sp/><ref refid="namespaceOpenSkyhawk_1_1Boot_1acdb92e4b0c74dd6a01d769def7ae9ee7" kindref="member">APP_OFFSET</ref>)<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>not<sp/>running<sp/>behind<sp/>a<sp/>bootloader</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="397"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal">*<sp/>info<sp/>=<sp/></highlight><highlight class="keyword">reinterpret_cast&lt;</highlight><highlight class="keyword">const<sp/></highlight><highlight class="normal"><ref refid="structOpenSkyhawk_1_1Boot_1_1BootloaderInfo" kindref="compound">BootloaderInfo</ref>*</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(<ref refid="namespaceOpenSkyhawk_1_1Boot_1a0a1445290c5875941be3cf1f6ec21a6d" kindref="member">INFO_ADDRESS</ref>);</highlight></codeline>
+<codeline lineno="398"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>info-&gt;<ref refid="structOpenSkyhawk_1_1Boot_1_1BootloaderInfo_1aea0465ff80329abec69e2b5b8b3515a2" kindref="member">magic</ref><sp/>==<sp/><ref refid="namespaceOpenSkyhawk_1_1Boot_1a3cc3f51f247a369c4504de7c1636a44c" kindref="member">INFO_MAGIC</ref><sp/>?<sp/>info-&gt;protocolVersion<sp/>:<sp/>0;</highlight></codeline>
 <codeline lineno="399"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="400"><highlight class="normal"></highlight></codeline>
 <codeline lineno="401"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="namespaceSTM32Board_1a593f38c0e9fea1a50face7d548a9218b" kindref="member">enterBootloader</ref>(uint8_t<sp/>via)<sp/>{</highlight></codeline>

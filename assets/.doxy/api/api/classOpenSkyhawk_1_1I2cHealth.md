@@ -68,7 +68,7 @@ Inherited by the following classes: [OpenSkyhawk::DrumDisplay](classOpenSkyhawk_
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**I2C\_RETRY\_MS**](#variable-i2c_retry_ms)   = `2000`<br>_Back-off between retries once tripped (ms). A couple of seconds keeps the bus quiet._  |
+|  uint32\_t | [**I2C\_RETRY\_MS**](#variable-i2c_retry_ms)   = `2000`<br>_Back-off between retries once tripped (ms). A couple of seconds keeps the bus quiet._  |
 
 
 
@@ -126,7 +126,7 @@ inline bool OpenSkyhawk::I2cHealth::i2cHealthy () const
 
 _Back-off between retries once tripped (ms). A couple of seconds keeps the bus quiet._ 
 ```C++
-constexpr uint32_t OpenSkyhawk::I2cHealth::I2C_RETRY_MS;
+uint32_t OpenSkyhawk::I2cHealth::I2C_RETRY_MS;
 ```
 
 

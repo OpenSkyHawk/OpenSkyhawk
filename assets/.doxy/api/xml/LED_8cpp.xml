@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="LED_8cpp" kind="file" language="C++">
     <compoundname>LED.cpp</compoundname>
     <includes refid="LED_8h" local="yes">LED.h</includes>
@@ -123,8 +123,8 @@
 <codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>_controlId(controlId),<sp/>_mask(mask),<sp/>_pin(pin),<sp/>_reverse(reverse)<sp/>{}</highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1LED_1a256732d0b28ea69f0ba33a230b191bd9" kindref="member">OpenSkyhawk::LED::configure</ref>()<sp/>{</highlight></codeline>
-<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.<ref refid="classPinRef_1aaa068f47fc479c9d3b52d1ec6b3f0060" kindref="member">configureAsOutput</ref>();</highlight></codeline>
-<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.<ref refid="classPinRef_1a0936506f3842d0b761e134732e81a7d3" kindref="member">write</ref>(_reverse);<sp/></highlight><highlight class="comment">//<sp/>reverse=false<sp/>→<sp/>LOW<sp/>(off);<sp/>reverse=true<sp/>→<sp/>HIGH<sp/>(off)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.configureAsOutput();</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.write(_reverse);<sp/></highlight><highlight class="comment">//<sp/>reverse=false<sp/>→<sp/>LOW<sp/>(off);<sp/>reverse=true<sp/>→<sp/>HIGH<sp/>(off)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="13"><highlight class="normal"></highlight></codeline>
 <codeline lineno="14"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classOpenSkyhawk_1_1LED_1a2854b10fc7fea177f3b3b84afb278341" kindref="member">OpenSkyhawk::LED::onControlPacket</ref>(uint16_t<sp/>controlId,<sp/>uint16_t<sp/>value)<sp/>{</highlight></codeline>

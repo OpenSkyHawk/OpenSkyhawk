@@ -44,7 +44,7 @@
 | Type | Name |
 | ---: | :--- |
 |  const [**DcsBiosInputEntry**](structDcsBiosInputEntry.md) | [**A4EC\_INPUT\_MAP**](#variable-a4ec_input_map)  <br> |
-|  constexpr uint16\_t | [**A4EC\_INPUT\_MAP\_SIZE**](#variable-a4ec_input_map_size)   = `/* multi line expression */`<br> |
+|  uint16\_t | [**A4EC\_INPUT\_MAP\_SIZE**](#variable-a4ec_input_map_size)   = `/* multi line expression */`<br> |
 
 
 
@@ -108,7 +108,7 @@ const DcsBiosInputEntry A4EC_INPUT_MAP[];
 ### variable A4EC\_INPUT\_MAP\_SIZE 
 
 ```C++
-constexpr uint16_t A4EC_INPUT_MAP_SIZE;
+uint16_t A4EC_INPUT_MAP_SIZE;
 ```
 
 

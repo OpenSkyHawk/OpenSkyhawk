@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5140,7 +5140,7 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint32_t</td>
+<td style="text-align: right;">uint32_t</td>
 <td style="text-align: left;"><a href="#variable-link_decay_ms"><strong>LINK_DECAY_MS</strong></a>   = <code>500</code><br><em>CONNECTED → NORMAL after this idle gap.</em></td>
 </tr>
 <tr>
@@ -5153,11 +5153,11 @@
 </tr>
 <tr>
 <td style="text-align: right;"><a href="../CANProtocol_8h/#enum-canstatus"><strong>CanStatus</strong></a></td>
-<td style="text-align: left;"><a href="#variable-_canstatus"><strong>_canStatus</strong></a>   = <code>CanStatus::STARTING</code><br><em>Last value from onCanStatus()</em></td>
+<td style="text-align: left;"><a href="#variable-_canstatus"><strong>_canStatus</strong></a>   = <code>CanStatus::STARTING</code><br><em>Last value from onCanStatus().</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#variable-_clockfault"><strong>_clockFault</strong></a>   = <code>false</code><br><em>SystemClock_Config off HSE / wrong freq (issue #245)</em></td>
+<td style="text-align: left;"><a href="#variable-_clockfault"><strong>_clockFault</strong></a>   = <code>false</code><br><em>SystemClock_Config off HSE / wrong freq (issue #245).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
@@ -5173,7 +5173,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">bool</td>
-<td style="text-align: left;"><a href="#variable-_linkactive"><strong>_linkActive</strong></a>   = <code>false</code><br><em>Data flowing (set by setLinkActive)</em></td>
+<td style="text-align: left;"><a href="#variable-_linkactive"><strong>_linkActive</strong></a>   = <code>false</code><br><em>Data flowing (set by setLinkActive).</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">uint32_t</td>
@@ -5255,7 +5255,7 @@
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-link_decay_ms">variable LINK_DECAY_MS</h3>
 <p><em>CONNECTED → NORMAL after this idle gap.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">LINK_DECAY_MS</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint32_t</span><span class="w"> </span><span class="n">LINK_DECAY_MS</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
@@ -5271,13 +5271,13 @@
 <hr>
 
 <h3 id="variable-_canstatus">variable _canStatus</h3>
-<p><em>Last value from onCanStatus()</em> 
+<p><em>Last value from onCanStatus().</em> 
 <div class="highlight"><pre><span></span><code><span class="n">CanStatus</span><span class="w"> </span><span class="n">_canStatus</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-_clockfault">variable _clockFault</h3>
-<p><em>SystemClock_Config off HSE / wrong freq (issue #245)</em> 
+<p><em>SystemClock_Config off HSE / wrong freq (issue #245).</em> 
 <div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">_clockFault</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
@@ -5298,7 +5298,7 @@
 <hr>
 
 <h3 id="variable-_linkactive">variable _linkActive</h3>
-<p><em>Data flowing (set by setLinkActive)</em> 
+<p><em>Data flowing (set by setLinkActive).</em> 
 <div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="n">_linkActive</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>

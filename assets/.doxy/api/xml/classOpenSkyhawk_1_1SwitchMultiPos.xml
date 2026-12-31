@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1SwitchMultiPos" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::SwitchMultiPos</compoundname>
     <basecompoundref refid="classOpenSkyhawk_1_1MultiPosInput" prot="public" virt="non-virtual">OpenSkyhawk::MultiPosInput</basecompoundref>
     <includes refid="SwitchMultiPos_8h" local="no">SwitchMultiPos.h</includes>
     <sectiondef kind="public-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1SwitchMultiPos_1a9cdae86debdee5012aa46f7f7b6a8de1" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t OpenSkyhawk::SwitchMultiPos::DEBOUNCE_MS</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t OpenSkyhawk::SwitchMultiPos::DEBOUNCE_MS</definition>
         <argsstring></argsstring>
         <name>DEBOUNCE_MS</name>
         <qualifiedname>OpenSkyhawk::SwitchMultiPos::DEBOUNCE_MS</qualifiedname>
@@ -180,7 +180,7 @@
     <detaileddescription>
 <para>Self-registers into <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref>&apos;s <ref refid="classOpenSkyhawk_1_1InputBase" kindref="compound">InputBase</ref> list (via <ref refid="classOpenSkyhawk_1_1MultiPosInput" kindref="compound">MultiPosInput</ref>).</para>
 <para>One-hot read (reverse = false, default): the active pin reads LOW (closed to GND); its array index is the position. reverse = true inverts it (active pin reads HIGH).</para>
-<para>If no pin reads active — e.g. a non-shorting rotary mid-throw — the last confirmed position is held; no spurious EVT. A <computeroutput>PIN_NC</computeroutput> entry marks a mechanical-only detent (a position with no physical pin, such as a sprung OFF): when no electrical pin is active, that detent&apos;s index is reported.</para>
+<para>If no pin reads active — e.g. a non-shorting rotary mid-throw — the last confirmed position is held; no spurious EVT. A <computeroutput><ref refid="PinRef_8cpp_1a2fe7a10b1d2145cd6d6b70153dc266be" kindref="member">PIN_NC</ref></computeroutput> entry marks a mechanical-only detent (a position with no physical pin, such as a sprung OFF): when no electrical pin is active, that detent&apos;s index is reported.</para>
 <para>Debounce: 20 ms on the resolved index — a changed position must hold steady for the window before it is confirmed and emitted. Absorbs contact bounce and fast throws (intermediate detents held &lt; 20 ms are skipped; only the settled position emits). The value is an absolute index, so jumping across positions is safe.</para>
 <para><ref refid="classOpenSkyhawk_1_1SwitchMultiPos_1a877222668af46793a279a71dada6052a" kindref="member">configure()</ref> does not enable internal pull-ups; the schematic supplies input bias (typically 10 kΩ to +3.3V, switch to GND). </para>
     </detaileddescription>

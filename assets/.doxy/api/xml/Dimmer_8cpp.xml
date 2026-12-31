@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="Dimmer_8cpp" kind="file" language="C++">
     <compoundname>Dimmer.cpp</compoundname>
     <includes refid="Dimmer_8h" local="yes">Dimmer.h</includes>
@@ -132,13 +132,13 @@
 <codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>digitalPinHasPWM()<sp/>is<sp/>the<sp/>core&apos;s<sp/>own<sp/>pin-map<sp/>lookup<sp/>(pins_arduino.h<sp/>→<sp/>PinMap_TIM),<sp/>so<sp/>a</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>GPIO<sp/>without<sp/>a<sp/>timer<sp/>channel<sp/>is<sp/>caught<sp/>here<sp/>instead<sp/>of<sp/>being<sp/>discovered<sp/>as<sp/>a<sp/>zone<sp/>that</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>only<sp/>switches<sp/>fully<sp/>on<sp/>and<sp/>off.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>_enabled<sp/>=<sp/>_pin.<ref refid="classPinRef_1ae6528461c2bb1e094fd7aa5e038705f6" kindref="member">isGpio</ref>()<sp/>&amp;&amp;<sp/>digitalPinHasPWM(_pin.<ref refid="classPinRef_1a406129046366bd4362c3c7bdb72c900c" kindref="member">gpioPin</ref>());</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>_enabled<sp/>=<sp/>_pin.isGpio()<sp/>&amp;&amp;<sp/>digitalPinHasPWM(_pin.gpioPin());</highlight></codeline>
 <codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!_enabled)<sp/>{</highlight></codeline>
 <codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="namespaceSTM32Board_1a0e8f884e426892e02bdef46445776d68" kindref="member">STM32Board::log</ref>(</highlight><highlight class="stringliteral">&quot;[Dimmer]<sp/>pin<sp/>is<sp/>not<sp/>a<sp/>timer-capable<sp/>GPIO<sp/>—<sp/>output<sp/>disabled&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>never<sp/>drive<sp/>a<sp/>pin<sp/>that<sp/>cannot<sp/>dim</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.<ref refid="classPinRef_1aaa068f47fc479c9d3b52d1ec6b3f0060" kindref="member">configureAsOutput</ref>();</highlight></codeline>
-<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.<ref refid="classPinRef_1ad68f7414ce0f3f99f252cf94159dc534" kindref="member">writeAnalog</ref>(0);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>zone<sp/>dark<sp/>until<sp/>the<sp/>first<sp/>CTRL_BCAST</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.configureAsOutput();</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/>_pin.writeAnalog(0);<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>zone<sp/>dark<sp/>until<sp/>the<sp/>first<sp/>CTRL_BCAST</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>_lastDuty<sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/>_hasState<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="22"><highlight class="normal">}</highlight></codeline>

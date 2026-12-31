@@ -8,7 +8,7 @@
 
 
 
-_Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every field has a default, so a sketch sets only what differs, by name:_`{ .hysteresis = 32, .ewmaShift = 4, .pollMs = 2 }` _(#295)._[More...](#detailed-description)
+_Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every field has a default, so a sketch sets only what differs, by name:_`{ . hysteresis = 32, . ewmaShift = 4, . pollMs = 2 }` _(#295)._[More...](#detailed-description)
 
 * `#include <AnalogInput.h>`
 
@@ -48,12 +48,12 @@ _Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**DCS\_HYSTERESIS**](#variable-dcs_hysteresis)   = `1024`<br>_DCS-BIOS route: 1024 keeps a sweep from flooding DCS-BIOS import (SoakRig and E2E use it)._  |
-|  constexpr uint8\_t | [**DEFAULT\_EWMA\_SHIFT**](#variable-default_ewma_shift)   = `3`<br>_EWMA α = 1/2^3 = 1/8._  |
-|  constexpr uint16\_t | [**DEFAULT\_POLL\_MS**](#variable-default_poll_ms)   = `8`<br>_default min interval between ADC reads (ms)._  |
-|  constexpr uint16\_t | [**HID\_HYSTERESIS**](#variable-hid_hysteresis)   = `128`<br>_HID route: 128 — the value the axis calibration was validated with (#46/#251)._  |
-|  constexpr uint16\_t | [**HYSTERESIS\_AUTO**](#variable-hysteresis_auto)   = `0xFFFF`<br> |
-|  constexpr uint8\_t | [**MAX\_EWMA\_SHIFT**](#variable-max_ewma_shift)   = `15`<br>_cap: scaled&lt;&lt;shift must fit int32 at full scale._  |
+|  uint16\_t | [**DCS\_HYSTERESIS**](#variable-dcs_hysteresis)   = `1024`<br>_DCS-BIOS route: 1024 keeps a sweep from flooding DCS-BIOS import (SoakRig and E2E use it)._  |
+|  uint8\_t | [**DEFAULT\_EWMA\_SHIFT**](#variable-default_ewma_shift)   = `3`<br>_EWMA α = 1/2^3 = 1/8._  |
+|  uint16\_t | [**DEFAULT\_POLL\_MS**](#variable-default_poll_ms)   = `8`<br>_default min interval between ADC reads (ms)._  |
+|  uint16\_t | [**HID\_HYSTERESIS**](#variable-hid_hysteresis)   = `128`<br>_HID route: 128 — the value the axis calibration was validated with (#46/#251)._  |
+|  uint16\_t | [**HYSTERESIS\_AUTO**](#variable-hysteresis_auto)   = `0xFFFF`<br> |
+|  uint8\_t | [**MAX\_EWMA\_SHIFT**](#variable-max_ewma_shift)   = `15`<br>_cap: scaled&lt;&lt;shift must fit int32 at full scale._  |
 
 
 
@@ -204,7 +204,7 @@ bool OpenSkyhawk::AnalogConfig::reverse;
 
 _DCS-BIOS route: 1024 keeps a sweep from flooding DCS-BIOS import (SoakRig and E2E use it)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::AnalogConfig::DCS_HYSTERESIS;
+uint16_t OpenSkyhawk::AnalogConfig::DCS_HYSTERESIS;
 ```
 
 
@@ -218,7 +218,7 @@ constexpr uint16_t OpenSkyhawk::AnalogConfig::DCS_HYSTERESIS;
 
 _EWMA α = 1/2^3 = 1/8._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::AnalogConfig::DEFAULT_EWMA_SHIFT;
+uint8_t OpenSkyhawk::AnalogConfig::DEFAULT_EWMA_SHIFT;
 ```
 
 
@@ -232,7 +232,7 @@ constexpr uint8_t OpenSkyhawk::AnalogConfig::DEFAULT_EWMA_SHIFT;
 
 _default min interval between ADC reads (ms)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::AnalogConfig::DEFAULT_POLL_MS;
+uint16_t OpenSkyhawk::AnalogConfig::DEFAULT_POLL_MS;
 ```
 
 
@@ -246,7 +246,7 @@ constexpr uint16_t OpenSkyhawk::AnalogConfig::DEFAULT_POLL_MS;
 
 _HID route: 128 — the value the axis calibration was validated with (#46/#251)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::AnalogConfig::HID_HYSTERESIS;
+uint16_t OpenSkyhawk::AnalogConfig::HID_HYSTERESIS;
 ```
 
 
@@ -259,7 +259,7 @@ constexpr uint16_t OpenSkyhawk::AnalogConfig::HID_HYSTERESIS;
 ### variable HYSTERESIS\_AUTO 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::AnalogConfig::HYSTERESIS_AUTO;
+uint16_t OpenSkyhawk::AnalogConfig::HYSTERESIS_AUTO;
 ```
 
 
@@ -277,7 +277,7 @@ constexpr uint16_t OpenSkyhawk::AnalogConfig::HYSTERESIS_AUTO;
 
 _cap: scaled&lt;&lt;shift must fit int32 at full scale._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::AnalogConfig::MAX_EWMA_SHIFT;
+uint8_t OpenSkyhawk::AnalogConfig::MAX_EWMA_SHIFT;
 ```
 
 

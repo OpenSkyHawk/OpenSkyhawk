@@ -55,7 +55,7 @@ Inherited by the following classes: [OpenSkyhawk::ActionButton](classOpenSkyhawk
 | ---: | :--- |
 | virtual void | [**configure**](#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -64,7 +64,7 @@ Inherited by the following classes: [OpenSkyhawk::ActionButton](classOpenSkyhawk
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 

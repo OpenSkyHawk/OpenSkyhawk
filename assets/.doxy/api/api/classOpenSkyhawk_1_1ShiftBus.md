@@ -38,8 +38,8 @@ _One shared SPI shift-register bus ('165 inputs + '595 outputs)._ [More...](#det
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint8\_t | [**MAX\_CHAIN**](#variable-max_chain)   = `8`<br>_chips per direction (64 in + 64 out)_  |
-|  constexpr uint8\_t | [**MAX\_ISR\_CONSUMERS**](#variable-max_isr_consumers)   = `16`<br>_ISR hooks per bus (_ [_**PanelGroup**_](namespacePanelGroup.md) _uses one)_ |
+|  uint8\_t | [**MAX\_CHAIN**](#variable-max_chain)   = `8`<br>_chips per direction (64 in + 64 out)_  |
+|  uint8\_t | [**MAX\_ISR\_CONSUMERS**](#variable-max_isr_consumers)   = `16`<br>_ISR hooks per bus (_ [_**PanelGroup**_](namespacePanelGroup.md) _uses one)._ |
 
 
 
@@ -117,7 +117,7 @@ Constructor stores parameters only — no SPI, no GPIO, no cross-global calls (s
 
 _chips per direction (64 in + 64 out)_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::ShiftBus::MAX_CHAIN;
+uint8_t OpenSkyhawk::ShiftBus::MAX_CHAIN;
 ```
 
 
@@ -129,9 +129,9 @@ constexpr uint8_t OpenSkyhawk::ShiftBus::MAX_CHAIN;
 
 ### variable MAX\_ISR\_CONSUMERS 
 
-_ISR hooks per bus (_ [_**PanelGroup**_](namespacePanelGroup.md) _uses one)_
+_ISR hooks per bus (_ [_**PanelGroup**_](namespacePanelGroup.md) _uses one)._
 ```C++
-constexpr uint8_t OpenSkyhawk::ShiftBus::MAX_ISR_CONSUMERS;
+uint8_t OpenSkyhawk::ShiftBus::MAX_ISR_CONSUMERS;
 ```
 
 

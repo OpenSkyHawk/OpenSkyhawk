@@ -51,7 +51,7 @@ Inherits the following classes: [OpenSkyhawk::AnalogInput](classOpenSkyhawk_1_1A
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr float | [**COUNTS\_PER\_DEG**](#variable-counts_per_deg)   = `65536.0f / 360.0f`<br>_Counts per degree: a full turn spans the 16-bit range (65536 / 360)._  |
+|  float | [**COUNTS\_PER\_DEG**](#variable-counts_per_deg)   = `65536.0f / 360.0f`<br>_Counts per degree: a full turn spans the 16-bit range (65536 / 360)._  |
 
 
 
@@ -121,7 +121,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1InputBase.md#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](classOpenSkyhawk_1_1InputBase.md#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](classOpenSkyhawk_1_1InputBase.md#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](classOpenSkyhawk_1_1InputBase.md#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -136,7 +136,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 
@@ -258,7 +258,7 @@ Resolution note: the analog output is coarser than the chip's I²C register and 
 
 _Counts per degree: a full turn spans the 16-bit range (65536 / 360)._ 
 ```C++
-constexpr float OpenSkyhawk::AngleSensorInput::COUNTS_PER_DEG;
+float OpenSkyhawk::AngleSensorInput::COUNTS_PER_DEG;
 ```
 
 

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="StepperMotor_8cpp" kind="file" language="C++">
     <compoundname>StepperMotor.cpp</compoundname>
     <includes refid="StepperMotor_8h" local="no">Drivers/StepperMotor/StepperMotor.h</includes>
@@ -132,7 +132,7 @@
 <codeline lineno="7"><highlight class="normal"></highlight></codeline>
 <codeline lineno="8"><highlight class="normal"></highlight><highlight class="comment">//<sp/>SwitecX25<sp/>default<sp/>acceleration<sp/>table<sp/>(cumulative<sp/>accel-step<sp/>→<sp/>inter-step<sp/>delay<sp/>µs).</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Last<sp/>delayUs<sp/>(600)<sp/>sets<sp/>the<sp/>top<sp/>speed;<sp/>last<sp/>stepThreshold<sp/>(300)<sp/>is<sp/>maxVel.</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AccelPoint<sp/><ref refid="namespaceOpenSkyhawk_1a20c16e74fd780323eed06d5e5db3157f" kindref="member">kSwitecDefaultAccel</ref>[5]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structOpenSkyhawk_1_1AccelPoint" kindref="compound">AccelPoint</ref><sp/><ref refid="namespaceOpenSkyhawk_1a20c16e74fd780323eed06d5e5db3157f" kindref="member">kSwitecDefaultAccel</ref>[5]<sp/>=<sp/>{</highlight></codeline>
 <codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>20,<sp/>3000<sp/>},</highlight></codeline>
 <codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/><sp/>50,<sp/>1500<sp/>},</highlight></codeline>
 <codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>100,<sp/>1000<sp/>},</highlight></codeline>
@@ -159,8 +159,8 @@
 <codeline lineno="34"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="35"><highlight class="normal">}<sp/></highlight><highlight class="comment">//<sp/>namespace</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="36"><highlight class="normal"></highlight></codeline>
-<codeline lineno="37"><highlight class="normal"><ref refid="classOpenSkyhawk_1_1StepperMotor_1a8926f21a0e93d4b04946a75e6308a8d3" kindref="member">StepperMotor::StepperMotor</ref>(<ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>c1,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>c2,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>c3,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>c4,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>StepperConfig&amp;<sp/>cfg,</highlight></codeline>
-<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>homeSense,<sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>sleepEn)</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><ref refid="classOpenSkyhawk_1_1StepperMotor_1a8926f21a0e93d4b04946a75e6308a8d3" kindref="member">StepperMotor::StepperMotor</ref>(PinRef<sp/>c1,<sp/>PinRef<sp/>c2,<sp/>PinRef<sp/>c3,<sp/>PinRef<sp/>c4,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structOpenSkyhawk_1_1StepperConfig" kindref="compound">StepperConfig</ref>&amp;<sp/>cfg,</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>PinRef<sp/>homeSense,<sp/>PinRef<sp/>sleepEn)</highlight></codeline>
 <codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>_coil{<sp/>c1,<sp/>c2,<sp/>c3,<sp/>c4<sp/>},<sp/>_homeSense(homeSense),<sp/>_sleepEn(sleepEn),<sp/>_cfg(cfg),</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_maxVel(cfg.accelN<sp/>?<sp/>cfg.accel[cfg.accelN<sp/>-<sp/>1].stepThreshold<sp/>:<sp/>1),</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/>_currentStep(0),<sp/>_targetStep(0),<sp/>_vel(0),<sp/>_dir(0),<sp/>_stopped(true),</highlight></codeline>

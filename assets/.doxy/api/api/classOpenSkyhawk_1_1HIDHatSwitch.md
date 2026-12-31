@@ -55,14 +55,14 @@ _HID hat switch handler. Declared at sketch scope for each hat switch._ [More...
 |   | [**HIDHatSwitch**](#function-hidhatswitch) (uint16\_t controlId, uint8\_t hatIndex) <br>_Register a HID hat switch handler._  |
 |  uint16\_t | [**controlId**](#function-controlid) () const<br> |
 |  void | [**dispatch**](#function-dispatch) (uint16\_t value) <br>_Dispatch a direction to the hat switch._  |
-|  [**HIDHatSwitch**](classOpenSkyhawk_1_1HIDHatSwitch.md) \* | [**next**](#function-next) () const<br> |
+|  [**HIDHatSwitch**](classOpenSkyhawk_1_1HIDHatSwitch.md#function-hidhatswitch) \* | [**next**](#function-next) () const<br> |
 
 
 ## Public Static Functions
 
 | Type | Name |
 | ---: | :--- |
-|  [**HIDHatSwitch**](classOpenSkyhawk_1_1HIDHatSwitch.md) \* | [**head**](#function-head) () <br> |
+|  [**HIDHatSwitch**](classOpenSkyhawk_1_1HIDHatSwitch.md#function-hidhatswitch) \* | [**head**](#function-head) () <br> |
 
 
 

@@ -55,14 +55,14 @@ _HID button handler. Declared at sketch scope for each button._ [More...](#detai
 |   | [**HIDButton**](#function-hidbutton) (uint16\_t controlId, uint8\_t buttonIndex) <br>_Register a HID button handler._  |
 |  uint16\_t | [**controlId**](#function-controlid) () const<br> |
 |  void | [**dispatch**](#function-dispatch) (uint16\_t value) <br>_Dispatch a value to the joystick button._  |
-|  [**HIDButton**](classOpenSkyhawk_1_1HIDButton.md) \* | [**next**](#function-next) () const<br> |
+|  [**HIDButton**](classOpenSkyhawk_1_1HIDButton.md#function-hidbutton) \* | [**next**](#function-next) () const<br> |
 
 
 ## Public Static Functions
 
 | Type | Name |
 | ---: | :--- |
-|  [**HIDButton**](classOpenSkyhawk_1_1HIDButton.md) \* | [**head**](#function-head) () <br> |
+|  [**HIDButton**](classOpenSkyhawk_1_1HIDButton.md#function-hidbutton) \* | [**head**](#function-head) () <br> |
 
 
 

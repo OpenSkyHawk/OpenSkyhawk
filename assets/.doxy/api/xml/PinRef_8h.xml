@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="PinRef_8h" kind="file" language="C++">
     <compoundname>PinRef.h</compoundname>
     <includes local="no">Arduino.h</includes>
@@ -298,8 +298,8 @@
     <innernamespace refid="namespaceOpenSkyhawk">OpenSkyhawk</innernamespace>
     <sectiondef kind="var">
       <memberdef kind="variable" id="PinRef_8h_1adcf1287504559377c3122c1d3ca92a03" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t PORT_A</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t PORT_A</definition>
         <argsstring></argsstring>
         <name>PORT_A</name>
         <initializer>= 0</initializer>
@@ -314,8 +314,8 @@
         <location file="Firmware/Libraries/PanelGroup/PinRef.h" line="29" column="26" bodyfile="Firmware/Libraries/PanelGroup/PinRef.h" bodystart="29" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="PinRef_8h_1a05881a688581f29cb7e03b33f7617342" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t PORT_B</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t PORT_B</definition>
         <argsstring></argsstring>
         <name>PORT_B</name>
         <initializer>= 1</initializer>
@@ -338,7 +338,7 @@
         </briefdescription>
         <detaileddescription>
 <para>All reads return false / 0; all writes are no-ops. Provided as a named constant for readability in wiring maps.</para>
-<para>Usage: <computeroutput><ref refid="classPinRef" kindref="compound">PinRef</ref> pins[] = { <ref refid="classPinRef" kindref="compound">PinRef(exp1, PORT_A, 0)</ref>, PIN_NC, <ref refid="classPinRef" kindref="compound">PinRef(exp1, PORT_A, 2)</ref> };</computeroutput></para>
+<para>Usage: <computeroutput><ref refid="classPinRef" kindref="compound">PinRef</ref> pins[] = { <ref refid="classPinRef" kindref="compound">PinRef(exp1, PORT_A, 0)</ref>, <ref refid="PinRef_8h_1a2fe7a10b1d2145cd6d6b70153dc266be" kindref="member">PIN_NC</ref>, <ref refid="classPinRef" kindref="compound">PinRef(exp1, PORT_A, 2)</ref> };</computeroutput></para>
 <para>See also: ANALOG_NC (0xFFFF) for AnalogMultiPos unused voltage levels. </para>
         </detaileddescription>
         <inbodydescription>
@@ -358,6 +358,7 @@
     </detaileddescription>
     <programlisting>
 <codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight></codeline>
 <codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight></codeline>
@@ -368,12 +369,12 @@
 <codeline lineno="24"><highlight class="normal"></highlight><highlight class="comment">//<sp/>ShiftBus<sp/>via<sp/>&lt;Helpers/ShiftBus/ShiftBus.h&gt;.</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="25"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">MCP23017;<sp/><sp/></highlight></codeline>
 <codeline lineno="26"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classADS1115" kindref="compound">ADS1115</ref>;<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref><sp/>{<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ShiftBus;<sp/>}<sp/><sp/></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal"><ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref><sp/>{<sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">ShiftBus</ref>;<sp/>}<sp/><sp/></highlight></codeline>
 <codeline lineno="28"><highlight class="normal"></highlight></codeline>
 <codeline lineno="29" refid="PinRef_8h_1adcf1287504559377c3122c1d3ca92a03" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="PinRef_8h_1adcf1287504559377c3122c1d3ca92a03" kindref="member">PORT_A</ref><sp/>=<sp/>0;<sp/><sp/></highlight></codeline>
 <codeline lineno="30" refid="PinRef_8h_1a05881a688581f29cb7e03b33f7617342" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="PinRef_8h_1a05881a688581f29cb7e03b33f7617342" kindref="member">PORT_B</ref><sp/>=<sp/>1;<sp/><sp/></highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="39" refid="classPinRef" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/>{</highlight></codeline>
+<codeline lineno="39" refid="classPinRef" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classPinRef_1a1a39e46cfc347bdfebf78fabd37e8d57" kindref="member">PinRef</ref><sp/>{</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="41"><highlight class="normal"></highlight></codeline>
 <codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>──<sp/>Constructors<sp/>──────────────────────────────────────────────────────────────</highlight><highlight class="normal"></highlight></codeline>
@@ -431,14 +432,14 @@
 <codeline lineno="261"><highlight class="normal"></highlight></codeline>
 <codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">union<sp/></highlight><highlight class="normal">{</highlight></codeline>
 <codeline lineno="263" refid="classPinRef_1a2991db1deea943cb3356e61308238a54" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="classPinRef_1a2991db1deea943cb3356e61308238a54" kindref="member">pin</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="264" refid="classPinRef_1ac678ec020877487e1b33a7f14bd23324" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{<sp/>MCP23017*<sp/><ref refid="classPinRef_1abbc6d9f9ea7b00388804e84fc950309d" kindref="member">chip</ref>;<sp/>uint8_t<sp/><ref refid="classPinRef_1aa5eee03a45c9b0422c68220706c76b1d" kindref="member">port</ref>;<sp/>uint8_t<sp/><ref refid="classPinRef_1ac678ec020877487e1b33a7f14bd23324" kindref="member">bit</ref>;<sp/>}<sp/><ref refid="classPinRef_1a7fe530229713c48d1ec10c4cf78701ad" kindref="member">mcp</ref>;<sp/></highlight></codeline>
-<codeline lineno="265" refid="classPinRef_1a44f250ed3f1327876adc437f797127a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{<sp/><ref refid="classADS1115" kindref="compound">ADS1115</ref>*<sp/><sp/><ref refid="classPinRef_1a44f250ed3f1327876adc437f797127a5" kindref="member">adc</ref>;<sp/><sp/>uint8_t<sp/><ref refid="classPinRef_1a9ded8eb8756032181d243e81d6486ba5" kindref="member">channel</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="classPinRef_1af49bbd360a2e5834cad1b1b054b06c86" kindref="member">ads</ref>;<sp/></highlight></codeline>
+<codeline lineno="264" refid="classPinRef_1ac678ec020877487e1b33a7f14bd23324" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{<sp/>MCP23017*<sp/><ref refid="classPinRef_1abbc6d9f9ea7b00388804e84fc950309d" kindref="member">chip</ref>;<sp/>uint8_t<sp/><ref refid="classPinRef_1aa5eee03a45c9b0422c68220706c76b1d" kindref="member">port</ref>;<sp/>uint8_t<sp/><ref refid="classPinRef_1ac678ec020877487e1b33a7f14bd23324" kindref="member">bit</ref>;<sp/>}<sp/><ref refid="classPinRef_1aeafa949723be5eb4f9fdea2c1a78fa75" kindref="member">mcp</ref>;<sp/></highlight></codeline>
+<codeline lineno="265" refid="classPinRef_1a44f250ed3f1327876adc437f797127a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{<sp/><ref refid="classADS1115" kindref="compound">ADS1115</ref>*<sp/><sp/><ref refid="classPinRef_1a44f250ed3f1327876adc437f797127a5" kindref="member">adc</ref>;<sp/><sp/>uint8_t<sp/><ref refid="classPinRef_1a9ded8eb8756032181d243e81d6486ba5" kindref="member">channel</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="classPinRef_1a2490611979a81c50815a87d977bfd50f" kindref="member">ads</ref>;<sp/></highlight></codeline>
 <codeline lineno="266" refid="classPinRef_1a48f698aa067d9e5b8d3cdf8be458f540" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{<sp/><ref refid="classOpenSkyhawk_1_1ShiftBus" kindref="compound">OpenSkyhawk::ShiftBus</ref>*<sp/><ref refid="classPinRef_1a48f698aa067d9e5b8d3cdf8be458f540" kindref="member">bus</ref>;<sp/>uint8_t<sp/><ref refid="classPinRef_1abbc6d9f9ea7b00388804e84fc950309d" kindref="member">chip</ref>;</highlight></codeline>
-<codeline lineno="267" refid="classPinRef_1adb4429aed7ec500c9529a8ab60d12d3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="classPinRef_1ac678ec020877487e1b33a7f14bd23324" kindref="member">bit</ref>;<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classPinRef_1adb4429aed7ec500c9529a8ab60d12d3d" kindref="member">isOut</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="classPinRef_1afb417d1d5494ba75bf9e0c7e52e4a33f" kindref="member">sr</ref>;<sp/><sp/></highlight></codeline>
+<codeline lineno="267" refid="classPinRef_1adb4429aed7ec500c9529a8ab60d12d3d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="classPinRef_1ac678ec020877487e1b33a7f14bd23324" kindref="member">bit</ref>;<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classPinRef_1adb4429aed7ec500c9529a8ab60d12d3d" kindref="member">isOut</ref>;<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/><ref refid="classPinRef_1a3ca73d7bf061c09d72e12f1fb5ab40fa" kindref="member">sr</ref>;<sp/><sp/></highlight></codeline>
 <codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>_src;</highlight></codeline>
 <codeline lineno="269"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="270"><highlight class="normal"></highlight></codeline>
-<codeline lineno="281"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/><ref refid="PinRef_8h_1a2fe7a10b1d2145cd6d6b70153dc266be" kindref="member">PIN_NC</ref>;</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classPinRef" kindref="compound">PinRef</ref><sp/><ref refid="PinRef_8cpp_1a2fe7a10b1d2145cd6d6b70153dc266be" kindref="member">PIN_NC</ref>;</highlight></codeline>
 <codeline lineno="282"><highlight class="normal"></highlight></codeline>
 <codeline lineno="283"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>ARDUINO_ARCH_STM32</highlight><highlight class="normal"></highlight></codeline>
     </programlisting>

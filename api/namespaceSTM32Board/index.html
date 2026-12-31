@@ -17,7 +17,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../../assets/css/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
   
@@ -58,7 +58,7 @@
   
   
 
-<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-JZKG51X8Y1"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&e("event","search",{search_term:this.value})});document$.subscribe(function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)}),t.hidden=!1}),location$.subscribe(function(t){e("config","G-JZKG51X8Y1",{page_path:t.pathname})})});var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-JZKG51X8Y1",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
     <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
   
@@ -5065,11 +5065,11 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-pin_led_green"><strong>PIN_LED_GREEN</strong></a>   = <code>PB15</code><br><em>Green LED pin — same on all STM32 boards.</em></td>
 </tr>
 <tr>
-<td style="text-align: right;">constexpr uint8_t</td>
+<td style="text-align: right;">uint8_t</td>
 <td style="text-align: left;"><a href="#variable-pin_led_red"><strong>PIN_LED_RED</strong></a>   = <code>PB14</code><br><em>Red LED pin — same on all STM32 boards.</em></td>
 </tr>
 </tbody>
@@ -5125,7 +5125,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">void</td>
-<td style="text-align: left;"><a href="#function-oncanstatus"><strong>onCanStatus</strong></a> (<a href="../CANProtocol_8h/#enum-canstatus"><strong>CanStatus</strong></a> status) <br><em>CAN bus status event handler — maps CanStatus to LED state.</em></td>
+<td style="text-align: left;"><a href="#function-oncanstatus"><strong>onCanStatus</strong></a> (<a href="../CANProtocol_8h/#enum-canstatus"><strong>CanStatus</strong></a> status) <br><em>CAN bus status event handler — maps</em> <a href="../CANProtocol_8h/#enum-canstatus"><em><strong>CanStatus</strong></em></a> <em>to LED state.</em></td>
 </tr>
 <tr>
 <td style="text-align: right;">int8_t</td>
@@ -5171,13 +5171,13 @@
 <h2 id="public-static-attributes-documentation">Public Static Attributes Documentation</h2>
 <h3 id="variable-pin_led_green">variable PIN_LED_GREEN</h3>
 <p><em>Green LED pin — same on all STM32 boards.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">STM32Board</span><span class="o">::</span><span class="n">PIN_LED_GREEN</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">STM32Board</span><span class="o">::</span><span class="n">PIN_LED_GREEN</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 
 <h3 id="variable-pin_led_red">variable PIN_LED_RED</h3>
 <p><em>Red LED pin — same on all STM32 boards.</em> 
-<div class="highlight"><pre><span></span><code><span class="k">constexpr</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">STM32Board</span><span class="o">::</span><span class="n">PIN_LED_RED</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">uint8_t</span><span class="w"> </span><span class="n">STM32Board</span><span class="o">::</span><span class="n">PIN_LED_RED</span><span class="p">;</span>
 </code></pre></div></p>
 <hr>
 <h2 id="public-functions-documentation">Public Functions Documentation</h2>
@@ -5268,7 +5268,7 @@
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>tag</code> Short node tag for the log line, e.g. "NODE" or "BRIDGE". </li>
-<li><code>fault</code> The node's current aggregated NodeFaultCode (from <a href="../namespaceOpenSkyhawk/#function-aggregatefaults"><strong>OpenSkyhawk::aggregateFaults()</strong></a>). </li>
+<li><code>fault</code> The node's current aggregated <a href="../NodeStatus_8h/#enum-nodefaultcode"><strong>NodeFaultCode</strong></a> (from <a href="../namespaceOpenSkyhawk/#function-aggregatefaults"><strong>OpenSkyhawk::aggregateFaults()</strong></a>). </li>
 <li><code>detail</code> That fault's faultDetail() (non-null; ignored when fault == NONE). </li>
 </ul>
 <p><strong>Note:</strong></p>
@@ -5285,7 +5285,7 @@
 <hr>
 
 <h3 id="function-oncanstatus">function onCanStatus</h3>
-<p><em>CAN bus status event handler — maps CanStatus to LED state.</em> 
+<p><em>CAN bus status event handler — maps</em> <a href="../CANProtocol_8h/#enum-canstatus"><em><strong>CanStatus</strong></em></a> <em>to LED state.</em>
 <div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="n">STM32Board</span><span class="o">::</span><span class="n">onCanStatus</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">CanStatus</span><span class="w"> </span><span class="n">status</span>
 <span class="p">)</span><span class="w"> </span>
@@ -5356,7 +5356,7 @@
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">on</span><span class="o">=</span><span class="nb">true</span>
 <span class="p">)</span><span class="w"> </span>
 </code></pre></div></p>
-<p>Call when a degraded condition is detected that is not represented by CanStatus (e.g. SYNC timeout, dead <a href="../namespacePanelGroup/"><strong>PanelGroup</strong></a> node, lost master heartbeat). WARNING outranks CONNECTED/NORMAL but is masked by any CAN fault (CAN_ERROR/BUS_OFF). Clear it with setWarning(false) once the condition recovers.</p>
+<p>Call when a degraded condition is detected that is not represented by <a href="../CANProtocol_8h/#enum-canstatus"><strong>CanStatus</strong></a> (e.g. SYNC timeout, dead <a href="../namespacePanelGroup/"><strong>PanelGroup</strong></a> node, lost master heartbeat). WARNING outranks CONNECTED/NORMAL but is masked by any CAN fault (CAN_ERROR/BUS_OFF). Clear it with setWarning(false) once the condition recovers.</p>
 <p><strong>Parameters:</strong></p>
 <ul>
 <li><code>on</code> True to raise WARNING (default); false to clear it. </li>

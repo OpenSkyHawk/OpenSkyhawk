@@ -55,10 +55,10 @@ See [OpenSkyhawk::RotaryEncoder](classOpenSkyhawk_1_1RotaryEncoder.md)
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr int16\_t | [**DEFAULT\_STEP**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-default_step)   = `3200`<br>_REL per-detent magnitude (DCS suggested\_step)._  |
-|  constexpr uint32\_t | [**FAST\_THRESHOLD\_MS**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-fast_threshold_ms)   = `175`<br>_A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value._  |
-|  constexpr int8\_t | [**MAX\_MOMENTUM**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-max_momentum)   = `4`<br>_Momentum cap, in detents' worth of transitions (± MAX\_MOMENTUM × stepsPerDetent). DCS-BIOS value._  |
-|  constexpr uint32\_t | [**STOPPED\_THRESHOLD\_MS**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-stopped_threshold_ms)   = `500`<br>_With no detent for this long, momentum resets to zero (ms). DCS-BIOS value._  |
+|  int16\_t | [**DEFAULT\_STEP**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-default_step)   = `3200`<br>_REL per-detent magnitude (DCS suggested\_step)._  |
+|  uint32\_t | [**FAST\_THRESHOLD\_MS**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-fast_threshold_ms)   = `175`<br>_A detent completing sooner than this after the previous one is "fast" (ms). DCS-BIOS value._  |
+|  int8\_t | [**MAX\_MOMENTUM**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-max_momentum)   = `4`<br>_Momentum cap, in detents' worth of transitions (± MAX\_MOMENTUM × stepsPerDetent). DCS-BIOS value._  |
+|  uint32\_t | [**STOPPED\_THRESHOLD\_MS**](classOpenSkyhawk_1_1RotaryEncoder.md#variable-stopped_threshold_ms)   = `500`<br>_With no detent for this long, momentum resets to zero (ms). DCS-BIOS value._  |
 
 
 
@@ -128,7 +128,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 | ---: | :--- |
 | virtual void | [**configure**](classOpenSkyhawk_1_1InputBase.md#function-configure) () <br>_Configure hardware pins for this input._  |
 | virtual void | [**forceReport**](classOpenSkyhawk_1_1InputBase.md#function-forcereport) () = 0<br>_Re-assert the control's current absolute state, or emit nothing._  |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**next**](classOpenSkyhawk_1_1InputBase.md#function-next) () const<br>_Next input in the list; nullptr at end._  |
 | virtual void | [**poll**](classOpenSkyhawk_1_1InputBase.md#function-poll) () = 0<br>_Read hardware state and emit a CAN EVT if state changed._  |
 | virtual void | [**sampleTick**](classOpenSkyhawk_1_1InputBase.md#function-sampletick) () <br>_High-rate sample hook — called from a sampling ISR when the node runs one (e.g._ [_**ShiftBus**_](classOpenSkyhawk_1_1ShiftBus.md) _timer sampling, -DSHIFTBUS\_ISR\_HZ). Default no-op._ |
 
@@ -143,7 +143,7 @@ See [OpenSkyhawk::InputBase](classOpenSkyhawk_1_1InputBase.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
+|  [**InputBase**](classOpenSkyhawk_1_1InputBase.md#function-inputbase) \* | [**head**](classOpenSkyhawk_1_1InputBase.md#function-head) () <br>_Head of the self-registered linked list._  |
 
 
 

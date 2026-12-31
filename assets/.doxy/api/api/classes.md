@@ -72,6 +72,7 @@
 ## g
 
 * [**GatewayDiag**](structSimGateway_1_1GatewayDiag.md)
+([**SimGateway**](namespaceSimGateway.md))
 * [**GaugeCal**](structOpenSkyhawk_1_1GaugeCal.md)
 ([**OpenSkyhawk**](namespaceOpenSkyhawk.md))
 

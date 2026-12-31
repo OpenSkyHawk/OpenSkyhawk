@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="CANProtocol_8h" kind="file" language="C++">
     <compoundname>CANProtocol.h</compoundname>
     <includes local="no">stdint.h</includes>
@@ -483,8 +483,8 @@
     </sectiondef>
     <sectiondef kind="var">
       <memberdef kind="variable" id="CANProtocol_8h_1ad4fcfdb1de4fe026f80deb985b61d91a" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t CAN_ID_CTRL_BCAST</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t CAN_ID_CTRL_BCAST</definition>
         <argsstring></argsstring>
         <name>CAN_ID_CTRL_BCAST</name>
         <initializer>= 0x7E0</initializer>
@@ -498,8 +498,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="148" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="148" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1a2770e00a2d868eff1e0f882de79647d5" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t CAN_ID_TEST_SEQ</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t CAN_ID_TEST_SEQ</definition>
         <argsstring></argsstring>
         <name>CAN_ID_TEST_SEQ</name>
         <initializer>= 0x011</initializer>
@@ -513,13 +513,13 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="149" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="149" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1ad1f85ba093dec9722550d305be836227" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t CAN_ID_SYNC_REQ</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t CAN_ID_SYNC_REQ</definition>
         <argsstring></argsstring>
         <name>CAN_ID_SYNC_REQ</name>
         <initializer>= 0x012</initializer>
         <briefdescription>
-<para>Request nodes to re-send their state (see below) </para>
+<para>Request nodes to re-send their state (see below). </para>
         </briefdescription>
         <detaileddescription>
         </detaileddescription>
@@ -528,8 +528,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="150" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="150" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1ac562222d4c599fdbf6578f6e7be96ad6" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t SYNC_REQ_LEN_TARGETED</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t SYNC_REQ_LEN_TARGETED</definition>
         <argsstring></argsstring>
         <name>SYNC_REQ_LEN_TARGETED</name>
         <initializer>= 1</initializer>
@@ -543,8 +543,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="155" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="155" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1a05ae1732f5ce786b88fff167c94adba2" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t CTRL_ID_DCS_MIN</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t CTRL_ID_DCS_MIN</definition>
         <argsstring></argsstring>
         <name>CTRL_ID_DCS_MIN</name>
         <initializer>= 0x8000</initializer>
@@ -558,8 +558,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="210" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="210" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1a641852573b3979285d256589876be93b" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint16_t</type>
-        <definition>constexpr uint16_t CTRL_ID_DCS_MAX</definition>
+        <type>uint16_t</type>
+        <definition>uint16_t CTRL_ID_DCS_MAX</definition>
         <argsstring></argsstring>
         <name>CTRL_ID_DCS_MAX</name>
         <initializer>= 0x86FF</initializer>
@@ -573,8 +573,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="211" column="27" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="211" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1af903c55bd4ae0b54a10b3c8e5311760e" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t DIAG_MAGIC</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t DIAG_MAGIC</definition>
         <argsstring></argsstring>
         <name>DIAG_MAGIC</name>
         <initializer>= 0xAA</initializer>
@@ -588,8 +588,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="217" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="217" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1ab71918f3191f6a3a791f5685d23dcada" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t DIAG_RTT</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t DIAG_RTT</definition>
         <argsstring></argsstring>
         <name>DIAG_RTT</name>
         <initializer>= 0x01</initializer>
@@ -603,8 +603,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="218" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="218" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1ab8eb2dfcb3c349b622c9467d44988eaa" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t DIAG_HB</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t DIAG_HB</definition>
         <argsstring></argsstring>
         <name>DIAG_HB</name>
         <initializer>= 0x02</initializer>
@@ -618,8 +618,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="219" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="219" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1a5feebc3a11850d3e77023b90161424d8" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t DIAG_ERR</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t DIAG_ERR</definition>
         <argsstring></argsstring>
         <name>DIAG_ERR</name>
         <initializer>= 0x03</initializer>
@@ -633,8 +633,8 @@
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="220" column="26" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="220" bodyend="-1"/>
       </memberdef>
       <memberdef kind="variable" id="CANProtocol_8h_1a532a40e4a608edef869dfbc131a1d1f3" prot="public" static="yes" constexpr="yes" mutable="no">
-        <type>constexpr uint8_t</type>
-        <definition>constexpr uint8_t DIAG_EVT</definition>
+        <type>uint8_t</type>
+        <definition>uint8_t DIAG_EVT</definition>
         <argsstring></argsstring>
         <name>DIAG_EVT</name>
         <initializer>= 0x04</initializer>
@@ -670,15 +670,15 @@
 <para>Sent every 500 ms by every node through serviceNodeStatus() (#340). <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> reads HB_1–HB_63 to track node health and populate diagnostics; its own HB_0 is the master liveness beacon every other node watches (#93).</para>
 <para>Sent every 1000 ms by every STM32 node. This is the shared node-health wire contract; separate features populate their own fields, all within the fixed 8 bytes:<itemizedlist>
 <listitem><para>Temperature (#213): dieTempC, flags bit0 — read from the MCU&apos;s built-in internal temperature sensor (ADC ch16); no external parts, no PCB change.</para>
-</listitem><listitem><para>Degraded state (#163): flags bit1 + faultId — a node that is alive but has a faulted FaultSource reporting a NodeFaultCode (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>). aggregateFaults() picks the primary faultId, makeNodeHealthPayload derives DEGRADED. faultMask stays 0 (reserved, see below).</para>
-</listitem><listitem><para>Board kind (#344): nodeKind — a NodeKind (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>) set by the node&apos;s firmware role, never derived from NODE_ID. Pre-#344 firmware sends 0 here = <ref refid="NodeStatus_8h_1aac09d7d39a883b449ee56e0ab7f72cf4a696b031073e74bf2cb98e5ef201d4aa3" kindref="member">NodeKind::UNKNOWN</ref>. <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> caches HEALTH_1–HEALTH_63 per node and forwards them in _NODE_STATUS, together with its own HEALTH_0 as the node-0 row.</para>
+</listitem><listitem><para>Degraded state (#163): flags bit1 + faultId — a node that is alive but has a faulted FaultSource reporting a <ref refid="NodeStatus_8h_1ad46bdfb956f3738768ac20fb36e8daf1" kindref="member">NodeFaultCode</ref> (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>). aggregateFaults() picks the primary faultId, makeNodeHealthPayload derives DEGRADED. faultMask stays 0 (reserved, see below).</para>
+</listitem><listitem><para>Board kind (#344): nodeKind — a <ref refid="NodeStatus_8h_1aac09d7d39a883b449ee56e0ab7f72cf4" kindref="member">NodeKind</ref> (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>) set by the node&apos;s firmware role, never derived from NODE_ID. Pre-#344 firmware sends 0 here = <ref refid="NodeStatus_8h_1aac09d7d39a883b449ee56e0ab7f72cf4a696b031073e74bf2cb98e5ef201d4aa3" kindref="member">NodeKind::UNKNOWN</ref>. <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> caches HEALTH_1–HEALTH_63 per node and forwards them in _NODE_STATUS, together with its own HEALTH_0 as the node-0 row.</para>
 </listitem></itemizedlist>
 </para>
 <para><simplesect kind="note"><para>The STM32F103 internal sensor is UNCALIBRATED (no factory trim): ~±few °C absolute, measures DIE temperature (not ambient) with a self-heat offset. Use for relative trend and per-node overheat flagging, not precise ambient measurement. </para>
 </simplesect>
 <simplesect kind="note"><para>Rail voltage/current is intentionally NOT here — that is the PDU&apos;s dedicated power telemetry (TELEM_n / TelemPayload, #216; INA180A2 current sense on #202), not generic per-node health.</para>
 </simplesect>
-Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>) naming the layout of the other seven bytes; page ids are global and append-only, so a page means the same thing whichever node sends it. Multi-byte fields inside a page are little-endian. <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> forwards every TELEM_n frame to the host unread (<computeroutput>_NODE_TELEM</computeroutput>), so a new page type needs no bridge change — the client owns the decode.</para>
+Byte 0 is a <ref refid="NodeStatus_8h_1ab9a360f1c19bc3f5ef5f8089201086f3" kindref="member">TelemPage</ref> (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>) naming the layout of the other seven bytes; page ids are global and append-only, so a page means the same thing whichever node sends it. Multi-byte fields inside a page are little-endian. <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> forwards every TELEM_n frame to the host unread (<computeroutput>_NODE_TELEM</computeroutput>), so a new page type needs no bridge change — the client owns the decode.</para>
 <para>First user: the PDU monitoring node — pages PDU_RAIL_12V / PDU_RAIL_5V / PDU_STATUS. Generic node health (die temp, fault id) stays in HEALTH_n and is never repeated here.</para>
 <para>Sent once per boot, after the boot EVT burst, so every reflash, reset or power cycle announces the firmware the node now runs. <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> caches the version per node and reports it in <computeroutput>_NODE_STATUS</computeroutput> (v4). Firmware older than this payload sends READY_n empty (DLC 0): the bridge then reports the version as not reported (0.0.0).</para>
 <para>Sent again, flagged <ref refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646aa17785252e510dea69f48efddd3d38954" kindref="member">ReadyFlag::RESYNC</ref>, in answer to every SYNC_REQ after that (#383): a bridge that booted after the node missed its boot READY and would otherwise never learn its version. </para>
@@ -688,31 +688,31 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
 <para>&lt; Payload — interpretation depends on controlId range</para>
 <para>&lt; controlId 0x0000 = unused padding slot</para>
 <para>&lt; Node ID — redundant with CAN ID, aids logging</para>
-<para>&lt; HeartbeatFlag bits (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): BOFF, EPVF</para>
+<para>&lt; <ref refid="NodeStatus_8h_1a0362fca16b7562cd4838e01ed8d4b689" kindref="member">HeartbeatFlag</ref> bits (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): BOFF, EPVF</para>
 <para>&lt; Seconds since boot, little-endian (wraps at ~18 h)</para>
 <para>&lt; Caller-owned accepted RX count, little-endian</para>
 <para>&lt; TEC at HB_ESR_TEC_SHIFT, REC at HB_ESR_REC_SHIFT (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>)</para>
 <para>&lt; 0: node ID — redundant with CAN ID, aids logging</para>
 <para>&lt; 1: internal die temp, whole °C (DIE_TEMP_UNAVAILABLE) — #213</para>
-<para>&lt; 2: NodeHealthFlag bits (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): OVERHEAT (#213), DEGRADED (#163)</para>
+<para>&lt; 2: <ref refid="NodeStatus_8h_1ac98a70810e39f896e6a2ee562a943d07" kindref="member">NodeHealthFlag</ref> bits (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): OVERHEAT (#213), DEGRADED (#163)</para>
 <para>&lt; 3: fault source/domain bitmap — reserved for future domain bits (0)</para>
-<para>&lt; 4: NodeFaultCode (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): 0 = no fault, else primary fault — #163</para>
-<para>&lt; 5: NodeKind (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): board kind from the firmware role — #344</para>
+<para>&lt; 4: <ref refid="NodeStatus_8h_1ad46bdfb956f3738768ac20fb36e8daf1" kindref="member">NodeFaultCode</ref> (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): 0 = no fault, else primary fault — #163</para>
+<para>&lt; 5: <ref refid="NodeStatus_8h_1aac09d7d39a883b449ee56e0ab7f72cf4" kindref="member">NodeKind</ref> (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>): board kind from the firmware role — #344</para>
 <para>&lt; 6-7: reserved, transmit 0 — future generic health (resetCause, freeRAM, …)</para>
-<para>&lt; 0: TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>); 0x00 is invalid</para>
+<para>&lt; 0: <ref refid="NodeStatus_8h_1ab9a360f1c19bc3f5ef5f8089201086f3" kindref="member">TelemPage</ref> (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.h</ref>); 0x00 is invalid</para>
 <para>&lt; 1-7: page-defined, little-endian multi-byte fields</para>
 <para>&lt; 0: firmware release version (<ref refid="FirmwareVersion_8h" kindref="compound">FirmwareVersion.h</ref>)</para>
 <para>&lt; 1</para>
 <para>&lt; 2</para>
 <para>&lt; 3: installed bootloader&apos;s protocol version, 0 = none (#365)</para>
-<para>&lt; 4: ReadyFlag bits (#383); 0 = the boot READY</para>
+<para>&lt; 4: <ref refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646a" kindref="member">ReadyFlag</ref> bits (#383); 0 = the boot READY</para>
 <para>&lt; 5-7: reserved, transmit 0</para>
         </inbodydescription>
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="1" column="0" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="27" bodyend="30"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a3688e2363e1deaa57d248e523f9ef44c" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdHb</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdHb</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdHb</name>
         <param>
@@ -729,8 +729,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="160" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="160" bodyend="160"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a6f3dc603bbc005fa009f4280d01e98a1" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdHealth</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdHealth</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdHealth</name>
         <param>
@@ -747,8 +747,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="164" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="164" bodyend="164"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a1fe7f9f0046af6cdd5eed5525f3e8b11" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdTelem</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdTelem</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdTelem</name>
         <param>
@@ -765,8 +765,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="169" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="169" bodyend="169"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a5bfcab33b81aa7ca7f63528e5d46fa0a" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdEvt</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdEvt</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdEvt</name>
         <param>
@@ -783,8 +783,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="172" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="172" bodyend="172"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a1740e9719c5533fe84a86eb5bb397796" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdEvtRel</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdEvtRel</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdEvtRel</name>
         <param>
@@ -801,8 +801,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="177" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="177" bodyend="177"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a98b697562e283c54c1b03cb3b1886cc3" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdEvtDir</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdEvtDir</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdEvtDir</name>
         <param>
@@ -819,8 +819,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="182" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="182" bodyend="182"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a88e44f90215eba42c8b0fe28a5092fc0" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdEvtAction</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdEvtAction</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdEvtAction</name>
         <param>
@@ -838,8 +838,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="191" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="191" bodyend="191"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a6a9b896bfe9298c8fd1d2d7e80c140ba" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdEcho</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdEcho</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdEcho</name>
         <param>
@@ -856,8 +856,8 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
         <location file="Firmware/Libraries/CANProtocol/CANProtocol.h" line="194" column="20" bodyfile="Firmware/Libraries/CANProtocol/CANProtocol.h" bodystart="194" bodyend="194"/>
       </memberdef>
       <memberdef kind="function" id="CANProtocol_8h_1a491c94cebaef48948dc54d09f40c80fd" prot="public" static="no" constexpr="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type>constexpr uint32_t</type>
-        <definition>constexpr uint32_t canIdReady</definition>
+        <type>uint32_t</type>
+        <definition>uint32_t canIdReady</definition>
         <argsstring>(uint8_t n)</argsstring>
         <name>canIdReady</name>
         <param>
@@ -878,7 +878,7 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
 <para>Shared CAN bus types, frame IDs, and runtime API for <ref refid="namespaceOpenSkyhawk" kindref="compound">OpenSkyhawk</ref> STM32 nodes. </para>
     </briefdescription>
     <detaileddescription>
-<para>Owns all CAN bus interaction for <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> and <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> nodes. Types and constants (ControlPacket, CanStatus, frame IDs, CAN ID functions) are platform-agnostic. The runtime namespace (filters, lifecycle, send, callbacks, diagnostics) is STM32-only and guarded by ARDUINO_ARCH_STM32. CAN arbitration IDs (CAN_ID_*, canId*()) and payload ControlPacket::controlId values are separate namespaces; equal numeric values do not conflict because they occupy different CAN frame fields.</para>
+<para>Owns all CAN bus interaction for <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> and <ref refid="namespacePanelBridge" kindref="compound">PanelBridge</ref> nodes. Types and constants (ControlPacket, <ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728" kindref="member">CanStatus</ref>, frame IDs, CAN ID functions) are platform-agnostic. The runtime namespace (filters, lifecycle, send, callbacks, diagnostics) is STM32-only and guarded by ARDUINO_ARCH_STM32. CAN arbitration IDs (CAN_ID_*, canId*()) and payload ControlPacket::controlId values are separate namespaces; equal numeric values do not conflict because they occupy different CAN frame fields.</para>
 <para>Dependency: <ref refid="namespaceSTM32Board_1a3785a13cc5ed58de231b71fd5e143f00" kindref="member">STM32Board::begin()</ref> must be called before <ref refid="namespaceCANProtocol_1a88802da4205140719f9714cb416f1b2c" kindref="member">CANProtocol::start()</ref>. <ref refid="namespaceCANProtocol" kindref="compound">CANProtocol</ref> owns CAN bus operation; <ref refid="namespaceSTM32Board" kindref="compound">STM32Board</ref> owns peripheral hardware init.</para>
 <para><simplesect kind="copyright"><para>GPL-2.0-only — see Firmware/LICENSE </para>
 </simplesect>
@@ -886,6 +886,7 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
     </detaileddescription>
     <programlisting>
 <codeline lineno="1" refid="CANProtocol_8h_1a67126b6bd393981156eacf9a47da539b" refkind="member"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdint.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="HIDControls_8h" kindref="compound">HIDControls.h</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
@@ -937,26 +938,26 @@ Byte 0 is a TelemPage (<ref refid="NodeStatus_8h" kindref="compound">NodeStatus.
 <codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>rsvd[3];<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="125"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="126"><highlight class="normal"></highlight></codeline>
-<codeline lineno="128" refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646a" refkind="member"><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646a" kindref="member">ReadyFlag</ref><sp/>:<sp/>uint8_t<sp/>{</highlight></codeline>
-<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646aa17785252e510dea69f48efddd3d38954" kindref="member">RESYNC</ref><sp/>=<sp/>0x01,<sp/><sp/></highlight><highlight class="comment">//<sp/>an<sp/>answer<sp/>to<sp/>SYNC_REQ,<sp/>not<sp/>a<sp/>boot:<sp/>the<sp/>bridge<sp/>caches<sp/>the<sp/>version<sp/>but<sp/>must<sp/>not</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128" refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646a" kindref="member">ReadyFlag</ref><sp/>:<sp/>uint8_t<sp/>{</highlight></codeline>
+<codeline lineno="129" refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646aa17785252e510dea69f48efddd3d38954" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1a35b1db89f5a7cd60ecc21d0d1ee1646aa17785252e510dea69f48efddd3d38954" kindref="member">RESYNC</ref><sp/>=<sp/>0x01,<sp/><sp/></highlight><highlight class="comment">//<sp/>an<sp/>answer<sp/>to<sp/>SYNC_REQ,<sp/>not<sp/>a<sp/>boot:<sp/>the<sp/>bridge<sp/>caches<sp/>the<sp/>version<sp/>but<sp/>must<sp/>not</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>queue<sp/>a<sp/>sync<sp/>for<sp/>it<sp/>(that<sp/>would<sp/>answer<sp/>itself<sp/>forever)</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="131"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="132"><highlight class="normal"></highlight><highlight class="keyword">static_assert</highlight><highlight class="normal">(</highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(ReadyPayload)<sp/>==<sp/>8,<sp/></highlight><highlight class="stringliteral">&quot;ReadyPayload<sp/>must<sp/>fill<sp/>one<sp/>classic<sp/>CAN<sp/>frame&quot;</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="133"><highlight class="normal"></highlight></codeline>
 <codeline lineno="135" refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">enum<sp/>class</highlight><highlight class="normal"><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728" kindref="member">CanStatus</ref><sp/>{</highlight></codeline>
-<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a034312d8adc8099c1c6f53aaff745e26" kindref="member">STARTING</ref>,<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a1e23852820b9154316c7c06e2b7ba051" kindref="member">NORMAL</ref>,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a39374db5533b6f88ff25658b2d6c7316" kindref="member">TX_ERROR</ref>,<sp/><sp/><sp/></highlight></codeline>
-<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728aea3c14b559f5e4065a5bf09df4a9d9f0" kindref="member">BUS_OFF</ref>,<sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="136" refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a034312d8adc8099c1c6f53aaff745e26" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a034312d8adc8099c1c6f53aaff745e26" kindref="member">STARTING</ref>,<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="137" refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a1e23852820b9154316c7c06e2b7ba051" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a1e23852820b9154316c7c06e2b7ba051" kindref="member">NORMAL</ref>,<sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="138" refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a39374db5533b6f88ff25658b2d6c7316" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728a39374db5533b6f88ff25658b2d6c7316" kindref="member">TX_ERROR</ref>,<sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="139" refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728aea3c14b559f5e4065a5bf09df4a9d9f0" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="CANProtocol_8h_1af68c87a3f2856b72a0c719a36660b728aea3c14b559f5e4065a5bf09df4a9d9f0" kindref="member">BUS_OFF</ref>,<sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="140"><highlight class="normal">};</highlight></codeline>
 <codeline lineno="141"><highlight class="normal"></highlight></codeline>
 <codeline lineno="142"><highlight class="normal"></highlight><highlight class="comment">//<sp/>──<sp/>Fixed<sp/>CAN<sp/>arbitration<sp/>IDs<sp/>(PanelBridge<sp/>-&gt;<sp/>All)<sp/>───────────────────────────</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="143"><highlight class="normal"></highlight></codeline>
-<codeline lineno="148" refid="CANProtocol_8h_1ad4fcfdb1de4fe026f80deb985b61d91a" refkind="member"><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="CANProtocol_8h_1ad4fcfdb1de4fe026f80deb985b61d91a" kindref="member">CAN_ID_CTRL_BCAST</ref><sp/>=<sp/>0x7E0;</highlight></codeline>
+<codeline lineno="148" refid="CANProtocol_8h_1ad4fcfdb1de4fe026f80deb985b61d91a" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="CANProtocol_8h_1ad4fcfdb1de4fe026f80deb985b61d91a" kindref="member">CAN_ID_CTRL_BCAST</ref><sp/>=<sp/>0x7E0;</highlight></codeline>
 <codeline lineno="149" refid="CANProtocol_8h_1a2770e00a2d868eff1e0f882de79647d5" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="CANProtocol_8h_1a2770e00a2d868eff1e0f882de79647d5" kindref="member">CAN_ID_TEST_SEQ</ref><sp/><sp/><sp/>=<sp/>0x011;<sp/><sp/></highlight></codeline>
 <codeline lineno="150" refid="CANProtocol_8h_1ad1f85ba093dec9722550d305be836227" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint32_t<sp/><ref refid="CANProtocol_8h_1ad1f85ba093dec9722550d305be836227" kindref="member">CAN_ID_SYNC_REQ</ref><sp/><sp/><sp/>=<sp/>0x012;<sp/><sp/></highlight></codeline>
 <codeline lineno="151"><highlight class="normal"></highlight></codeline>
-<codeline lineno="155" refid="CANProtocol_8h_1ac562222d4c599fdbf6578f6e7be96ad6" refkind="member"><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="CANProtocol_8h_1ac562222d4c599fdbf6578f6e7be96ad6" kindref="member">SYNC_REQ_LEN_TARGETED</ref><sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="155" refid="CANProtocol_8h_1ac562222d4c599fdbf6578f6e7be96ad6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/>uint8_t<sp/><ref refid="CANProtocol_8h_1ac562222d4c599fdbf6578f6e7be96ad6" kindref="member">SYNC_REQ_LEN_TARGETED</ref><sp/>=<sp/>1;</highlight></codeline>
 <codeline lineno="156"><highlight class="normal"></highlight></codeline>
 <codeline lineno="157"><highlight class="normal"></highlight><highlight class="comment">//<sp/>──<sp/>CAN<sp/>ID<sp/>functions<sp/>(per-node<sp/>IDs<sp/>computed<sp/>from<sp/>NODE_ID)<sp/>─────────────────────</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="158"><highlight class="normal"></highlight></codeline>

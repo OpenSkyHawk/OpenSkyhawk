@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.15.0" xml:lang="en-US">
   <compounddef id="classOpenSkyhawk_1_1HIDAxis" kind="class" language="C++" prot="public">
     <compoundname>OpenSkyhawk::HIDAxis</compoundname>
     <includes refid="SimGateway_8h" local="no">SimGateway.h</includes>
     <sectiondef kind="private-static-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1HIDAxis_1a0439c987ad56df9c8fc9466a90ffc12c" prot="private" static="yes" mutable="no">
-        <type><ref refid="classOpenSkyhawk_1_1HIDAxis" kindref="compound">HIDAxis</ref> *</type>
+        <type><ref refid="classOpenSkyhawk_1_1HIDAxis_1ac7bfd3a4927cac3c9b629947f9bb33e6" kindref="member">HIDAxis</ref> *</type>
         <definition>HIDAxis * OpenSkyhawk::HIDAxis::_head</definition>
         <argsstring></argsstring>
         <name>_head</name>
@@ -22,7 +22,7 @@
     </sectiondef>
     <sectiondef kind="private-attrib">
       <memberdef kind="variable" id="classOpenSkyhawk_1_1HIDAxis_1a10522a85da4e369e724993f4b4277800" prot="private" static="no" mutable="no">
-        <type><ref refid="classOpenSkyhawk_1_1HIDAxis" kindref="compound">HIDAxis</ref> *</type>
+        <type><ref refid="classOpenSkyhawk_1_1HIDAxis_1ac7bfd3a4927cac3c9b629947f9bb33e6" kindref="member">HIDAxis</ref> *</type>
         <definition>HIDAxis* OpenSkyhawk::HIDAxis::_next</definition>
         <argsstring></argsstring>
         <name>_next</name>
@@ -169,7 +169,7 @@ Applies the stored calibration first, then the fixed unsigned→signed offset. O
         <location file="Firmware/Libraries/SimGateway/SimGateway.h" line="72" column="14" bodyfile="Firmware/Libraries/SimGateway/SimGateway.cpp" bodystart="215" bodyend="221"/>
       </memberdef>
       <memberdef kind="function" id="classOpenSkyhawk_1_1HIDAxis_1a47f4604ec2a4073a94bd81fe4bc13a09" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classOpenSkyhawk_1_1HIDAxis" kindref="compound">HIDAxis</ref> *</type>
+        <type><ref refid="classOpenSkyhawk_1_1HIDAxis_1ac7bfd3a4927cac3c9b629947f9bb33e6" kindref="member">HIDAxis</ref> *</type>
         <definition>HIDAxis * OpenSkyhawk::HIDAxis::next</definition>
         <argsstring>() const</argsstring>
         <name>next</name>
@@ -186,7 +186,7 @@ Applies the stored calibration first, then the fixed unsigned→signed offset. O
     </sectiondef>
     <sectiondef kind="public-static-func">
       <memberdef kind="function" id="classOpenSkyhawk_1_1HIDAxis_1ade8a2b676e12be8183d6e19a9879d17f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="classOpenSkyhawk_1_1HIDAxis" kindref="compound">HIDAxis</ref> *</type>
+        <type><ref refid="classOpenSkyhawk_1_1HIDAxis_1ac7bfd3a4927cac3c9b629947f9bb33e6" kindref="member">HIDAxis</ref> *</type>
         <definition>HIDAxis * OpenSkyhawk::HIDAxis::head</definition>
         <argsstring>()</argsstring>
         <name>head</name>
@@ -207,7 +207,7 @@ Applies the stored calibration first, then the fixed unsigned→signed offset. O
     <detaileddescription>
 <para>Self-registers into a static linked list at construction. <ref refid="namespaceSimGateway_1aa8f7b2f81634cf26fff1d4d03b3ec70b" kindref="member">SimGateway::loop()</ref> walks the list and writes the calibrated value into the HID axis report when a frame with a matching controlId arrives. The 0–65535 unsigned value from <ref refid="namespacePanelGroup" kindref="compound">PanelGroup</ref> is mapped to signed ±32767 internally (value − 32768).</para>
 <para>Declare at file scope, not inside functions — C++ constructs file-scope objects before setup() runs, which is required for the linked list to be populated.</para>
-<para><bold>Calibration is never a constructor argument.</bold> Endpoints are per-unit — sensor spread, magnet geometry, print tolerance — so baking them in would mean a reflash per build, which is exactly the limitation this design removes. They live in flash, are loaded once by <ref refid="namespaceSimGateway_1aa708bae3840992ba113450b98dc0dc68" kindref="member">SimGateway::setup()</ref>, and are looked up by <computeroutput>axisIndex</computeroutput>. Sketch declarations are therefore identical calibrated or not. </para>
+<para><bold>Calibration is never a constructor argument.</bold> Endpoints are per-unit — sensor spread, magnet geometry, print tolerance — so baking them in would mean a reflash per build, which is exactly the limitation this design removes. They live in flash, are loaded once by <ref refid="namespaceSimGateway_1aa708bae3840992ba113450b98dc0dc68" kindref="member">SimGateway::setup()</ref>, and are looked up by <computeroutput><ref refid="classOpenSkyhawk_1_1HIDAxis_1a810281ecb31a86d756259c83b90030e2" kindref="member">axisIndex</ref></computeroutput>. Sketch declarations are therefore identical calibrated or not. </para>
     </detaileddescription>
     <location file="Firmware/Libraries/SimGateway/SimGateway.h" line="46" column="1" bodyfile="Firmware/Libraries/SimGateway/SimGateway.h" bodystart="46" bodyend="80"/>
     <listofallmembers>

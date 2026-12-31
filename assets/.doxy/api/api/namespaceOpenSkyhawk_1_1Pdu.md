@@ -50,23 +50,23 @@
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint32\_t | [**ADC\_FULL**](#variable-adc_full)   = `1UL &lt;&lt; 16`<br>_analogReadResolution(16), set by_ [_**STM32Board**_](namespaceSTM32Board.md) __ |
-|  constexpr uint32\_t | [**CAL\_MAGIC**](#variable-cal_magic)   = `0x4C414350`<br>_'PCAL' little-endian_  |
-|  constexpr uint32\_t | [**CAL\_PAGE\_SIZE**](#variable-cal_page_size)   = `1024`<br> |
-|  constexpr uint8\_t | [**CAL\_SLOTS**](#variable-cal_slots)   = `[**CAL\_PAGE\_SIZE**](namespaceOpenSkyhawk_1_1Pdu.md#variable-cal_page_size) / sizeof(CalRecord)`<br> |
-|  constexpr uint8\_t | [**CAL\_VERSION**](#variable-cal_version)   = `1`<br> |
-|  constexpr uint16\_t | [**GAIN\_UNITY**](#variable-gain_unity)   = `10000`<br>_cal gain trims: 10000 = ×1.0000_  |
-|  constexpr uint32\_t | [**I\_MA\_PER\_MV**](#variable-i_ma_per_mv)   = `2`<br>_INA180A2 (gain 50 V/V) on a 10 mΩ shunt: I = Vout / (50 × 0.010 Ω) → mA = 2 × mV._  |
-|  constexpr float | [**NTC\_BETA\_K**](#variable-ntc_beta_k)   = `3450.0f`<br> |
-|  constexpr float | [**NTC\_BIAS\_OHM**](#variable-ntc_bias_ohm)   = `10000.0f`<br> |
-|  constexpr float | [**NTC\_R0\_OHM**](#variable-ntc_r0_ohm)   = `10000.0f`<br>_NTC: 10 kΩ ±1 % B3450 to GND, 10 kΩ bias from +3V3 (same rail as VDDA → ratiometric)._  |
-|  constexpr float | [**NTC\_T0\_K**](#variable-ntc_t0_k)   = `298.15f`<br> |
-|  constexpr uint32\_t | [**V12\_DIV\_DEN**](#variable-v12_div_den)   = `10`<br> |
-|  constexpr uint32\_t | [**V12\_DIV\_NUM**](#variable-v12_div_num)   = `43`<br>_Rail = ADC × num / den. 12 V: (33k + 10k) / 10k. 5 V: (10k + 13k) / 13k._  |
-|  constexpr uint32\_t | [**V5\_DIV\_DEN**](#variable-v5_div_den)   = `13`<br> |
-|  constexpr uint32\_t | [**V5\_DIV\_NUM**](#variable-v5_div_num)   = `23`<br> |
-|  constexpr uint16\_t | [**VDDA\_NOMINAL\_MV**](#variable-vdda_nominal_mv)   = `3300`<br>_assumed VDDA until CAL VDDA anchors Vrefint_  |
-|  constexpr uint16\_t | [**VREFINT\_TYP\_MV**](#variable-vrefint_typ_mv)   = `1200`<br>_F103 Vrefint typical (untrimmed, ±~3 %)_  |
+|  uint32\_t | [**ADC\_FULL**](#variable-adc_full)   = `1UL &lt;&lt; 16`<br>_analogReadResolution(16), set by_ [_**STM32Board**_](namespaceSTM32Board.md) __ |
+|  uint32\_t | [**CAL\_MAGIC**](#variable-cal_magic)   = `0x4C414350`<br>_'PCAL' little-endian_  |
+|  uint32\_t | [**CAL\_PAGE\_SIZE**](#variable-cal_page_size)   = `1024`<br> |
+|  uint8\_t | [**CAL\_SLOTS**](#variable-cal_slots)   = `[**CAL\_PAGE\_SIZE**](namespaceOpenSkyhawk_1_1Pdu.md#variable-cal_page_size) / sizeof(CalRecord)`<br> |
+|  uint8\_t | [**CAL\_VERSION**](#variable-cal_version)   = `1`<br> |
+|  uint16\_t | [**GAIN\_UNITY**](#variable-gain_unity)   = `10000`<br>_cal gain trims: 10000 = ×1.0000_  |
+|  uint32\_t | [**I\_MA\_PER\_MV**](#variable-i_ma_per_mv)   = `2`<br>_INA180A2 (gain 50 V/V) on a 10 mΩ shunt: I = Vout / (50 × 0.010 Ω) → mA = 2 × mV._  |
+|  float | [**NTC\_BETA\_K**](#variable-ntc_beta_k)   = `3450.0f`<br> |
+|  float | [**NTC\_BIAS\_OHM**](#variable-ntc_bias_ohm)   = `10000.0f`<br> |
+|  float | [**NTC\_R0\_OHM**](#variable-ntc_r0_ohm)   = `10000.0f`<br>_NTC: 10 kΩ ±1 % B3450 to GND, 10 kΩ bias from +3V3 (same rail as VDDA → ratiometric)._  |
+|  float | [**NTC\_T0\_K**](#variable-ntc_t0_k)   = `298.15f`<br> |
+|  uint32\_t | [**V12\_DIV\_DEN**](#variable-v12_div_den)   = `10`<br> |
+|  uint32\_t | [**V12\_DIV\_NUM**](#variable-v12_div_num)   = `43`<br>_Rail = ADC × num / den. 12 V: (33k + 10k) / 10k. 5 V: (10k + 13k) / 13k._  |
+|  uint32\_t | [**V5\_DIV\_DEN**](#variable-v5_div_den)   = `13`<br> |
+|  uint32\_t | [**V5\_DIV\_NUM**](#variable-v5_div_num)   = `23`<br> |
+|  uint16\_t | [**VDDA\_NOMINAL\_MV**](#variable-vdda_nominal_mv)   = `3300`<br>_assumed VDDA until CAL VDDA anchors Vrefint_  |
+|  uint16\_t | [**VREFINT\_TYP\_MV**](#variable-vrefint_typ_mv)   = `1200`<br>_F103 Vrefint typical (untrimmed, ±~3 %)._  |
 
 
 
@@ -166,7 +166,7 @@ enum OpenSkyhawk::Pdu::CalFlag {
 
 _analogReadResolution(16), set by_ [_**STM32Board**_](namespaceSTM32Board.md) __
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::ADC_FULL;
+uint32_t OpenSkyhawk::Pdu::ADC_FULL;
 ```
 
 
@@ -180,7 +180,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::ADC_FULL;
 
 _'PCAL' little-endian_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::CAL_MAGIC;
+uint32_t OpenSkyhawk::Pdu::CAL_MAGIC;
 ```
 
 
@@ -193,7 +193,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::CAL_MAGIC;
 ### variable CAL\_PAGE\_SIZE 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::CAL_PAGE_SIZE;
+uint32_t OpenSkyhawk::Pdu::CAL_PAGE_SIZE;
 ```
 
 
@@ -206,7 +206,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::CAL_PAGE_SIZE;
 ### variable CAL\_SLOTS 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Pdu::CAL_SLOTS;
+uint8_t OpenSkyhawk::Pdu::CAL_SLOTS;
 ```
 
 
@@ -219,7 +219,7 @@ constexpr uint8_t OpenSkyhawk::Pdu::CAL_SLOTS;
 ### variable CAL\_VERSION 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::Pdu::CAL_VERSION;
+uint8_t OpenSkyhawk::Pdu::CAL_VERSION;
 ```
 
 
@@ -233,7 +233,7 @@ constexpr uint8_t OpenSkyhawk::Pdu::CAL_VERSION;
 
 _cal gain trims: 10000 = ×1.0000_ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Pdu::GAIN_UNITY;
+uint16_t OpenSkyhawk::Pdu::GAIN_UNITY;
 ```
 
 
@@ -247,7 +247,7 @@ constexpr uint16_t OpenSkyhawk::Pdu::GAIN_UNITY;
 
 _INA180A2 (gain 50 V/V) on a 10 mΩ shunt: I = Vout / (50 × 0.010 Ω) → mA = 2 × mV._ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::I_MA_PER_MV;
+uint32_t OpenSkyhawk::Pdu::I_MA_PER_MV;
 ```
 
 
@@ -260,7 +260,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::I_MA_PER_MV;
 ### variable NTC\_BETA\_K 
 
 ```C++
-constexpr float OpenSkyhawk::Pdu::NTC_BETA_K;
+float OpenSkyhawk::Pdu::NTC_BETA_K;
 ```
 
 
@@ -273,7 +273,7 @@ constexpr float OpenSkyhawk::Pdu::NTC_BETA_K;
 ### variable NTC\_BIAS\_OHM 
 
 ```C++
-constexpr float OpenSkyhawk::Pdu::NTC_BIAS_OHM;
+float OpenSkyhawk::Pdu::NTC_BIAS_OHM;
 ```
 
 
@@ -287,7 +287,7 @@ constexpr float OpenSkyhawk::Pdu::NTC_BIAS_OHM;
 
 _NTC: 10 kΩ ±1 % B3450 to GND, 10 kΩ bias from +3V3 (same rail as VDDA → ratiometric)._ 
 ```C++
-constexpr float OpenSkyhawk::Pdu::NTC_R0_OHM;
+float OpenSkyhawk::Pdu::NTC_R0_OHM;
 ```
 
 
@@ -300,7 +300,7 @@ constexpr float OpenSkyhawk::Pdu::NTC_R0_OHM;
 ### variable NTC\_T0\_K 
 
 ```C++
-constexpr float OpenSkyhawk::Pdu::NTC_T0_K;
+float OpenSkyhawk::Pdu::NTC_T0_K;
 ```
 
 
@@ -313,7 +313,7 @@ constexpr float OpenSkyhawk::Pdu::NTC_T0_K;
 ### variable V12\_DIV\_DEN 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::V12_DIV_DEN;
+uint32_t OpenSkyhawk::Pdu::V12_DIV_DEN;
 ```
 
 
@@ -327,7 +327,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::V12_DIV_DEN;
 
 _Rail = ADC × num / den. 12 V: (33k + 10k) / 10k. 5 V: (10k + 13k) / 13k._ 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::V12_DIV_NUM;
+uint32_t OpenSkyhawk::Pdu::V12_DIV_NUM;
 ```
 
 
@@ -340,7 +340,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::V12_DIV_NUM;
 ### variable V5\_DIV\_DEN 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::V5_DIV_DEN;
+uint32_t OpenSkyhawk::Pdu::V5_DIV_DEN;
 ```
 
 
@@ -353,7 +353,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::V5_DIV_DEN;
 ### variable V5\_DIV\_NUM 
 
 ```C++
-constexpr uint32_t OpenSkyhawk::Pdu::V5_DIV_NUM;
+uint32_t OpenSkyhawk::Pdu::V5_DIV_NUM;
 ```
 
 
@@ -367,7 +367,7 @@ constexpr uint32_t OpenSkyhawk::Pdu::V5_DIV_NUM;
 
 _assumed VDDA until CAL VDDA anchors Vrefint_ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Pdu::VDDA_NOMINAL_MV;
+uint16_t OpenSkyhawk::Pdu::VDDA_NOMINAL_MV;
 ```
 
 
@@ -379,9 +379,9 @@ constexpr uint16_t OpenSkyhawk::Pdu::VDDA_NOMINAL_MV;
 
 ### variable VREFINT\_TYP\_MV 
 
-_F103 Vrefint typical (untrimmed, ±~3 %)_ 
+_F103 Vrefint typical (untrimmed, ±~3 %)._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::Pdu::VREFINT_TYP_MV;
+uint16_t OpenSkyhawk::Pdu::VREFINT_TYP_MV;
 ```
 
 

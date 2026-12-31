@@ -55,14 +55,14 @@ Inherited by the following classes: [OpenSkyhawk::BoardThermal](classOpenSkyhawk
 | ---: | :--- |
 | virtual [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) | [**faultCode**](#function-faultcode) () const<br>_Current fault code (_ NodeFaultCode::NONE _when healthy). Cheap/const, cached state only._ |
 | virtual const char \* | [**faultDetail**](#function-faultdetail) () const<br>_Human-readable fault detail for the local DiagSerial tap only — never on the wire._  |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**next**](#function-next) () const<br>_Next fault source; nullptr at end._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**next**](#function-next) () const<br>_Next fault source; nullptr at end._  |
 
 
 ## Public Static Functions
 
 | Type | Name |
 | ---: | :--- |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**head**](#function-head) () <br>_Head of the self-registered fault-source list._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**head**](#function-head) () <br>_Head of the self-registered fault-source list._  |
 
 
 

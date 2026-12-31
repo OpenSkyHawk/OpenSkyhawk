@@ -38,11 +38,11 @@ _Thin wrapper over Adafruit\_ADS1115; see_ [_**ADS1115.h**_](ADS1115_8h.md) _._
 | ---: | :--- |
 | struct | [**AccelPoint**](structOpenSkyhawk_1_1AccelPoint.md) <br>_One point on the acceleration curve (SwitecX25 form)._  |
 | class | [**ActionButton**](classOpenSkyhawk_1_1ActionButton.md) <br>_Momentary push button driving a control that latches in the sim. Self-registers into_ [_**PanelGroup**_](namespacePanelGroup.md) _'s_[_**InputBase**_](classOpenSkyhawk_1_1InputBase.md) _list._ |
-| struct | [**AnalogConfig**](structOpenSkyhawk_1_1AnalogConfig.md) <br>_Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every field has a default, so a sketch sets only what differs, by name:_`{ .hysteresis = 32, .ewmaShift = 4, .pollMs = 2 }` _(#295)._ |
+| struct | [**AnalogConfig**](structOpenSkyhawk_1_1AnalogConfig.md) <br>_Tuning for an_ [_**AnalogInput**_](classOpenSkyhawk_1_1AnalogInput.md) _. Every field has a default, so a sketch sets only what differs, by name:_`{ . hysteresis = 32, . ewmaShift = 4, . pollMs = 2 }` _(#295)._ |
 | class | [**AnalogInput**](classOpenSkyhawk_1_1AnalogInput.md) <br>_Continuous analog input — one analog_ `PinRef` _, normalised to a 16-bit value 0..65535. Emits the smoothed value over CAN (MULTIPOS transport). Self-registers into_[_**PanelGroup**_](namespacePanelGroup.md) _'s_[_**InputBase**_](classOpenSkyhawk_1_1InputBase.md) _list._ |
 | class | [**AnalogMultiPos**](classOpenSkyhawk_1_1AnalogMultiPos.md) <br>_Resistor-ladder multi-position selector — one analog_ `PinRef` _, a different voltage per position. Emits the resolved position index 0..N-1 over CAN (MULTIPOS dispatch)._ |
 | class | [**AnalogOutput**](classOpenSkyhawk_1_1AnalogOutput.md) <br>_Abstract base for outputs driven by one 16-bit DCS-BIOS value (FirmwarePlan D16)._  |
-| struct | [**AngleConfig**](structOpenSkyhawk_1_1AngleConfig.md) <br>_Tuning for an_ [_**AngleSensorInput**_](classOpenSkyhawk_1_1AngleSensorInput.md) _— the_[_**AnalogConfig**_](structOpenSkyhawk_1_1AnalogConfig.md) _fields that still mean something once the raw window comes from the centre and travel (#295). Set by name:_`{ .hysteresis = 512 }` _. Fields are only ever appended, each with a default._ |
+| struct | [**AngleConfig**](structOpenSkyhawk_1_1AngleConfig.md) <br>_Tuning for an_ [_**AngleSensorInput**_](classOpenSkyhawk_1_1AngleSensorInput.md) _— the_[_**AnalogConfig**_](structOpenSkyhawk_1_1AnalogConfig.md) _fields that still mean something once the raw window comes from the centre and travel (#295). Set by name:_`{ . hysteresis = 512 }` _. Fields are only ever appended, each with a default._ |
 | class | [**AngleSensorInput**](classOpenSkyhawk_1_1AngleSensorInput.md) <br>_Magnetic angle sensor (AS5600 / MT6701) as an absolute knob or axis._  |
 | struct | [**AxisCal**](structOpenSkyhawk_1_1AxisCal.md) <br>_Captured endpoints for one axis, unsigned 0–65535 throughout._  |
 | class | [**BoardThermal**](classOpenSkyhawk_1_1BoardThermal.md) <br> |
@@ -62,7 +62,7 @@ _Thin wrapper over Adafruit\_ADS1115; see_ [_**ADS1115.h**_](ADS1115_8h.md) _._
 | class | [**I2cHealth**](classOpenSkyhawk_1_1I2cHealth.md) <br>_Per-device I2C circuit breaker. Mix into any class that talks to an I2C device._  |
 | class | [**I2cMux**](classOpenSkyhawk_1_1I2cMux.md) <br>_Selects one downstream channel of a TCA9548A I2C multiplexer._  |
 | class | [**InputBase**](classOpenSkyhawk_1_1InputBase.md) <br>_Abstract base for all hardware-polled input objects._  |
-| class | [**IntegerOutput**](classOpenSkyhawk_1_1IntegerOutput.md) <br>_Callback output — the DcsBios::IntegerBuffer equivalent, for outputs no built-in class covers (a custom display, an LCD, a bespoke actuator)._  |
+| class | [**IntegerOutput**](classOpenSkyhawk_1_1IntegerOutput.md) <br>[_**Callback**_](classOpenSkyhawk_1_1IntegerOutput.md#typedef-callback) _output — the DcsBios::IntegerBuffer equivalent, for outputs no built-in class covers (a custom display, an LCD, a bespoke actuator)._ |
 | class | [**LED**](classOpenSkyhawk_1_1LED.md) <br>_Digital_ [_**LED**_](classOpenSkyhawk_1_1LED.md) _output. Drives a pin based on a DCS-BIOS state value._ |
 | struct | [**LinkRecovery**](structOpenSkyhawk_1_1LinkRecovery.md) <br>_Ladder state. Zero-initialised = healthy, no backoff._  |
 | class | [**MotorDriver**](classOpenSkyhawk_1_1MotorDriver.md) <br>_Common interface every motor/servo backend implements._  |
@@ -125,40 +125,40 @@ _Thin wrapper over Adafruit\_ADS1115; see_ [_**ADS1115.h**_](ADS1115_8h.md) _._
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint8\_t | [**AXIS\_CAL\_SLOTS**](#variable-axis_cal_slots)   = `8`<br>_HID report axis slots. Fixed by the report descriptor, not by how many a cockpit populates._  |
-|  constexpr uint8\_t | [**CAL\_AXIS\_NONE**](#variable-cal_axis_none)   = `0xFF`<br>`RESET` _and the axis-selection fields use this to mean "all" / "none"._ |
-|  constexpr uint8\_t | [**CAL\_DATA\_REC\_BYTES**](#variable-cal_data_rec_bytes)   = `10`<br>_One_ `CAL_DATA` _record's length in bytes._ |
-|  constexpr uint8\_t | [**CAL\_DIAG\_BYTES**](#variable-cal_diag_bytes)   = `64`<br>`DIAG` _payload length — 47 bytes in use, the rest reserved._ |
-|  constexpr uint16\_t | [**CAL\_ENVELOPE\_BYTES**](#variable-cal_envelope_bytes)   = `10`<br>_magic 4 + type 1 + seq 1 + len 2 + crc 2_  |
-|  constexpr uint8\_t | [**CAL\_FRAME\_MAGIC**](#variable-cal_frame_magic)   = `{ 0xAA, 0x53, 0x4B, 0x43 }`<br> |
-|  constexpr uint32\_t | [**CAL\_MAGIC**](#variable-cal_magic)   = `/* multi line expression */`<br>_Blob signature. Little-endian in flash, so a hexdump reads "OSKC"._  |
-|  constexpr uint16\_t | [**CAL\_MAX\_FRAME**](#variable-cal_max_frame)   = `[**CAL\_ENVELOPE\_BYTES**](namespaceOpenSkyhawk.md#variable-cal_envelope_bytes) + [**CAL\_MAX\_PAYLOAD**](namespaceOpenSkyhawk.md#variable-cal_max_payload)`<br> |
-|  constexpr uint16\_t | [**CAL\_MAX\_INBOUND\_FRAME**](#variable-cal_max_inbound_frame)   = `[**CAL\_ENVELOPE\_BYTES**](namespaceOpenSkyhawk.md#variable-cal_envelope_bytes) + [**CAL\_MAX\_INBOUND\_PAYLOAD**](namespaceOpenSkyhawk.md#variable-cal_max_inbound_payload)`<br> |
-|  constexpr uint16\_t | [**CAL\_MAX\_INBOUND\_PAYLOAD**](#variable-cal_max_inbound_payload)   = `260`<br> |
-|  constexpr uint16\_t | [**CAL\_MAX\_PAYLOAD**](#variable-cal_max_payload)   = `82`<br>_CAL\_DATA, the largest payload the device sends._  |
-|  constexpr uint8\_t | [**CAL\_PROTO\_VERSION**](#variable-cal_proto_version)   = `1`<br> |
-|  constexpr uint16\_t | [**CAL\_VERSION**](#variable-cal_version)   = `1`<br>_Blob layout version._  |
-|  constexpr uint32\_t | [**LINK\_BACKOFF\_MS**](#variable-link_backoff_ms)   = `60000`<br>_after a recovery reboot: re-attach period_  |
-|  constexpr uint32\_t | [**LINK\_BAD\_MS**](#variable-link_bad_ms)   = `5000`<br>_unhealthy this long → first re-attach_  |
-|  constexpr uint32\_t | [**LINK\_REATTACH\_GAP\_MS**](#variable-link_reattach_gap_ms)   = `100`<br>_detached this long before attach_  |
-|  constexpr uint32\_t | [**LINK\_REBOOT\_AFTER\_MS**](#variable-link_reboot_after_ms)   = `5000`<br>_re-attached, still unhealthy → reboot_  |
-|  constexpr uint16\_t | [**UPL\_CHUNK\_BYTES**](#variable-upl_chunk_bytes)   = `256`<br>_UPL\_DATA's data field._  |
-|  constexpr uint32\_t | [**UPL\_MAX\_IMAGE\_BYTES**](#variable-upl_max_image_bytes)   = `124u \* 1024u`<br>_an app on a 128 KB STM32F103CB (4 KB bootloader)_  |
-|  constexpr uint8\_t | [**UPL\_NODE\_ID\_KEEP**](#variable-upl_node_id_keep)   = `0xFF`<br>_UPL\_FLASH_ `newNodeId` _: don't change it._ |
-|  constexpr uint8\_t | [**UPL\_PROTO\_VERSION**](#variable-upl_proto_version)   = `1`<br> |
-|  constexpr uint8\_t | [**UPL\_RETRIES**](#variable-upl_retries)   = `2`<br>_whole-flash retries after a transport failure_  |
-|  constexpr uint8\_t | [**UPL\_TARGET\_BRIDGE**](#variable-upl_target_bridge)   = `0x00`<br>_UPL\_FLASH_ `target` _._ |
-|  constexpr uint8\_t | [**UPL\_TARGET\_UNCONFIGURED**](#variable-upl_target_unconfigured)   = `0xFE`<br>_the one bootloader on the bus with no NODE\_ID yet_  |
+|  uint8\_t | [**AXIS\_CAL\_SLOTS**](#variable-axis_cal_slots)   = `8`<br>_HID report axis slots. Fixed by the report descriptor, not by how many a cockpit populates._  |
+|  uint8\_t | [**CAL\_AXIS\_NONE**](#variable-cal_axis_none)   = `0xFF`<br>`RESET` _and the axis-selection fields use this to mean "all" / "none"._ |
+|  uint8\_t | [**CAL\_DATA\_REC\_BYTES**](#variable-cal_data_rec_bytes)   = `10`<br>_One_ `CAL_DATA` _record's length in bytes._ |
+|  uint8\_t | [**CAL\_DIAG\_BYTES**](#variable-cal_diag_bytes)   = `64`<br>`DIAG` _payload length — 47 bytes in use, the rest reserved._ |
+|  uint16\_t | [**CAL\_ENVELOPE\_BYTES**](#variable-cal_envelope_bytes)   = `10`<br>_magic 4 + type 1 + seq 1 + len 2 + crc 2_  |
+|  uint8\_t | [**CAL\_FRAME\_MAGIC**](#variable-cal_frame_magic)   = `{ 0xAA, 0x53, 0x4B, 0x43 }`<br> |
+|  uint32\_t | [**CAL\_MAGIC**](#variable-cal_magic)   = `/* multi line expression */`<br>_Blob signature. Little-endian in flash, so a hexdump reads "OSKC"._  |
+|  uint16\_t | [**CAL\_MAX\_FRAME**](#variable-cal_max_frame)   = `[**CAL\_ENVELOPE\_BYTES**](namespaceOpenSkyhawk.md#variable-cal_envelope_bytes) + [**CAL\_MAX\_PAYLOAD**](namespaceOpenSkyhawk.md#variable-cal_max_payload)`<br> |
+|  uint16\_t | [**CAL\_MAX\_INBOUND\_FRAME**](#variable-cal_max_inbound_frame)   = `[**CAL\_ENVELOPE\_BYTES**](namespaceOpenSkyhawk.md#variable-cal_envelope_bytes) + [**CAL\_MAX\_INBOUND\_PAYLOAD**](namespaceOpenSkyhawk.md#variable-cal_max_inbound_payload)`<br> |
+|  uint16\_t | [**CAL\_MAX\_INBOUND\_PAYLOAD**](#variable-cal_max_inbound_payload)   = `260`<br> |
+|  uint16\_t | [**CAL\_MAX\_PAYLOAD**](#variable-cal_max_payload)   = `82`<br>_CAL\_DATA, the largest payload the device sends._  |
+|  uint8\_t | [**CAL\_PROTO\_VERSION**](#variable-cal_proto_version)   = `1`<br> |
+|  uint16\_t | [**CAL\_VERSION**](#variable-cal_version)   = `1`<br>_Blob layout version._  |
+|  uint32\_t | [**LINK\_BACKOFF\_MS**](#variable-link_backoff_ms)   = `60000`<br>_after a recovery reboot: re-attach period_  |
+|  uint32\_t | [**LINK\_BAD\_MS**](#variable-link_bad_ms)   = `5000`<br>_unhealthy this long → first re-attach_  |
+|  uint32\_t | [**LINK\_REATTACH\_GAP\_MS**](#variable-link_reattach_gap_ms)   = `100`<br>_detached this long before attach_  |
+|  uint32\_t | [**LINK\_REBOOT\_AFTER\_MS**](#variable-link_reboot_after_ms)   = `5000`<br>_re-attached, still unhealthy → reboot_  |
+|  uint16\_t | [**UPL\_CHUNK\_BYTES**](#variable-upl_chunk_bytes)   = `256`<br>_UPL\_DATA's data field._  |
+|  uint32\_t | [**UPL\_MAX\_IMAGE\_BYTES**](#variable-upl_max_image_bytes)   = `124u \* 1024u`<br>_an app on a 128 KB STM32F103CB (4 KB bootloader)_  |
+|  uint8\_t | [**UPL\_NODE\_ID\_KEEP**](#variable-upl_node_id_keep)   = `0xFF`<br>_UPL\_FLASH_ `newNodeId` _: don't change it._ |
+|  uint8\_t | [**UPL\_PROTO\_VERSION**](#variable-upl_proto_version)   = `1`<br> |
+|  uint8\_t | [**UPL\_RETRIES**](#variable-upl_retries)   = `2`<br>_whole-flash retries after a transport failure_  |
+|  uint8\_t | [**UPL\_TARGET\_BRIDGE**](#variable-upl_target_bridge)   = `0x00`<br>_UPL\_FLASH_ `target` _._ |
+|  uint8\_t | [**UPL\_TARGET\_UNCONFIGURED**](#variable-upl_target_unconfigured)   = `0xFE`<br>_the one bootloader on the bus with no NODE\_ID yet_  |
 |  const [**AccelPoint**](structOpenSkyhawk_1_1AccelPoint.md) | [**kSwitecDefaultAccel**](#variable-kswitecdefaultaccel)   = `/* multi line expression */`<br>_Default SwitecX25 acceleration table; fits the X27/VID-29/BKA-30 air-core family._  |
-|  constexpr uint8\_t | [**kSwitecDefaultAccelN**](#variable-kswitecdefaultacceln)   = `5`<br> |
+|  uint8\_t | [**kSwitecDefaultAccelN**](#variable-kswitecdefaultacceln)   = `5`<br> |
 
 
 ## Public Static Attributes
 
 | Type | Name |
 | ---: | :--- |
-|  constexpr uint16\_t | [**ACTION\_TOGGLE**](#variable-action_toggle)   = `0`<br>_Payload selector for the DCS-BIOS_ `TOGGLE` _action argument._ |
-|  constexpr uint16\_t | [**ANALOG\_NC**](#variable-analog_nc)   = `[**MultiPosInput::NO\_POSITION**](classOpenSkyhawk_1_1MultiPosInput.md#variable-no_position)`<br>`posVals[]` _sentinel: a position with no physical detent (no distinct voltage)._ |
+|  uint16\_t | [**ACTION\_TOGGLE**](#variable-action_toggle)   = `0`<br>_Payload selector for the DCS-BIOS_ `TOGGLE` _action argument._ |
+|  uint16\_t | [**ANALOG\_NC**](#variable-analog_nc)   = `[**MultiPosInput::NO\_POSITION**](classOpenSkyhawk_1_1MultiPosInput.md#variable-no_position)`<br>`posVals[]` _sentinel: a position with no physical detent (no distinct voltage)._ |
 |  const float | [**EASE**](#variable-ease)   = `0.30f`<br> |
 |  const uint32\_t | [**FRAME\_MS**](#variable-frame_ms)   = `16`<br> |
 |  const uint8\_t | [**KIND\_DIGIT**](#variable-kind_digit)   = `0`<br> |
@@ -941,7 +941,7 @@ enum OpenSkyhawk::UplStatusField {
 
 _HID report axis slots. Fixed by the report descriptor, not by how many a cockpit populates._ 
 ```C++
-constexpr uint8_t OpenSkyhawk::AXIS_CAL_SLOTS;
+uint8_t OpenSkyhawk::AXIS_CAL_SLOTS;
 ```
 
 
@@ -955,7 +955,7 @@ constexpr uint8_t OpenSkyhawk::AXIS_CAL_SLOTS;
 
 `RESET` _and the axis-selection fields use this to mean "all" / "none"._
 ```C++
-constexpr uint8_t OpenSkyhawk::CAL_AXIS_NONE;
+uint8_t OpenSkyhawk::CAL_AXIS_NONE;
 ```
 
 
@@ -969,7 +969,7 @@ constexpr uint8_t OpenSkyhawk::CAL_AXIS_NONE;
 
 _One_ `CAL_DATA` _record's length in bytes._
 ```C++
-constexpr uint8_t OpenSkyhawk::CAL_DATA_REC_BYTES;
+uint8_t OpenSkyhawk::CAL_DATA_REC_BYTES;
 ```
 
 
@@ -983,7 +983,7 @@ constexpr uint8_t OpenSkyhawk::CAL_DATA_REC_BYTES;
 
 `DIAG` _payload length — 47 bytes in use, the rest reserved._
 ```C++
-constexpr uint8_t OpenSkyhawk::CAL_DIAG_BYTES;
+uint8_t OpenSkyhawk::CAL_DIAG_BYTES;
 ```
 
 
@@ -997,7 +997,7 @@ constexpr uint8_t OpenSkyhawk::CAL_DIAG_BYTES;
 
 _magic 4 + type 1 + seq 1 + len 2 + crc 2_ 
 ```C++
-constexpr uint16_t OpenSkyhawk::CAL_ENVELOPE_BYTES;
+uint16_t OpenSkyhawk::CAL_ENVELOPE_BYTES;
 ```
 
 
@@ -1010,7 +1010,7 @@ constexpr uint16_t OpenSkyhawk::CAL_ENVELOPE_BYTES;
 ### variable CAL\_FRAME\_MAGIC 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::CAL_FRAME_MAGIC[4];
+uint8_t OpenSkyhawk::CAL_FRAME_MAGIC[4];
 ```
 
 
@@ -1028,7 +1028,7 @@ Frame lead-in. 0xAA leads all non-DCS data on this link, matching the HID frame 
 
 _Blob signature. Little-endian in flash, so a hexdump reads "OSKC"._ 
 ```C++
-constexpr uint32_t OpenSkyhawk::CAL_MAGIC;
+uint32_t OpenSkyhawk::CAL_MAGIC;
 ```
 
 
@@ -1041,7 +1041,7 @@ constexpr uint32_t OpenSkyhawk::CAL_MAGIC;
 ### variable CAL\_MAX\_FRAME 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::CAL_MAX_FRAME;
+uint16_t OpenSkyhawk::CAL_MAX_FRAME;
 ```
 
 
@@ -1054,7 +1054,7 @@ constexpr uint16_t OpenSkyhawk::CAL_MAX_FRAME;
 ### variable CAL\_MAX\_INBOUND\_FRAME 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::CAL_MAX_INBOUND_FRAME;
+uint16_t OpenSkyhawk::CAL_MAX_INBOUND_FRAME;
 ```
 
 
@@ -1067,7 +1067,7 @@ constexpr uint16_t OpenSkyhawk::CAL_MAX_INBOUND_FRAME;
 ### variable CAL\_MAX\_INBOUND\_PAYLOAD 
 
 ```C++
-constexpr uint16_t OpenSkyhawk::CAL_MAX_INBOUND_PAYLOAD;
+uint16_t OpenSkyhawk::CAL_MAX_INBOUND_PAYLOAD;
 ```
 
 
@@ -1085,7 +1085,7 @@ UPL\_DATA (#366), the largest payload the device _receives_ — client → devic
 
 _CAL\_DATA, the largest payload the device sends._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::CAL_MAX_PAYLOAD;
+uint16_t OpenSkyhawk::CAL_MAX_PAYLOAD;
 ```
 
 
@@ -1098,7 +1098,7 @@ constexpr uint16_t OpenSkyhawk::CAL_MAX_PAYLOAD;
 ### variable CAL\_PROTO\_VERSION 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::CAL_PROTO_VERSION;
+uint8_t OpenSkyhawk::CAL_PROTO_VERSION;
 ```
 
 
@@ -1112,7 +1112,7 @@ constexpr uint8_t OpenSkyhawk::CAL_PROTO_VERSION;
 
 _Blob layout version._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::CAL_VERSION;
+uint16_t OpenSkyhawk::CAL_VERSION;
 ```
 
 
@@ -1137,7 +1137,7 @@ A mismatch means "absent" — every axis falls back to identity and flash is lef
 
 _after a recovery reboot: re-attach period_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::LINK_BACKOFF_MS;
+uint32_t OpenSkyhawk::LINK_BACKOFF_MS;
 ```
 
 
@@ -1151,7 +1151,7 @@ constexpr uint32_t OpenSkyhawk::LINK_BACKOFF_MS;
 
 _unhealthy this long → first re-attach_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::LINK_BAD_MS;
+uint32_t OpenSkyhawk::LINK_BAD_MS;
 ```
 
 
@@ -1165,7 +1165,7 @@ constexpr uint32_t OpenSkyhawk::LINK_BAD_MS;
 
 _detached this long before attach_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::LINK_REATTACH_GAP_MS;
+uint32_t OpenSkyhawk::LINK_REATTACH_GAP_MS;
 ```
 
 
@@ -1179,7 +1179,7 @@ constexpr uint32_t OpenSkyhawk::LINK_REATTACH_GAP_MS;
 
 _re-attached, still unhealthy → reboot_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::LINK_REBOOT_AFTER_MS;
+uint32_t OpenSkyhawk::LINK_REBOOT_AFTER_MS;
 ```
 
 
@@ -1193,7 +1193,7 @@ constexpr uint32_t OpenSkyhawk::LINK_REBOOT_AFTER_MS;
 
 _UPL\_DATA's data field._ 
 ```C++
-constexpr uint16_t OpenSkyhawk::UPL_CHUNK_BYTES;
+uint16_t OpenSkyhawk::UPL_CHUNK_BYTES;
 ```
 
 
@@ -1207,7 +1207,7 @@ constexpr uint16_t OpenSkyhawk::UPL_CHUNK_BYTES;
 
 _an app on a 128 KB STM32F103CB (4 KB bootloader)_ 
 ```C++
-constexpr uint32_t OpenSkyhawk::UPL_MAX_IMAGE_BYTES;
+uint32_t OpenSkyhawk::UPL_MAX_IMAGE_BYTES;
 ```
 
 
@@ -1221,7 +1221,7 @@ constexpr uint32_t OpenSkyhawk::UPL_MAX_IMAGE_BYTES;
 
 _UPL\_FLASH_ `newNodeId` _: don't change it._
 ```C++
-constexpr uint8_t OpenSkyhawk::UPL_NODE_ID_KEEP;
+uint8_t OpenSkyhawk::UPL_NODE_ID_KEEP;
 ```
 
 
@@ -1234,7 +1234,7 @@ constexpr uint8_t OpenSkyhawk::UPL_NODE_ID_KEEP;
 ### variable UPL\_PROTO\_VERSION 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::UPL_PROTO_VERSION;
+uint8_t OpenSkyhawk::UPL_PROTO_VERSION;
 ```
 
 
@@ -1248,7 +1248,7 @@ constexpr uint8_t OpenSkyhawk::UPL_PROTO_VERSION;
 
 _whole-flash retries after a transport failure_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::UPL_RETRIES;
+uint8_t OpenSkyhawk::UPL_RETRIES;
 ```
 
 
@@ -1262,7 +1262,7 @@ constexpr uint8_t OpenSkyhawk::UPL_RETRIES;
 
 _UPL\_FLASH_ `target` _._
 ```C++
-constexpr uint8_t OpenSkyhawk::UPL_TARGET_BRIDGE;
+uint8_t OpenSkyhawk::UPL_TARGET_BRIDGE;
 ```
 
 
@@ -1280,7 +1280,7 @@ the Gateway's own [**PanelBridge**](namespacePanelBridge.md), over USART2 (#367)
 
 _the one bootloader on the bus with no NODE\_ID yet_ 
 ```C++
-constexpr uint8_t OpenSkyhawk::UPL_TARGET_UNCONFIGURED;
+uint8_t OpenSkyhawk::UPL_TARGET_UNCONFIGURED;
 ```
 
 
@@ -1307,7 +1307,7 @@ const AccelPoint OpenSkyhawk::kSwitecDefaultAccel;
 ### variable kSwitecDefaultAccelN 
 
 ```C++
-constexpr uint8_t OpenSkyhawk::kSwitecDefaultAccelN;
+uint8_t OpenSkyhawk::kSwitecDefaultAccelN;
 ```
 
 
@@ -1323,7 +1323,7 @@ constexpr uint8_t OpenSkyhawk::kSwitecDefaultAccelN;
 
 _Payload selector for the DCS-BIOS_ `TOGGLE` _action argument._
 ```C++
-constexpr uint16_t OpenSkyhawk::ACTION_TOGGLE;
+uint16_t OpenSkyhawk::ACTION_TOGGLE;
 ```
 
 
@@ -1337,7 +1337,7 @@ constexpr uint16_t OpenSkyhawk::ACTION_TOGGLE;
 
 `posVals[]` _sentinel: a position with no physical detent (no distinct voltage)._
 ```C++
-constexpr uint16_t OpenSkyhawk::ANALOG_NC;
+uint16_t OpenSkyhawk::ANALOG_NC;
 ```
 
 
@@ -1497,7 +1497,7 @@ Cheap/const — sources report cached state only. Called on the periodic health 
 
 **Returns:**
 
-The primary NodeFaultCode, or NONE if no source is faulted. 
+The primary [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode), or NONE if no source is faulted. 
 
 
 

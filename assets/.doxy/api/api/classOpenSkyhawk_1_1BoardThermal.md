@@ -76,7 +76,7 @@ Inherits the following classes: [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1F
 |   | [**BoardThermal**](#function-boardthermal) () = default<br> |
 | virtual [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) | [**faultCode**](#function-faultcode) () override const<br>_Current fault code (_ NodeFaultCode::NONE _when healthy). Cheap/const, cached state only._ |
 | virtual const char \* | [**faultDetail**](#function-faultdetail) () override const<br>_Human-readable fault detail for the local DiagSerial tap only — never on the wire._  |
-|  uint8\_t | [**flags**](#function-flags) () const<br>_PduStatusFlag bits this monitor owns: TEMP\_WARN, TEMP\_CRIT, NTC\_FAULT._  |
+|  uint8\_t | [**flags**](#function-flags) () const<br>[_**PduStatusFlag**_](NodeStatus_8h.md#enum-pdustatusflag) _bits this monitor owns: TEMP\_WARN, TEMP\_CRIT, NTC\_FAULT._ |
 |  void | [**sample**](#function-sample) (int16\_t tempDC, bool ntcFault, bool armed) <br>_Feed one reading._  |
 |  int16\_t | [**tempDC**](#function-tempdc) () const<br>_Latest temperature, 0.1 °C; NTC\_TEMP\_UNAVAILABLE when no reading yet / NTC fault._  |
 
@@ -89,7 +89,7 @@ See [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1FaultSource.md)
 | ---: | :--- |
 | virtual [**NodeFaultCode**](NodeStatus_8h.md#enum-nodefaultcode) | [**faultCode**](classOpenSkyhawk_1_1FaultSource.md#function-faultcode) () const<br>_Current fault code (_ NodeFaultCode::NONE _when healthy). Cheap/const, cached state only._ |
 | virtual const char \* | [**faultDetail**](classOpenSkyhawk_1_1FaultSource.md#function-faultdetail) () const<br>_Human-readable fault detail for the local DiagSerial tap only — never on the wire._  |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**next**](classOpenSkyhawk_1_1FaultSource.md#function-next) () const<br>_Next fault source; nullptr at end._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**next**](classOpenSkyhawk_1_1FaultSource.md#function-next) () const<br>_Next fault source; nullptr at end._  |
 
 
 
@@ -100,7 +100,7 @@ See [OpenSkyhawk::FaultSource](classOpenSkyhawk_1_1FaultSource.md)
 
 | Type | Name |
 | ---: | :--- |
-|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md) \* | [**head**](classOpenSkyhawk_1_1FaultSource.md#function-head) () <br>_Head of the self-registered fault-source list._  |
+|  [**FaultSource**](classOpenSkyhawk_1_1FaultSource.md#function-faultsource) \* | [**head**](classOpenSkyhawk_1_1FaultSource.md#function-head) () <br>_Head of the self-registered fault-source list._  |
 
 
 
@@ -211,7 +211,7 @@ Implements [*OpenSkyhawk::FaultSource::faultDetail*](classOpenSkyhawk_1_1FaultSo
 
 ### function flags 
 
-_PduStatusFlag bits this monitor owns: TEMP\_WARN, TEMP\_CRIT, NTC\_FAULT._ 
+[_**PduStatusFlag**_](NodeStatus_8h.md#enum-pdustatusflag) _bits this monitor owns: TEMP\_WARN, TEMP\_CRIT, NTC\_FAULT._
 ```C++
 uint8_t OpenSkyhawk::BoardThermal::flags () const
 ```

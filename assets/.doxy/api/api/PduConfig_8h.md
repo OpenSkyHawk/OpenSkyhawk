@@ -107,7 +107,7 @@ _PDU monitoring node — hardware constants and tunable thresholds (#216)._ [Mor
 | define  | [**PDU\_TEMP\_WARN\_DC**](PduConfig_8h.md#define-pdu_temp_warn_dc)  `600`<br>_board temperature warning, 60.0 °C_  |
 | define  | [**PDU\_V\_HYST\_MV**](PduConfig_8h.md#define-pdu_v_hyst_mv)  `100`<br>_voltage-threshold hysteresis_  |
 | define  | [**PDU\_V\_SET\_MS**](PduConfig_8h.md#define-pdu_v_set_ms)  `50`<br>_a voltage condition must persist this long to set_  |
-| define  | [**PDU\_ZERO\_GUARD\_12V\_MA**](PduConfig_8h.md#define-pdu_zero_guard_12v_ma)  `75`<br>_CAL ZERO refuses if the 12 V raw current exceeds this (load present)_  |
+| define  | [**PDU\_ZERO\_GUARD\_12V\_MA**](PduConfig_8h.md#define-pdu_zero_guard_12v_ma)  `75`<br>_CAL ZERO refuses if the 12 V raw current exceeds this (load present)._  |
 | define  | [**PDU\_ZERO\_GUARD\_5V\_MA**](PduConfig_8h.md#define-pdu_zero_guard_5v_ma)  `120`<br>_5 V guard — higher: the PDU's own ~30–50 mA flows through this shunt_  |
 
 ## Detailed Description
@@ -446,7 +446,7 @@ _a voltage condition must persist this long to set_
 
 ### define PDU\_ZERO\_GUARD\_12V\_MA 
 
-_CAL ZERO refuses if the 12 V raw current exceeds this (load present)_ 
+_CAL ZERO refuses if the 12 V raw current exceeds this (load present)._ 
 ```C++
 #define PDU_ZERO_GUARD_12V_MA `75`
 ```
