@@ -3710,10 +3710,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-five-skills" class="md-nav__link">
+  <a href="#the-skills" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The five skills
+        The skills
       
     </span>
   </a>
@@ -4843,10 +4843,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-five-skills" class="md-nav__link">
+  <a href="#the-skills" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The five skills
+        The skills
       
     </span>
   </a>
@@ -4912,7 +4912,7 @@ source of truth:</p>
 <li>firmware spec: <code>Firmware/ScratchPad/FirmwarePlan/</code> (the <em>what</em>) and <code>TechSpec/</code> (the <em>how</em>)</li>
 <li>project rules + tracking: <code>CLAUDE.md</code> (and <code>AGENTS.md</code> for other agents)</li>
 </ul>
-<h2 id="the-five-skills">The five skills</h2>
+<h2 id="the-skills">The skills</h2>
 <table>
 <thead>
 <tr>
@@ -4944,8 +4944,18 @@ source of truth:</p>
 </tr>
 <tr>
 <td><code>cad</code></td>
-<td>modeling a panel or bezel, exporting STL/STEP, checking mechanical fit</td>
-<td><a href="../../hardware/cad-workflow/">CAD Workflow</a> (tooling pending — see <a href="../../architecture/design-decisions/">D8</a>)</td>
+<td>modeling a panel or bezel, exporting STL/STEP, checking mechanical fit, choosing insert holes, lips and clearances</td>
+<td><a href="../../hardware/cad-workflow/">CAD Workflow</a> (tooling pending — see <a href="../../architecture/design-decisions/">D8</a>), plus the skill's own <code>references/building-blocks.md</code></td>
+</tr>
+<tr>
+<td><code>number-wheels</code></td>
+<td>testing or changing the motor-driven digit drums, a prototype alternative to the OLED readouts</td>
+<td>the skill's own <code>references/</code> (test log, electronics, parts and files)</td>
+</tr>
+<tr>
+<td><code>panel-pipeline</code></td>
+<td>taking a panel or controller through the whole build, or resuming one that is partly built</td>
+<td>GitHub Projects, and the skills above for each stage</td>
 </tr>
 </tbody>
 </table>
