@@ -1,5 +1,8 @@
 # Number wheels: electronics and firmware
 
+Written for the ARC-51 radio. The motor, driver and sensor inputs apply to both types; for the
+single-motor drums, also read [one-motor-drums.md](one-motor-drums.md).
+
 Nothing here has been built or bench-tested as a circuit. The board in the 3D model is a stand-in
 that reserves space. Tests T3–T9 in [test-log.md](test-log.md) come first.
 

@@ -1,13 +1,13 @@
 # Number wheels: test log
 
 Dates are 2026-12. "Owner" means the owner tried the physical part. "Calculated" and "sliced" mean
-nobody has seen it in plastic.
+nobody has seen it in plastic. Results are from the ARC-51 radio wheels unless a row says otherwise.
 
 ## Proven on real parts
 
 | What | Result | Source |
 |---|---|---|
-| Motor gear on the 28BYJ-48 shaft | Bore 5.15 mm round, 3.15 mm across the flats. **Mixed.** First test gear: good fit, stable, pushes on until the shaft's shoulder. Gears from the five-gear plate: far too tight, would not go on. Both files have the same hole. Owner printed the test gear with the slicer's plain 0.12 mm profile, and suspects the plate's built-in settings (4 walls, 60% infill). Not confirmed; next try is `motor-gears-plain/1-motor-gear-try-first.3mf`, which has no built-in settings | Owner, PLA |
+| Motor gear on the 28BYJ-48 shaft | Bore 5.15 mm round, 3.15 mm across the flats. **Mixed.** First test gear: good fit, stable, pushes on until the shaft's shoulder. Gears from the five-gear plate: far too tight, would not go on. Both files have the same hole. Owner printed the test gear with the slicer's plain 0.12 mm profile, and suspects the plate's built-in settings (4 walls, 60% infill). Not confirmed; next try is `motor-gears-plain/1-motor-gear-try-first.3mf`, which has no built-in settings. 2026-12-31: the fit on the shaft in the latest prints was still a little tight, and may need more work | Owner, PLA |
 | Motor seat v2 | Fits. v1 didn't: the blue cable box has side lips about 16.6 mm wide against the can | Owner |
 | M3 inserts | 4.0 mm hole, 4.7 × 0.5 mm lead-in. "Perfect". Kit is M3 × 3, 4 and 5 long, all sold as 4 wide; true outside diameter not measured | Owner |
 | Drums on the axle | Spin fine, slight wobble. 0.3 mm play | Owner, v8 white drums |
@@ -18,6 +18,7 @@ nobody has seen it in plastic.
 | Faceplate opening | Sat 1.85 mm too high for the numbers. Centered since v15; the corrected panel is not printed | Owner, v8–v14 panel |
 | Light holder | Can be fitted upside down. An "up" arrow was added in v15 | Owner |
 | Knob bore (APN-153 knob, 6 mm splined shaft) | 6.0 mm was best: snappy, no slip | Owner |
+| Drift gauge drums, first version (12.4 mm across) | Size OK, "printed decently". Fit, mesh and play not reported. Its carry could not count and was replaced | Owner, PLA, 0.12 mm |
 | Two-color drums behind the light holder | Digits read clearly, white on black. Drums set by hand, so they sat about 1 mm low; parts of the next numbers show above and below. Digit spacing 3-9 and 9-6 measured equal within about 0.2 mm (drawn 11.2 mm center to center). The decimal point was drawn 0.35 mm lower than the digits' bottom edge; fixed in v18 | Photo from owner, 2026-12-28 |
 
 ## Known only from calculation or slicing
@@ -46,6 +47,9 @@ Each row is meant to be its own session.
 | T8 | **Lighting** | Ten 3 mm red LEDs, two rows of five, 150 Ω each row, 12 V; with and without light strips | Digits evenly lit at normal viewing angles, decimal point visible | LED type, resistor, strips or none |
 | T9 | **All three drums** | T3, T4 and T7 together, run from the shift registers | All three find zero, then show any frequency from 225.00 to 399.95 without drifting | Go or no-go for the board |
 | T10 | **DCS** | T9 plus the frequency outputs in [electronics.md](electronics.md) | Drums follow the sim both ways, including at 0/9 and 00/95 | Wheels or OLED: owner decides |
+
+| T11 | **Motor shaft fit** | Short gears or hubs with the shaft hole 0.15, 0.20, 0.25, 0.30 and 0.35 mm oversize, plain slicer profile | One pushes on by hand, all the way, and doesn't slip or wobble | One hole size for every 28BYJ-48 gear, both wheel types |
+| T12 | **One-motor carry** | `drum-carry-and-oled-test-v2-x1c-pla.3mf`, turned by hand first, then by the motor | Counts 000 to 999 and back without a skipped or half digit | Drums or OLED in the drift gauge: owner decides |
 
 Do T3, T4 and T7 before the board layout. They can change its parts.
 

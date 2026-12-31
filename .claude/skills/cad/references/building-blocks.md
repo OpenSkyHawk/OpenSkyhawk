@@ -19,7 +19,7 @@ When a print settles a **Drawn** entry, change its label here and add the date. 
 | Making | Simple to print or laser-cut beats clever or fewer parts |
 | Supports | Design them out. See [Printing without supports](#printing-without-supports) |
 | Fasteners | Brass heat-set inserts wherever a screw enters a printed part. No self-tapping screws, except where a part is a throwaway |
-| Printers | Bambu H2C and X1C, 0.4 nozzle, AMS. 0.2 layers for housings and multi-color parts |
+| Printers | Bambu H2C and X1C, 0.4 nozzle, AMS. 0.2 layers for housings and multi-color parts. The H2C's swappable right side also has a 0.2 nozzle for finer detail and a 0.6 for larger parts |
 | Print settings | The slicer's default profile. Don't build walls, infill, layer height or brim into a print file. If a part needs something else, say so in words. Color assignments stay in the file |
 | Material | PETG for housings near motors or other warm parts. PLA is fine for tests |
 | Color | Black where light or looks matter. Two-color parts instead of glued-in pieces |
@@ -134,6 +134,8 @@ Straight slots with sharp corners catch the tie's tip.
 
 - **Plugs must pass, not just wires.** Use open notches that a finished harness lays into, closed
   later by a cover or the board. Small closed holes failed.
+- **Exception:** a hole split between two housing halves closes round the wires, so the plug never
+  passes through it. It can be much smaller. The housing must then be opened to change that harness.
 - Send all cables out through one side, under one screwed-on cover. Avoid a second route.
 - Keep wires in a walled channel away from anything that turns.
 - Don't put a tie point where a hand or tool can't reach.
@@ -145,7 +147,7 @@ Straight slots with sharp corners catch the tie's tip.
 |---|---|---|
 | Wheel turning on a 10 mm printed axle | 0.3 | Proven, slight wobble |
 | Parts that slide on by hand | 0.2 | Drawn |
-| Gear pressed on a 28BYJ-48 shaft (5 mm, flats 3 mm) | 0.15 round, 0.15 across flats | **Not reliable**: one PLA print fit well, a later print of the same hole was far too tight. Print a size ladder on the printer and filament you will use |
+| Gear pressed on a 28BYJ-48 shaft (5 mm, flats 3 mm) | 0.15 round, 0.15 across flats | **Not reliable**: one PLA print fit well, a later print of the same hole was far too tight, and the latest were still a little tight (2026-12-31). Print a size ladder on the printer and filament you will use |
 | Knob on a splined 6 mm shaft | Plain round **6.0** hole, no teeth modelled | Proven: grips, doesn't slip |
 
 - **Printed gears:** module 1, 0.15 backlash. Meshed freely by hand. Face width 1.6 to 2.2.

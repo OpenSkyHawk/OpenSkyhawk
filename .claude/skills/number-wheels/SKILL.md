@@ -1,16 +1,30 @@
 ---
 name: number-wheels
-description: OpenSkyhawk mechanical number wheels — motor-driven drums that show digits, prototyped as the ARC-51 radio frequency display (APN-153 speed display next). Use when testing or changing the wheels, their 28BYJ-48 motors, gears, magnets and hall sensors, front lighting, printed housing or two-color drums; when bench-testing ULN2803/ShiftBus stepping or homing for them; or when designing the ARC-51 wheel driver board. Holds what is proven, what is only estimated, and where the files are.
+description: OpenSkyhawk mechanical number wheels — motor-driven drums that show digits, as an alternative to OLED readouts. Covers both types, one motor per drum (ARC-51 radio frequency) and one motor for all drums with an odometer carry (drift gauge ground speed). Use when choosing, designing, testing or changing number wheels, their 28BYJ-48 motors, gears, carry pinions, zero sensors, front lighting, housing or two-color drums; when bench-testing ULN2803/ShiftBus stepping or homing for them; or when designing their driver board. Holds what is proven, what is only estimated, and where the files are.
 ---
 
 # Mechanical number wheels
 
-**Status (2026-12-27): prototype.** These wheels are being tested as an alternative to the OLED
-readouts. Ticket [#171](https://github.com/OpenSkyHawk/OpenSkyhawk/issues/171) and the
-`ARC-51A_UHF` schematic still describe the OLED version, which stays the production choice until
-the owner decides otherwise. Don't change either because of a prototype result.
+**Status (2026-12-31): prototypes.** Number wheels are being tested as an alternative to the OLED
+readouts, which stay the production choice until the owner decides otherwise. Don't change a ticket
+or schematic because of a prototype result.
 
-The radio comes first. The APN-153 is paused and gets the proven parts carried over once.
+## Two types
+
+| | One motor per drum | One motor, odometer carry |
+|---|---|---|
+| Used for | ARC-51 radio frequency | Drift gauge (APN-153) ground speed |
+| Drums | Three, 45 mm across | Three, 16 mm across |
+| How digits carry | Each drum moves by itself | Each full turn moves the next drum one digit, as in a car's odometer |
+| Zero sensors | One per drum | One, on the hundreds drum |
+| Suits | Values that jump, and drums that don't count in order | Values that change gradually, and small spaces |
+| Weak point | Three motors, drivers and sensors | Slow on big jumps, and small carry parts |
+| State | Partly tested on real parts | Current carry design not printed |
+| Read | [arc51-radio.md](references/arc51-radio.md) | [one-motor-drums.md](references/one-motor-drums.md) |
+
+**Choosing:** work out the largest normal jump in motor steps first. At an _estimated_ 400 steps/s,
+the drift gauge takes about 13 s for a change of 100. The same gearing would take the radio over
+3 minutes from 225 to 399 MHz, so the radio keeps one motor per drum.
 
 ## Read the page for your session
 
@@ -18,34 +32,21 @@ The radio comes first. The APN-153 is paused and gets the proven parts carried o
 |---|---|
 | Any print, fit, motor, magnet or light test | [test-log.md](references/test-log.md): results so far, then the open tests with pass criteria |
 | Driver board, wiring, firmware | [electronics.md](references/electronics.md) |
-| Changing or reprinting a part | [parts-and-files.md](references/parts-and-files.md) |
+| Changing or reprinting a radio part | [parts-and-files.md](references/parts-and-files.md) |
 
 Discipline rules stay in their own skills: `pcb-design`, `firmware`, `cad`.
 
 **Optional personal skill:** `inventree-parts` (stock, part numbers, orders, cost) is not in this repo.
 If it is in your skills list, use it for inventory work; if not, skip those steps.
 
-## How it works
+## Shared by both types
 
-- Three 45 mm drums on one fixed axle: **tens** (22–39), **ones** (0–9 twice), **kHz** (00–95 in 5s).
-  Each has 20 places of 18°. The tens drum uses 18 of them, so two are blank.
-- One 28BYJ-48 **12 V** motor per drum, 30-tooth motor gear to 40-tooth drum gear. Tens and
-  kHz go through a loose gear in between, which doesn't change the ratio.
-- **DCS drives the drums.** The three knobs are EC11 encoders that only report turns; nothing links
-  a knob to a drum.
-- One 5 × 5 × 5 mm magnet per drum passes one A3144 hall switch once a turn, to find zero at each start.
-- Red LEDs sit **in front** of the drums, above and below the window. There is nothing electrical inside a drum.
-
-## Decided by the owner
-
-- One motor per drum. Simple to print beats fewer motors.
-- Everything stays within the panel's height. Extra room goes to the **back**.
-- Test panel: 9 Dzus units. The real ARC-51 panel is 13; the design keeps both as a setting.
-- Shift registers feed ULN2803 drivers. Surface-mount chips, JST-XH plugs, boards under 100 × 100 mm.
-- Black drums with white numbers printed in (two filaments), decimal point printed into the light holder.
-- M3 heat-set inserts in **4.0 mm** holes. Proven, so don't "correct" them.
-- All cables leave through the housing's left side, under the wire cover.
-- Not now: squelch switch, EC11 knob fit, laser-cut panel layers.
+- **Motor:** 28BYJ-48, **12 V** version, on a ULN2803. The seat and shaft sizes are in the `cad` skill's
+  [building blocks](../cad/references/building-blocks.md).
+- **DCS drives the drums.** Knobs are encoders that only report turns; nothing links a knob to a drum.
+- **Zero is found at each start.** The rig is powered up before the sim, so the owner accepts a slow search.
+- Every drum shows whole digits only when it stops on one, so count steps from zero without rounding as you go.
+- Simple to print beats clever.
 
 ## Rules for a test session
 
@@ -55,5 +56,7 @@ If it is in your skills list, use it for inventory work; if not, skip those step
 3. **A figure marked _estimate_ is not a spec.** Don't put it on a board or in another document
    until a test confirms it.
 4. Print a test piece in the same orientation as the real part, and check its underside for bed contact.
-5. If a result changes a decision above, ask the owner before updating the decision.
-6. Tickets and published docs change only when the owner chooses wheels over OLEDs.
+5. Try a carry mechanism over many turns, both ways. One turn proves nothing: the first one-motor
+   drive looked right until both drums locked together.
+6. If a result changes an owner decision, ask before updating it.
+7. Tickets and published docs change only when the owner chooses wheels over OLEDs.

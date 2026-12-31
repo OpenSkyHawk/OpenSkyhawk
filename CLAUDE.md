@@ -22,7 +22,7 @@ which load automatically when you work on that aspect (don't paste their content
 | Firmware — PanelGroup / PanelBridge / SimGateway, CAN, NODE_ID, DCS-BIOS, HID, libraries & tests | `firmware` |
 | How the whole stack fits together / cross-layer questions / onboarding / debugging across layers | `full-stack` |
 | CAD panel & bezel modeling, STL/STEP export, mechanical fit | `cad` |
-| Mechanical number wheels (motor-driven digit drums) — ARC-51 frequency display prototype, tests, driver board | `number-wheels` |
+| Mechanical number wheels (motor-driven digit drums) — one motor per drum or one motor with an odometer carry; prototypes, tests, driver board | `number-wheels` |
 | Researching a new panel — DCS Model Viewer, control inventory & types, panel sizing | `panel-mapping` |
 | Driving a panel/controller through the full build pipeline (research → schematic → CAD → PCB → firmware → order → test), grouping panels into controllers, or resuming a partly-built one | `panel-pipeline` |
 

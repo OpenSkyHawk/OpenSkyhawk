@@ -1,4 +1,6 @@
-# Number wheels: parts and files
+# ARC-51 radio wheels: parts and files
+
+For the drift gauge's drums, see [one-motor-drums.md](one-motor-drums.md).
 
 ## Where things live
 
@@ -8,7 +10,7 @@
   linked worktrees and fresh clones don't have it. The first line of `git worktree list` gives the main checkout.
 - **Backup of the design's text files and generator:** `work/arc51-number-wheels/radio-files-v18/design-source/`.
 - **UV jig:** [design](https://claude.ai/artifact/6VM6kkn7WJLGadeYdaMFx3) (private to the owner), files in `work/uv-rotary-jig/jig-v2/`. Shelved.
-- **APN-153 display:** [design](https://claude.ai/artifact/7Hytwn9DmyCXWnH3bV1bzi) (private to the owner). Paused; don't print
+- **APN-153 display, one motor per drum:** [design](https://claude.ai/artifact/7Hytwn9DmyCXWnH3bV1bzi) (private to the owner). Paused; don't print
   its housing, since a long motor post fails the strength check.
 
 ## Which file to print
