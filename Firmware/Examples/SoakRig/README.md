@@ -15,7 +15,7 @@ verified through) and is not changed by this.
 | `NODE_ID` | 1 | 2 |
 | Base revision | 0.1.0 **or** 0.2.0 | **0.2.0** — it holds the ShiftBus stations |
 | MCU | `genericSTM32F103C8` | `genericSTM32F103C8` — `-flto`, see below |
-| Flash | 49,324 B — 80.3 % | 57,076 B — **92.9 %** |
+| Flash | 49,400 B — 80.4 % | 57,048 B — **92.9 %** |
 | RAM | 19.4 % | 32.7 % |
 
 Flash is measured against the **61,440 B app region**, not the chip's 64 KB: the 4 KB bootloader
@@ -47,15 +47,15 @@ need calibrating against real hardware.
 ### If you redistribute stations, watch the flash
 
 Both nodes are C8s, and the flash budget follows the *grouping*, not the board letter. Board A
-links at **49.3 KB with no displays at all**, and U8g2 is roughly 15 KB — so keep all the OLEDs on
+links at **49.4 KB with no displays at all**, and U8g2 is roughly 15 KB — so keep all the OLEDs on
 one node, and keep that node's other stations light. It cannot also carry the full MCP + ADS
 input stack. Re-measure after any move; both projects build in a few seconds.
 
 ## Board B is a C8 with `-flto`
 
 The assembled 0.2.0 base carries an STM32F103**C8**, and once the bootloader took the app region
-to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **57,076 B**,
-92.9 % of the region, with 4,364 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
+to 61,440 B this image no longer fit: it was **2,316 B over**. `-flto` links it at **57,048 B**,
+92.9 % of the region, with 4,392 B spare. That includes 468 B for the 1.3" SH1106 on mux channel 1,
 which needs its own U8g2 driver beside the two 0.91" SSD1306 panels.
 
 **LTO was chosen to buy margin, not to clear 2.3 KB once.** None of board B's growth is this
@@ -209,10 +209,8 @@ per-pin map is in the header comment of each `src/main.cpp`; the panel-level dra
 station list live on #291.
 
 `ShiftBus1` needs no setup code: declaring an SR-backed `PinRef` is the whole opt-in, and
-`PanelGroup::setup()` begins the bus. **Board B begins it itself, first thing in `setup()`**:
-`PanelGroup::setup()` homes each gauge while configuring it and starts the ShiftBus only afterwards,
-so without this the `'595` needle would never move while homing. Drop the three lines once the
-library starts the bus first.
+`PanelGroup::setup()` begins the bus, then homes the gauges (#423). **Watch the `'595` needle at
+power-up**: it must run to its low stop like the other two. That is the hardware check for #423.
 
 **Both ShiftBus chains are two chips deep**, and both chips in each chain carry live bits. The
 chain auto-sizes — `configureAsInput()` / `configureAsOutput()` call `noteInput(chip)` /

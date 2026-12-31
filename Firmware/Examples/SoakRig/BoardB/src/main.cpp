@@ -108,8 +108,8 @@ static const GaugeCal HOOK_CAL = { 0, 300, /*reverse=*/false, nullptr, nullptr, 
 NeedleGauge  hookNeedle(A_4E_C_EXT_HOOK, A_4E_C_EXT_HOOK_AM, hookMotor, HOOK_CAL);
 
 // ── Needle 3 — '595 ShiftBus ──────────────────────────────────────────────────
-// The fast path. STALL homing: the panel has no home switch. setup() starts the ShiftBus early
-// so that this motor's homing steps reach the coils; see the note there.
+// The fast path. STALL homing: the panel has no home switch. This is also the hardware check for
+// #423: PanelGroup::setup() must start the ShiftBus before it homes this motor.
 static const StepperConfig FLAPS_MOTOR =
     makeX27Config(/*home*/0, /*park*/0, /*minPos*/0, /*maxPos*/300);
 StepperMotor flapsMotor(PinRef(ShiftBus1, 0, 4), PinRef(ShiftBus1, 0, 5),
@@ -219,14 +219,6 @@ U8G2_SSD1306_128X32_UNIVISION_F_2ND_HW_I2C oledInstr(U8G2_R0, U8X8_PIN_NONE);
 DrumDisplay instrDrum(oledInstr, INSTR_READOUT, Wire1, DrumFont::LARGE);
 
 void setup() {
-    // Start the ShiftBus before PanelGroup::setup(). That function homes each gauge as it
-    // configures it, and only starts the bus afterwards, so the '595 needle's homing steps would
-    // go nowhere and wherever it sat would become zero. Both chains are 2 chips long.
-    // Keep this ahead of setDebug(true): begin() logs when debug is on, and DiagSerial isn't up yet.
-    ShiftBus1.noteInput(1);
-    ShiftBus1.noteOutput(1);
-    ShiftBus1.begin();
-
     STM32Board::setDebug(true);
 
     // I2C1 = PB6/PB7 on the PanelGroup base — the STM32 default, no remap. (E2E_DCS_Test remaps

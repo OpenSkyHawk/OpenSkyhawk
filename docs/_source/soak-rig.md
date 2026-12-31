@@ -158,9 +158,8 @@ haven't run on the boards yet.
 
 - **Homing:** all three gauges run to their stops at start-up. The panel has no home switch, so
   `HomeMode::SENSOR` isn't tested here.
-- **Workaround on board B:** `PanelGroup::setup()` homes gauges before it starts the ShiftBus, so a
-  74HC595 gauge would never move while homing. The sketch starts the bus first. The library still has
-  this problem.
+- **Check the right gauge at power-up:** it's driven through a 74HC595, which the library used to start
+  too late for homing (#423, fixed in #424). Its needle must run to its low stop like the other two.
 
 ## Measure before printing
 
