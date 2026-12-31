@@ -1,0 +1,111 @@
+partdown 3
+part "Right side wall" {
+  material "PETG"
+  color "#33383d"
+  made by print(walls: 4, infill: 25)
+  param lean = 20 deg in 15..25 deg "Lean back from upright"
+  param rear_room = 97 mm in 90..100 mm "Clear depth behind the controls panel"
+  use floor = part("floor.part", lean: lean, rear_room: rear_room)
+  use deck = part("deck.part", lean: lean, rear_room: rear_room)
+  param flange_t = 6 mm in 5..8 mm "Flange thickness"
+  param stand_h = 6 mm in 5..8 mm "Standoff height under the board"
+  param pilot_d = 2.1 mm in 2..2.3 mm "Holes the M2.5 screws cut into"
+
+  // Same axes as the floor
+  let at = formula(s, d, is: [s * sin(lean) + d * cos(lean), floor.lift + s * cos(lean) - d * sin(lean)])
+  let toe = at(-10 mm, 5 mm)
+  let heel = floor.heel
+  let pitch = floor.pitch
+  let wall_in = floor.wall_in
+  let outer = floor.outer
+  let side_t = floor.side_t
+  let top_s = 201 mm
+  let rear_h = deck.high + 27 mm
+  // Lower edge of the PanelGroup board, above the floor's upright edge
+  let board_z = floor.floor_t + 23.5 mm
+  let board_y = 53 mm
+
+  sketch side_plan on yz(wall_in) { side = polygon([toe, [toe[0], 0.4 mm], [heel, 0.4 mm], [heel, rear_h], at(top_s, 34 mm), at(top_s, 5 mm)]) }
+  side = extrude(side_plan, side_t)
+  // Flange against the back of the frame
+  sketch flange_plan on yz(60.5 mm) { flange = polygon([at(-10 mm, 5 mm), at(top_s, 5 mm), at(top_s, 5 mm + flange_t), at(-10 mm, 5 mm + flange_t)]) }
+  flange = extrude(flange_plan, outer - 60.5 mm)
+  // why: a sideways shove would crack a square corner here first
+  flange_root = fillet(edges(flange.side(edge[2]), side.start, concave), 8 mm)
+  // Keeps that rounding off the floor
+  sketch floor_gap on yz(96.9 mm) { gap = polygon([[-5 mm, -1 mm], [40 mm, -1 mm], [40 mm, floor.floor_t + 0.4 mm], [-5 mm, floor.floor_t + 0.4 mm]]) }
+  root_end = cut(floor_gap, depth: 36.9 mm)
+
+  // Standoffs for the PanelGroup board
+  let boss_at = [[board_y + 4.58 mm, board_z + 4.7 mm], [board_y + 73.79 mm, board_z + 4.06 mm], [board_y + 74.43 mm, board_z + 94.23 mm], [board_y + 4.58 mm, board_z + 92.96 mm]]
+  sketch boss_plan on yz(wall_in - stand_h) { bosses = repeat(circle(d: 7 mm), at: boss_at) }
+  bosses = extrude(boss_plan, stand_h + 1 mm)
+  sketch pilot_plan on yz(wall_in + 1 mm) { pilots = repeat(circle(d: pilot_d), at: boss_at) }
+  pilots = cut(pilot_plan, depth: stand_h + 1 mm)
+  // Posts for zip ties, above the board. The tie goes through the hole and round the wires
+  let post_z = board_z + 106 mm
+  sketch post_plan on yz(wall_in - 9 mm) { posts = repeat(rect(11 mm, 5 mm, corner: 1 mm), at: [[board_y + 18 mm, post_z], [board_y + 48 mm, post_z]]) }
+  posts = extrude(post_plan, 10 mm)
+  sketch tie_plan on xy(post_z + 4 mm) { ties = repeat(rect(3 mm, 5 mm), at: [[wall_in - 5 mm, board_y + 18 mm], [wall_in - 5 mm, board_y + 48 mm]]) }
+  tie_holes = cut(tie_plan, depth: 8 mm)
+
+  // Zip tie slots for the controls panel's port expander and analog input, above their board
+  // why: on the panel's back they would take the sensor jig's space
+  let mod_y = [board_y + 26 mm, board_y + 55 mm]
+  let mod_z = 151 mm
+  sketch mod_tie_plan on yz(wall_in) {
+    mod_ties = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 2.4 mm), at: [[mod_y[0], mod_z - 12.6 mm], [mod_y[0], mod_z + 12.6 mm], [mod_y[1], mod_z - 11 mm], [mod_y[1], mod_z + 11 mm]])
+  }
+  mod_ties = cut(mod_tie_plan, both: true)
+  frame expander = place(origin: [wall_in, mod_y[0], mod_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame analog = place(origin: [wall_in, mod_y[1], mod_z], z: [-1, 0, 0], x: [0, 1, 0])
+
+  // Window beside the supply's plugs, for hands and air
+  let window_front = floor.psu_front + 25 mm
+  sketch window_plan on yz(wall_in) { window = polygon([[window_front, 42 mm], [heel - 18 mm, 42 mm], [heel - 18 mm, deck.low - 14 mm], [window_front, deck.low - 14 mm]], corner: 12 mm) }
+  window = cut(window_plan)
+
+  // Opening for the bus cable to the next board, just behind this board's J_BUS_OUT plug
+  // rough: a wired 8-pin Mini-Fit Jr plug with its latch is taken as about 20 x 13 mm. Measure yours
+  param cable_h = 24 mm in 22..28 mm "Bus cable opening height"
+  param cable_w = 16 mm in 14..18 mm "Bus cable opening width"
+  let cable_y = floor.psu_front + 5 mm
+  let cable_z = 46 mm
+  sketch cable_plan on yz(wall_in) { cable = rect(cable_w, cable_h, center: [cable_y, cable_z], corner: 4 mm) }
+  cable_hole = cut(cable_plan)
+  // why: the cable rubs on these edges
+  cable_soft = chamfer(edges(cable_hole, side.start) + edges(cable_hole, side.end), 1 mm)
+  // Slots for a zip tie round that cable, so that a tug doesn't reach the plug
+  sketch relief_plan on yz(wall_in) { relief = repeat(rect(3 mm, 5 mm), at: [[cable_y - 6.5 mm, cable_z + 20 mm], [cable_y + 6.5 mm, cable_z + 20 mm]]) }
+  relief = cut(relief_plan)
+
+  // M5 flat screws from outside, into the floor and the deck
+  // why: the cones leave the sides smooth, with the heads just below the face
+  param screw_cone = 10.6 mm in 10..11.4 mm "Width of the cones for the M5 flat screws"
+  frame drill = place(origin: [outer, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  floor_holes = hole(drill, at: [[floor.right_y[0], floor.screw_z], [floor.right_y[1], floor.screw_z], [floor.right_y[2], floor.screw_z], [floor.right_y[3], floor.screw_z], [floor.right_y[4], floor.screw_z]], d: 5.6 mm, depth: side_t + 1 mm, countersink_d: screw_cone)
+  frame floor_screws = axis(floor_holes, at: side.end, x: [0, 1, 0])
+  deck_holes = hole(drill, at: [[deck.right_y[0], deck.screw_z], [deck.right_y[1], deck.screw_z]], d: 5.6 mm, depth: side_t + 1 mm, countersink_d: screw_cone)
+  frame deck_screws = axis(deck_holes, at: side.end, x: [0, 1, 0])
+
+  // Pockets behind the frame's inserts and the panels' screw tips
+  // why: a 6 mm insert is 1 mm longer than the frame is thick, so its end sits in here
+  frame tips = place(origin: [68.2625 mm, at(0 mm, 5 mm)[0], at(0 mm, 5 mm)[1]], z: [0, -cos(lean), sin(lean)], x: [1, 0, 0])
+  sketch tip_plan on tips { tips = repeat(circle(d: 7.8 mm), at: [[0, 1.5 * pitch], [0, 2.5 * pitch], [0, 3.5 * pitch], [0, 5.5 * pitch], [0, 6.5 * pitch], [0, 8.5 * pitch], [0, 9.5 * pitch], [0, 12.5 * pitch], [0, 14.5 * pitch], [0, 15.5 * pitch], [0, 18.5 * pitch]]) }
+  tip_pockets = cut(tip_plan, depth: 1.6 mm)
+
+  // Frame screws, on rows that the panels leave free
+  frame row_low = place(origin: [68.2625 mm, at(3.5 * pitch, 5 mm + flange_t)[0], at(3.5 * pitch, 5 mm + flange_t)[1]], z: [0, cos(lean), -sin(lean)], x: [1, 0, 0])
+  sketch low_plan on row_low { screw = circle(d: 5.6 mm) }
+  low_hole = cut(low_plan, depth: flange_t + 1 mm)
+  frame row_mid = place(origin: [68.2625 mm, at(8.5 * pitch, 5 mm + flange_t)[0], at(8.5 * pitch, 5 mm + flange_t)[1]], z: [0, cos(lean), -sin(lean)], x: [1, 0, 0])
+  sketch mid_plan on row_mid { screw = circle(d: 5.6 mm) }
+  mid_hole = cut(mid_plan, depth: flange_t + 1 mm)
+  frame row_high = place(origin: [68.2625 mm, at(14.5 * pitch, 5 mm + flange_t)[0], at(14.5 * pitch, 5 mm + flange_t)[1]], z: [0, cos(lean), -sin(lean)], x: [1, 0, 0])
+  sketch high_plan on row_high { screw = circle(d: 5.6 mm) }
+  high_hole = cut(high_plan, depth: flange_t + 1 mm)
+
+  frame bench = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [wall_in - stand_h, board_y + 78.49 mm, board_z], z: [-1, 0, 0], x: [0, -1, 0])
+  frame print_bed = place(side.end, at: [0, 0])
+}

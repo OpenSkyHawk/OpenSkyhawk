@@ -1,0 +1,360 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "workbench",
+ "design": {
+  "fixed": true
+ },
+ "joints": {
+  "tens": {
+   "sound": "motor",
+   "friction": "0.002 N·m"
+  },
+  "tens_knob": {
+   "sound": "ratchet",
+   "friction": "0.01 N·m"
+  },
+  "ones": {
+   "sound": "motor",
+   "friction": "0.002 N·m"
+  },
+  "ones_knob": {
+   "sound": "ratchet",
+   "friction": "0.01 N·m"
+  },
+  "khz": {
+   "sound": "motor",
+   "friction": "0.002 N·m"
+  },
+  "khz_knob": {
+   "sound": "ratchet",
+   "friction": "0.01 N·m"
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "tens_turn": {
+    "joint": "tens_knob"
+   },
+   "ones_turn": {
+    "joint": "ones_knob"
+   },
+   "khz_turn": {
+    "joint": "khz_knob"
+   }
+  },
+  "loop": {
+   "tens_step": "clamp(5 - round(tens_turn / 18 deg), 0, 17)",
+   "ones_step": "clamp(2 - round(ones_turn / 18 deg), 0, 9)",
+   "khz_step": "clamp(6 - round(khz_turn / 18 deg), 0, 19)"
+  },
+  "outputs": [
+   {
+    "motor": "tens",
+    "to": "-18 deg * tens_step",
+    "speed": "53 deg/s",
+    "most": "0.04 N·m"
+   },
+   {
+    "motor": "ones",
+    "to": "-18 deg * ones_step",
+    "speed": "53 deg/s",
+    "most": "0.04 N·m"
+   },
+   {
+    "motor": "khz",
+    "to": "-18 deg * khz_step",
+    "speed": "53 deg/s",
+    "most": "0.04 N·m"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "-8 deg",
+   "7 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "-28 mm",
+   "-6 mm"
+  ],
+  "span": "140 mm"
+ },
+ "scenes": [
+  {
+   "title": "Tune the radio",
+   "duration": "14 s",
+   "inputs": [],
+   "expect": [
+    "joint of tens over -40 deg",
+    "joint of ones under -50 deg",
+    "joint of khz over -4 deg"
+   ],
+   "steps": [
+    {
+     "t": "0.80 s",
+     "for": "0.7 s",
+     "drive": "tens_knob",
+     "to": "-72 deg",
+     "most": "0.2 N·m",
+     "button": "Tune 315.75"
+    },
+    {
+     "t": "1.70 s",
+     "for": "0.7 s",
+     "drive": "ones_knob",
+     "to": "-54 deg",
+     "most": "0.2 N·m"
+    },
+    {
+     "t": "2.60 s",
+     "for": "0.7 s",
+     "drive": "khz_knob",
+     "to": "-162 deg",
+     "most": "0.2 N·m"
+    },
+    {
+     "t": "7.00 s",
+     "for": "0.7 s",
+     "drive": "tens_knob",
+     "to": "54 deg",
+     "most": "0.2 N·m",
+     "button": "Tune 243.00"
+    },
+    {
+     "t": "7.90 s",
+     "for": "0.7 s",
+     "drive": "ones_knob",
+     "to": "-18 deg",
+     "most": "0.2 N·m"
+    },
+    {
+     "t": "8.80 s",
+     "for": "0.7 s",
+     "drive": "khz_knob",
+     "to": "108 deg",
+     "most": "0.2 N·m"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.5 s",
+     "change": "ink_tens",
+     "glow": 0.9,
+     "color": "#ff2a1a",
+     "button": "Backlight on"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.5 s",
+     "change": "ink_khz",
+     "glow": 0.9,
+     "color": "#ff2a1a"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.5 s",
+     "change": "ink_ones",
+     "glow": 0.9,
+     "color": "#ff2a1a"
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.5 s",
+     "change": "ink_dot",
+     "glow": 0.9,
+     "color": "#ff2a1a"
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.5 s",
+     "change": "ink_tens",
+     "glow": 0,
+     "color": "#f4f2ea",
+     "button": "Backlight off"
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.5 s",
+     "change": "ink_khz",
+     "glow": 0,
+     "color": "#f4f2ea"
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.5 s",
+     "change": "ink_ones",
+     "glow": 0,
+     "color": "#f4f2ea"
+    },
+    {
+     "t": "12.5 s",
+     "for": "0.5 s",
+     "change": "ink_dot",
+     "glow": 0,
+     "color": "#f1efe6"
+    }
+   ]
+  },
+  {
+   "title": "Look inside",
+   "duration": "9 s",
+   "inputs": [],
+   "expect": [
+    "joint of tens under -150 deg"
+   ],
+   "camera": {
+    "from": [
+     "-38 deg",
+     "20 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     "14 mm",
+     "12 mm"
+    ],
+    "span": "175 mm"
+   },
+   "steps": [
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "change": "left_half",
+     "opacity": 0.1,
+     "button": "See through the case"
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "change": "right_half",
+     "opacity": 0.1
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "change": "faceplate",
+     "opacity": 0.1
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "change": "diffuser",
+     "opacity": 0.1
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "change": "backplate",
+     "opacity": 0.1
+    },
+    {
+     "t": "0.4 s",
+     "for": "0.6 s",
+     "change": "hood",
+     "opacity": 0.1
+    },
+    {
+     "t": "1.80 s",
+     "for": "0.7 s",
+     "drive": "tens_knob",
+     "to": "-72 deg",
+     "most": "0.2 N·m",
+     "button": "Tune 315.75"
+    },
+    {
+     "t": "2.70 s",
+     "for": "0.7 s",
+     "drive": "ones_knob",
+     "to": "-54 deg",
+     "most": "0.2 N·m"
+    },
+    {
+     "t": "3.60 s",
+     "for": "0.7 s",
+     "drive": "khz_knob",
+     "to": "-162 deg",
+     "most": "0.2 N·m"
+    }
+   ]
+  },
+  {
+   "title": "At night",
+   "duration": "5 s",
+   "inputs": [],
+   "expect": [],
+   "place": null,
+   "room": {
+    "size": [
+     "3 m",
+     "3 m",
+     "2.4 m"
+    ],
+    "at": [
+     0,
+     "-0.8 m"
+    ],
+    "color": "#d8d4cc"
+   },
+   "design": {
+    "fixed": true
+   },
+   "camera": {
+    "from": [
+     "0 deg",
+     "5 deg"
+    ],
+    "at": [
+     "design",
+     0,
+     "-28 mm",
+     "-2 mm"
+    ],
+    "span": "100 mm"
+   },
+   "lights": {
+    "backlight": {
+     "on": [
+      "leds[0]",
+      "leds[1]",
+      "leds[2]",
+      "leds[3]",
+      "leds[4]",
+      "leds[5]",
+      "leds[6]",
+      "leds[7]",
+      "leds[8]",
+      "leds[9]"
+     ],
+     "lm": 3,
+     "color": "#ff1a08"
+    }
+   },
+   "electronics": {
+    "loop": {
+     "rayTraced": "dark > 0"
+    }
+   },
+   "steps": [
+    {
+     "t": "0.6 s",
+     "for": "0.1 s",
+     "set": "dark",
+     "to": 1,
+     "button": "Lights off"
+    },
+    {
+     "t": "4.5 s",
+     "for": "0.1 s",
+     "set": "dark",
+     "to": 0,
+     "button": "Lights on"
+    }
+   ]
+  }
+ ]
+}

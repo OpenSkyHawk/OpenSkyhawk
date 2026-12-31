@@ -1,0 +1,49 @@
+partdown 3
+// why: the number wheels alone, without the radio's three knobs, so that the panel is 6 units high instead of 9
+part "Drum face without knobs" {
+  // One printed piece in place of the radio's three acrylic layers. The opening, light holder's pocket and four housing screws match that design
+  // Panel's back at y = 0, front toward -y, lower edge at z = 0
+  material "PLA"
+  color "#1b1c1e"
+  made by print
+  or made by print, material "PETG"
+  param units: count = 6 in 6..9 "Panel height in Dzus units"
+  let pitch = 9.525 mm
+  let panel_h = units * pitch
+  // Middle of the numbers
+  let mid = panel_h / 2
+  let face_t = 1.5875 mm
+  let diffuser_t = 3.175 mm
+  let backplate_t = 3.175 mm
+  let thick = face_t + diffuser_t + backplate_t
+  let mount_x = 68.2625 mm
+  let mount_low = 1.5 * pitch
+  let mount_up = panel_h - 1.5 * pitch
+  // Printed holes come out a little small, so these are 0.2 to 0.4 wider than the radio's laser-cut ones
+  let mount = 5.8 mm
+  let recess = 9.9 mm
+  let screw_hole = 3.6 mm
+  let mounts_at = [[-mount_x, mount_up], [mount_x, mount_up], [-mount_x, mount_low], [mount_x, mount_low]]
+  let screws_at = [[-24 mm, mid + 22.2 mm], [24 mm, mid + 22.2 mm], [-32.6 mm, mid - 22 mm], [30 mm, mid - 22 mm]]
+  // Front layer, with the window
+  sketch face_plan on xz(thick) {
+    plate = rect(146.05 mm, panel_h, center: [0, mid])
+    window = rect(62.8 mm, 12.5 mm, center: [0, mid], corner: 0.8 mm)
+    heads = repeat(circle(d: recess), at: mounts_at) + repeat(rect(12 mm, recess), at: [[-mount_x - 6 mm, mount_up], [mount_x + 6 mm, mount_up], [-mount_x - 6 mm, mount_low], [mount_x + 6 mm, mount_low]])
+    outline = plate - window - heads - repeat(circle(d: screw_hole), at: screws_at)
+  }
+  face_layer = extrude(face_plan, face_t, down: true)
+  // Middle layer, round the light holder
+  sketch mid_plan on xz(backplate_t + diffuser_t) { outline = rect(146.05 mm, panel_h, center: [0, mid]) - rect(68.5 mm, 36.7 mm, center: [-1.1 mm, mid]) - repeat(circle(d: screw_hole), at: screws_at) - repeat(circle(d: mount), at: mounts_at) }
+  mid_layer = extrude(mid_plan, diffuser_t, down: true)
+  // Back layer, round the light holder's step
+  sketch rear_plan on xz(backplate_t) { outline = rect(146.05 mm, panel_h, center: [0, mid]) - rect(69.3 mm, 37.7 mm, center: [-1.1 mm, mid]) - repeat(circle(d: screw_hole), at: screws_at) - repeat(circle(d: mount), at: mounts_at) }
+  rear_layer = extrude(rear_plan, backplate_t, down: true)
+  // Two one-layer steps in front of each mounting hole. why: the first bridges straight across, and the second rests on it, so no supports are needed
+  sketch first_plan on xz(thick - face_t) { first = repeat(rect(mount, recess), at: mounts_at) }
+  first = cut(first_plan, depth: 0.2 mm)
+  sketch second_plan on xz(thick - face_t) { second = repeat(rect(mount, mount), at: mounts_at) }
+  second = cut(second_plan, depth: 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(face_layer.start, at: [0, 0])
+}

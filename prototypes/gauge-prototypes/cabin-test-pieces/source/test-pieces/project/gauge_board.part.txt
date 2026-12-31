@@ -1,0 +1,60 @@
+partdown 3
+part "Gauge board" {
+  // One board for every X27 gauge, and used twice in the radar altimeter. The motor sits behind it, with its shaft through the middle
+  // Height 0 is its front, which faces the dial. The front is left free for LEDs, except for the zero sensor
+  // Fit model only: outline, holes and the room that parts take. It isn't a circuit
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4a"
+  made by machine
+  param board_d = 49.4 mm in 49..49.5 mm "Board diameter"
+  // The one thickness that every part reads. Real 1.6 boards can be 10% off either way
+  param board_t = 1.6 mm in 1.45..1.75 mm "Board thickness"
+  // rough: from the project's notes on this 8-pin connector, with its plug pushed in
+  param plug_h = 9.8 mm in 7..9.8 mm "Connector with its plug"
+  // The motor's holes, from the shaft. The test board reads these too
+  let peg_x = 8.48 mm
+  let peg_y = -2.49 mm
+  let top_peg_y = 16.75 mm
+  let pin_x = 11.43 mm
+  let pin_low = 2.19 mm
+  let pin_high = 9.81 mm
+  let side_x = 13.5 mm
+  let side_y = 6 mm
+  // why: the radar altimeter's index disc turns beside the upper row, so both rows sit this far out. Every gauge has them at the same place, so one board suits all
+  param row_y = 20.5 mm in 19..20.5 mm "Pin rows, from the shaft"
+  let plug_y = -row_y
+  param flat_r = 24.3 mm in 24.3..26 mm "Flats at the right and the bottom, from the shaft"
+  sketch plan on xy {
+    // Two short flats, right and bottom
+    outline = circle(d: board_d) - rect(10 mm, 60 mm, center: [flat_r + 5 mm, 0]) - rect(60 mm, 10 mm, center: [0, -flat_r - 5 mm])
+    // The X27.589 as in the project's footprint: shaft, three plastic pegs, four pins and two screw holes. The peg holes are 3 mm on the real board. They are drawn 0.1 mm larger, because the pegs' ribs press into them
+    needle_holes = circle(d: 4.6 mm) + circle(d: 3.1 mm, center: [peg_x, peg_y]) + circle(d: 3.1 mm, center: [-peg_x, peg_y]) + circle(d: 3.1 mm, center: [0 mm, top_peg_y]) + circle(d: 0.8 mm, center: [pin_x, pin_low]) + circle(d: 0.8 mm, center: [pin_x, pin_high]) + circle(d: 0.8 mm, center: [-pin_x, pin_low]) + circle(d: 0.8 mm, center: [-pin_x, pin_high]) + circle(d: 1.8 mm, center: [side_x, side_y]) + circle(d: 1.8 mm, center: [-side_x, side_y])
+    // why: 12 mm from the needle, a second motor turned half a turn lands on the same four pin holes. So the index can use this same board
+    index_holes = circle(d: 4.6 mm, center: [0, 12 mm]) + circle(d: 3.1 mm, center: [8.48 mm, 14.49 mm]) + circle(d: 3.1 mm, center: [-8.48 mm, 14.49 mm]) + circle(d: 3.1 mm, center: [0 mm, -4.75 mm])
+    // The index gear's long hub passes here
+    hub_way = circle(d: 5.4 mm, center: [0, -12 mm])
+    // Lower row: the connector. Upper row: joins the altimeter's two boards
+    rows = circle(d: 1 mm, center: [-8.75 mm, -row_y]) + circle(d: 1 mm, center: [-6.25 mm, -row_y]) + circle(d: 1 mm, center: [-3.75 mm, -row_y]) + circle(d: 1 mm, center: [-1.25 mm, -row_y]) + circle(d: 1 mm, center: [1.25 mm, -row_y]) + circle(d: 1 mm, center: [3.75 mm, -row_y]) + circle(d: 1 mm, center: [6.25 mm, -row_y]) + circle(d: 1 mm, center: [8.75 mm, -row_y]) + circle(d: 1 mm, center: [-8.75 mm, row_y]) + circle(d: 1 mm, center: [-6.25 mm, row_y]) + circle(d: 1 mm, center: [-3.75 mm, row_y]) + circle(d: 1 mm, center: [-1.25 mm, row_y]) + circle(d: 1 mm, center: [1.25 mm, row_y]) + circle(d: 1 mm, center: [3.75 mm, row_y]) + circle(d: 1 mm, center: [6.25 mm, row_y]) + circle(d: 1 mm, center: [8.75 mm, row_y])
+    // One place for a slotted zero sensor, halfway between the two shafts: four leads and two locating posts. The same holes serve the needle's motor or the index's
+    sensor_holes = circle(d: 0.8 mm, center: [1.27 mm, 3.5 mm]) + circle(d: 0.8 mm, center: [-1.27 mm, 3.5 mm]) + circle(d: 0.8 mm, center: [1.27 mm, 8.5 mm]) + circle(d: 0.8 mm, center: [-1.27 mm, 8.5 mm]) + circle(d: 1.6 mm, center: [1.25 mm, 6 mm]) + circle(d: 1.2 mm, center: [-1.25 mm, 6 mm])
+    // The drift gauge's screen plugs in here. The other gauges leave these four empty
+    screen_holes = circle(d: 1 mm, center: [17.564 mm, -15.16 mm]) + circle(d: 1 mm, center: [17.564 mm, -12.62 mm]) + circle(d: 1 mm, center: [17.564 mm, -10.08 mm]) + circle(d: 1 mm, center: [17.564 mm, -7.54 mm])
+    shape = outline - needle_holes - index_holes - hub_way - rows - sensor_holes - screen_holes
+  }
+  plate = extrude(plan, board_t, down: true)
+  // Behind: the driver, a port chip and small 0805 parts
+  sketch chip_plan on xy(-board_t) { chips = rect(6.6 mm, 5.1 mm, center: [-13.5 mm, -9 mm]) + polygon([[12.505 mm, -16.100 mm], [19.851 mm, -8.598 mm], [14.135 mm, -3.000 mm], [6.789 mm, -10.502 mm]]) }
+  chips = extrude(chip_plan, 1.8 mm, down: true)
+  color chips "#17181a"
+  sketch small_plan on xy(-board_t) { small = rect(2 mm, 1.25 mm, center: [-7.4 mm, -13.6 mm]) + rect(2 mm, 1.25 mm, center: [-10.4 mm, -13.6 mm]) + rect(2 mm, 1.25 mm, center: [4.6 mm, -13.9 mm]) }
+  small = extrude(small_plan, 1.25 mm, down: true)
+  color small "#b89b6a"
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+  // The motor's face is the top of its small raised pads, 0.3 in front of its body
+  frame motor_face = place(origin: [0, 0, -board_t], z: [0, 0, 1], x: [-1, 0, 0])
+  frame index_face = place(origin: [0, 12 mm, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [0, plug_y, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+  // The sensor's beam points at both shafts, 6 mm from each
+  frame sensor = place(origin: [0, 6 mm, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,30 @@
+partdown 3
+part "Display retainer" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 2, infill: 15)
+  or made by laser, material "Acrylic"
+
+  // rough: the parts on the back of the modules were never measured, so it presses only on their long edges
+  param retainer_t = 7.5 mm in 7..10 mm "Retainer thickness"
+  param opening_h = 10 mm in 8..11 mm "Opening behind the modules"
+  param opening_w = 37 mm in 34..37.4 mm "Opening width"
+  param pilot_d = 2.6 mm in 2.4..2.8 mm "Holes the M3 screws cut into"
+
+  // Two rails joined between the modules, open at both ends for wires
+  // The middle block backs the 1.3 inch display, and its opening reaches the top edge where that display's pins are
+  sketch frame_plan on xy {
+    outline = rect(119 mm, 27.2 mm, corner: 3 mm) + rect(40 mm, 36.4 mm, center: [0, 4.95 mm], corner: 2 mm) - repeat(rect(opening_w, opening_h), at: [[-40.025 mm, 0], [39.975 mm, 0]]) - rect(6 mm, opening_h, center: [-60 mm, 0]) - rect(6 mm, opening_h, center: [60 mm, 0]) - rect(29 mm, 27 mm, center: [0, 4.95 mm], corner: 2 mm) - rect(14 mm, 8 mm, center: [0, -11 mm])
+  }
+  retainer = extrude(frame_plan, retainer_t)
+  // Screw holes, open at both ends
+  sketch pilot_plan on xy { pilots = repeat(circle(d: pilot_d), at: [[-22.5 mm, -9.75 mm], [22.5 mm, -9.75 mm], [-22.5 mm, 9.75 mm], [22.5 mm, 9.75 mm]]) }
+  pilots = cut(pilot_plan)
+  // why: deep enough that no screw tip reaches the module on its back
+  // Groove for the zip tie that holds the I2C switch, which goes through the opening
+  sketch groove_plan on xy { grooves = rect(9 mm, 3.2 mm, center: [-18.2 mm, 0]) }
+  grooves = cut(groove_plan, depth: 3.2 mm, both: true)
+  frame switch_at = place(origin: [-25 mm, 0, retainer_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(retainer.top, at: [0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Cable's 9-pin plug" {
+  // Goes in from behind once the case is closed. Height 0 is the back of the board
+  material "PA66" (density: 1140 kg/m3)
+  color "#f4f1e6"
+  bought
+  designation "JST-XH 9-pin plug with its 9 crimp contacts, for the cable"
+  sketch plug_plan on xy(-3 mm) { plug = rect(22.3 mm, 4.4 mm, center: [0, 0.525 mm]) }
+  plug = extrude(plug_plan, 6.8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

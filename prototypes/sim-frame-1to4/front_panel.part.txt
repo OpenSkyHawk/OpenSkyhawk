@@ -1,0 +1,36 @@
+partdown 3
+part "Front panel" {
+  use rib = part("rib.part")
+  use upright = part("panel_upright.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e6cfa8"
+  made by laser
+  or made by cnc_router
+
+  param panel_w = 760 mm in 640..780 mm "Panel width, full size"
+  // why: a 5.75 in (146 mm) wide panel fits on it at full size
+  param centre_w = 150 mm in 120..200 mm "Width of the lower centre part, full size"
+  param centre_drop = 160 mm in 0..180 mm "Centre part below the panel's lower edge, full size"
+  // why: leaves room for knees on each side of the centre part
+  param knee_h = 136 mm in 60..180 mm "Knee cutout height, full size"
+
+  let s = rib.s
+  let top = upright.rise
+  let half = panel_w * s / 2
+  let mid = centre_w * s / 2
+  let knee_x = upright.side_x - rib.slot_w / 2 - 24 mm * s
+  // Seen from the seat, with z up along the panel's lean
+  sketch face_view on xz {
+    outline = polygon([
+      [-half, 0], [-knee_x, 0], [-knee_x, knee_h * s], [-mid, knee_h * s], [-mid, -centre_drop * s], [mid, -centre_drop * s], [mid, knee_h * s], [knee_x, knee_h * s], [knee_x, 0], [half, 0],
+      [half, top * 0.68], [half - 60 mm * s, top], [-half + 60 mm * s, top], [-half, top * 0.68]
+    ], corner: [16 mm * s, 12 mm * s, 40 mm * s, 32 mm * s, 24 mm * s, 24 mm * s, 32 mm * s, 40 mm * s, 12 mm * s, 16 mm * s, 32 mm * s, 32 mm * s, 32 mm * s, 32 mm * s])
+  }
+  panel = extrude(face_view, rib.sheet, both: true)
+
+  // Half-depth slots, open downward, one over each upright
+  sketch slot_view on xz { slots = repeat(rect(rib.slot_w, top, center: [0, 0]), at: [[-upright.side_x, 0], [upright.side_x, 0]]) }
+  upright_slots = cut(slot_view)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

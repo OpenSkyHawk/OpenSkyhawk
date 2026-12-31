@@ -1,0 +1,96 @@
+partdown 3
+part "Front section" {
+  // One unsplit piece at the panel. It holds the dial, the window ring and the lights. The split case screws on behind it
+  // The back of the panel is at height 0, and up is toward the viewer
+  material "PETG"
+  color "#4a5058"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use rim = part("bezel.part")
+  param stack_t = 7.9375 mm in 7.8..8 mm "Panel thickness, all layers together"
+  param dial_drop = 1.4 mm in 1.3..2.5 mm "Dial, behind the front of the panel"
+  param dial_t = 1/16 inch in 1.5..3.2 mm "Dial thickness"
+  param diff_t = 0 mm in 0..3.2 mm "White disc behind the dial. None behind a one-piece dial"
+  // why: a slotted zero sensor stands 5.4 mm off the board, and its disc turns 0.6 mm above that. The radar altimeter needs room for its gears too
+  param hollow = 8.975 mm in 5.7..14 mm "Space behind the white, for the zero disc and the LEDs"
+  // Front of the white deflection ring, which lies on a step below the light openings
+  let ring_z = 0.25 mm
+  use board = part("gauge_board.part")
+  let floor_t = board.board_t
+  param insert_d = 4 mm in 3.8..4.4 mm "M3 insert holes"
+  let dial_front = stack_t - dial_drop
+  let seat = dial_front - dial_t - diff_t
+  let back_z = seat - hollow - floor_t
+  // The back of this part, where the board lies against it
+  let rear_z = back_z + floor_t
+  // Middle of the front ring's click bumps
+  let click_z = -1.9 mm
+  let tube_r = rim.disc_d / 2
+  // Back of a zero disc that runs over a slotted sensor
+  let disc_z = back_z + floor_t + 6 mm
+  param insert_h = 3.2 mm in 3.2..7 mm "M3 insert holes, depth"
+  // Only for the gauges with stacked boards, whose pins stand in a row at each side. 21 mm is none
+  param side_pocket_r = 21 mm in 21..24 mm "Side row pockets, reach"
+  param side_pocket_h = 18.4 mm in 18.4..20 mm "Side row pockets, height"
+  // why: four screws, two for each half of the case. They stand far enough out to clear the boards
+  let strap_x = 24.6 mm
+  let strap_y = 15 mm
+  let bezel_screw_d = rim.screw_d
+  let bezel_head_d = rim.head_d
+  let bezel_insert_d = rim.screw_insert_d
+  // Bezel inserts, a little below the front of the flange
+  let insert_top = 0 mm
+  sketch plan on xy(rear_z) {
+    drum = circle(d: rim.flange_d)
+    corners = repeat(circle(d: rim.screw_insert_d + 2 * rim.boss_wall), at: mirrored([[rim.screw_x, rim.screw_y]], across: both))
+    ears = repeat(circle(d: 9 mm), at: mirrored([[strap_x, strap_y]], across: both))
+    outline = offset(offset(drum + corners + ears, 2 mm), -2 mm)
+  }
+  body = extrude(plan, -rear_z)
+  // The inner tube carries the dial and the front ring
+  sketch tube_plan on xy(rear_z) { tube_shape = circle(r: tube_r) }
+  tube = extrude(tube_plan, seat - rear_z)
+  // The outer tube centers the gauge in the panel's hole. The bezel's skirt comes down to meet it
+  sketch guide_low_plan on xy(0) { guide_low = circle(d: rim.guide_d) - circle(r: tube_r - 0.3 mm) }
+  guide_low = extrude(guide_low_plan, min(1.7 mm, seat - 0.1 mm))
+  sketch outer_plan on xy(min(1.6 mm, seat - 0.2 mm)) { guide_shape = circle(d: rim.guide_d) - circle(r: tube_r + 0.2 mm) }
+  outer_tube = extrude(outer_plan, 3.3 mm - min(1.6 mm, seat - 0.2 mm))
+  // why: LED light has to reach the edge of the panel's white layer without passing the dial. So the wall ends in a 45 degree slope that rises to 3.2 mm, just past the panel's black back layer, and only narrow posts stand on it
+  sketch sill_plan on xz { sill = polygon([[21 mm, -1.6 mm], [25.8 mm, 3.2 mm], [27 mm, 3.2 mm], [27 mm, 9 mm], [21 mm, 9 mm]]) }
+  sill_cut = cut(sill_plan, axis: y)
+  // why: the bezel's skirt closes this zone, so there are no outer posts. These are a little wider for it
+  sketch post_a_plan on xy(0) { posts_a = (circle(r: tube_r) - circle(r: 23.05 mm)) & (turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 11 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 45 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 79 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 101 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 135 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 169 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 190 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 221 deg) + turn(rect(30 mm, 3 mm, center: [15 mm, 0]), 315 deg) + turn(rect(30 mm, 5 mm, center: [15 mm, 0]), 273 deg)) }
+  posts_a = extrude(post_a_plan, seat)
+  sketch hollow_plan on xy(seat) { hollow_shape = circle(r: 21.8 mm) }
+  hollow_cut = cut(hollow_plan)
+  sketch step_plan on xy(seat) { step_shape = circle(r: 23 mm) }
+  step_cut = cut(step_plan, depth: seat - ring_z + 1.6 mm)
+  sketch key_plan on xy(seat - 1 mm) { key_shape = rect(3 mm, 1 mm, center: [0, 0.6 mm - tube_r]) }
+  key = extrude(key_plan, diff_t + dial_t + 0.8 mm)
+  // Ten posts carry the dial, and keep the gauge centered in the panel's hole
+  // The front ring's tabs click in here. The fourth only keeps it lined up
+  sketch click_plan on xy(click_z - 1.1 mm + 7 mm) { click_shape = (circle(r: tube_r + 0.2 mm) - circle(r: tube_r - 1 mm)) & (rect(60 mm, 5.4 mm) + rect(5.4 mm, 30 mm, center: [0, 15 mm]) + turn(rect(30 mm, 4.4 mm, center: [15 mm, 0]), -102 deg)) }
+  clicks = cut(click_plan, depth: 14 mm, both: true)
+  sketch click_a_plan on xz { click_a = polygon([[tube_r - 0.2 mm, click_z - 0.75 mm], [tube_r + 0.55 mm, click_z], [tube_r - 0.2 mm, click_z + 0.75 mm]]) + mirror(polygon([[tube_r - 0.2 mm, click_z - 0.75 mm], [tube_r + 0.55 mm, click_z], [tube_r - 0.2 mm, click_z + 0.75 mm]]), across: y) }
+  click_a = cut(click_a_plan, depth: 5.4 mm, both: true)
+  sketch click_b_plan on yz { click_b = polygon([[tube_r - 0.2 mm, click_z - 0.75 mm], [tube_r + 0.55 mm, click_z], [tube_r - 0.2 mm, click_z + 0.75 mm]]) }
+  click_b = cut(click_b_plan, depth: 5.4 mm, both: true)
+  // Inserts for the four front screws, which pass through the panel itself
+  sketch post_plan on xy(0) { post_shape = repeat(circle(d: rim.screw_insert_d), at: mirrored([[rim.screw_x, rim.screw_y]], across: both)) }
+  post_holes = cut(post_plan, depth: 3.5 mm)
+  sketch lead_plan on xy(0) { leads = repeat(circle(d: rim.screw_insert_d + 0.7 mm), at: mirrored([[rim.screw_x, rim.screw_y]], across: both)) }
+  insert_leads = cut(lead_plan, depth: 0.5 mm)
+  sketch insert_plan on xy(rear_z + insert_h) { insert_shape = repeat(circle(d: insert_d), at: mirrored([[strap_x, strap_y]], across: both)) }
+  insert_holes = cut(insert_plan, depth: insert_h)
+  // why: 2 mm of room round the solder joints of the side rows, which the user asked for
+  sketch side_plan on xy(rear_z + 3.3 mm) { side_pockets = circle(r: side_pocket_r) & rect(60 mm, side_pocket_h) }
+  side_pockets = cut(side_plan, depth: 3.3 mm)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame dial_seat = place(origin: [0, 0, seat], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, rear_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame strap_insert_a = place(origin: [strap_x, strap_y, rear_z + 0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame strap_insert_b = place(origin: [-strap_x, strap_y, rear_z + 0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame strap_insert_c = place(origin: [strap_x, -strap_y, rear_z + 0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame strap_insert_d = place(origin: [-strap_x, -strap_y, rear_z + 0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

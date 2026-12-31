@@ -1,0 +1,82 @@
+partdown 3
+// One piece: the number drum, its gear, its bearing and a hidden pocket for the magnet. Black, with hollows that the white numbers fill in the same print
+// The three wheels differ only in their numbers, width and bearing length
+part "kHz wheel, 00 to 95" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 100, layer: 0.2 mm, multicolor: true, piece: "kHz wheel")
+  color "#1d1e20"
+  param width = 18.9 mm in 7.5..25 mm "Drum width"
+  param inner = 11.25 mm in 3..14 mm "Bearing length inside the wheel"
+  // Turns about X. x = 0 is where the drum meets its gear
+  sketch gear_plan on yz { teeth = gear(s.wheel_teeth, module: s.tooth, backlash: 0.15 mm) }
+  teeth = extrude(gear_plan, s.gear_w)
+  sketch drum_plan on yz(-width) { drum = circle(d: s.wheel_d) }
+  drum = extrude(drum_plan, width)
+  // why: this edge hangs a little past the teeth when printed, and the slope makes that easy
+  slope = chamfer(edges(drum.end, drum.sides), 1 mm)
+  // Open end
+  sketch hollow_plan on yz(-s.web_t) { hollow = circle(d: 2 * s.ring_in) }
+  hollow = cut(hollow_plan, depth: width)
+  // Long bearing, so that the wheel doesn't wobble
+  sketch boss_plan on yz(-inner) { boss = circle(d: 12.8 mm) }
+  boss = extrude(boss_plan, inner)
+  // Pocket for the magnet, open toward the wheel's open end
+  sketch block_plan on yz(-6.9 mm) { block = polygon([[12.799 mm, 7.283 mm], [18.314 mm, 12.799 mm], [12.799 mm, 18.314 mm], [7.283 mm, 12.799 mm]]) & circle(r: s.ring_in + 0.5 mm) }
+  block = extrude(block_plan, 6 mm)
+  sketch pocket_plan on yz(-1.7 mm) { pocket = polygon([[12.905 mm, 9.228 mm], [16.546 mm, 12.869 mm], [12.869 mm, 16.546 mm], [9.228 mm, 12.905 mm]]) }
+  pocket = cut(pocket_plan, depth: 5.8 mm)
+  sketch bore_plan on yz { bore = circle(d: s.axle_d + s.run_play) }
+  bore = cut(bore_plan)
+  // Hollows for the white numbers. They rise going down the wheel, as on the real radio
+  let step = pi * s.wheel_d / 20
+  let tall = s.digit_h - s.digit_line
+  let low = -tall / 2
+  sketch digits_plan on xz {
+    n0 = text("0", height: tall, stroke: s.digit_line, at: [-15 mm, 0 * step + low], align: center)
+    n1 = text("0", height: tall, stroke: s.digit_line, at: [-15 mm, -1 * step + low], align: center)
+    n2 = text("1", height: tall, stroke: s.digit_line, at: [-15 mm, -2 * step + low], align: center)
+    n3 = text("1", height: tall, stroke: s.digit_line, at: [-15 mm, -3 * step + low], align: center)
+    n4 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -4 * step + low], align: center)
+    n5 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -5 * step + low], align: center)
+    n6 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, -6 * step + low], align: center)
+    n7 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, -7 * step + low], align: center)
+    n8 = text("4", height: tall, stroke: s.digit_line, at: [-15 mm, -8 * step + low], align: center)
+    n9 = text("4", height: tall, stroke: s.digit_line, at: [-15 mm, -9 * step + low], align: center)
+    n10 = text("5", height: tall, stroke: s.digit_line, at: [-15 mm, -10 * step + low], align: center)
+    n11 = text("5", height: tall, stroke: s.digit_line, at: [-15 mm, 9 * step + low], align: center)
+    n12 = text("6", height: tall, stroke: s.digit_line, at: [-15 mm, 8 * step + low], align: center)
+    n13 = text("6", height: tall, stroke: s.digit_line, at: [-15 mm, 7 * step + low], align: center)
+    n14 = text("7", height: tall, stroke: s.digit_line, at: [-15 mm, 6 * step + low], align: center)
+    n15 = text("7", height: tall, stroke: s.digit_line, at: [-15 mm, 5 * step + low], align: center)
+    n16 = text("8", height: tall, stroke: s.digit_line, at: [-15 mm, 4 * step + low], align: center)
+    n17 = text("8", height: tall, stroke: s.digit_line, at: [-15 mm, 3 * step + low], align: center)
+    n18 = text("9", height: tall, stroke: s.digit_line, at: [-15 mm, 2 * step + low], align: center)
+    n19 = text("9", height: tall, stroke: s.digit_line, at: [-15 mm, 1 * step + low], align: center)
+    n20 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, 0 * step + low], align: center)
+    n21 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, -1 * step + low], align: center)
+    n22 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, -2 * step + low], align: center)
+    n23 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, -3 * step + low], align: center)
+    n24 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, -4 * step + low], align: center)
+    n25 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, -5 * step + low], align: center)
+    n26 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, -6 * step + low], align: center)
+    n27 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, -7 * step + low], align: center)
+    n28 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, -8 * step + low], align: center)
+    n29 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, -9 * step + low], align: center)
+    n30 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, -10 * step + low], align: center)
+    n31 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, 9 * step + low], align: center)
+    n32 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, 8 * step + low], align: center)
+    n33 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, 7 * step + low], align: center)
+    n34 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, 6 * step + low], align: center)
+    n35 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, 5 * step + low], align: center)
+    n36 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, 4 * step + low], align: center)
+    n37 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, 3 * step + low], align: center)
+    n38 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, 2 * step + low], align: center)
+    n39 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, 1 * step + low], align: center)
+  }
+  digits = cut(digits_plan, depth: s.digit_deep, wrap: drum.sides)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  // Teeth down, open end up, so that nothing needs supports
+  frame print_bed = place(teeth.end, at: [0, 0])
+  frame magnet_seat = place(origin: [-4.25 mm, (s.magnet_out - s.magnet_w) * 0.70711, (s.magnet_out - s.magnet_w) * 0.70711], z: [0, 0.70711, 0.70711], x: [1, 0, 0])
+}

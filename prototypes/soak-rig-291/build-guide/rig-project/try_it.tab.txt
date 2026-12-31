@@ -1,0 +1,514 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.162",
+ "physics": 8,
+ "result": "simulated",
+ "about": "Knobs and needles are simulated. How the screens, lamps and button respond is assumed.",
+ "place": "workbench",
+ "design": {
+  "fixed": true
+ },
+ "joints": {
+  "p2_gauges.needle_1": {
+   "start": "50 deg",
+   "sound": "motor"
+  },
+  "p2_gauges.needle_2": {
+   "start": "0 deg",
+   "sound": "motor"
+  },
+  "p2_gauges.needle_3": {
+   "start": "40.5 deg",
+   "sound": "motor"
+  },
+  "p1_controls.pots_turn_1": {
+   "start": "50 deg",
+   "friction": "0.01 N·m"
+  },
+  "p1_controls.pots_turn_2": {
+   "start": "-150 deg",
+   "friction": "0.01 N·m"
+  },
+  "p1_controls.encoders_turn_1": {
+   "friction": "0.01 N·m"
+  },
+  "p1_controls.encoders_turn_2": {
+   "friction": "0.01 N·m"
+  },
+  "p1_controls.twelve_way_turn": {
+   "start": "45 deg",
+   "friction": "0.03 N·m",
+   "sound": "ratchet"
+  },
+  "p1_controls.eight_way_turn": {
+   "friction": "0.03 N·m",
+   "sound": "ratchet"
+  },
+  "p4_shiftbus.bus_encoder_turn": {
+   "start": "20 deg",
+   "friction": "0.01 N·m"
+  }
+ },
+ "props": {
+  "laptop": {
+   "model": "laptop",
+   "at": [
+    "-330 mm",
+    "130 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "24 deg"
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "215 mm",
+    "225 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "-40 deg"
+   ]
+  },
+  "driver": {
+   "model": "screwdriver",
+   "at": [
+    "190 mm",
+    "20 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "75 deg"
+   ]
+  },
+  "screen_a": {
+   "on": "p3_displays.display_a",
+   "at": [
+    0,
+    0,
+    "0.3 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "displays.window_w - 1 mm",
+      "displays.window_h - 0.4 mm",
+      "0.4 mm"
+     ],
+     "color": "#04070a",
+     "ink": "#9fe8ff",
+     "text": "--",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "screen_b": {
+   "on": "p3_displays.display_b",
+   "at": [
+    0,
+    0,
+    "0.3 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "displays.big_window_w - 1 mm",
+      "displays.big_window_h - 0.4 mm",
+      "0.4 mm"
+     ],
+     "color": "#04070a",
+     "ink": "#9fe8ff",
+     "text": "--",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "screen_c": {
+   "on": "p3_displays.display_c",
+   "at": [
+    0,
+    0,
+    "0.3 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "displays.window_w - 1 mm",
+      "displays.window_h - 0.4 mm",
+      "0.4 mm"
+     ],
+     "color": "#04070a",
+     "ink": "#9fe8ff",
+     "text": "--",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "lamp": {
+   "on": "p1_controls.led",
+   "at": [
+    0,
+    0,
+    "1.4 mm"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "5.4 mm",
+      "5.4 mm",
+      "4.6 mm"
+     ],
+     "color": "#123a1c",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "lamp_1": {
+   "on": "p4_shiftbus.bus_leds[0]",
+   "at": [
+    0,
+    0,
+    "1.4 mm"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "5.4 mm",
+      "5.4 mm",
+      "4.6 mm"
+     ],
+     "color": "#123a1c",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "lamp_2": {
+   "on": "p4_shiftbus.bus_leds[1]",
+   "at": [
+    0,
+    0,
+    "1.4 mm"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "5.4 mm",
+      "5.4 mm",
+      "4.6 mm"
+     ],
+     "color": "#123a1c",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "lamp_3": {
+   "on": "p4_shiftbus.bus_leds[2]",
+   "at": [
+    0,
+    0,
+    "1.4 mm"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "5.4 mm",
+      "5.4 mm",
+      "4.6 mm"
+     ],
+     "color": "#123a1c",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  },
+  "lamp_4": {
+   "on": "p4_shiftbus.bus_leds[3]",
+   "at": [
+    0,
+    0,
+    "1.4 mm"
+   ],
+   "shapes": [
+    {
+     "ball": [
+      "5.4 mm",
+      "5.4 mm",
+      "4.6 mm"
+     ],
+     "color": "#123a1c",
+     "finish": "gloss",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "electronics": {
+  "sensors": {
+   "key": {
+    "touch": "p1_controls.button"
+   },
+   "knob": {
+    "joint": "p1_controls.pots_turn_1"
+   },
+   "enc": {
+    "joint": "p1_controls.encoders_turn_1"
+   },
+   "pick": {
+    "joint": "p1_controls.twelve_way_turn"
+   },
+   "trim": {
+    "joint": "p1_controls.pots_turn_2"
+   },
+   "bus": {
+    "joint": "p4_shiftbus.bus_encoder_turn"
+   }
+  },
+  "loop": {
+   "t": "since(key)",
+   "test": "t < 6 s",
+   "dim": "0.35 + 0.65 * (150 deg - trim) / 300 deg",
+   "pos": "round((165 deg - pick) / 30 deg)",
+   "g1": "if(test, 130 deg * cos(t / 3 s * 360 deg), knob)",
+   "g2": "if(test, 130 deg * cos(t / 3 s * 360 deg - 40 deg), enc * 0.8)",
+   "g3": "if(test, 130 deg * cos(t / 3 s * 360 deg - 80 deg), (165 deg - pos * 30 deg) * 0.9)",
+   "n1": "round((150 deg - g1) / 300 deg * 100)",
+   "n2": "round((150 deg - g2) / 300 deg * 100)",
+   "n3": "pos + 1",
+   "bar": "(180 deg - bus) / 360 deg * 4",
+   "chase": "floor(mod(t / 0.5 s, 4))",
+   "l1": "if(test, is(chase, 0), bar > 0.4)",
+   "l2": "if(test, is(chase, 1), bar > 1.4)",
+   "l3": "if(test, is(chase, 2), bar > 2.4)",
+   "l4": "if(test, is(chase, 3), bar > 3.4)",
+   "beat": "mod(time, 2 s) < 1 s"
+  },
+  "outputs": [
+   {
+    "motor": "p2_gauges.needle_1",
+    "to": "g1",
+    "speed": "400 deg/s"
+   },
+   {
+    "motor": "p2_gauges.needle_2",
+    "to": "g2",
+    "speed": "400 deg/s"
+   },
+   {
+    "motor": "p2_gauges.needle_3",
+    "to": "g3",
+    "speed": "400 deg/s"
+   },
+   {
+    "screen": "screen_a",
+    "text": "{n1} %"
+   },
+   {
+    "screen": "screen_b",
+    "text": "{n2} %"
+   },
+   {
+    "screen": "screen_c",
+    "text": "POS {n3}"
+   },
+   {
+    "screen": "screen_a",
+    "when": "test",
+    "text": "TEST"
+   },
+   {
+    "screen": "screen_b",
+    "when": "test",
+    "text": "{n2} %"
+   },
+   {
+    "screen": "screen_c",
+    "when": "test",
+    "text": "TEST"
+   },
+   {
+    "change": "p1_controls.button",
+    "when": "test",
+    "glow": 1,
+    "color": "#ff4030"
+   },
+   {
+    "change": "lamp",
+    "when": "beat",
+    "glow": "dim",
+    "color": "#4dff6a"
+   },
+   {
+    "change": "lamp_1",
+    "when": "l1",
+    "glow": "dim",
+    "color": "#4dff6a"
+   },
+   {
+    "change": "lamp_2",
+    "when": "l2",
+    "glow": "dim",
+    "color": "#4dff6a"
+   },
+   {
+    "change": "lamp_3",
+    "when": "l3",
+    "glow": "dim",
+    "color": "#4dff6a"
+   },
+   {
+    "change": "lamp_4",
+    "when": "l4",
+    "glow": "dim",
+    "color": "#4dff6a"
+   }
+  ]
+ },
+ "grips": {
+  "p1_controls.pots_knob[0].cap": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "11 mm"
+   ],
+   "from": [
+    0.1,
+    -0.7,
+    0.7
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "p1_controls.twelve_way_knob.cap": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "11 mm"
+   ],
+   "from": [
+    0.1,
+    -0.7,
+    0.7
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "p4_shiftbus.bus_encoder_knob.cap": {
+   "kind": "pinch",
+   "at": [
+    0,
+    0,
+    "11 mm"
+   ],
+   "from": [
+    0.1,
+    -0.7,
+    0.7
+   ],
+   "thumb": [
+    -1,
+    0,
+    0
+   ]
+  },
+  "p1_controls.button": {
+   "kind": "finger",
+   "at": [
+    0,
+    0,
+    "4.5 mm"
+   ],
+   "from": [
+    0.2,
+    -0.5,
+    0.85
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "24 deg",
+   "9 deg"
+  ],
+  "at": [
+   0,
+   "30 mm",
+   "all.zmax * 0.5"
+  ],
+  "span": "390 mm"
+ },
+ "scenes": [
+  {
+   "title": "Work the panel",
+   "duration": "16 s",
+   "expect": [
+    "design stays upright",
+    "joint of p2_gauges.needle_1 under -60 deg",
+    "joint of p1_controls.pots_turn_1 under -60 deg"
+   ],
+   "inputs": [
+    "all.xsize <= 240 mm",
+    "all.ysize <= 260 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.6 s",
+     "drive": "p1_controls.pots_turn_1",
+     "to": "-70 deg",
+     "grip": "p1_controls.pots_knob[0].cap",
+     "button": "Turn the knob"
+    },
+    {
+     "t": "3.6 s",
+     "for": "1.6 s",
+     "drive": "p1_controls.twelve_way_turn",
+     "to": "-45 deg",
+     "grip": "p1_controls.twelve_way_knob.cap",
+     "button": "Click the selector"
+    },
+    {
+     "t": "6.2 s",
+     "for": "1.2 s",
+     "drive": "p4_shiftbus.bus_encoder_turn",
+     "to": "-140 deg",
+     "grip": "p4_shiftbus.bus_encoder_knob.cap",
+     "button": "Light them all"
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.3 s",
+     "push": "p1_controls.button",
+     "force": [
+      0,
+      "6 N * cos(20 deg)",
+      "-6 N * sin(20 deg)"
+     ],
+     "button": "Run the self-test"
+    }
+   ]
+  }
+ ]
+}

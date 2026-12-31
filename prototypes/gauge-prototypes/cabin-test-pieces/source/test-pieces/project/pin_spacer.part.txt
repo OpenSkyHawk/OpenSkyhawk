@@ -1,0 +1,15 @@
+partdown 3
+part "Pin spacer" {
+  // Slides onto a pin header before it goes into its socket, and holds the two boards the right distance apart. Lies flat to print
+  // Height 0 is its front, against the socket
+  material "PETG"
+  color "#f0a030"
+  made by print(walls: 2, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param t = 1 mm in 0.8..2.4 mm "Thickness"
+  param long = 15 mm in 12.4..15 mm "Length"
+  sketch plan on xy { shape = rect(long, 2.5 mm) - (circle(d: 1.1 mm, center: [long / 2 - 1.15 mm, 0]) + circle(d: 1.1 mm, center: [long / 2 - 3.69 mm, 0]) + circle(d: 1.1 mm, center: [long / 2 - 6.23 mm, 0]) + circle(d: 1.1 mm, center: [long / 2 - 8.77 mm, 0]) + circle(d: 1.1 mm, center: [long / 2 - 11.31 mm, 0]) + circle(d: 1.1 mm, center: [long / 2 - 13.85 mm, 0])) }
+  body = extrude(plan, t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.end, at: [0, 0])
+}

@@ -1,0 +1,75 @@
+partdown 3
+part "Seat side" {
+  use rib = part("rib.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#caa574"
+  made by laser
+  or made by cnc_router
+
+  // Full-size sizes
+  param seat_w = 450 mm in 400..500 mm "Seat width, full size"
+  // why: height above the foot board, not the ground
+  param seat_h = 150 mm in 140..320 mm "Seat front edge above the foot board, full size"
+  param back_lean = 15 deg in 8..25 deg "Back angle"
+  param pan_tilt = 6 deg in 0..10 deg "Tilt of the seat pan"
+  param pan_l = 440 mm in 400..480 mm "Seat depth, full size"
+  param front_y = -100 mm in -120..-80 mm "Seat front edge from the middle of the frame, full size"
+
+  let s = rib.s
+  let t = rib.sheet
+  let slot_w = rib.slot_w
+  let between = seat_w * s - 2 * t
+  let side_x = seat_w * s / 2 - t / 2
+
+  // The pan's top line runs back from [fy, fz], and meets the back's front face at [by, bz]
+  let fy = front_y * s
+  let fz = rib.floor_z + seat_h * s
+  let depth = pan_l * s
+  let by = fy + depth * cos(pan_tilt)
+  let bz = fz - depth * sin(pan_tilt)
+  let on_pan = formula(a, d, is: [fy + a * cos(pan_tilt) - d * sin(pan_tilt), fz - a * sin(pan_tilt) - d * cos(pan_tilt)])
+  let on_back = formula(a, d, is: [by + a * sin(back_lean) + d * cos(back_lean), bz + a * cos(back_lean) - d * sin(back_lean)])
+
+  // Tabs: middles along the pan and the back, and one length for all
+  let tab = 80 mm * s
+  let pan_tabs = [90 mm * s, 330 mm * s]
+  let back_tabs = [90 mm * s, 320 mm * s]
+  let brace_h = 80 mm * s
+  let brace_tab = 64 mm * s
+  let brace_y = [fy + 68 mm * s, fy + 380 mm * s]
+  // why: hung from the pan, to clear the low rails with the seat this low
+  let brace_z = [fz - 82 mm * s, fz - 102 mm * s]
+
+  let rim = fz + 40 mm * s
+  let shoulder = on_back(410 mm * s, -70 mm * s)
+  let shoulder_back = on_back(424 mm * s, 60 mm * s)
+  let heel = rib.spots[4] + 100 mm * s
+  sketch side_view on yz {
+    outline = polygon([
+      [fy + 12 mm * s, 0], [heel, 0], on_back(40 mm * s, 90 mm * s), shoulder_back, shoulder, [on_back(120 mm * s, -100 mm * s)[0], rim], [fy - 24 mm * s, rim]
+    ], corner: [16 mm * s, 16 mm * s, 200 mm * s, 32 mm * s, 32 mm * s, 130 mm * s, 60 mm * s])
+  }
+  panel = extrude(side_view, t, both: true)
+
+  // why: the seat stands on the ground by itself. These gaps clear the ribs all round, so no load reaches the frame
+  param rib_gap = 1.5 mm in 1..4 mm "Gap between seat and ribs"
+  sketch notch_view on yz { notches = repeat(rect(t + 2 * rib_gap, 2 * (rib.beam + rib_gap), corner: 1 mm), at: [[rib.spots[3], 0], [rib.spots[4], 0]]) }
+  rib_notches = cut(notch_view)
+
+  // Mortises for the pan, the back and the two braces
+  sketch mortise_view on yz {
+    pan_a = rect(tab + rib.slot_play, slot_w, center: on_pan(pan_tabs[0], t / 2), turn: -pan_tilt)
+    pan_b = rect(tab + rib.slot_play, slot_w, center: on_pan(pan_tabs[1], t / 2), turn: -pan_tilt)
+    back_a = rect(slot_w, tab + rib.slot_play, center: on_back(back_tabs[0], t / 2), turn: -back_lean)
+    back_b = rect(slot_w, tab + rib.slot_play, center: on_back(back_tabs[1], t / 2), turn: -back_lean)
+    brace_a = rect(slot_w, brace_tab + rib.slot_play, center: [brace_y[0], brace_z[0]])
+    brace_b = rect(slot_w, brace_tab + rib.slot_play, center: [brace_y[1], brace_z[1]])
+  }
+  mortises = cut(mortise_view)
+
+  // Lightens the side, and shows the layered edge
+  sketch window_view on yz { opening = polygon([[fy + 120 mm * s, rib.floor_z + 30 mm * s], [fy + 328 mm * s, rib.floor_z + 30 mm * s], [fy + 328 mm * s, fz - 72 mm * s], [fy + 120 mm * s, fz - 50 mm * s]], corner: 20 mm * s) }
+  window = cut(window_view)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

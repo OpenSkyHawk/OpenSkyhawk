@@ -1,0 +1,40 @@
+partdown 3
+part "Cabin dial" {
+  // One piece of the user's 1/16 inch engraving sheet: a thin black skin over a white body. The marks are cut through the skin, and the LEDs light the white from behind. Nothing else lies behind it
+  // The cabin gauge's dial as a loose disc, so it comes out with the gauge
+  material "Two-ply acrylic" (density: 1190 kg/m3)
+  color "#1f2123"
+  made by laser then engrave
+  or made by cnc_router then engrave, material "Two-ply acrylic" (density: 1190 kg/m3)
+  use rim = part("cabin_bezel.part")
+  use shared = part("bezel.part")
+  param dial_t = 1/16 inch in 1.5..3.2 mm "Dial thickness"
+  param engrave = 0.3 mm in 0.1..0.6 mm "Engraving depth"
+  let dial_k = rim.dial_scale
+  sketch plan on xy {
+    // Room for the front ring's tabs
+    tab_ways = rect(3 mm, 5.4 mm, center: [24.95 mm, 0]) + rect(3 mm, 5.4 mm, center: [-24.95 mm, 0]) + rect(5.4 mm, 3 mm, center: [0, 24.95 mm]) + turn(rect(3 mm, 4.4 mm, center: [24.95 mm, 0]), -102 deg)
+    // Room for the lit ring's feet, all hidden behind the bezel's lip
+    feet_ways = (circle(r: 26 mm) - circle(r: 23.65 mm)) & (turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 27 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 63 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 117 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 153 deg) + turn(rect(30 mm, 8.8 mm, center: [15 mm, 0]), 205 deg) + turn(rect(30 mm, 8.8 mm, center: [15 mm, 0]), 237 deg) + turn(rect(30 mm, 8.8 mm, center: [15 mm, 0]), 295 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 333 deg))
+    outline = circle(d: shared.disc_d) - rect(3.4 mm, 2.4 mm, center: [0, -shared.disc_d / 2]) - tab_ways - feet_ways
+  }
+  plate = extrude(plan, dial_t)
+  hub_hole = hole(plate.top, at: [0, 0], d: 6 mm)
+  // rough: cabin pressure altitude dial. Angles are read from the sim picture: 0 at the bottom, then 6 degrees a unit, clockwise to 50
+  sketch cabin_dial on plate.top {
+    fine = repeat(turn(spin(rect(dial_k * 0.5 mm, dial_k * 1.5 mm, center: [0, dial_k * 20.45 mm]), count: 51, step: 6 deg), -120 deg), at: [[0, 0]])
+    whole = repeat(turn(spin(rect(dial_k * 0.8 mm, dial_k * 3.4 mm, center: [0, dial_k * 19.5 mm]), count: 11, step: 30 deg), -120 deg), at: [[0, 0]])
+    n10 = text("10", height: dial_k * 2.8 mm, font: bold, at: [dial_k * -12.4 mm, dial_k * -8.4 mm], align: center)
+    n20 = text("20", height: dial_k * 2.8 mm, font: bold, at: [dial_k * -12.2 mm, dial_k * 5.4 mm], align: center)
+    n30 = text("30", height: dial_k * 2.8 mm, font: bold, at: [dial_k * 0 mm, dial_k * 12.6 mm], align: center)
+    n40 = text("40", height: dial_k * 2.8 mm, font: bold, at: [dial_k * 12.2 mm, dial_k * 5.4 mm], align: center)
+    n50 = text("50", height: dial_k * 2.8 mm, font: bold, at: [dial_k * 12.4 mm, dial_k * -8.4 mm], align: center)
+    word_a = text("CABIN", height: dial_k * 2.6 mm, font: bold, at: [dial_k * 0 mm, dial_k * 7.5 mm], align: center)
+    word_b = text("PRESSURE", height: dial_k * 1.9 mm, font: bold, at: [dial_k * 0 mm, dial_k * -8.75 mm], align: center)
+    word_c = text("ALTITUDE", height: dial_k * 1.9 mm, font: bold, at: [dial_k * 0 mm, dial_k * -12.05 mm], align: center)
+  }
+  cabin_legend = cut(cabin_dial, depth: engrave)
+  color cabin_legend.floor "#f4f1e6"
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, dial_t], z: [0, 0, 1], x: [1, 0, 0])
+}

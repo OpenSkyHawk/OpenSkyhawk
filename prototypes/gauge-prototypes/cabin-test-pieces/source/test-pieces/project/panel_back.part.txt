@@ -1,0 +1,17 @@
+partdown 3
+part "Panel, black back layer" {
+  // A piece of the panel, only to show the holes and what closes them. The two gauges stand as far apart as on the real panel
+  material "Black acrylic" (density: 1190 kg/m3)
+  color "#1b1c1e"
+  made by laser
+  use rim = part("bezel.part")
+  param t = 1/8 inch in 1.5..3.4 mm "Thickness"
+  param pitch = 67 mm in 60..100 mm "Gauge to gauge"
+  sketch plan on xy {
+    one = circle(d: rim.panel_hole) + repeat(circle(d: rim.panel_screw_d), at: mirrored([[rim.screw_x, rim.screw_y]], across: both))
+    outline = rect(pitch + 68 mm, 68 mm, center: [pitch / 2, 0], corner: 2 mm) - one - move(one, by: [pitch, 0])
+  }
+  plate = extrude(plan, t)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame top = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+}

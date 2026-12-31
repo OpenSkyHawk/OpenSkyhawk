@@ -1,0 +1,28 @@
+partdown 3
+part "Altitude needle" {
+  // Its slim hub reaches down inside the index sleeve and presses on the motor's own 1 mm shaft. Prints face down
+  // Points up at 0. Height 0 is the back of the rear half
+  material "PLA"
+  color "#f3efe2"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // rough: pick the hole from the fit strip that presses on firmly
+  param bore_d = 1.2 mm in 0.9..1.6 mm "Shaft hole"
+  param tip_r = 20.4 mm in 17..21 mm "Needle length"
+  param blade_t = 1.2 mm in 0.8..1.6 mm "Thickness"
+  param top = 16.2 mm in 14..22 mm "Front of the needle"
+  let hub_low = 6.1 mm
+  sketch plan on xy(top) {
+    ring_shape = circle(d: 5.2 mm)
+    blade = polygon([[-0.7 mm, 0], [0.7 mm, 0], [0.55 mm, tip_r - 3 mm], [0.3 mm, tip_r], [-0.3 mm, tip_r], [-0.55 mm, tip_r - 3 mm]])
+  }
+  body = extrude(plan, blade_t, down: true)
+  sketch hub_plan on xy(hub_low) { hub_shape = circle(d: 3.2 mm) }
+  hub = extrude(hub_plan, top - hub_low - 0.4 mm)
+  bore = hole(hub.start, at: [0, 0], d: bore_d, depth: 4.5 mm)
+  // Fits the rib in the zero disc's well, only one way round. The tab then meets its sensor at 0 feet
+  sketch notch_plan on xy(hub_low + 2.7 mm) { notch_shape = rect(2.4 mm, 1.25 mm, center: [1.5 mm, 0]) }
+  notch = cut(notch_plan, depth: 2.7 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+}

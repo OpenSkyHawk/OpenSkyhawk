@@ -1,0 +1,14 @@
+partdown 3
+part "Test: panel cut" {
+  // One gauge's holes, with the same edge round them as the panel piece in the design has
+  material "Black acrylic" (density: 1190 kg/m3)
+  made by laser
+  use panel = part("panel_back.part")
+  use rim = part("bezel.part")
+  sketch plan on xy {
+    one = circle(d: rim.panel_hole) + repeat(circle(d: rim.panel_screw_d), at: mirrored([[rim.screw_x, rim.screw_y]], across: both))
+    outline = rect(68 mm, 68 mm, corner: 2 mm) - one
+  }
+  plate = extrude(plan, 7.9375 mm)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

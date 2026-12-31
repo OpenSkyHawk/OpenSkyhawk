@@ -1,0 +1,13 @@
+partdown 3
+part "Knob, white pointer" {
+  material "PETG"
+  color "#f4f4f1"
+  made by print(walls: 2, infill: 100, multicolor: true, piece: "knob")
+
+  param knob_d = 16 mm in 12..23 mm "Knob diameter"
+  param knob_h = 16 mm in 12..20 mm "Knob height"
+  param line_t = 0.2 mm in 0.2..0.8 mm "White pointer thickness, one printed layer"
+  sketch line_plan on xy(knob_h) { line = rect(1.2 mm, knob_d * 0.36, center: [0, knob_d * 0.29]) }
+  line = extrude(line_plan, line_t, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

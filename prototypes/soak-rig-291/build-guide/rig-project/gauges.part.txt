@@ -1,0 +1,100 @@
+partdown 3
+part "Gauge panel" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 2, infill: 15, multicolor: true, piece: "gauges")
+
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  param face_t = 2.4 mm in 2..3 mm "Thickness under the controls"
+  param mount_d = 5.6 mm in 5.2..6 mm "M5 clearance holes"
+  param shaft_d = 4.6 mm in 4.2..5 mm "Gauge shaft holes"
+  let pitch = 9.525 mm
+  let units = 6
+  let wide = 146.05 mm
+  let tall = units * pitch
+  let col = (wide - pitch) / 2
+
+  // Printed plate, front face at y = 0, bottom edge at z = 0
+  sketch plate_plan on xz(-face_t) { outline = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm) }
+  plate = extrude(plate_plan, face_t)
+
+  // why: full thickness with sparse infill bends half as much as ribs of the same weight, and prints as fast
+  // Pockets leave a thin plate only where a control's neck needs it
+  sketch body_plan on xz(-plate_t) {
+    full = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm)
+    pockets = repeat(circle(d: 7 mm), at: [[-36.525 mm, 28.55 mm], [0.005 mm, 28.55 mm], [36.475 mm, 28.55 mm]])
+    body = full - pockets
+  }
+  body = extrude(body_plan, plate_t - face_t + 0.4 mm)
+
+  // M5 holes to the panel standard, 1.5 pitches from the top and bottom edges
+  mount_holes = hole(plate.front, at: [[-col, 1.5 * pitch], [col, 1.5 * pitch], [-col, tall - 1.5 * pitch], [col, tall - 1.5 * pitch]], d: mount_d)
+
+  let shafts = [[-36.525 mm, 28.55 mm], [0.005 mm, 28.55 mm], [36.475 mm, 28.55 mm]]
+  // Shaft holes; each motor body hangs 6 mm below its shaft
+  shaft_holes = hole(plate.front, at: shafts, d: shaft_d)
+
+  // M3 screws that hold the clamp bar behind the motors
+  clamp_holes = hole(plate.front, at: [[-18.25 mm, 10.05 mm], [18.25 mm, 10.05 mm], [-18.25 mm, 35.05 mm], [18.25 mm, 35.05 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  // Unlit labels, filled with white in the first printed layer
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  sketch label_plan on plate.front {
+    tick = rect(0.7 mm, 2.6 mm, center: [0, 14.6 mm])
+    dial = turn(spin(tick, count: 4, step: 30 deg), -150 deg) + turn(spin(tick, count: 4, step: 30 deg), 60 deg)
+    dials = repeat(dial, at: shafts)
+    side_ticks = move(turn(tick, 30 deg) + turn(tick, -30 deg), by: [0.005 mm, 28.55 mm])
+    title = text("GAUGES", height: 3.0 mm, stroke: 0.6 mm, at: [0 mm, 49.4 mm], align: center)
+    t1 = text("GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [-36.525 mm, 5 mm], align: center)
+    t2 = text("MCP", height: 2.7 mm, stroke: 0.54 mm, at: [0 mm, 5 mm], align: center)
+    t3 = text("595", height: 2.7 mm, stroke: 0.54 mm, at: [36.475 mm, 5 mm], align: center)
+  }
+  labels = cut(label_plan, depth: label_t)
+
+  // rough: 1 mm of black PETG should stop the light. Hold a scrap over a lit LED to check
+  param skin = 1 mm in 0.8..1.4 mm "Black in front of the light"
+  // The top three marks of the outer dials are lit, and the top one of the middle dial, which has one LED. They are white in the first layer like the other marks, with clear plastic behind
+  // rough: one white layer should let the light through. Test a scrap over a lit LED
+  sketch lit_plan on xz(0) {
+    lit_tick = rect(0.7 mm, 2.6 mm, center: [0, 14.6 mm])
+    lit_dials = repeat(turn(spin(lit_tick, count: 3, step: 30 deg), -30 deg), at: [[-36.525 mm, 28.55 mm], [36.475 mm, 28.55 mm]]) + move(lit_tick, by: [0.005 mm, 28.55 mm])
+  }
+  lit = cut(lit_plan, depth: skin)
+  // rough: no 3 mm LED was measured. Print a scrap with 3.1, 3.2 and 3.3 mm holes and try yours
+  param lamp_d = 3.2 mm in 3..3.5 mm "Holes for the 3 mm LEDs"
+  param lamp_flange_d = 4.1 mm in 3.8..4.6 mm "Recess for the LED's base ring"
+  param lamp_l = 4 mm in 3..5.5 mm "LED length from its base ring to its flat top"
+  // The flat tops sit this far behind the clear layer, so that each LED reaches the marks beside it
+  let box_t = 2.2 mm
+  let clear_t = 0.4 mm
+  let lamp_back = skin + clear_t + box_t + lamp_l + 1 mm
+  sketch lamp_boss_plan on xz(-lamp_back) { blocks = repeat(rect(15 mm, 6.4 mm, corner: 1 mm), at: [[-36.525 mm, 42 mm], [36.475 mm, 42 mm]]) + rect(7 mm, 6.4 mm, center: [0.005 mm, 42 mm], corner: 1 mm) }
+  lamp_boss = extrude(lamp_boss_plan, lamp_back - plate_t + 1 mm)
+  // Bed for the clear layer, then a small light box in front of the LEDs
+  sketch window_plan on xz(-skin) { windows = repeat(rect(20.2 mm, 7 mm), at: [[-36.525 mm, 42 mm], [36.475 mm, 42 mm]]) + rect(8.2 mm, 7 mm, center: [0.005 mm, 42 mm]) }
+  windows = cut(window_plan, depth: clear_t)
+  sketch box_plan on xz(-skin - clear_t) { boxes = repeat(rect(19 mm, 5.6 mm), at: [[-36.525 mm, 42 mm], [36.475 mm, 42 mm]]) + rect(7 mm, 5.6 mm, center: [0.005 mm, 42 mm]) }
+  boxes = cut(box_plan, depth: box_t)
+  // Each LED goes in from behind, flat top toward the clear layer, until its base ring stops
+  lamp_holes = hole(lamp_boss.back, at: [[40.225 mm, 42 mm], [32.825 mm, 42 mm], [-0.005 mm, 42 mm], [-32.775 mm, 42 mm], [-40.175 mm, 42 mm]], d: lamp_d, depth: lamp_l + 1.1 mm, counterbore_d: lamp_flange_d, counterbore_depth: 1 mm)
+
+  // Post for one zip tie, so that all of this panel's wires leave as one bundle
+  sketch tie_plan on xz(-12 mm) { post = rect(4 mm, 10 mm, center: [55.6 mm, 24 mm], corner: 0.8 mm) }
+  tie_post = extrude(tie_plan, 10 mm)
+  sketch tie_hole_plan on xz(-6.5 mm) { hole = rect(20 mm, 3.4 mm, center: [55.6 mm, 24 mm]) }
+  tie_hole = cut(tie_hole_plan, depth: 2.6 mm)
+
+  // Seats for the frame, the screws and the controls
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, plate_t, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame mounts = axis(mount_holes, at: plate.front, x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+  // The LED string's resistor hangs here on its own wires, in heat-shrink
+  frame resistor_at = place(origin: [44 mm, 14 mm, 45 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lamps = axis(lamp_holes, at: lamp_boss.back, x: [1, 0, 0])
+  frame motor_a = place(origin: [-36.525 mm, plate_t, 28.55 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame motor_b = place(origin: [0.005 mm, plate_t, 28.55 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame motor_c = place(origin: [36.475 mm, plate_t, 28.55 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame clamp_screws = axis(clamp_holes, at: plate.front, x: [1, 0, 0])
+  frame clamp_seat = place(origin: [0, plate_t, 22.55 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,93 @@
+partdown 3
+part "ShiftBus panel" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 2, infill: 15, multicolor: true, piece: "lights")
+
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  param face_t = 2.4 mm in 2..3 mm "Thickness under the controls"
+  param mount_d = 5.6 mm in 5.2..6 mm "M5 clearance holes"
+  // rough: M7 hole and nut are guesses; try 7.0, 7.2 and 7.4 on a test print
+  param m7_d = 7.2 mm in 6.8..7.6 mm "Pot and encoder holes"
+  param web = 2.4 mm in 2..3 mm "Plate left under the nuts"
+  param toggle_d = 12 mm in 11.8..12.8 mm "Toggle hole"
+  // why: 1 mm must stay between the recess and the blind socket for the locating pin
+  param web_keyed = 3 mm in 2.8..3.2 mm "Plate left under keyed switch nuts"
+  // rough: the clip's neck is 6.2 mm and its fingers 7.1 mm, from the seller's drawing. Try 6.4, 6.5 and 6.6
+  param led_d = 6.5 mm in 6.2..6.9 mm "LED clip holes"
+  let pitch = 9.525 mm
+  let units = 4
+  let wide = 146.05 mm
+  let tall = units * pitch
+  let col = (wide - pitch) / 2
+
+  // Printed plate, front face at y = 0, bottom edge at z = 0
+  sketch plate_plan on xz(-face_t) { outline = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm) }
+  plate = extrude(plate_plan, face_t)
+
+  // why: full thickness with sparse infill bends half as much as ribs of the same weight, and prints as fast
+  // Pockets leave a thin plate only where a control's neck needs it
+  sketch body_plan on xz(-plate_t) {
+    full = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm)
+    pockets = rect(18.4 mm, 17.600 mm, center: [-43.025 mm, 24.700 mm]) + rect(30.200 mm, 19.800 mm, center: [-11.000 mm, 24.700 mm]) + repeat(circle(d: 13 mm), at: [[17.975 mm, 24.7 mm], [29.975 mm, 24.7 mm], [41.975 mm, 24.7 mm], [53.975 mm, 24.7 mm]])
+    body = full - pockets
+  }
+  body = extrude(body_plan, plate_t - face_t + 0.4 mm)
+  // Raised seats, 3 mm in all, for the toggle's locating pin and for the LED clips to grip
+  sketch seat_plan on xz(-web_keyed) { seat = rect(29.3 mm, 18.8 mm, center: [-11.025 mm, 24.7 mm]) + repeat(circle(d: 13.4 mm), at: row(from: [17.975 mm, 24.7 mm], to: [53.975 mm, 24.7 mm], count: 4)) }
+  seat_pad = extrude(seat_plan, web_keyed - face_t + 0.4 mm)
+
+  // M5 holes to the panel standard, 1.5 pitches from the top and bottom edges
+  mount_holes = hole(plate.front, at: [[-col, 1.5 * pitch], [col, 1.5 * pitch], [-col, tall - 1.5 * pitch], [col, tall - 1.5 * pitch]], d: mount_d)
+
+  // why: the row is above the middle so the toggle body clears the frame's bottom bar
+  let row_z = 24.7 mm
+  // M3 screws that hold the carrier behind this panel
+  carrier_holes = hole(plate.front, at: [[-30 mm, 14 mm], [48 mm, 14 mm], [-30 mm, 34 mm], [48 mm, 34 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  // Encoder, with its nut on the face, under the knob
+  encoder_hole = hole(plate.front, at: [-43.025 mm, row_z], d: m7_d)
+  // Three-position toggle, thrown sideways so that its long body stays within the panel
+  toggle_hole = hole(plate.front, at: [-11.025 mm, row_z], d: toggle_d)
+  // 12 mm apart, which leaves room for fingers
+  led_holes = hole(plate.front, at: row(from: [17.975 mm, row_z], to: [53.975 mm, row_z], count: 4), d: led_d)
+  // Blind socket for the pin that stops the toggle turning
+  sketch pin_plan on xz(-1 mm) { pin = circle(d: 3.2 mm, center: [-1.525 mm, row_z]) }
+  pin_socket = cut(pin_plan, depth: 2.4 mm)
+  // rough: tab distance from the encoder shaft is a guess
+  param tab_r = 7.85 mm in 6..9 mm "Encoder tab distance"
+  sketch tab_plan on plate.back { tab = rect(1.6 mm, 3.1 mm, center: [43.025 mm - tab_r, row_z]) + rect(1.6 mm, 3.1 mm, center: [43.025 mm + tab_r, row_z]) }
+  tab_slot = cut(tab_plan, depth: 1.9 mm)
+  sketch ec11_plan on plate.back { ec11_tab = rect(2.4 mm, 1.4 mm, center: [43.025 mm, row_z - 6.2 mm]) }
+  ec11_slot = cut(ec11_plan, depth: 1.4 mm)
+
+  // Unlit labels, filled with white in the first printed layer
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  sketch label_plan on plate.front {
+    title = text("SHIFTBUS", height: 3.0 mm, stroke: 0.6 mm, at: [0 mm, 2.6 mm], align: center)
+    t1 = text("ENC 165", height: 2.7 mm, stroke: 0.54 mm, at: [-43.025 mm, 8.8 mm], align: center)
+    t2 = text("ON-OFF-ON 165", height: 2.3 mm, stroke: 0.46 mm, at: [-11.025 mm, 8.8 mm], align: center)
+    n1 = text("1", height: 2.7 mm, stroke: 0.54 mm, at: [17.975 mm, 14 mm], align: center)
+    n2 = text("2", height: 2.7 mm, stroke: 0.54 mm, at: [29.975 mm, 14 mm], align: center)
+    n3 = text("3", height: 2.7 mm, stroke: 0.54 mm, at: [41.975 mm, 14 mm], align: center)
+    n4 = text("4", height: 2.7 mm, stroke: 0.54 mm, at: [53.975 mm, 14 mm], align: center)
+    t3 = text("595 LED", height: 2.7 mm, stroke: 0.54 mm, at: [35.975 mm, 8.8 mm], align: center)
+  }
+  labels = cut(label_plan, depth: label_t)
+
+  // Post for one zip tie, so that all of this panel's wires leave as one bundle
+  sketch tie_plan on xz(-12 mm) { post = rect(4 mm, 10 mm, center: [-31 mm, 24.7 mm], corner: 0.8 mm) }
+  tie_post = extrude(tie_plan, 10 mm)
+  sketch tie_hole_plan on xz(-6.5 mm) { hole = rect(20 mm, 3.4 mm, center: [-31 mm, 24.7 mm]) }
+  tie_hole = cut(tie_hole_plan, depth: 2.6 mm)
+
+  // Seats for the frame, the screws and the controls
+  frame carrier_screws = axis(carrier_holes, at: plate.front, x: [1, 0, 0])
+  frame carrier_seat = place(origin: [0, plate_t, 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, plate_t, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame mounts = axis(mount_holes, at: plate.front, x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+  frame encoder = axis(encoder_hole, at: plate.back, x: [1, 0, 0])
+  frame toggle = place(origin: [-11.025 mm, web_keyed, row_z], z: [0, 1, 0], x: [0, 0, -1])
+  frame leds = axis(led_holes, at: plate.front, x: [1, 0, 0])
+}

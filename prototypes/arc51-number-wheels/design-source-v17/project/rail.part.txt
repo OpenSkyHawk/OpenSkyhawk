@@ -1,0 +1,14 @@
+partdown 3
+// why: holds the light holder to the housing by itself, so that it stays when the panel is off. Two of these, one above the window and one below
+part "Light holder rail" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 100, layer: 0.2 mm, supports: false)
+  or made by print, material "PETG"
+  color "#1b1c1e"
+  // Its dovetail slides into the light holder, its neck passes through the window beside the edge, and its wide side sits behind the housing's front wall
+  sketch rail_plan on yz(s.rail_x) { rail = polygon([[-18.5 mm, 12.9 mm], [-18.5 mm, 17.4 mm], [-20.1 mm, 17.4 mm], [-20.1 mm, 14.8 mm], [-23.15 mm, 14.8 mm], [-23.95 mm, 15.6 mm], [-24.15 mm, 15.6 mm], [-24.15 mm, 12.1 mm], [-23.95 mm, 12.1 mm], [-23.15 mm, 12.9 mm], [-20.1 mm, 12.9 mm]]) - circle(r: 23.3 mm) }
+  rail = extrude(rail_plan, 2 * s.rail_x, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -18.5 mm, 14 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

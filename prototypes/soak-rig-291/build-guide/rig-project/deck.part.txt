@@ -1,0 +1,77 @@
+partdown 3
+part "Deck" {
+  material "PETG"
+  color "#33383d"
+  made by print(walls: 4, infill: 25)
+  param lean = 20 deg in 15..25 deg "Lean back from upright"
+  param rear_room = 97 mm in 90..100 mm "Clear depth behind the controls panel"
+  // For M5 inserts 7 mm wide
+  param insert_hole = 6.4 mm in 5.6..7.2 mm "Hole for an M5 threaded insert"
+  use floor = part("floor.part", lean: lean, rear_room: rear_room)
+
+  param stand_h = 6 mm in 5..8 mm "Standoff height under the boards"
+  param pilot_d = 2.1 mm in 2..2.3 mm "Holes the M2.5 screws cut into"
+
+  // Lies over the supply and ties the walls together. Same axes as the floor
+  let low = floor.deck_low
+  let high = floor.deck_top
+  let half_w = floor.wall_in - 0.3 mm
+  let front_y = floor.psu_front - 14 mm
+  let left_front = floor.psu_front - 33 mm
+  let rear_y = floor.heel
+  // why: on the right it stops short, so that the supply's cables can come up in front of it
+  sketch deck_plan on xy(low) { plate = polygon([[-half_w, left_front], [-20 mm, left_front], [-6 mm, front_y], [half_w, front_y], [half_w, rear_y], [-half_w, rear_y]]) }
+  plate = extrude(deck_plan, high - low)
+  // Thick edges that the walls screw into. The left one leaves room for the Bridge, whose USB end is at the wall
+  let bridge_y = floor.psu_front - 11 mm
+  sketch edge_plan on xy(low) {
+    right_edge = rect(10 mm, rear_y - front_y, center: [half_w - 5 mm, (rear_y + front_y) / 2])
+    left_front_edge = rect(12 mm, 20 mm, center: [6 mm - half_w, left_front + 10 mm])
+    left_rear_edge = rect(12 mm, rear_y - bridge_y - 72.5 mm, center: [6 mm - half_w, (rear_y + bridge_y + 72.5 mm) / 2])
+  }
+  deck_edges = extrude(edge_plan, 12 mm)
+
+  // Bridge: USB end 1 mm inside the left wall. Power board: beside it, fuses up
+  let bridge_x = 99.93 mm - floor.wall_in
+  let pdu_x = 86 mm
+  let pdu_y = rear_y - 5 mm
+  let bridge_at = [[bridge_x - 4.06 mm, bridge_y + 4.32 mm], [bridge_x - 4.70 mm, bridge_y + 65.28 mm], [bridge_x - 94.87 mm, bridge_y + 4.32 mm], [bridge_x - 94.87 mm, bridge_y + 64.64 mm]]
+  let pdu_at = [[pdu_x - 6.86 mm, pdu_y - 90.43 mm], [pdu_x - 6.20 mm, pdu_y - 3.75 mm], [pdu_x - 58.90 mm, pdu_y - 91.79 mm], [pdu_x - 59.11 mm, pdu_y - 3.93 mm]]
+  sketch boss_plan on xy(low) {
+    bridge_bosses = repeat(circle(d: 7 mm), at: bridge_at)
+    pdu_bosses = repeat(circle(d: 7 mm), at: pdu_at)
+  }
+  bosses = extrude(boss_plan, high - low + stand_h)
+  // why: this block takes the push of plugging in the USB cable, so that the board's screws and socket don't
+  sketch stop_plan on xy(low) { stop = rect(7 mm, 34 mm, center: [bridge_x + 3.8 mm, bridge_y + 32.2 mm]) }
+  stop = extrude(stop_plan, high - low + stand_h + 1.4 mm)
+  sketch pilot_plan on xy(high + stand_h) {
+    bridge_pilots = repeat(circle(d: pilot_d), at: bridge_at)
+    pdu_pilots = repeat(circle(d: pilot_d), at: pdu_at)
+  }
+  pilots = cut(pilot_plan, depth: stand_h + 2 mm)
+  // Slots for zip ties, in front of the Bridge and between the boards
+  let across = formula(is: slot(from: [-3 mm, 0], to: [3 mm, 0], width: 3.4 mm))
+  let along = formula(is: slot(from: [0, -3 mm], to: [0, 3 mm], width: 3.4 mm))
+  sketch tie_plan on xy(high) {
+    front_ties = repeat(across(), at: [[-70 mm, left_front + 6 mm], [-70 mm, left_front + 14 mm], [-40 mm, left_front + 6 mm], [-40 mm, left_front + 14 mm]])
+    middle_ties = repeat(along(), at: [[13 mm, front_y + 22 mm], [19 mm, front_y + 22 mm], [13 mm, front_y + 55 mm], [19 mm, front_y + 55 mm], [13 mm, front_y + 88 mm], [19 mm, front_y + 88 mm]])
+  }
+  ties = cut(tie_plan)
+
+  // Holes for threaded inserts, which take the M5 screws through the side walls
+  let screw_z = low + 6 mm
+  let right_y = [front_y + 14 mm, rear_y - 14 mm]
+  let left_y = [left_front + 10 mm, rear_y - 12 mm]
+  frame right_drill = place(origin: [half_w, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  right_holes = hole(right_drill, at: [[right_y[0], screw_z], [right_y[1], screw_z]], d: insert_hole, depth: 9 mm)
+  frame left_drill = place(origin: [-half_w, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  left_holes = hole(left_drill, at: [[-left_y[0], screw_z], [-left_y[1], screw_z]], d: insert_hole, depth: 9 mm)
+
+  let usb_y = bridge_y + 32.21 mm
+  let usb_z = high + stand_h + 4.15 mm
+  frame bench = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bridge_seat = place(origin: [bridge_x, bridge_y, high + stand_h], z: [0, 0, 1], x: [0, 1, 0])
+  frame pdu_seat = place(origin: [pdu_x, pdu_y, high + stand_h], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

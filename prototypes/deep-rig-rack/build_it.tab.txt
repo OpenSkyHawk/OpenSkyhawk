@@ -1,0 +1,323 @@
+{
+ "title": "Build it",
+ "about": "Print, assemble and wire the rack",
+ "show": "build",
+ "format": "4.162",
+ "inputs": [
+  "4 deg <= main.lean <= 6 deg",
+  "195 mm <= main.heel <= 203 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "floor.part",
+    "wall.part",
+    "rack_frame.part",
+    "drum_face.part",
+    "gauge_face.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG or PLA"
+   ]
+  },
+  {
+   "name": "M5 × 16 mm socket screw (check stock)",
+   "note": "For the panels: four for each rig you mount. M5 × 14 also fits",
+   "count": 12
+  },
+  {
+   "name": "Zip ties, 2.5 mm wide or less",
+   "note": "Two for the bus cable, six for the rigs' wires, and spares",
+   "count": 12
+  },
+  {
+   "name": "Bus cable, 8 wires, 2×4 Mini-Fit Jr at both ends",
+   "note": "Pin to pin, from board A's J_BUS_OUT (J9) to board C's J_BUS_IN. Use 20 AWG with the crimps in stock, or 18 AWG with genuine 5556 terminals for 18–24 AWG. Make it as long as the route needs, plus about 150 mm for the loop at the plug",
+   "count": 1
+  },
+  {
+   "name": "1 kΩ resistor, 1/4 W",
+   "note": "In the sensor's OUT wire to PA0",
+   "count": 1
+  },
+  {
+   "name": "100 nF ceramic capacitor",
+   "note": "From PA0 to ground, close to J11",
+   "count": 1
+  },
+  {
+   "name": "PanelGroup_Base 0.2.0, assembled",
+   "note": "Board C. It isn't built yet. Only bare boards were free in stock",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "3D printer",
+  "Soldering iron with an insert tip",
+  "2.5 mm hex key",
+  "4 mm hex key, long arm",
+  "2 mm hex key",
+  "Side cutters",
+  "Multimeter",
+  "Bench clamp"
+ ],
+ "making": [
+  {
+   "parts": [
+    "floor.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the floor tray",
+     "note": "Flat side down, no supports. Keep it out of the front left corner of an X1C's bed.\nThe default settings gave an estimated pass. Four walls made it about twice as strong in the same test, if you want more.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wall.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print both side walls",
+     "note": "Each lies on its flat outer face, one to a plate. They are mirror images, so print one of each. No supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "rack_frame.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the panel frame",
+     "note": "Use your own 20-unit frame file, or this copy with the same sizes.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "drum_face.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the drum face",
+     "note": "Front side down, no supports. Use black, so the drums' lights don't shine through.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gauge_face.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the one-gauge panel",
+     "note": "Front side down, no supports.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Melt in the eight inserts",
+   "note": "The iron is hot enough to burn. Hold the tray in a vise or against a block, never in your hand.\nPress four M3 × 5 inserts into each long side, until they sit flush.",
+   "moves": [
+    {
+     "add": [
+      "right_inserts"
+     ],
+     "on": "floor",
+     "from": "+x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": [
+      "left_inserts"
+     ],
+     "on": "floor",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the rubber feet",
+   "note": "Clean the four recesses under the tray, then press a foot into each.",
+   "moves": [
+    {
+     "add": "rubber_feet",
+     "on": "floor",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw board C to the tray",
+   "note": "Bus plugs toward the rear, J11 toward the front.\nUse four M2.5 × 8 screws. They cut their own thread, so stop when snug.",
+   "moves": [
+    {
+     "add": [
+      "board_c",
+      "board_c_plugs"
+     ],
+     "on": "floor",
+     "from": "+z"
+    },
+    {
+     "add": "board_c_screws",
+     "on": "board_c",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two side walls",
+   "note": "Stand each wall on the tray's ledge, flange inward.\nStart all four M3 × 12 screws before you tighten any.",
+   "moves": [
+    {
+     "add": "right_wall",
+     "on": "floor",
+     "from": "+x"
+    },
+    {
+     "add": "right_floor_screws",
+     "on": "right_wall",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "left_wall",
+     "on": "floor",
+     "from": "-x"
+    },
+    {
+     "add": "left_floor_screws",
+     "on": "left_wall",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Screw the frame to the walls",
+   "note": "Hold the frame against the flanges from the front.\nFrom behind, drive three M5 × 10 screws a side, in the 2nd, 9th and top holes. They cut their own thread, so go slowly and stop when snug.",
+   "moves": [
+    {
+     "add": "rack_frame",
+     "on": "right_wall",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "right_frame_screws",
+      "left_frame_screws"
+     ],
+     "on": "rack_frame",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the rack to the bench",
+   "note": "It weighs little, and can tip when a panel is pushed or its cable is pulled. Do this before you add a rig.\nSlide a flat packing piece, about 2.3 mm thick, under the pad at the front of the tray. Without it, the clamp bends the tray and can crack it.\nTighten only until snug, and check it again during long tests.",
+   "show": [
+    "floor"
+   ]
+  },
+  {
+   "title": "Mount the sensor rig",
+   "note": "It goes at the top, with one free unit above it.\nFour M5 screws from the front. Bring its wires down the side and tie them through the wall's slots.",
+   "moves": [
+    {
+     "add": "sensor_rig",
+     "on": "rack_frame",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Mount the drums later",
+   "note": "Use the printed face without knobs in place of the radio's three-layer front. Set it over the light holder, and screw it to the drum housing with that design's own four M3 screws and washers.\nMount it right below the sensor rig: its top edge touches the sensor panel. The gap behind is only about 2.6 mm, so keep wires and long screw ends out of it. Hold the housing up from behind until all four M5 screws are in.\nBefore it gets 12 V, check that every motor's label says 12 V, and measure its coils. Don't connect one near 50 Ω: that is the 5 V type, and it would overheat.\nMeasure the current. Together with the main stand, it must stay under the shared 5 A fuse on 12 V.\nThen stay with it for a first run with the coils held on. Don't leave it running alone until you know that the motors and drivers stay well below 55 °C.",
+   "moves": [
+    {
+     "add": "drum_rig",
+     "on": "rack_frame",
+     "from": "-y"
+    },
+    {
+     "add": "drum_face",
+     "on": "drum_rig",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Mount the gauge later",
+   "note": "The panel goes at the very bottom, with its lower screws in the frame's lowest holes. Fit it from the front with four M5 screws.\nPut the gauge in from behind, then its bezel on from the front, with that design's own four M2 screws. This is easier on the bench, before the panel goes on: with the drums fitted, the gauge only just passes under them.\nThe cabin gauge has the homing sensor. The drum gauge doesn't fit here: its case would hit the frame's lower bar.\nLead its cable down behind the frame to board C, clear of the drums.",
+   "moves": [
+    {
+     "add": "gauge_face",
+     "on": "rack_frame",
+     "from": "-y"
+    },
+    {
+     "add": "gauge_rig",
+     "on": "gauge_face",
+     "from": [
+      0,
+      0.9962,
+      -0.0872
+     ]
+    },
+    {
+     "add": "gauge_bezel",
+     "on": "gauge_face",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Wire the sensor to J11",
+   "note": "Work with the power off.\n3.3 V to pin 1 or 2, ground to pin 13 or 14.\nThe sensor's OUT goes through the 1 kΩ resistor to pin 4, PA0. The 100 nF capacitor goes from PA0 to ground, close to the plug."
+  },
+  {
+   "title": "Set the CAN termination",
+   "note": "Board C is now one end of the bus, so fit its jumper at J5, J_CAN_TERM.\nTake board A's jumper off. The far end of the bus keeps its own.\nWith the power off, CANH to CANL should read about 60 Ω."
+  },
+  {
+   "title": "Connect and tie the bus cable",
+   "note": "Connect it only if 12 V and 5 V come from the main stand's PDU, fused at 5 A and 2 A. Both rigs share those limits.\nThe cable leaves the main stand through its right side wall, seen from the front.\nCheck the cable pin by pin with a meter first: a swapped wire can put 12 V on the CAN or 5 V lines.\nWith the power off, bring it in over the rear edge and plug it into J_BUS_IN.\nLeave a small loop at the plug, then tie the cable down at both pairs of slots. Pull on it gently: the plug shouldn't move."
+  }
+ ]
+}

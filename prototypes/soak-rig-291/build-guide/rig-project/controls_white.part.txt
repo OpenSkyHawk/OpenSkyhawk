@@ -1,0 +1,22 @@
+partdown 3
+part "Controls panel, white labels" {
+  material "PETG"
+  color "#f4f4f1"
+  made by print(walls: 2, infill: 100, multicolor: true, piece: "controls")
+
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  // why: the panel prints face down, so the white is only in the first layer. The letters match the panel's
+  sketch label_plan on xz(0) {
+    twelve = move(spin(rect(0.7 mm, 1.6 mm, center: [0, 11.6 mm]), count: 12), by: [-24.345 mm, 41.15 mm])
+    five = move(turn(spin(rect(0.7 mm, 1.6 mm, center: [0, 10.6 mm]), count: 5, step: 45 deg), -90 deg), by: [0.005 mm, 17.15 mm])
+    u1 = text("POT GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [-48.685 mm, 29.55 mm], align: center)
+    u2 = text("LADDER GPIO", height: 2.5 mm, stroke: 0.5 mm, at: [-24.345 mm, 25.2 mm], align: center)
+    u3 = text("ENC GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [0.005 mm, 29.55 mm], align: center)
+    u4 = text("PUSH GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [24.345 mm, 29.55 mm], align: center)
+    title = text("BOARD A", height: 3.0 mm, stroke: 0.6 mm, at: [48.685 mm, 40 mm], align: center)
+    d2 = text("POT ADS", height: 2.7 mm, stroke: 0.54 mm, at: [-24.345 mm, 1.65 mm], align: center)
+    d5 = text("2-POS MCP", height: 2.7 mm, stroke: 0.54 mm, at: [48.685 mm, 1.65 mm], align: center)
+  }
+  labels = extrude(label_plan, label_t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

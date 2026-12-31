@@ -1,0 +1,37 @@
+partdown 3
+part "Resistor ladder, 11 of 1 kilohm" {
+  material "Steatite"
+  mass 3 g
+  color "#5b8fc4"
+  bought
+  designation ""
+
+  // why: a quarter-watt body is longer than the 5.7 mm between legs, so each stands on end behind its leg and its other lead folds down to the next leg
+  sketch body_plan on xy(-19.4 mm) { bodies = repeat(circle(d: 2.4 mm), at: [[3.05 mm, 11.40 mm], [8.34 mm, 8.34 mm], [11.40 mm, 3.05 mm], [11.40 mm, -3.05 mm], [8.34 mm, -8.34 mm], [3.05 mm, -11.40 mm], [-3.05 mm, -11.40 mm], [-8.34 mm, -8.34 mm], [-11.40 mm, -3.05 mm], [-11.40 mm, 3.05 mm], [-8.34 mm, 8.34 mm]]) }
+  bodies = extrude(body_plan, 6.4 mm, down: true)
+  // Lead along each leg and up through the body
+  sketch lead_plan on xy(-15.2 mm) { leads = repeat(circle(d: 0.6 mm), at: [[3.05 mm, 11.40 mm], [8.34 mm, 8.34 mm], [11.40 mm, 3.05 mm], [11.40 mm, -3.05 mm], [8.34 mm, -8.34 mm], [3.05 mm, -11.40 mm], [-3.05 mm, -11.40 mm], [-8.34 mm, -8.34 mm], [-11.40 mm, -3.05 mm], [-11.40 mm, 3.05 mm], [-8.34 mm, 8.34 mm]]) }
+  leads = extrude(lead_plan, 12.2 mm, down: true)
+  // Fold over the top, down between two legs, and across to the next one
+  sketch top_plan on xy(-26.8 mm) { tops = slot(from: [3.05 mm, 11.40 mm], to: [5.90 mm, 10.22 mm], width: 0.6 mm) + slot(from: [8.34 mm, 8.34 mm], to: [10.22 mm, 5.90 mm], width: 0.6 mm) + slot(from: [11.40 mm, 3.05 mm], to: [11.80 mm, 0.00 mm], width: 0.6 mm) + slot(from: [11.40 mm, -3.05 mm], to: [10.22 mm, -5.90 mm], width: 0.6 mm) + slot(from: [8.34 mm, -8.34 mm], to: [5.90 mm, -10.22 mm], width: 0.6 mm) + slot(from: [3.05 mm, -11.40 mm], to: [0.00 mm, -11.80 mm], width: 0.6 mm) + slot(from: [-3.05 mm, -11.40 mm], to: [-5.90 mm, -10.22 mm], width: 0.6 mm) + slot(from: [-8.34 mm, -8.34 mm], to: [-10.22 mm, -5.90 mm], width: 0.6 mm) + slot(from: [-11.40 mm, -3.05 mm], to: [-11.80 mm, -0.00 mm], width: 0.6 mm) + slot(from: [-11.40 mm, 3.05 mm], to: [-10.22 mm, 5.90 mm], width: 0.6 mm) + slot(from: [-8.34 mm, 8.34 mm], to: [-5.90 mm, 10.22 mm], width: 0.6 mm) }
+  tops = extrude(top_plan, 0.6 mm, down: true)
+  sketch down_plan on xy(-15.8 mm) { downs = repeat(circle(d: 0.6 mm), at: [[5.90 mm, 10.22 mm], [10.22 mm, 5.90 mm], [11.80 mm, 0.00 mm], [10.22 mm, -5.90 mm], [5.90 mm, -10.22 mm], [0.00 mm, -11.80 mm], [-5.90 mm, -10.22 mm], [-10.22 mm, -5.90 mm], [-11.80 mm, -0.00 mm], [-10.22 mm, 5.90 mm], [-5.90 mm, 10.22 mm]]) }
+  downs = extrude(down_plan, 11.6 mm, down: true)
+  sketch across_plan on xy(-15.8 mm) { acrosses = slot(from: [5.90 mm, 10.22 mm], to: [8.34 mm, 8.34 mm], width: 0.6 mm) + slot(from: [10.22 mm, 5.90 mm], to: [11.40 mm, 3.05 mm], width: 0.6 mm) + slot(from: [11.80 mm, 0.00 mm], to: [11.40 mm, -3.05 mm], width: 0.6 mm) + slot(from: [10.22 mm, -5.90 mm], to: [8.34 mm, -8.34 mm], width: 0.6 mm) + slot(from: [5.90 mm, -10.22 mm], to: [3.05 mm, -11.40 mm], width: 0.6 mm) + slot(from: [0.00 mm, -11.80 mm], to: [-3.05 mm, -11.40 mm], width: 0.6 mm) + slot(from: [-5.90 mm, -10.22 mm], to: [-8.34 mm, -8.34 mm], width: 0.6 mm) + slot(from: [-10.22 mm, -5.90 mm], to: [-11.40 mm, -3.05 mm], width: 0.6 mm) + slot(from: [-11.80 mm, -0.00 mm], to: [-11.40 mm, 3.05 mm], width: 0.6 mm) + slot(from: [-10.22 mm, 5.90 mm], to: [-8.34 mm, 8.34 mm], width: 0.6 mm) + slot(from: [-5.90 mm, 10.22 mm], to: [-3.05 mm, 11.40 mm], width: 0.6 mm) }
+  acrosses = extrude(across_plan, 0.6 mm, down: true)
+  color leads "#c9ccd0"
+  color tops "#c9ccd0"
+  color downs "#c9ccd0"
+  color acrosses "#c9ccd0"
+  // Color bands: brown, black, black, brown
+  sketch band_plan_1 on xy(-20.2 mm) { band_1 = repeat(circle(d: 2.6 mm), at: [[3.05 mm, 11.40 mm], [8.34 mm, 8.34 mm], [11.40 mm, 3.05 mm], [11.40 mm, -3.05 mm], [8.34 mm, -8.34 mm], [3.05 mm, -11.40 mm], [-3.05 mm, -11.40 mm], [-8.34 mm, -8.34 mm], [-11.40 mm, -3.05 mm], [-11.40 mm, 3.05 mm], [-8.34 mm, 8.34 mm]]) }
+  band_1 = extrude(band_plan_1, 0.6 mm, down: true)
+  color band_1 "#6b3a1e"
+  sketch band_plan_2 on xy(-21.4 mm) { band_2 = repeat(circle(d: 2.6 mm), at: [[3.05 mm, 11.40 mm], [8.34 mm, 8.34 mm], [11.40 mm, 3.05 mm], [11.40 mm, -3.05 mm], [8.34 mm, -8.34 mm], [3.05 mm, -11.40 mm], [-3.05 mm, -11.40 mm], [-8.34 mm, -8.34 mm], [-11.40 mm, -3.05 mm], [-11.40 mm, 3.05 mm], [-8.34 mm, 8.34 mm]]) }
+  band_2 = extrude(band_plan_2, 1.4 mm, down: true)
+  color band_2 "#111214"
+  sketch band_plan_3 on xy(-24.4 mm) { band_3 = repeat(circle(d: 2.6 mm), at: [[3.05 mm, 11.40 mm], [8.34 mm, 8.34 mm], [11.40 mm, 3.05 mm], [11.40 mm, -3.05 mm], [8.34 mm, -8.34 mm], [3.05 mm, -11.40 mm], [-3.05 mm, -11.40 mm], [-8.34 mm, -8.34 mm], [-11.40 mm, -3.05 mm], [-11.40 mm, 3.05 mm], [-8.34 mm, 8.34 mm]]) }
+  band_3 = extrude(band_plan_3, 0.6 mm, down: true)
+  color band_3 "#6b3a1e"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

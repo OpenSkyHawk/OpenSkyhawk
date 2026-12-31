@@ -1,0 +1,13 @@
+partdown 3
+part "Test: board edge" {
+  // A piece of a board's edge, to try in the case's groove until the real boards are here
+  material "PETG"
+  made by print
+  use board = part("gauge_board.part")
+  param cut_x = 14 mm in 13.6..16 mm "Keeps what lies beyond"
+  let board_r = board.board_d / 2
+  sketch plan on xy { shape = circle(r: board_r) & rect(20 mm, 34 mm, center: [cut_x + 10 mm, 0]) }
+  body = extrude(plan, board.board_t, down: true)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.end, at: [18 mm, 0])
+}

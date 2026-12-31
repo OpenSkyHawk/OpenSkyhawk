@@ -1,0 +1,57 @@
+partdown 3
+part "Analog input module" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#24509c"
+  bought
+  designation "ADS1115 analog input module, 10-pin row"
+
+  // why: names and order from the seller's photo
+  // rough: size scaled from the pins in the photo, to within about 1 to 2 mm. Heights are guesses. Check names against yours
+  param long = 28 mm in 25..31 mm "Module length"
+  param wide = 17 mm in 14..18.5 mm "Module width"
+  // rough: stands on a foam pad, which gives the solder joints room
+  param pad = 4 mm in 3..8 mm "Foam pad under it"
+  sketch pad_plan on xy { pad_shape = rect(long - 9 mm, wide - 7 mm) }
+  pad_block = extrude(pad_plan, pad)
+  sketch board_plan on xy(pad) { board = rect(long, wide) }
+  board = extrude(board_plan, 1.6 mm)
+  // As you face the names, right way up
+  let top = pad + 1.6 mm
+  frame face = place(origin: [0, 0, top], z: [0, 0, 1], x: [-1, 0, 0])
+  frame up = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, -1, 0])
+  frame down = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, 1, 0])
+  sketch ring_plan on face { rings = repeat(circle(d: 1.9 mm) - circle(d: 1 mm), at: [[-11.43 mm, -7 mm], [-8.89 mm, -7 mm], [-6.35 mm, -7 mm], [-3.81 mm, -7 mm], [-1.27 mm, -7 mm], [1.27 mm, -7 mm], [3.81 mm, -7 mm], [6.35 mm, -7 mm], [8.89 mm, -7 mm], [11.43 mm, -7 mm]]) }
+  rings = extrude(ring_plan, 0.12 mm)
+  sketch bore_plan on face { bores = repeat(circle(d: 1 mm), at: [[-11.43 mm, -7 mm], [-8.89 mm, -7 mm], [-6.35 mm, -7 mm], [-3.81 mm, -7 mm], [-1.27 mm, -7 mm], [1.27 mm, -7 mm], [3.81 mm, -7 mm], [6.35 mm, -7 mm], [8.89 mm, -7 mm], [11.43 mm, -7 mm]]) }
+  bores = extrude(bore_plan, 0.03 mm)
+  sketch chip_plan on face { chip = rect(3 mm, 3 mm, center: [6 mm, 4.6 mm]) }
+  chip = extrude(chip_plan, 1.5 mm)
+  sketch hole_plan on face { holes = repeat(circle(d: 2.6 mm), at: [[-11.5 mm, 6 mm], [11.5 mm, 6 mm]]) }
+  holes = cut(hole_plan, depth: 1.6 mm)
+  sketch face_names on face {
+    chip_name = text("ADS1115", height: 1.5 mm, stroke: 0.27 mm, at: [-2.5 mm, 2.85 mm], align: center)
+  }
+  face_text = extrude(face_names, 0.1 mm)
+  sketch up_names on up {
+    t1 = text("VDD", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, 10.86 mm], align: left)
+    t2 = text("GND", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, 8.32 mm], align: left)
+    t3 = text("SCL", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, 5.77 mm], align: left)
+    t4 = text("SDA", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, 3.24 mm], align: left)
+    t5 = text("ADDR", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, 0.70 mm], align: left)
+    t6 = text("ALRT", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, -1.84 mm], align: left)
+    t7 = text("A0", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, -4.38 mm], align: left)
+    t8 = text("A1", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, -6.92 mm], align: left)
+    t9 = text("A2", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, -9.46 mm], align: left)
+    t10 = text("A3", height: 1.15 mm, stroke: 0.20 mm, at: [-5.50 mm, -12.00 mm], align: left)
+  }
+  up_text = extrude(up_names, 0.1 mm)
+  color pad_block "#1d1f21"
+  color rings "#d9b45a"
+  color bores "#0c0d0e"
+  color chip "#202225"
+  color face_text "#f2f2ee"
+  color up_text "#f2f2ee"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The same seat turned half round, so that the names read upright from the panel's front
+  frame seat_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

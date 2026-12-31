@@ -1,0 +1,12 @@
+partdown 3
+part "Heat-shrink sleeve" {
+  material "Polyolefin"
+  mass 0.1 g
+  color "#23262a"
+  bought
+  designation "Heat-shrink tubing, about 4 mm before shrinking, 24 mm long"
+
+  sketch tube_plan on yz(-12 mm) { ring = circle(d: 4 mm) - circle(d: 3 mm) }
+  tube = extrude(tube_plan, 24 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

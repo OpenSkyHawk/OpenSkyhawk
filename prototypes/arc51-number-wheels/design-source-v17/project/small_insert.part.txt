@@ -1,0 +1,11 @@
+partdown 3
+part "Small heat-set insert" {
+  use s = part("module.part")
+  material "360 brass"
+  bought
+  designation "M2 brass heat-set insert, about 3.6 x 4 mm"
+  color "#c9a24a"
+  sketch plan on xy { ring = circle(d: s.small_insert_d) - circle(d: 2 mm) }
+  ring = extrude(plan, s.small_insert_l, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

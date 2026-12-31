@@ -1,0 +1,18 @@
+partdown 3
+part "Low rail" {
+  use rib = part("rib.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d3b487"
+  made by laser
+  or made by cnc_router
+
+  let height = rib.beam
+  sketch side_view on yz { outline = rect(rib.length, height, center: [0, height / 2], corner: [0, 0, 24 mm * rib.s, 24 mm * rib.s]) }
+  rail = extrude(side_view, rib.sheet, both: true)
+
+  // Half-depth slots, open downward, one over each rib
+  sketch slot_view on yz { slots = repeat(rect(rib.slot_w, height, center: [0, 0]), at: [[rib.spots[0], 0], [rib.spots[1], 0], [rib.spots[2], 0], [rib.spots[3], 0], [rib.spots[4], 0], [rib.spots[5], 0]]) }
+  rib_slots = cut(slot_view)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

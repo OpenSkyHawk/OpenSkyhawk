@@ -1,0 +1,18 @@
+partdown 3
+part "Seat pan" {
+  use side = part("seat_side.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e6cfa8"
+  made by laser
+  or made by cnc_router
+
+  // Lies flat: x across the seat, y back from its front edge. Its tabs end flush with the seat's sides
+  sketch plan on xy {
+    // why: stops short of the leaning back, which would touch its lower edge
+    board = rect(side.between, side.depth - 0.8 mm, center: [0, (side.depth - 0.8 mm) / 2])
+    tabs = repeat(rect(side.between + 2 * side.t, side.tab), at: [[0, side.pan_tabs[0]], [0, side.pan_tabs[1]]])
+    outline = board + tabs
+  }
+  pan = extrude(plan, side.t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

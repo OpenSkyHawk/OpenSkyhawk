@@ -1,0 +1,8 @@
+partdown 3
+assembly "Knob with pointer" {
+  // why: a knob and its pointer print as one object, so each pair is an assembly of its own
+  param knob_d = 16 mm in 12..23 mm "Knob diameter"
+  use cap = part("knob.part", knob_d: knob_d)
+  use pointer = part("knob_white.part", knob_d: knob_d, knob_h: cap.knob_h, line_t: cap.line_t)
+  joint pointer_in = fixed(cap.base, pointer.base, same_way: true)
+}

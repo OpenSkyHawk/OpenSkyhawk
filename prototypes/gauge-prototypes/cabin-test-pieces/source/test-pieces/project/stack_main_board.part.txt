@@ -1,0 +1,35 @@
+partdown 3
+part "Main board" {
+  // The same rear board for every gauge: drivers, shift registers, regulator and the 9-pin plug
+  // Height 0 is its front, which faces the dial. Fit model only, not a circuit
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4a"
+  made by machine
+  param board_t = 1.6 mm in 1.45..1.75 mm "Board thickness"
+  sketch plan on xy {
+    outline = circle(d: 49.4 mm) - rect(10 mm, 60 mm, center: [29.3 mm, 0]) - rect(60 mm, 10 mm, center: [0, -29.3 mm])
+    rows = circle(d: 1 mm, center: [-20 mm, -6.35 mm]) + circle(d: 1 mm, center: [-20 mm, -3.81 mm]) + circle(d: 1 mm, center: [-20 mm, -1.27 mm]) + circle(d: 1 mm, center: [-20 mm, 1.27 mm]) + circle(d: 1 mm, center: [-20 mm, 3.81 mm]) + circle(d: 1 mm, center: [-20 mm, 6.35 mm]) + circle(d: 1 mm, center: [20 mm, -6.35 mm]) + circle(d: 1 mm, center: [20 mm, -3.81 mm]) + circle(d: 1 mm, center: [20 mm, -1.27 mm]) + circle(d: 1 mm, center: [20 mm, 1.27 mm]) + circle(d: 1 mm, center: [20 mm, 3.81 mm]) + circle(d: 1 mm, center: [20 mm, 6.35 mm]) + circle(d: 1 mm, center: [-5.08 mm, 11.75 mm]) + circle(d: 1 mm, center: [-2.54 mm, 11.75 mm]) + circle(d: 1 mm, center: [0 mm, 11.75 mm]) + circle(d: 1 mm, center: [2.54 mm, 11.75 mm]) + circle(d: 1 mm, center: [5.08 mm, 11.75 mm])
+    shape = outline - rows
+  }
+  plate = extrude(plan, board_t, down: true)
+  // The parts are on its back
+  sketch chip_plan on xy(-board_t) { chips = rect(7 mm, 10 mm, center: [-5.2 mm, -6.8 mm]) + rect(7 mm, 10 mm, center: [-13.4 mm, -6.3 mm]) + rect(7.3 mm, 5.1 mm, center: [8.5 mm, 3.6 mm]) + rect(7.3 mm, 5.1 mm, center: [-9 mm, 4.6 mm]) + rect(8.8 mm, 6.7 mm, center: [8.5 mm, -8.6 mm]) }
+  chips = extrude(chip_plan, 1.8 mm, down: true)
+  color chips "#17181a"
+  sketch small_plan on xy(-board_t) { small = rect(2.8 mm, 1.4 mm, center: [0.25 mm, -6.75 mm]) + rect(1.4 mm, 2.8 mm, center: [-13.5 mm, -13.25 mm]) + rect(1.4 mm, 2.8 mm, center: [-15.5 mm, -13.25 mm]) + rect(2.8 mm, 1.4 mm, center: [8.5 mm, -4 mm]) + rect(2.8 mm, 1.4 mm, center: [8.5 mm, -0.25 mm]) + rect(2.8 mm, 1.4 mm, center: [5 mm, -0.25 mm]) + rect(2.8 mm, 1.4 mm, center: [12 mm, -0.25 mm]) + rect(2.8 mm, 1.4 mm, center: [8.5 mm, 7.5 mm]) + rect(2.8 mm, 1.4 mm, center: [-9 mm, 0.75 mm]) + rect(2.8 mm, 1.4 mm, center: [-12.5 mm, 0.75 mm]) + rect(2.8 mm, 1.4 mm, center: [-5.5 mm, 0.75 mm]) + rect(2.8 mm, 1.4 mm, center: [-9 mm, 8.5 mm]) + rect(1.4 mm, 2.8 mm, center: [3.5 mm, 3.5 mm]) }
+  small = extrude(small_plan, 1.25 mm, down: true)
+  color small "#b89b6a"
+  sketch cap_plan on xy(-board_t) { cap = rect(4.3 mm, 4.3 mm, center: [0, 18.6 mm]) }
+  cap = extrude(cap_plan, 5.4 mm, down: true)
+  color cap "#c9ccd0"
+  // The plug's pins, trimmed
+  sketch stub_plan on xy { stubs = circle(d: 1.4 mm, center: [-10 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [-7.5 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [-5 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [-2.5 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [0 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [2.5 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [5 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [7.5 mm, -16.6 mm]) + circle(d: 1.4 mm, center: [10 mm, -16.6 mm]) }
+  stubs = extrude(stub_plan, 0.8 mm)
+  color stubs "#c9ccd0"
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame row_left = place(origin: [-20 mm, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame row_right = place(origin: [20 mm, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame row_mid = place(origin: [0, 11.75 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame plug_seat = place(origin: [0, -16.6 mm, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+}

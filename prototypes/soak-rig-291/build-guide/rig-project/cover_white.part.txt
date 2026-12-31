@@ -1,0 +1,22 @@
+partdown 3
+part "Power board cover, white labels" {
+  material "PETG"
+  color "#f4f4f1"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "pdu_cover")
+
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  param top = 18 mm in 17..24 mm "Height of the cover's top"
+  // why: the cover prints face down, so the white is only in the first layer. The letters match the cover's
+  frame label_at = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, 1, 0])
+  sketch label_plan on label_at {
+    l1 = text("12V", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -12.9 mm], align: left)
+    l2 = text("5V", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -18.7 mm], align: left)
+    l3 = text("3.3V", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -24.5 mm], align: left)
+    l4 = text("CAN", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -33.2 mm], align: left)
+    l5 = text("RST", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -41.9 mm], align: left)
+    bus = text("BUS", height: 3.4 mm, stroke: 0.6 mm, at: [-20 mm, -24.5 mm], align: center)
+    psu = text("PSU IN", height: 3.4 mm, stroke: 0.6 mm, at: [-26 mm, -78 mm], align: center)
+  }
+  labels = extrude(label_plan, label_t, down: true)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

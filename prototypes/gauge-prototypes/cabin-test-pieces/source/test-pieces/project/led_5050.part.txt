@@ -1,0 +1,24 @@
+partdown 3
+part "Red 5050 LED" {
+  // The project's red LED, XINGLIGHT XL-5050SURC, at its data sheet's sizes. All its light leaves through the round window on top, spread over 120 degrees
+  material "PLCC package" (density: 1500 kg/m3)
+  color "#f3f1ea"
+  bought
+  designation "XL-5050SURC red LED"
+  param size = 5 mm in 4.9..5.2 mm "Body"
+  param high = 1.6 mm in 1.4..1.7 mm "Height"
+  // Where it is soldered to the board
+  sketch pad_plan on xy { pads = rect(5.7 mm, 4.6 mm) }
+  pads = extrude(pad_plan, 0.05 mm)
+  color pads "#b9bcc0"
+  sketch lead_plan on xy { leads = rect(5.4 mm, 4.6 mm) }
+  leads = extrude(lead_plan, 0.8 mm)
+  color leads "#b9bcc0"
+  sketch plan on xy { shape = rect(size, size) }
+  body = extrude(plan, high)
+  // The light comes out of this face only
+  sketch window_plan on body.end { window = circle(d: 3.3 mm) }
+  window = cut(window_plan, depth: 0.05 mm)
+  color window.floor "#ff3a26"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

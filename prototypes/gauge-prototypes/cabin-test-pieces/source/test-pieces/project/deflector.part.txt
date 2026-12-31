@@ -1,0 +1,27 @@
+partdown 3
+part "White deflection ring" {
+  // Lies round the LEDs, below the light openings. Its 45 degree slope turns their low sideways light forward to the dial. Higher light passes over it, straight out to the panel's white layer. Three small dots of glue hold it
+  // Height 0 is its front, which faces the dial. Prints front face down
+  material "White PETG" (density: 1270 kg/m3)
+  color "#f6f4ec"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  // From its front back to the gauge board. The drums' rear half has no room for the tube part
+  param deep = 5.6 mm in 1.5..14 mm "Depth"
+  // The gap leaves room for the rows of connector pins: top and bottom, or at the sides with stacked boards
+  param gap_x = 22 mm in 19..60 mm "Gap, sideways"
+  param gap_y = 60 mm in 19..60 mm "Gap, up and down"
+  // Shallower over the joints of the side rows. 20 mm is nowhere
+  param joint_r = 20 mm in 20..23 mm "Room over the side joints, reach"
+  let flare_h = 1.5 mm
+  sketch flare_plan on xz { flare = polygon([[20.9 mm, -flare_h], [22.85 mm, -flare_h], [22.85 mm, 0], [22.4 mm, 0]]) }
+  body = revolve(flare_plan, axis: y)
+  sketch skirt_plan on xy(-deep) {
+    skirt = circle(r: 21.65 mm) - circle(r: 20.9 mm) - rect(gap_x, gap_y)
+  }
+  skirt = extrude(skirt_plan, deep - flare_h + 0.1 mm)
+  sketch joint_plan on xy(-flare_h + 0.5 mm) { joint_room = circle(r: joint_r) & rect(60 mm, 19 mm) }
+  joint_room = cut(joint_plan, depth: 0.5 mm)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

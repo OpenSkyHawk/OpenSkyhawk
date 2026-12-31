@@ -1,0 +1,34 @@
+partdown 3
+part "Board ring" {
+  // A length of can with no back, between a motor board and the main board behind it. Its front rim holds the motor board
+  // Height 0 is the front of that board
+  material "PETG"
+  color "#5b626b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  use board = part("gauge_board.part")
+  // why: shallower than the thinnest board, so the two screws always grip the board's edge. A board of 1.45 to 1.75 only changes the gap in front of this rim, from 0.1 to 0.4. Nothing presses on the motor
+  param pocket = 1.35 mm in 1.2..1.4 mm "Pocket for the board"
+  let rim_z = pocket - board.board_t
+  param outer_d = 52.4 mm in 52..53 mm "Outside diameter"
+  param wall = 3 mm in 2..3.4 mm "Wall"
+  // Behind the front of the needle's board: the board, its motor on a spacer, and 0.3 mm of air
+  param motor_room = 9.9 mm in 9.9..10.8 mm "Room for the needle's motor"
+  // why: 12 mm between the boards leaves 2 mm behind the motor. The altimeter has 13, since its motor sits over the plug's pins
+  param length = 13.6 mm in 13..24 mm "Length"
+  // Above 0 where the rows are off the middle, as on the real boards
+  param row_up = 0 mm in 0..1.3 mm "Pin rows, above the shaft"
+  // why: the real boards have small parts and the jumper's joints near their lower edge. 0.5 mm of rim still holds the board there
+  param low_room = 23.2 mm in 23.2..24.2 mm "Room at the lower edge, reach"
+  sketch plan on xy(-length) { outline = offset(offset(circle(d: outer_d) + circle(d: 9 mm, center: [23 mm, 13 mm]) + circle(d: 9 mm, center: [-23 mm, 13 mm]), 2 mm), -2 mm) }
+  body = extrude(plan, length + rim_z)
+  // The wall is thinner beside the two rows of pins, for 2 mm of room
+  sketch inside_plan on xy(0) { inside = (circle(d: outer_d - 2 * wall) - circle(d: 8 mm, center: [23 mm, 13 mm]) - circle(d: 8 mm, center: [-23 mm, 13 mm])) + (circle(r: 24.7 mm) & rect(60 mm, 19.3 mm)) + (circle(r: 24.7 mm) & offset(rect(42.24 mm, 15.24 mm, center: [0, row_up]), 2 mm)) + (circle(r: low_room) & rect(27 mm, 12 mm, center: [0, -20 mm])) }
+  inside = cut(inside_plan)
+  sketch pocket_plan on xy(0) { pocket_shape = circle(d: 49.8 mm) + circle(d: 2.4 mm, center: [22 mm, 12.44 mm]) + circle(d: 2.4 mm, center: [-22 mm, 12.44 mm]) }
+  board_pocket = cut(pocket_plan, depth: board.board_t)
+  screws = hole(body.start, at: [[23 mm, -13 mm], [-23 mm, -13 mm]], d: 2.9 mm)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, -length], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

@@ -1,0 +1,62 @@
+partdown 3
+assembly "Deep rig test rack" {
+  param lean = 5 deg in 3..10 deg "Lean back from upright"
+  param heel = 200 mm in 180..206 mm "Rear end, behind the frame's front"
+
+  use floor = part("floor.part", lean: lean, heel: heel)
+  use rubber_feet = part("foot.part", copies: 4)
+  frame ground_at = place(origin: [0, 0, rubber_feet.proud], z: [0, 0, 1], x: [1, 0, 0])
+  joint floor_on = fixed(ground_at, floor.bench, same_way: true)
+  joint feet_on = fixed(floor.pads, rubber_feet.top, same_way: true)
+  use right_wall = part("wall.part", lean: lean, heel: heel)
+  joint right_wall_on = fixed(floor.bench, right_wall.bench, same_way: true)
+  use left_wall = part("wall.part", lean: lean, heel: heel, mirror: yz)
+  joint left_wall_on = fixed(floor.bench, left_wall.bench_mirrored, same_way: true)
+  use right_floor_screws = part("screw3.part", copies: 4)
+  joint right_floor_in = fixed(right_wall.floor_screws, right_floor_screws.seat, same_way: true)
+  use left_floor_screws = part("screw3.part", copies: 4)
+  joint left_floor_in = fixed(left_wall.floor_screws, left_floor_screws.seat, same_way: true)
+
+  use right_inserts = part("insert3.part", copies: 4)
+  joint right_inserts_in = fixed(floor.right_seats, right_inserts.mouth, same_way: true)
+  fit right_inserts_press = pressed(right_inserts, floor, by: 0.35 mm)
+  use left_inserts = part("insert3.part", copies: 4)
+  joint left_inserts_in = fixed(floor.left_seats, left_inserts.mouth, same_way: true)
+  fit left_inserts_press = pressed(left_inserts, floor, by: 0.35 mm)
+  use rack_frame = part("rack_frame.part")
+  joint frame_on = fixed(floor.rig, rack_frame.base, same_way: true)
+  use right_frame_screws = part("screw5.part", copies: 3)
+  joint right_frame_in = fixed(right_wall.frame_screws, right_frame_screws.seat, same_way: true)
+  fit right_frame_threads = threaded(right_frame_screws, rack_frame)
+  use left_frame_screws = part("screw5.part", copies: 3)
+  joint left_frame_in = fixed(left_wall.frame_screws, left_frame_screws.seat, same_way: true)
+  fit left_frame_threads = threaded(left_frame_screws, rack_frame)
+
+  // Board C, with its bus plugs to the rear
+  use board_c = part("panelgroup.part")
+  joint board_c_on = fixed(floor.board, board_c.mount, same_way: true)
+  use board_c_plugs = part("panelgroup_plugs.part")
+  joint board_c_plugs_on = fixed(board_c.mount, board_c_plugs.mount, same_way: true)
+  use board_c_screws = part("screw25.part", copies: 4)
+  joint board_c_bolted = fixed(board_c.screws, board_c_screws.seat, same_way: true)
+  fit board_c_threads = threaded(board_c_screws, floor)
+
+  // One gauge at the bottom. Its panel is printed, and the gauge is a stand-in
+  use gauge_face = part("gauge_face.part")
+  joint gauge_face_on = fixed(rack_frame.gauge_seat, gauge_face.seat, same_way: true)
+  use gauge_rig = part("gauge_rig.part")
+  joint gauge_on = fixed(gauge_face.gauge, gauge_rig.seat, same_way: true)
+  use gauge_bezel = part("gauge_bezel.part")
+  joint gauge_bezel_on = fixed(gauge_face.gauge, gauge_bezel.seat, same_way: true)
+
+  // Stand-ins for the drums and the sensor rig
+  use drum_rig = part("drum_rig.part")
+  joint drum_on = fixed(rack_frame.drum_seat, drum_rig.seat, same_way: true)
+  // Printed face for the drums, without the radio's knobs
+  use drum_face = part("drum_face.part")
+  joint drum_face_on = fixed(rack_frame.drum_seat, drum_face.seat, same_way: true)
+  use sensor_rig = part("sensor_rig.part")
+  joint sensor_on = fixed(rack_frame.sensor_seat, sensor_rig.seat, same_way: true)
+
+  check no_collisions(sweep: [])
+}

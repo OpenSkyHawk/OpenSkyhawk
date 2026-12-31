@@ -1,0 +1,33 @@
+partdown 3
+part "Power supply" {
+  material "1018 steel"
+  color "#3c4046"
+  mass 1.36 kg
+  bought
+  designation "ATX power supply, 650 W, fully modular, {case_w:mm} x {case_d:mm} x {case_h:mm}"
+
+  // rough: sizes from the seller's listing. Measure the real one before printing the body
+  param case_w = 150 mm in 148..152 mm "Supply width"
+  param case_d = 140 mm in 138..150 mm "Supply depth"
+  param case_h = 86 mm in 84..88 mm "Supply height"
+
+  // Closed case, fan down. The back, with the socket and switch, faces +Y
+  sketch case_plan on xy { case = rect(case_w, case_d, center: [0, -case_d / 2]) }
+  case = extrude(case_plan, case_h)
+  soft = chamfer(edges(case, vertical), 1 mm)
+  // rough: stand-ins for the fan grille, socket, switch, vents and cable sockets
+  sketch fan_plan on xy { fan = circle(d: 116 mm, center: [0, -case_d / 2]) - circle(d: 100 mm, center: [0, -case_d / 2]) + circle(d: 84 mm, center: [0, -case_d / 2]) - circle(d: 68 mm, center: [0, -case_d / 2]) + circle(d: 52 mm, center: [0, -case_d / 2]) - circle(d: 36 mm, center: [0, -case_d / 2]) }
+  fan_grille = cut(fan_plan, depth: 2 mm, both: true)
+  sketch socket_plan on xz { socket = rect(28 mm, 21 mm, center: [50 mm, 45 mm], corner: 3 mm) + rect(14 mm, 20 mm, center: [25 mm, 45 mm], corner: 1 mm) }
+  mains_socket = cut(socket_plan, depth: 8 mm, both: true)
+  sketch vent_plan on xz { vents = repeat(ngon(6, across: 7 mm), at: spread(rect(66 mm, 50 mm, center: [-24 mm, 43 mm]), step: 9 mm, margin: 4 mm, stagger: true)) }
+  vents = cut(vent_plan, depth: 2 mm, both: true)
+  sketch plug_plan on xz(case_d) { plugs = repeat(rect(20 mm, 10 mm, corner: 1 mm), at: grid(center: [0, case_h / 2], count: [5, 3], step: [26 mm, 20 mm])) }
+  cable_sockets = cut(plug_plan, depth: 5 mm)
+  // rough: the usual ATX pattern. The rear plate also takes it mirrored or turned over
+  frame back = place(origin: [0, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  case_screws = hole(case.back, at: [[69 mm, 80 mm], [-69 mm, 80 mm], [69 mm, 16 mm], [-45 mm, 6 mm]], thread: "6-32", depth: 8 mm)
+  // Where its four screws go in
+  frame screw_seats = axis(case_screws, at: case.back, x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

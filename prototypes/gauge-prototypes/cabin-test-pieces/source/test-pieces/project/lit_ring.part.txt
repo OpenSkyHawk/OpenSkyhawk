@@ -1,0 +1,39 @@
+partdown 3
+part "Lit front ring" {
+  // The front ring in white, for the lit gauges. Its feet pass through the dial's rim to its white body, so it takes up light and gives it off over the dial and the needle
+  // It lies wholly behind the bezel's lip, so the view keeps its size
+  // Closes the gauge by itself, with no bezel. The window is glued on its front end, and its four tabs click into the rear half
+  // It passes through the panel's round hole with the gauge
+  // Height 0 is the front of the dial, and up is toward the viewer
+  material "White PETG" (density: 1270 kg/m3)
+  color "#f6f4ec"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLS"), material "PA12"
+  param glass_h = 4 mm in 3.5..5.5 mm "Dial to window"
+  param outer_d = 48.9 mm in 48.7..49.2 mm "Outside diameter"
+  // why: two lines of a 0.4 mm nozzle, which costs the least of the view
+  param wall = 0.8 mm in 0.8..1.2 mm "Wall"
+  // From the front of the dial back to the tabs' ends
+  param tab_len = 8.8 mm in 6..12 mm "Tab length"
+  // rough: how firmly it clicks. Print a ring and try it first
+  param bump = 0.3 mm in 0.15..0.4 mm "Click bump"
+  // why: 0.1 short of the white behind the dial, so the ring still presses on the dial
+  param foot_l = 1.48 mm in 0.5..3.2 mm "Feet, past the dial's front"
+  let r_out = outer_d / 2
+  let view_d = outer_d - 2 * wall
+  sketch plan on xy { ring_shape = circle(r: r_out) - circle(r: r_out - wall) }
+  ring_body = extrude(plan, glass_h)
+  sketch tab_plan on xy(-tab_len) { tab_shape = (circle(r: r_out) - circle(r: r_out - wall)) & (rect(60 mm, 5 mm) + rect(5 mm, 30 mm, center: [0, 15 mm]) + turn(rect(30 mm, 4 mm, center: [15 mm, 0]), -102 deg)) }
+  tabs = extrude(tab_plan, tab_len + 0.5 mm)
+  sketch foot_plan on xy(-foot_l) { feet_shape = (circle(r: r_out) - circle(r: r_out - 0.7 mm)) & (turn(rect(30 mm, 10.0 mm, center: [15 mm, 0]), 27 deg) + turn(rect(30 mm, 10.0 mm, center: [15 mm, 0]), 63 deg) + turn(rect(30 mm, 10.0 mm, center: [15 mm, 0]), 117 deg) + turn(rect(30 mm, 10.0 mm, center: [15 mm, 0]), 153 deg) + turn(rect(30 mm, 8.4 mm, center: [15 mm, 0]), 205 deg) + turn(rect(30 mm, 8.4 mm, center: [15 mm, 0]), 237 deg) + turn(rect(30 mm, 8.4 mm, center: [15 mm, 0]), 295 deg) + turn(rect(30 mm, 10.0 mm, center: [15 mm, 0]), 333 deg)) }
+  feet = extrude(foot_plan, foot_l + 0.5 mm)
+  // Small bumps with sloped sides, so a firm pull takes the ring off again
+  sketch bump_a_plan on xz { bump_a_shape = polygon([[r_out - 0.5 mm, 0.9 mm - tab_len - bump], [r_out - 0.1 mm, 0.9 mm - tab_len - bump], [r_out + bump, 0.9 mm - tab_len], [r_out - 0.1 mm, 0.9 mm - tab_len + bump], [r_out - 0.5 mm, 0.9 mm - tab_len + bump]]) }
+  bump_a = extrude(bump_a_plan, 3.6 mm, both: true)
+  bump_c = mirror(bump_a, across: yz)
+  sketch bump_b_plan on yz { bump_b_shape = polygon([[r_out - 0.5 mm, 0.9 mm - tab_len - bump], [r_out - 0.1 mm, 0.9 mm - tab_len - bump], [r_out + bump, 0.9 mm - tab_len], [r_out - 0.1 mm, 0.9 mm - tab_len + bump], [r_out - 0.5 mm, 0.9 mm - tab_len + bump]]) }
+  bump_b = extrude(bump_b_plan, 3.6 mm, both: true)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_seat = place(origin: [0, 0, glass_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring_body.top, at: [0, 0])
+}

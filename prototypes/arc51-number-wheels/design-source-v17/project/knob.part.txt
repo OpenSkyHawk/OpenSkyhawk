@@ -1,0 +1,21 @@
+partdown 3
+part "Knob" {
+  material "PLA"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  or made by print, material "PETG"
+  color "#2a2c2f"
+  // A plain round 6.0 mm hole gripped a splined 6 mm shaft best in a test print
+  param bore_d = 6 mm in 5.8..6.4 mm "Shaft hole"
+  param knob_d = 18 mm in 14..22 mm "Knob diameter"
+  // z = 0 is the side toward the panel
+  sketch plan on xy { body = round(circle(d: knob_d) - spin(circle(d: 3.4 mm, center: [knob_d / 2 + 0.6 mm, 0]), count: 14), 0.5 mm) }
+  body = extrude(plan, 16.5 mm)
+  crown = chamfer(edges(body.top, body.sides), 0.8 mm)
+  // Hollow that hides the encoder's nut
+  sketch nut_plan on body.bottom { nut_room = circle(d: 12.4 mm) }
+  nut_room = cut(nut_plan, depth: 2.4 mm)
+  sketch bore_plan on xy(15 mm) { bore = circle(d: bore_d) }
+  bore = cut(bore_plan, depth: 16 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

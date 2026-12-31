@@ -1,0 +1,12 @@
+partdown 3
+part "Clear window" {
+  material "Clear acrylic" (density: 1190 kg/m3)
+  color "#cfe3ea"
+  made by laser
+  or made by cnc_router, material "Clear acrylic" (density: 1190 kg/m3)
+  param glass_t = 1/16 inch in 1..3.2 mm "Window thickness"
+  param disc_d = 47.8 mm in 44..73 mm "Window diameter"
+  sketch plan on xy { disc = circle(d: disc_d) }
+  plate = extrude(plan, glass_t)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

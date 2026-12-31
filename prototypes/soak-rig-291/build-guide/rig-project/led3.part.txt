@@ -1,0 +1,22 @@
+partdown 3
+part "3 mm flat-top red LED" {
+  material "Epoxy"
+  color "#c8322b"
+  // rough: weight is an estimate
+  mass 0.2 g
+  bought
+  designation "3 mm flat-top LED, red, through-hole"
+
+  // rough: sizes are common ones, not measured
+  param lamp_l = 4 mm in 3..5.5 mm "Length from base ring to flat top"
+  sketch ring_plan on xy(-1 mm) { ring = circle(d: 3.8 mm) }
+  ring = extrude(ring_plan, 1 mm)
+  sketch body_plan on xy(-0.5 mm) { body = circle(d: 3 mm) }
+  body = extrude(body_plan, lamp_l + 0.5 mm)
+  // Legs, clipped short after soldering
+  sketch leg_plan on xy(-4 mm) { legs = repeat(rect(0.5 mm, 0.5 mm), at: [[-1.27 mm, 0], [1.27 mm, 0]]) }
+  legs = extrude(leg_plan, 3.2 mm)
+  color legs "#c4c8cb"
+  // Back of the base ring, flush with the back of its socket
+  frame seat = place(origin: [0, 0, -1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

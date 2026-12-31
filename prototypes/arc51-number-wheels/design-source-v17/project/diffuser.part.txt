@@ -1,0 +1,36 @@
+partdown 3
+part "Diffuser" {
+  use s = part("module.part")
+  material "Acrylic"
+  made by laser
+  color "#eeeeea"
+  // Test holes of 7.0, 7.2 and 7.4 mm first, as the best size isn't known yet
+  param bush_hole = 7.2 mm in 7..7.6 mm "Hole for an encoder's thread"
+  // rough: measure where your encoder's key sits
+  param key_at = 6.5 mm in 5.5..7 mm "From an encoder's shaft to its key"
+  let knobs = [[-s.knob_gap, -s.knob_drop], [0, -s.knob_drop], [s.knob_gap, -s.knob_drop]]
+  sketch plan on xz(-s.diffuser_back) {
+    plate = rect(s.panel_w, s.panel_h, center: [0, s.panel_mid])
+    // The black light holder fills this opening, and keeps the red light out of its cut edges
+    opening = rect(68.2 mm, 36.4 mm, center: [-1.1 mm, 0])
+    bushes = repeat(circle(d: bush_hole) + rect(1.2 mm, 2.6 mm, center: [key_at, 0]), at: knobs)
+    screws = repeat(circle(d: 3.4 mm), at: [[-24 mm, 22.2 mm], [24 mm, 22.2 mm], [-32.6 mm, -22 mm], [30 mm, -22 mm]])
+    mounts = repeat(circle(d: s.mount_hole), at: [[-s.mount_x, s.mount_up], [s.mount_x, s.mount_up], [-s.mount_x, s.mount_low], [s.mount_x, s.mount_low]])
+    outline = plate - opening - bushes - screws - mounts
+  }
+  plate = extrude(plan, s.diffuser_t)
+  // The encoders' bodies seat on the back of this layer, and their nuts on its front
+  frame encoder_0 = place(origin: [-s.knob_gap, s.diffuser_back, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame encoder_1 = place(origin: [0, s.diffuser_back, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame encoder_2 = place(origin: [s.knob_gap, s.diffuser_back, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_0 = place(origin: [-s.knob_gap, s.face_back - 0.5 mm, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_1 = place(origin: [0, s.face_back - 0.5 mm, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_2 = place(origin: [s.knob_gap, s.face_back - 0.5 mm, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame knob_0 = place(origin: [-s.knob_gap, s.face_back - 2.4 mm, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame knob_1 = place(origin: [0, s.face_back - 2.4 mm, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame knob_2 = place(origin: [s.knob_gap, s.face_back - 2.4 mm, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_0 = place(origin: [-s.knob_gap, s.face_back, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_1 = place(origin: [0, s.face_back, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame front_2 = place(origin: [s.knob_gap, s.face_back, -s.knob_drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

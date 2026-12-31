@@ -1,0 +1,8 @@
+partdown 3
+assembly "ShiftBus plate with its labels" {
+  // why: these print as one object, so they are a set of their own
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  use lights = part("lights.part", plate_t: plate_t)
+  use lights_white = part("lights_white.part", label_t: lights.label_t)
+  joint lights_white_in = fixed(lights.face, lights_white.seat, same_way: true)
+}

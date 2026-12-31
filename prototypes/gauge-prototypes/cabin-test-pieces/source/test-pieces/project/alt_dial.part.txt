@@ -1,0 +1,76 @@
+partdown 3
+part "Radar altitude dial" {
+  // One piece of the user's 1/16 inch engraving sheet: a thin black skin over a white body. The marks are cut through the skin, and the LEDs light the white from behind. Nothing else lies behind it
+  // Drawn at the test module's size. The real gauge is about twice as wide with its bezel
+  material "Two-ply acrylic" (density: 1190 kg/m3)
+  color "#1f2123"
+  made by laser then engrave
+  or made by cnc_router then engrave, material "Two-ply acrylic" (density: 1190 kg/m3)
+  use rim = part("bezel.part")
+  param dial_t = 1/16 inch in 1.5..3.2 mm "Dial thickness"
+  param engrave = 0.3 mm in 0.1..0.6 mm "Engraving depth"
+  sketch plan on xy {
+    // The notch at the bottom keeps the dial from turning
+    // Room for the lit ring's feet, all hidden behind the bezel's lip
+    feet_ways = (circle(r: 26 mm) - circle(r: 23.65 mm)) & (turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 27 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 63 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 117 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 153 deg) + turn(rect(30 mm, 8.8 mm, center: [15 mm, 0]), 205 deg) + turn(rect(30 mm, 8.8 mm, center: [15 mm, 0]), 237 deg) + turn(rect(30 mm, 8.8 mm, center: [15 mm, 0]), 295 deg) + turn(rect(30 mm, 10.4 mm, center: [15 mm, 0]), 333 deg))
+    outline = circle(d: rim.disc_d) - rect(3.4 mm, 2.4 mm, center: [0, -rim.disc_d / 2]) - rect(3 mm, 5.4 mm, center: [24.95 mm, 0]) - rect(3 mm, 5.4 mm, center: [-24.95 mm, 0]) - rect(5.4 mm, 3 mm, center: [0, 24.95 mm]) - turn(rect(3 mm, 4.4 mm, center: [24.95 mm, 0]), -102 deg) - feet_ways
+  }
+  plate = extrude(plan, dial_t)
+  // A bearing for the index sleeve
+  hub_hole = hole(plate.top, at: [0, 0], d: 5.7 mm)
+  // rough: angles are read from the sim picture, with 5000 at 330 degrees. The sim's own table puts it at 342
+  sketch dial_plan on plate.top {
+    zero = rect(0.8 mm, 2.6 mm, center: [0, -20.9 mm])
+    t10 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 170.4 deg)
+    t20 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 160.8 deg)
+    t30 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 151.2 deg)
+    t40 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 141.6 deg)
+    t50 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), 132.0 deg)
+    t60 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 123.6 deg)
+    t70 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 115.2 deg)
+    t80 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 106.8 deg)
+    t90 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 98.4 deg)
+    t100 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), 90.0 deg)
+    t125 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 81.5 deg)
+    t150 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), 73.0 deg)
+    t175 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 63.5 deg)
+    t200 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), 54.0 deg)
+    t300 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), 34.0 deg)
+    t400 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), 15.0 deg)
+    t500 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -2.0 deg)
+    t600 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -18.0 deg)
+    t700 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -24.5 deg)
+    t800 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -31.0 deg)
+    t900 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -37.0 deg)
+    t1000 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -43.0 deg)
+    t1250 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -54.5 deg)
+    t1500 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -66.0 deg)
+    t1750 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -77.5 deg)
+    t2000 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -89.0 deg)
+    t2500 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -99.5 deg)
+    t3000 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -110.0 deg)
+    t3500 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -120.0 deg)
+    t4000 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -130.0 deg)
+    t4500 = turn(rect(0.4 mm, 1.6 mm, center: [0, 21.40 mm]), -140.0 deg)
+    t5000 = turn(rect(0.8 mm, 2.6 mm, center: [0, 20.90 mm]), -150.0 deg)
+    n50 = text("50", height: 1.9 mm, font: bold, at: [-12.04 mm, -11.79 mm], align: center)
+    n100 = text("100", height: 1.9 mm, font: bold, at: [-16.60 mm, -0.95 mm], align: center)
+    n150 = text("150", height: 1.9 mm, font: bold, at: [-15.11 mm, 3.67 mm], align: center)
+    n200 = text("200", height: 1.9 mm, font: bold, at: [-12.94 mm, 8.45 mm], align: center)
+    n400 = text("400", height: 1.9 mm, font: bold, at: [-4.24 mm, 14.89 mm], align: center)
+    n600 = text("600", height: 1.9 mm, font: bold, at: [5.07 mm, 14.65 mm], align: center)
+    n1000 = text("1000", height: 1.9 mm, font: bold, at: [10.78 mm, 10.61 mm], align: center)
+    n2000 = text("2000", height: 1.9 mm, font: bold, at: [15.40 mm, -0.68 mm], align: center)
+    n3000 = text("3000", height: 1.9 mm, font: bold, at: [13.91 mm, -6.01 mm], align: center)
+    n5000 = text("5000", height: 1.9 mm, font: bold, at: [7.90 mm, -14.63 mm], align: center)
+    radar = text("RADAR", height: 2.7 mm, font: bold, at: [0, 4.4 mm], align: center)
+    altitude = text("ALTITUDE", height: 2.5 mm, font: bold, at: [0, -7.6 mm], align: center)
+    feet = text("FEET", height: 1.9 mm, font: bold, at: [0, -10.6 mm], align: center)
+    // Only drawn: the flag has no mechanism here
+    flag = rect(9.2 mm, 3.4 mm, center: [0, 10.4 mm]) - rect(8.4 mm, 2.6 mm, center: [0, 10.4 mm])
+  }
+  legend = cut(dial_plan, depth: engrave)
+  color legend.floor "#f4f1e6"
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, dial_t], z: [0, 0, 1], x: [1, 0, 0])
+}

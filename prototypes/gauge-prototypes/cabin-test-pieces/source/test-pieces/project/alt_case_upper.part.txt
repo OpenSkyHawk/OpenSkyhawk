@@ -1,0 +1,77 @@
+partdown 3
+part "Altimeter case, upper half" {
+  // Upper half of the case behind the front section. The boards are plugged together first, laid in the lower half, and closed in by the upper one
+  // Height 0 is the front of the motor board. Prints standing on its closed back
+  material "PETG"
+  color "#77808a"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+  use front = part("front_section.part")
+  use board = part("gauge_board.part")
+  // Front of the motor board to the front of the main board
+  param stack = 34.6 mm in 13..36 mm "Front board to rear board"
+  // The index board
+  param middle = 20 mm in 18..24 mm "Front board to middle board"
+  // why: 5.4 for the tall capacitor and 2 of air
+  param room = 7.5 mm in 7..14 mm "Room behind the rear board"
+  param back_t = 2.6 mm in 2.4..4 mm "Back thickness"
+  param outer_d = 55.4 mm in 54..56 mm "Outside diameter"
+  param bore_d = 46.4 mm in 45..47 mm "Inside diameter"
+  // Above 0 where the pin rows are off the middle, as on the real boards
+  param row_up = 0 mm in 0..1.3 mm "Pin rows, above the shaft"
+  // Under the screw heads, from the front
+  param screw_seat = 37.5 mm in 14..40 mm "Under the screw heads"
+  param lap = 2 mm in 1..3 mm "Lip, height"
+  // why: the lip can't bottom out and hold the halves open
+  param lap_deep = 2.4 mm in 1.2..3.4 mm "Lip groove, depth"
+  param lap_gap = 0.2 mm in 0.1..0.4 mm "Lip, play beside it"
+  let main_z = -stack
+  let main_back = main_z - board.board_t
+  let floor_z = main_back - room
+  let end_z = floor_z - back_t
+  // why: shallower than the thinnest board, so the four screws always grip the motor board's edge
+  let rim_z = 1.35 mm - board.board_t
+  let bore_r = bore_d / 2
+  // The boards are 24.7 mm in radius
+  let slot_r = 24.9 mm
+  sketch plan on xy(end_z) { outline = offset(offset(circle(d: outer_d) + repeat(circle(d: 9 mm), at: mirrored([[front.strap_x, front.strap_y]], across: both)), 2 mm), -2 mm) }
+  body = extrude(plan, rim_z - end_z)
+  // Wider beside the two rows of pins, for 2 mm of room
+  sketch inside_top on xy(5 mm) { inside = circle(r: bore_r) + (circle(r: 24.7 mm) & offset(rect(42.24 mm, 15.24 mm, center: [0, row_up]), 2 mm)) }
+  inside = cut(inside_top, depth: 5 mm - floor_z)
+  // why: small parts and joints stand near the lower edge between the real boards
+  sketch low_plan on xy(5 mm) { low_room = circle(r: 24.2 mm) & rect(27 mm, 12 mm, center: [0, -20 mm]) }
+  low_room = cut(low_plan, depth: 5 mm - main_z)
+  sketch pocket_plan on xy(5 mm) { pocket = circle(r: slot_r) }
+  motor_pocket = cut(pocket_plan, depth: 5 mm + board.board_t)
+  // Groove for the rear board. It rests on the lower step, and its front edge meets a 45 degree slope, which prints without supports
+  sketch main_groove_plan on xz { groove = polygon([[20 mm, main_back - 0.1 mm], [slot_r, main_back - 0.1 mm], [slot_r, main_z + 0.3 mm], [slot_r - 4 mm, main_z + 4.3 mm], [20 mm, main_z + 4.3 mm]]) }
+  main_groove = cut(main_groove_plan, axis: y)
+  // Groove for the middle board, made like the rear one
+  sketch mid_groove_plan on xz { groove = polygon([[20 mm, -middle - board.board_t - 0.1 mm], [slot_r, -middle - board.board_t - 0.1 mm], [slot_r, -middle + 0.3 mm], [slot_r - 4 mm, -middle + 4.3 mm], [20 mm, -middle + 4.3 mm]]) }
+  mid_groove = cut(mid_groove_plan, axis: y)
+  // why: the boards have one short flat at the bottom. This key meets it, so they can't go in turned
+  sketch key_plan on xy(floor_z) { key = circle(r: 25.5 mm) & rect(8 mm, 2 mm, center: [0, -25.5 mm]) }
+  key = extrude(key_plan, rim_z - floor_z)
+  screws = hole(body.start, at: mirrored([[front.strap_x, front.strap_y]], across: both), d: 3.4 mm)
+  // The screw heads sit in deep wells, so 40 mm screws do
+  sketch well_plan on xy(-screw_seat) { wells = repeat(circle(d: 6.2 mm), at: mirrored([[front.strap_x, front.strap_y]], across: both)) }
+  wells = cut(well_plan, depth: 60 mm)
+  // why: two thin steps let the printer bridge each well before the smaller hole starts, with no supports
+  sketch bridge_a_plan on xy(0.2 mm - screw_seat) { bridge_a = repeat(rect(5.6 mm, 3.4 mm), at: mirrored([[front.strap_x, front.strap_y]], across: both)) }
+  bridge_a = cut(bridge_a_plan, depth: 0.3 mm)
+  sketch bridge_b_plan on xy(0.4 mm - screw_seat) { bridge_b = repeat(rect(3.4 mm, 3.4 mm), at: mirrored([[front.strap_x, front.strap_y]], across: both)) }
+  bridge_b = cut(bridge_b_plan, depth: 0.4 mm)
+  sketch other_plan on xy(5 mm) { other = rect(90 mm, 50 mm, center: [0, -25 mm]) }
+  other_half = cut(other_plan)
+  // The step that the lower half's lip slides into
+  sketch step_plan on xy(5 mm) { step = rect(26.3 mm + lap_gap - 24 mm, 2 * lap_deep, center: [(26.3 mm + lap_gap + 24 mm) / 2, 0]) + rect(26.3 mm + lap_gap - 24 mm, 2 * lap_deep, center: [-(26.3 mm + lap_gap + 24 mm) / 2, 0]) }
+  step = cut(step_plan)
+  sketch air_plan on xy(floor_z) { air = repeat(circle(d: 3 mm), at: [[16 mm, 5 mm], [-16 mm, 5 mm], [16 mm, 9.5 mm], [-16 mm, 9.5 mm]]) }
+  air_holes = cut(air_plan, depth: back_t)
+  frame front_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame main_seat = place(origin: [0, 0, main_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_right = place(origin: [front.strap_x, front.strap_y, -screw_seat], z: [0, 0, -1], x: [1, 0, 0])
+  frame screw_left = place(origin: [-front.strap_x, front.strap_y, -screw_seat], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, end_z], z: [0, 0, -1], x: [1, 0, 0])
+}

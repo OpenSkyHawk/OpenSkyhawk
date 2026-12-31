@@ -1,0 +1,20 @@
+partdown 3
+part "Test: bezel skirt" {
+  // The round bezel, cut off just in front of the panel and without its ears. The skirt is whole and at full depth, with its clear end in the same filament
+  material "PETG"
+  made by print
+  use bezel = part("cabin_bezel.part")
+  use band = part("bezel_band.part", stack_t: 7.9375 mm)
+  use rim = part("bezel.part")
+  param flange_t = 1.2 mm in 1..2.4 mm "What is left of the bezel"
+  let depth = band.stack_t - band.foot
+  body = import(bezel)
+  sketch above_plan on xy(20 mm) { above = rect(90 mm, 90 mm) }
+  above = cut(above_plan, depth: 20 mm - flange_t)
+  sketch ears_plan on xy(20 mm) { ears = rect(90 mm, 90 mm) - circle(d: bezel.outer_d) }
+  ears = cut(ears_plan, depth: 40 mm)
+  sketch skirt_plan on xy(-1 mm) { skirt = circle(d: rim.guide_d) - circle(d: rim.gauge_d) }
+  skirt = extrude(skirt_plan, depth - 1 mm, down: true)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, flange_t], z: [0, 0, 1], x: [1, 0, 0])
+}

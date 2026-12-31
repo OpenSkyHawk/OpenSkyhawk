@@ -1,0 +1,19 @@
+partdown 3
+part "Rotary encoder" {
+  // rough: usual EC11 sizes, not measured from a real one
+  material "360 brass"
+  mass 6 g
+  bought
+  designation "EC11 rotary encoder, M7 x 0.75 thread, 20 mm splined shaft"
+  color "#b8bcc0"
+  // z = 0 is the front of the body, against the panel
+  sketch body_plan on xy { body = rect(12 mm, 12 mm, corner: 0.5 mm) }
+  body = extrude(body_plan, 6.5 mm, down: true)
+  sketch thread_plan on xy { neck = circle(d: 6.8 mm) - circle(d: 6.2 mm) }
+  neck = extrude(thread_plan, 7 mm)
+  // Pins at the sides, so that they stay clear of the wheels above
+  sketch pin_plan on xy(-6 mm) { pins = repeat(rect(0.5 mm, 1 mm), at: [[-5.5 mm, -2.5 mm], [-5.5 mm, 0], [-5.5 mm, 2.5 mm], [5.5 mm, -2.5 mm], [5.5 mm, 2.5 mm]]) }
+  pins = extrude(pin_plan, 4 mm, down: true)
+  color pins.sides + pins.end "#d9b65c"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

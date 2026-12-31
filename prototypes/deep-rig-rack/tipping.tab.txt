@@ -1,0 +1,54 @@
+{
+ "title": "Check tipping",
+ "about": "Estimated push at which the rack tips, unclamped",
+ "show": "model",
+ "format": "4.162",
+ "headline": "Tips back at {back as force:1}",
+ "note": "Hand calculation from estimated weights, with no clamp. The rack may slide first.",
+ "look": "right",
+ "faint": [
+  "right_wall"
+ ],
+ "let": {
+  "y0": "-floor.toe + 10 mm - 6.35 mm",
+  "y1": "main.heel - 10 mm + 6.35 mm",
+  "x1": "floor.edge - 10 mm + 6.35 mm",
+  "back": "all.mass * gravity * (y1 - all.y) / h",
+  "fwd": "all.mass * gravity * (all.y - y0) / h",
+  "side": "all.mass * gravity * x1 / h"
+ },
+ "rows": [
+  {
+   "name": "Push height",
+   "slider": "h",
+   "range": [
+    "60 mm",
+    "228 mm"
+   ],
+   "start": "178 mm",
+   "step": "2 mm",
+   "shownAs": "length"
+  },
+  {
+   "name": "Backward push",
+   "value": "{back as force:1}",
+   "color": "orange",
+   "parts": [
+    "sensor_rig"
+   ]
+  },
+  {
+   "name": "Forward pull",
+   "value": "{fwd as force:1}"
+  },
+  {
+   "name": "Sideways nudge",
+   "value": "{side as force:1}"
+  },
+  {
+   "name": "Whole rack",
+   "value": "{all.mass as mass}",
+   "note": "The drum rig's {drum_rig.rig_mass as mass} and the sensor rig's {sensor_rig.rig_mass as mass} are estimates from their own designs. Weigh them and change them in the model."
+  }
+ ]
+}

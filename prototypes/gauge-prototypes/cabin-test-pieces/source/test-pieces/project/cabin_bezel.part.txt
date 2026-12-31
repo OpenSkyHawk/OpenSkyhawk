@@ -1,0 +1,49 @@
+partdown 3
+part "Round bezel" {
+  // Round, with two screw ears at the top like the cabin pressure gauge. It fits the same hole and four screws as the other gauges
+  // Two slim tabs at the bottom take the other two screws
+  material "PETG"
+  color "#33373b"
+  made by print(multicolor: true, piece: "bezel")
+  or made by print(process: "SLS"), material "PA12"
+  use rim = part("bezel.part")
+  // rough: no size is documented for this gauge. These follow the shared hole, and the picture's proportions
+  param view_d = 47.289 mm in 44..47.6 mm "Window opening"
+  param outer_d = 54.9 mm in 54.6..55.4 mm "Outside diameter"
+  param high = 5.6 mm in 5.5..8 mm "Height above the panel"
+  let ear_w = rim.head_d + 3.4 mm
+  let tab_w = rim.head_d + 2.6 mm
+  param glass_h = 2.6 mm in 2.4..2.8 mm "Panel to window"
+  let screw_x = rim.screw_x
+  let screw_y = rim.screw_y
+  let gauge_d = rim.gauge_d
+  let glass_t = 1/16 inch
+  let dial_scale = view_d / 43.6 mm
+  let slope_z = glass_h + glass_t - 0.2 mm
+  sketch plan on xy {
+    ears = slot(from: [0, 0], to: [screw_x, screw_y], width: ear_w) + slot(from: [0, 0], to: [-screw_x, screw_y], width: ear_w)
+    outline = offset(offset(circle(d: outer_d) + ears, 2 mm), -2 mm)
+  }
+  ring_body = extrude(plan, high)
+  // The lower two are slimmer, with a wide bevel, so the eye goes to the round shape and the upper ears
+  sketch tab_plan on xy {
+    tabs = slot(from: [0, 0], to: [screw_x, -screw_y], width: tab_w) + slot(from: [0, 0], to: [-screw_x, -screw_y], width: tab_w)
+    tab_outline = tabs - circle(d: outer_d - 2.4 mm)
+  }
+  low_tabs = extrude(tab_plan, high)
+  tab_rim = chamfer(edges(low_tabs.end, low_tabs.sides), 0.9 mm)
+  // why: the lip starts as a 45 degree slope, and it prints face down with no supports. The window's edge rests on the slope
+  sketch opening_half on xz {
+    opening = polygon([[0, -1 mm], [gauge_d / 2, -1 mm], [gauge_d / 2, slope_z], [view_d / 2, slope_z + (gauge_d - view_d) / 2], [view_d / 2, high + 1 mm], [0, high + 1 mm]])
+  }
+  opening = cut(opening_half, axis: y)
+  // Skirt through the panel's hole, down to the panel's white layer. The clear band goes on from there
+  // why: the user wants the gauge closed all round where it passes the panel, and suggested that the bezel do it
+  sketch skirt_plan on xy { skirt = circle(d: rim.guide_d) - circle(d: gauge_d) }
+  skirt = extrude(skirt_plan, 1.6375 mm, down: true)
+  screws = hole(ring_body.top, at: mirrored([[screw_x, screw_y]], across: both), d: rim.panel_screw_d)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_seat = place(origin: [0, 0, glass_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring_body.top, at: [0, 0])
+}

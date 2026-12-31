@@ -1,0 +1,21 @@
+partdown 3
+part "Motor spacer" {
+  // Holds an X27.589 off its board, so the sensor's trimmed solder joints fit between them. Height 0 is its front, against the board
+  material "PETG"
+  color "#8a9098"
+  made by print(walls: 3, infill: 100, layer: 0.2 mm)
+  use board = part("gauge_board.part")
+  // why: the joints stand 0.5 mm behind the board, and the motor's body starts 0.3 mm behind its own pads. This leaves 0.2 mm of air
+  param thick = 0.4 mm in 0.4..0.8 mm "Thickness"
+  sketch plan on xy {
+    outline = circle(r: 14.4 mm, center: [0, 5.63 mm])
+    ways = circle(d: 5 mm) + circle(d: 3.6 mm, center: [board.peg_x, board.peg_y]) + circle(d: 3.6 mm, center: [-board.peg_x, board.peg_y]) + circle(d: 3.6 mm, center: [0, board.top_peg_y]) + circle(d: 2 mm, center: [board.pin_x, board.pin_low]) + circle(d: 2 mm, center: [board.pin_x, board.pin_high]) + circle(d: 2 mm, center: [-board.pin_x, board.pin_low]) + circle(d: 2 mm, center: [-board.pin_x, board.pin_high])
+    // One window for the sensor's joints. It runs into the shaft's hole
+    joints = rect(5.2 mm, 7.4 mm, center: [0, 5.9 mm])
+    shape = outline - ways - joints
+  }
+  plate = extrude(plan, thick, down: true)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, -thick], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

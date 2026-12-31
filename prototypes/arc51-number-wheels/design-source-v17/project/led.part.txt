@@ -1,0 +1,15 @@
+partdown 3
+part "Red LED" {
+  use s = part("module.part")
+  material "Epoxy" (density: 1200 kg/m3)
+  bought
+  // rough: usual 3 mm LED sizes
+  designation "3 mm red LED, round and diffused"
+  color "#d8352a"
+  sketch flange_plan on xy { flange = circle(d: s.led_d + 0.8 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  sketch body_plan on xy { body = circle(d: s.led_d) }
+  body = extrude(body_plan, 5.3 mm)
+  dome = fillet(edges(body.end, body.sides), 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

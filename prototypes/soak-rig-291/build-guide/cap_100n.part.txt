@@ -1,0 +1,17 @@
+partdown 3
+part "100 nF filter capacitor" {
+  material "Steatite"
+  mass 0.2 g
+  color "#c9962e"
+  bought
+  designation "100 nF ceramic, 5 mm lead spacing, through-hole"
+
+  // Joins a filter resistor's far end, at the origin, to the ground wire beside it
+  param gap = 5.1 mm in 4..10 mm "Distance to the ground wire"
+  sketch body_plan on xy(0.6 mm) { body = rect(3 mm, 2.4 mm, center: [gap / 2, 0], corner: 0.8 mm) }
+  body = extrude(body_plan, 3.6 mm)
+  sketch lead_plan on xy(0.1 mm) { leads = rect(gap - 1.5 mm, 0.5 mm, center: [gap / 2, 0]) }
+  leads = extrude(lead_plan, 0.5 mm)
+  color leads "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Magnet" {
+  use s = part("module.part")
+  material "Neodymium magnet" (density: 7500 kg/m3)
+  bought
+  // rough: its south pole must face the numbers
+  designation "Neodymium cube magnet, 5 x 5 x 5 mm"
+  color "#c7cacd"
+  sketch plan on xy { cube = rect(s.magnet_w, s.magnet_w) }
+  cube = extrude(plan, s.magnet_w)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

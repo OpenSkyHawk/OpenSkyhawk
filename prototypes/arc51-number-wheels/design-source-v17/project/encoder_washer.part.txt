@@ -1,0 +1,10 @@
+partdown 3
+part "Encoder washer" {
+  material "304 stainless"
+  bought
+  designation ""
+  color "#a9adb1"
+  sketch plan on xy { washer = circle(d: 11 mm) - circle(d: 7.2 mm) }
+  washer = extrude(plan, 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

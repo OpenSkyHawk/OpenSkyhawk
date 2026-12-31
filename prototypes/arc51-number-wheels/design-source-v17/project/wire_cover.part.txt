@@ -1,0 +1,25 @@
+partdown 3
+// why: a part of its own, so that the wires are laid in from the side with their plugs on, away from everything that turns
+part "Wire cover" {
+  use s = part("module.part")
+  material "PETG"
+  made by print(walls: 4, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  color "#76857c"
+  param deep = 9.1 mm in 8..10 mm "Cover depth"
+  let skin = 1.6 mm
+  // Starts behind the selector switches of the real panel, and ends level with the housing's rim. It is closed at the back
+  sketch outer_plan on yz(-s.half_w - deep) { outer = polygon([[13 mm, s.house_top], [s.rim, s.house_top], [s.rim, s.house_low], [13 mm, s.house_low]], corner: 4 mm) }
+  outer = extrude(outer_plan, deep)
+  sketch inner_plan on yz(-s.half_w) { inner = polygon([[14.6 mm, 23 mm], [s.rim - skin, 23 mm], [s.rim - skin, -23 mm], [14.6 mm, -23 mm]], corner: 2.5 mm) }
+  inner = cut(inner_plan, depth: deep - skin)
+  // Open notch in the front end, where the knobs' three cables come in from behind the panel
+  sketch knob_way_plan on yz(-s.half_w) { knob_way = polygon([[10 mm, s.knob_in_low], [17 mm, s.knob_in_low], [17 mm, s.knob_in_top], [10 mm, s.knob_in_top]]) }
+  knob_way = cut(knob_way_plan, depth: s.knob_in_deep)
+  sketch pillars_plan on yz(-s.half_w - deep + 1 mm) { pillars = repeat(circle(d: 8 mm), at: [[43.000 mm, 18.500 mm], [43.000 mm, -18.500 mm], [105.000 mm, 19.500 mm], [105.000 mm, -18.500 mm]]) }
+  pillars = extrude(pillars_plan, deep - 1 mm)
+  sketch holes_plan on yz { holes = repeat(circle(d: 3.4 mm), at: [[43.000 mm, 18.500 mm], [43.000 mm, -18.500 mm], [105.000 mm, 19.500 mm], [105.000 mm, -18.500 mm]]) }
+  holes = cut(holes_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(outer.start, at: [0, 0])
+}

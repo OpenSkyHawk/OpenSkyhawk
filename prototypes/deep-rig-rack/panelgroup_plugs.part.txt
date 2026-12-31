@@ -1,0 +1,16 @@
+partdown 3
+part "PanelGroup base plug headers" {
+  material "PA66" (density: 1300 kg/m3)
+  color "#ddd8c8"
+  bought
+  designation ""
+
+  // rough: only the larger parts of the KiCad model. Small surface-mount parts are left out
+  parts = import("panelgroup_plugs.step")
+  // Pins cut off at the board's face. They stick out about 3.5 mm on the other side
+  pins_off = cut(below: xy(1.6 mm))
+  // rough: these two plain blocks stand in for the 12 V headers J2 and J6, which have no 3D model
+  sketch header_plan on xy(1.6 mm) { headers = rect(5.4 mm, 9.6 mm, center: [68.46 mm, -10.76 mm]) + rect(5.4 mm, 9.6 mm, center: [78.35 mm, -10.56 mm]) }
+  power_headers = extrude(header_plan, 12.8 mm)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,60 @@
+partdown 3
+part "Console shelf" {
+  use rib = part("rib.part")
+  use upright = part("panel_upright.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e6cfa8"
+  made by laser then engrave
+  or made by cnc_router then engrave
+
+  // why: the project's panels are 5.75 inch wide, which is 36.5 mm at 1:4
+  param panel_w = 5.75 inch in 5..6.5 inch "Panel width, full size"
+  param line_w = 0.3 mm in 0.1..0.6 mm "Engraved line width"
+
+  // why: the frame narrows, so the two sides are mirror images. 0 is the right one, seen from the seat's back
+  param side: count = 0 in 0..1 "Side: 0 right, 1 left"
+
+  let s = rib.s
+  let way = 1 - 2 * side
+  let front = -rib.length / 2
+  let back = rib.length / 2
+  // Seen from above, with both long edges following the frame's sides
+  let half = formula(y, is: rib.half_mid + y * rib.run)
+  let edge = formula(y, is: half(y) - 0.3 mm)
+  let tip = formula(y, is: half(y) - rib.console_w * s)
+  let tongue = formula(y1, y2, is: polygon([[way * (edge(y1) - 1 mm), y1], [way * (edge(y1) + 28 mm * s), y1], [way * (edge(y2) + 28 mm * s), y2], [way * (edge(y2) - 1 mm), y2]]))
+  let gap = rib.slot_w / 2
+  sketch plan on xy {
+    shelf = polygon([[way * tip(front), front], [way * edge(front), front], [way * edge(back), back], [way * tip(back), back]])
+    tongue_a = tongue(rib.spots[0] + gap, rib.spots[1] - gap)
+    tongue_b = tongue(rib.spots[1] + gap, rib.spots[2] - gap)
+    tongue_c = tongue(rib.spots[2] + gap, rib.spots[3] - gap)
+    tongue_d = tongue(rib.spots[3] + gap, rib.spots[4] - gap)
+    tongue_e = tongue(rib.spots[4] + gap, rib.spots[5] - gap)
+    outline = shelf + tongue_a + tongue_b + tongue_c + tongue_d + tongue_e
+  }
+  board = extrude(plan, rib.sheet)
+
+  // A front panel upright stands in these
+  sketch foot_plan on xy { feet = repeat(rect(rib.slot_w, upright.tab_l + rib.slot_play, center: [way * upright.side_x, 0]), at: [[0, upright.tab_y[0]], [0, upright.tab_y[1]]]) }
+  upright_slots = cut(foot_plan)
+
+  // Blank panels, in heights that real ones come in: 3/8 inch units, full size
+  // rough: which panels go where isn't decided
+  let unit = 3/8 inch * s
+  // why: they begin behind the front panel, as its uprights stand ahead of that
+  let start = upright.low_y + 124 mm * s
+  let mid_y = formula(from, units, is: start + (from + units / 2) * unit * cos(rib.angle))
+  let panel = formula(from, units, is: rect(panel_w * s, units * unit, center: [way * (half(mid_y(from, units)) - rib.console_w * s / 2), mid_y(from, units)], corner: 6 mm * s, turn: -way * rib.angle))
+  let ring = formula(from, units, is: panel(from, units) - offset(panel(from, units), -line_w))
+  sketch panel_lines on board.top {
+    a = ring(0, 24)
+    b = ring(24.5, 15)
+    c = ring(40, 18)
+    d = ring(58.5, 12)
+    e = ring(71, 26)
+  }
+  panel_outlines = cut(panel_lines, depth: 0.3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

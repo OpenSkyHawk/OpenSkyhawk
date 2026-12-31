@@ -1,0 +1,29 @@
+partdown 3
+part "ITR20403 slotted sensor" {
+  // Beam-break sensor, soldered through the board with its slot facing away from it. Sizes as on the maker's drawing, whose general tolerance is 0.25 mm
+  // The beam runs along x, across the slot. Height 0 is the board's front
+  material "Black plastic" (density: 1300 kg/m3)
+  color "#17181a"
+  bought
+  designation "Everlight ITR20403 slotted optical sensor, through-hole"
+  // Behind the front of the board: the board, and 0.5 mm of trimmed joint
+  param lead_l = 2.1 mm in 1.9..3.7 mm "Leads, after trimming"
+  let body_h = 5.4 mm
+  let slot_low = 1.5 mm
+  let beam_h = 4.2 mm
+  sketch plan on xy { shape = rect(6.4 mm, 4.2 mm) }
+  body = extrude(plan, body_h)
+  sketch slot_plan on body.end { gap = rect(3 mm, 6 mm) }
+  gap = cut(slot_plan, depth: body_h - slot_low)
+  // The two windows that the beam passes through
+  sketch slit_plan on yz(0) { slits = rect(0.4 mm, 1.4 mm, center: [0, beam_h]) }
+  slits = cut(slit_plan, depth: 3.4 mm, both: true)
+  color slits "#5a2f6b"
+  sketch lead_plan on xy(-lead_l) { leads = rect(0.4 mm, 0.15 mm, center: [2.5 mm, 1.27 mm]) + rect(0.4 mm, 0.15 mm, center: [2.5 mm, -1.27 mm]) + rect(0.4 mm, 0.15 mm, center: [-2.5 mm, 1.27 mm]) + rect(0.4 mm, 0.15 mm, center: [-2.5 mm, -1.27 mm]) }
+  leads = extrude(lead_plan, lead_l + 0.3 mm)
+  color leads "#c9ccd0"
+  // The two posts lie across the beam, under the middle of the slot, 2.5 mm apart on the maker's drawing
+  sketch post_plan on xy(-0.8 mm) { posts = circle(d: 1.4 mm, center: [0, 1.25 mm]) + circle(d: 1 mm, center: [0, -1.25 mm]) }
+  posts = extrude(post_plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

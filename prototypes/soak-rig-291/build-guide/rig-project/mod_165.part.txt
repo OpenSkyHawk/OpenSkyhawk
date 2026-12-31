@@ -1,0 +1,68 @@
+partdown 3
+part "Input shift register module" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#a3262a"
+  bought
+  designation "74HC165 shift register module, red"
+
+  // why: names and order from the seller's photo. CE and LD work when low
+  // rough: size scaled from the pins in the photo, to within about 1 to 2 mm. Heights are guesses. Check names against yours
+  param long = 29.5 mm in 26.5..32.5 mm "Module length"
+  param wide = 19.5 mm in 16.5..21 mm "Module width"
+  // rough: stands on a foam pad, which gives the solder joints room
+  param pad = 4 mm in 3..8 mm "Foam pad under it"
+  sketch pad_plan on xy { pad_shape = rect(long - 9 mm, wide - 7 mm) }
+  pad_block = extrude(pad_plan, pad)
+  sketch board_plan on xy(pad) { board = rect(long, wide) }
+  board = extrude(board_plan, 1.6 mm)
+  // As you face the names, right way up
+  let top = pad + 1.6 mm
+  frame face = place(origin: [0, 0, top], z: [0, 0, 1], x: [-1, 0, 0])
+  frame up = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, -1, 0])
+  frame down = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, 1, 0])
+  sketch ring_plan on face { rings = repeat(circle(d: 1.9 mm) - circle(d: 1 mm), at: [[-13.6 mm, 7.5 mm], [-13.6 mm, 4.96 mm], [-13.6 mm, 2.42 mm], [-13.6 mm, -0.12 mm], [-13.6 mm, -2.66 mm], [-13.6 mm, -5.2 mm], [13.6 mm, 7.5 mm], [13.6 mm, 4.96 mm], [13.6 mm, 2.42 mm], [13.6 mm, -0.12 mm], [13.6 mm, -2.66 mm], [13.6 mm, -5.2 mm], [-8.89 mm, -8.6 mm], [-6.35 mm, -8.6 mm], [-3.81 mm, -8.6 mm], [-1.27 mm, -8.6 mm], [1.27 mm, -8.6 mm], [3.81 mm, -8.6 mm], [6.35 mm, -8.6 mm], [8.89 mm, -8.6 mm]]) }
+  rings = extrude(ring_plan, 0.12 mm)
+  sketch bore_plan on face { bores = repeat(circle(d: 1 mm), at: [[-13.6 mm, 7.5 mm], [-13.6 mm, 4.96 mm], [-13.6 mm, 2.42 mm], [-13.6 mm, -0.12 mm], [-13.6 mm, -2.66 mm], [-13.6 mm, -5.2 mm], [13.6 mm, 7.5 mm], [13.6 mm, 4.96 mm], [13.6 mm, 2.42 mm], [13.6 mm, -0.12 mm], [13.6 mm, -2.66 mm], [13.6 mm, -5.2 mm], [-8.89 mm, -8.6 mm], [-6.35 mm, -8.6 mm], [-3.81 mm, -8.6 mm], [-1.27 mm, -8.6 mm], [1.27 mm, -8.6 mm], [3.81 mm, -8.6 mm], [6.35 mm, -8.6 mm], [8.89 mm, -8.6 mm]]) }
+  bores = extrude(bore_plan, 0.03 mm)
+  sketch chip_plan on face { chip = rect(9.9 mm, 5.3 mm, center: [0 mm, 0.8 mm]) }
+  chip = extrude(chip_plan, 2.2 mm)
+  sketch face_names on face {
+    t1 = text("SER_IN", height: 1.15 mm, stroke: 0.20 mm, at: [-12.10 mm, 6.92 mm], align: left)
+    t2 = text("SH/LD", height: 1.15 mm, stroke: 0.20 mm, at: [-12.10 mm, 4.38 mm], align: left)
+    t3 = text("CLK", height: 1.15 mm, stroke: 0.20 mm, at: [-12.10 mm, 1.84 mm], align: left)
+    t4 = text("CE", height: 1.15 mm, stroke: 0.20 mm, at: [-12.10 mm, -0.69 mm], align: left)
+    t5 = text("GND", height: 1.15 mm, stroke: 0.20 mm, at: [-12.10 mm, -3.24 mm], align: left)
+    t6 = text("VCC", height: 1.15 mm, stroke: 0.20 mm, at: [-12.10 mm, -5.78 mm], align: left)
+    t7 = text("SER_OUT", height: 1.15 mm, stroke: 0.20 mm, at: [12.10 mm, 6.92 mm], align: right)
+    t8 = text("SH/LD", height: 1.15 mm, stroke: 0.20 mm, at: [12.10 mm, 4.38 mm], align: right)
+    t9 = text("CLK", height: 1.15 mm, stroke: 0.20 mm, at: [12.10 mm, 1.84 mm], align: right)
+    t10 = text("CE", height: 1.15 mm, stroke: 0.20 mm, at: [12.10 mm, -0.69 mm], align: right)
+    t11 = text("GND", height: 1.15 mm, stroke: 0.20 mm, at: [12.10 mm, -3.24 mm], align: right)
+    t12 = text("VCC", height: 1.15 mm, stroke: 0.20 mm, at: [12.10 mm, -5.78 mm], align: right)
+    chip_name = text("74HC165", height: 1.3 mm, stroke: 0.23 mm, at: [0 mm, -3.85 mm], align: center)
+  }
+  face_text = extrude(face_names, 0.1 mm)
+  sketch up_names on up {
+    t1 = text("A", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, 8.32 mm], align: left)
+    t2 = text("B", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, 5.77 mm], align: left)
+    t3 = text("C", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, 3.24 mm], align: left)
+    t4 = text("D", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, 0.70 mm], align: left)
+    t5 = text("E", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, -1.84 mm], align: left)
+    t6 = text("F", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, -4.38 mm], align: left)
+    t7 = text("G", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, -6.92 mm], align: left)
+    t8 = text("H", height: 1.15 mm, stroke: 0.20 mm, at: [-7.10 mm, -9.46 mm], align: left)
+  }
+  up_text = extrude(up_names, 0.1 mm)
+  color pad_block "#1d1f21"
+  color rings "#d9b45a"
+  color bores "#0c0d0e"
+  color chip "#202225"
+  color face_text "#f2f2ee"
+  color up_text "#f2f2ee"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The same seat turned half round, so that the names read upright from the panel's front
+  frame seat_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame input_a = place(origin: [8.89 mm, 8.6 mm, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame input_b = place(origin: [6.35 mm, 8.6 mm, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame input_c = place(origin: [3.81 mm, 8.6 mm, top], z: [0, 0, 1], x: [1, 0, 0])
+}

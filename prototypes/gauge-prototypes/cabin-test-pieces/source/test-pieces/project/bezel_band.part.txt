@@ -1,0 +1,16 @@
+partdown 3
+part "Clear band" {
+  // The rear end of the bezel's skirt, in clear. It closes the gauge where it passes the panel, and lets its light through to the panel's white layer
+  // Prints on top of the bezel, which lies face down, as its second filament
+  // Height 0 is the back of the bezel, on the front of the panel
+  material "Clear PETG" (density: 1270 kg/m3)
+  color "#c9dbe0"
+  made by print(multicolor: true, piece: "bezel")
+  use rim = part("bezel.part")
+  param stack_t = 7.9375 mm in 7.8..8 mm "Panel thickness, all layers together"
+  // why: 0.3 short of the front section, so that a thin panel still lets the bezel sit down on it
+  param foot = 3.15 mm in 3..4 mm "Lower end, above the back of the panel"
+  sketch plan on xy(foot - stack_t) { band = circle(d: rim.guide_d) - circle(d: rim.gauge_d) }
+  band = extrude(plan, stack_t - foot - 1.6375 mm)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

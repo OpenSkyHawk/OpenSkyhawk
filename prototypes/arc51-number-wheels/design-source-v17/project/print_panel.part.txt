@@ -1,0 +1,63 @@
+partdown 3
+// why: a stand-in for the three laser-cut layers, to try the fit before cutting acrylic. It lies on its front, so nothing needs supports
+part "Front panel, one printed piece" {
+  use s = part("module.part")
+  use face = part("faceplate.part")
+  use mid = part("diffuser.part")
+  use rear = part("backplate.part")
+  material "PLA"
+  made by print(walls: 4, infill: 25, layer: 0.2 mm, supports: false)
+  color "#1b1c1e"
+  // why: printed holes come out a little small, so each is wider than its laser-cut one
+  param hole_play = 0.2 mm in 0..0.4 mm "Extra width of printed holes"
+  // Layer height, since the bridges below are one layer each
+  let step = 0.2 mm
+  let bush = mid.bush_hole + hole_play
+  let nut = face.nut_room + 2 * hole_play
+  let body = rear.body_hole + 1.5 * hole_play
+  let screw_hole = 3.4 mm + hole_play
+  let mount = s.mount_hole + hole_play
+  let recess = s.mount_recess + 2 * hole_play
+  let knobs = [[-s.knob_gap, -s.knob_drop], [0, -s.knob_drop], [s.knob_gap, -s.knob_drop]]
+  let mounts_at = [[-s.mount_x, s.mount_up], [s.mount_x, s.mount_up], [-s.mount_x, s.mount_low], [s.mount_x, s.mount_low]]
+  let screws_at = [[-24 mm, 22.2 mm], [24 mm, 22.2 mm], [-32.6 mm, -22 mm], [30 mm, -22 mm]]
+  sketch face_plan on xz(-s.face_back) {
+    plate = rect(s.panel_w, s.panel_h, center: [0, s.panel_mid])
+    windows = rect(62.8 mm, 12.5 mm, center: [0, 0], corner: 0.8 mm)
+    nuts = repeat(circle(d: nut), at: knobs)
+    screws = repeat(circle(d: screw_hole), at: screws_at)
+    // why: open to the panel's side edges, as only 0.01 mm would be left there
+    heads = repeat(circle(d: recess), at: mounts_at) + repeat(rect(12 mm, recess), at: [[-s.mount_x - 6 mm, s.mount_up], [s.mount_x + 6 mm, s.mount_up], [-s.mount_x - 6 mm, s.mount_low], [s.mount_x + 6 mm, s.mount_low]])
+    outline = plate - windows - nuts - screws - heads
+  }
+  face_layer = extrude(face_plan, s.face_t)
+  sketch mid_plan on xz(-s.diffuser_back) {
+    plate = rect(s.panel_w, s.panel_h, center: [0, s.panel_mid])
+    opening = rect(68.5 mm, 36.7 mm, center: [-1.1 mm, 0])
+    bushes = repeat(circle(d: bush), at: knobs)
+    screws = repeat(circle(d: screw_hole), at: screws_at)
+    mounts = repeat(circle(d: mount), at: mounts_at)
+    outline = plate - opening - bushes - screws - mounts
+  }
+  mid_layer = extrude(mid_plan, s.diffuser_t)
+  sketch rear_plan on xz(-s.front) {
+    plate = rect(s.panel_w, s.panel_h, center: [0, s.panel_mid])
+    opening = rect(69.3 mm, 37.7 mm, center: [-1.1 mm, 0])
+    bodies = repeat(rect(body, body), at: knobs)
+    screws = repeat(circle(d: screw_hole), at: screws_at)
+    mounts = repeat(circle(d: mount), at: mounts_at)
+    outline = plate - opening - bodies - screws - mounts
+  }
+  rear_layer = extrude(rear_plan, s.backplate_t)
+  // Pockets for the encoders' keys, open to the back. why: long, as the key's place isn't measured yet, and closed in front so that the bridges below them hold
+  let key_deep = 2.75 mm
+  sketch key_plan on xz(key_deep - s.diffuser_back) { keys = repeat(rect(2.8 mm, 2.8 mm, center: [6.2 mm, 0]), at: knobs) }
+  keys = cut(key_plan, depth: key_deep)
+  // Two narrower layers in front of each small hole. why: the first bridges straight across beside the hole, and the second rests on it, so the holes print in the air without supports
+  sketch first_plan on xz(-s.face_back) { first = repeat(circle(d: nut) & rect(bush, 20 mm), at: knobs) + repeat(rect(mount, recess), at: mounts_at) }
+  first = cut(first_plan, depth: step)
+  sketch second_plan on xz(-s.face_back) { second = repeat(rect(bush, bush), at: knobs) + repeat(rect(mount, mount), at: mounts_at) }
+  second = cut(second_plan, depth: 2 * step)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(face_layer.end, at: [0, 0])
+}

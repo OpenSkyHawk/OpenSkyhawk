@@ -1,0 +1,24 @@
+partdown 3
+part "5 mm LED" {
+  material "PMMA"
+  color "#3ecf5a"
+  // rough: weight is an estimate
+  mass 0.3 g
+  bought
+  designation "LED, 5 mm round, green"
+
+  // rough: usual sizes of a 5 mm LED, not measured. Origin is at the plate front, and the clip holds the base ring
+  sketch ring_plan on xy(-4.25 mm) { ring = circle(d: 5.8 mm) - rect(1 mm, 6 mm, center: [-3 mm, 0]) }
+  ring = extrude(ring_plan, 1 mm, down: true)
+  sketch body_plan on xy(-4.25 mm) { lens = circle(d: 4.9 mm) }
+  lens = extrude(body_plan, 7.6 mm)
+  lens_round = fillet(edges(lens.end), 2.2 mm)
+  // Legs, trimmed. The long one, +, is at +x
+  sketch leg_plan on xy(-5.2 mm) { legs = repeat(rect(0.5 mm, 0.5 mm), at: [[-1.27 mm, 0], [1.27 mm, 0]]) }
+  legs = extrude(leg_plan, 7.8 mm, down: true)
+  color legs "#c9ccd0"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Ends of the legs that get a resistor or capacitor soldered on
+  frame leg_long = place(origin: [1.27 mm, 0 mm, -13.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

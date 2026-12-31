@@ -1,0 +1,28 @@
+partdown 3
+part "Stepper motor" {
+  use s = part("module.part")
+  // Its sizes are the motor settings in the shared settings file
+  material "1018 steel"
+  mass 33 g
+  bought
+  designation "28BYJ-48 geared stepper, 12 V version"
+  color "#c5c9cc"
+  // z = 0 is the mounting face, the shaft is at the origin and points along +Z
+  sketch can_plan on xy { can = circle(d: s.motor_can, center: [0, -s.motor_off]) }
+  can = extrude(can_plan, s.motor_depth, down: true)
+  rim = fillet(edges(can.end, can.sides), 1.2 mm)
+  sketch ear_plan on xy { ears = slot(from: [-s.motor_ears / 2, -s.motor_off], to: [s.motor_ears / 2, -s.motor_off], width: s.motor_ear_w) - repeat(circle(d: 4 mm), at: [[-s.motor_ears / 2, -s.motor_off], [s.motor_ears / 2, -s.motor_off]]) }
+  ears = extrude(ear_plan, s.motor_ear_t, down: true)
+  sketch boss_plan on xy { boss = circle(d: 9 mm) }
+  boss = extrude(boss_plan, 1.5 mm)
+  sketch cap_plan on xy { cap = rect(s.motor_cap_w, s.motor_cap_r - 6 mm, center: [0, -s.motor_off - s.motor_cap_r / 2 - 3 mm]) }
+  cap = extrude(cap_plan, s.motor_cap_t, down: true)
+  // Thin lips on both sides of the box, against the can
+  sketch lip_plan on xy(-3.5 mm) { lips = rect(s.motor_lip_w, 2.3 mm, center: [0, 1.15 mm - s.motor_off - s.motor_lip_r]) }
+  lips = extrude(lip_plan, s.motor_cap_t - 3.5 mm, down: true)
+  // The wires come out here, away from the can
+  sketch wire_slot_plan on xy(-1 mm) { wire_slot = rect(6.5 mm, 2 mm, center: [0, 1 mm - s.motor_off - s.motor_cap_r]) }
+  wire_slot = cut(wire_slot_plan, depth: 1.5 mm)
+  color cap.sides + cap.start + cap.end + lips.sides + lips.start + lips.end "#2f6db3"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

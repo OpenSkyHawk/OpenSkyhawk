@@ -1,0 +1,16 @@
+partdown 3
+part "M5 x 12 flat screw" {
+  material "1018 steel"
+  color "#2a2c2f"
+  bought
+  designation "ISO 10642 M5 x 12"
+
+  // Flat head, level with the face
+  sketch head_plan on xz { head = polygon([[0, 0], [5 mm, 0], [2.5 mm, -2.5 mm], [0, -2.5 mm]]) }
+  head = revolve(head_plan, axis: y)
+  sketch shank_plan on xy { shank = circle(d: 5 mm) }
+  shank = extrude(shank_plan, 12 mm, down: true)
+  sketch socket_plan on xy { socket = ngon(6, across: 3 mm) }
+  socket = cut(socket_plan, depth: 1.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

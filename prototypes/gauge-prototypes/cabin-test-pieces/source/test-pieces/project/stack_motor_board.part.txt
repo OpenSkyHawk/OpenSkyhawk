@@ -1,0 +1,28 @@
+partdown 3
+part "Motor board" {
+  // The same front board for every gauge: motor behind, LEDs and zero sensor in front, one row of 6 pins at each side
+  // Height 0 is its front, which faces the dial. Fit model only, not a circuit
+  material "FR4" (density: 1850 kg/m3)
+  color "#2f6b4a"
+  made by machine
+  param board_t = 1.6 mm in 1.45..1.75 mm "Board thickness"
+  sketch plan on xy {
+    outline = circle(d: 49.4 mm) - rect(10 mm, 60 mm, center: [29.3 mm, 0]) - rect(60 mm, 10 mm, center: [0, -29.3 mm])
+    holes = circle(d: 4.6 mm, center: [0 mm, 0 mm]) + circle(d: 3.1 mm, center: [8.48 mm, -2.49 mm]) + circle(d: 3.1 mm, center: [-8.48 mm, -2.49 mm]) + circle(d: 3.1 mm, center: [0 mm, 16.75 mm]) + circle(d: 0.8 mm, center: [11.43 mm, 2.19 mm]) + circle(d: 0.8 mm, center: [11.43 mm, 9.81 mm]) + circle(d: 0.8 mm, center: [-11.43 mm, 2.19 mm]) + circle(d: 0.8 mm, center: [-11.43 mm, 9.81 mm]) + circle(d: 1.8 mm, center: [13.5 mm, 6 mm]) + circle(d: 1.8 mm, center: [-13.5 mm, 6 mm])
+    hub_way = circle(d: 5.4 mm, center: [0, -12 mm])
+    sensor_holes = circle(d: 0.8 mm, center: [1.27 mm, 3.5 mm]) + circle(d: 0.8 mm, center: [-1.27 mm, 3.5 mm]) + circle(d: 0.8 mm, center: [1.27 mm, 8.5 mm]) + circle(d: 0.8 mm, center: [-1.27 mm, 8.5 mm]) + circle(d: 1.6 mm, center: [1.25 mm, 6 mm]) + circle(d: 1.2 mm, center: [-1.25 mm, 6 mm])
+    rows = circle(d: 1 mm, center: [-20 mm, -6.35 mm]) + circle(d: 1 mm, center: [-20 mm, -3.81 mm]) + circle(d: 1 mm, center: [-20 mm, -1.27 mm]) + circle(d: 1 mm, center: [-20 mm, 1.27 mm]) + circle(d: 1 mm, center: [-20 mm, 3.81 mm]) + circle(d: 1 mm, center: [-20 mm, 6.35 mm]) + circle(d: 1 mm, center: [20 mm, -6.35 mm]) + circle(d: 1 mm, center: [20 mm, -3.81 mm]) + circle(d: 1 mm, center: [20 mm, -1.27 mm]) + circle(d: 1 mm, center: [20 mm, 1.27 mm]) + circle(d: 1 mm, center: [20 mm, 3.81 mm]) + circle(d: 1 mm, center: [20 mm, 6.35 mm])
+    shape = outline - holes - hub_way - sensor_holes - rows
+  }
+  plate = extrude(plan, board_t, down: true)
+  sketch small_plan on xy(-board_t) { small = rect(2 mm, 1.25 mm, center: [-15.5 mm, -14 mm]) + rect(2 mm, 1.25 mm, center: [-12.5 mm, -16 mm]) + rect(2 mm, 1.25 mm, center: [15.5 mm, -14 mm]) + rect(2 mm, 1.25 mm, center: [12.5 mm, -16 mm]) }
+  small = extrude(small_plan, 0.6 mm, down: true)
+  color small "#b89b6a"
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame row_left = place(origin: [-20 mm, 0, -board_t], z: [0, 0, 1], x: [0, 1, 0])
+  frame row_right = place(origin: [20 mm, 0, -board_t], z: [0, 0, 1], x: [0, 1, 0])
+  frame row_mid = place(origin: [0, 11.75 mm, -board_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_face = place(origin: [0, 0, -board_t], z: [0, 0, 1], x: [-1, 0, 0])
+  frame sensor = place(origin: [0, 6 mm, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

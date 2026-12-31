@@ -1,0 +1,15 @@
+partdown 3
+// why: loose, so that sheets can be swapped and compared, or left out
+part "Light strip" {
+  use s = part("module.part")
+  material "Acrylic"
+  made by laser
+  color "#f3f3ee"
+  param long = 62.6 mm in 61..63 mm "Strip length"
+  param wide = 4.2 mm in 3.5..4.3 mm "Strip width"
+  // Notches at the end tell the sheets apart. They sit past the last number, over the shelf
+  param marks: count = 1 in 1..4 "Notches"
+  sketch plan on xy { strip = rect(long, wide) - repeat(rect(0.8 mm, 0.45 mm), at: [[long / 2 - 0.3 mm, -1.35 mm], [long / 2 - 0.3 mm, -0.45 mm + max(0, 2 - marks) * 10 mm], [long / 2 - 0.3 mm, 0.45 mm + max(0, 3 - marks) * 10 mm], [long / 2 - 0.3 mm, 1.35 mm + max(0, 4 - marks) * 10 mm]]) }
+  strip = extrude(plan, s.strip_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

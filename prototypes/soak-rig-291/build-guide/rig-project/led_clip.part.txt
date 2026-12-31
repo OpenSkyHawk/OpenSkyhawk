@@ -1,0 +1,27 @@
+partdown 3
+part "5 mm LED clip" {
+  material "PA66"
+  color "#1d1f21"
+  // rough: weight is an estimate
+  mass 0.3 g
+  bought
+  designation "LED clip, 5 mm, black plastic, Chanzon type B, 6.2 mm neck"
+
+  // Sizes from the seller's drawing, good to 0.25 mm. Origin is at the plate front
+  sketch rim_plan on xy { rim = circle(d: 7.9 mm) - circle(d: 5.1 mm) }
+  rim = extrude(rim_plan, 0.63 mm)
+  sketch neck_plan on xy { neck = circle(d: 6.2 mm) - circle(d: 5.1 mm) }
+  neck = extrude(neck_plan, 1.6 mm, down: true)
+  // Four fingers. Their shoulders catch behind the plate, and a groove inside holds the LED's base ring
+  // rough: the shoulder's and the groove's distances are scaled off the drawing
+  sketch finger_plan on xy(-1.5 mm) { fingers = circle(d: 6.2 mm) - circle(d: 5.1 mm) - spin(rect(1.5 mm, 1 mm, center: [3 mm, 0]), count: 4) }
+  fingers = extrude(finger_plan, 1.7 mm, down: true)
+  sketch catch_plan on xy(-3.15 mm) { catches = circle(d: 7.1 mm) - circle(d: 5.1 mm) - spin(rect(1.8 mm, 1 mm, center: [3.1 mm, 0]), count: 4) }
+  catches = extrude(catch_plan, 1.1 mm, down: true)
+  sketch groove_plan on xy(-4.2 mm) { groove = circle(d: 7.1 mm) - circle(d: 6 mm) - spin(rect(1.8 mm, 1 mm, center: [3.1 mm, 0]), count: 4) }
+  groove = extrude(groove_plan, 1.2 mm, down: true)
+  sketch tip_plan on xy(-5.35 mm) { tips = circle(d: 6.6 mm) - circle(d: 5.6 mm) - spin(rect(1.8 mm, 1 mm, center: [3.1 mm, 0]), count: 4) }
+  tips = extrude(tip_plan, 0.72 mm, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

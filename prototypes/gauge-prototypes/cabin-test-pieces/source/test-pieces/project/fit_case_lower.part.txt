@@ -1,0 +1,17 @@
+partdown 3
+part "Test: case corner, lower" {
+  // The real lower half, cut off beside its connector opening. Full height, so the real 20 mm screw fits
+  material "PETG"
+  made by print
+  param row_up = 0.635 mm in 0..1.3 mm "Pin rows, above the shaft"
+  use case = part("case_lower.part", row_up: row_up)
+  use front = part("front_section.part")
+  param cut_x = 14 mm in 13.6..16 mm "Keeps what lies beyond"
+  body = import(case)
+  sketch away_plan on xy(20 mm) { away = rect(80 mm, 120 mm, center: [cut_x - 40 mm, 0]) }
+  away = cut(away_plan, depth: 90 mm)
+  frame front_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame main_seat = place(origin: [0, 0, case.main_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw = place(origin: [front.strap_x, -front.strap_y, -case.screw_seat], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [20 mm, 0, case.end_z], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "M5 socket screw" {
+  material "1018 steel"
+  color "#2a2c2f"
+  bought
+  designation "ISO 4762 M5 x {shank_l:mm}"
+
+  param shank_l = 10 mm in 8..20 mm "Screw length"
+
+  // Socket head
+  sketch head_plan on xy { head = circle(d: 8.5 mm) }
+  head = extrude(head_plan, 5 mm)
+  sketch shank_plan on xy { shank = circle(d: 5 mm) }
+  shank = extrude(shank_plan, shank_l, down: true)
+  sketch socket_plan on head.top { socket = ngon(6, across: 4 mm) }
+  socket = cut(socket_plan, depth: 2.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

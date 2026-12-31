@@ -1,0 +1,70 @@
+partdown 3
+part "Display panel" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 3, infill: 15, multicolor: true, piece: "displays")
+
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  param face_t = 2.4 mm in 2..3 mm "Front skin"
+  param mount_d = 5.6 mm in 5.2..6 mm "M5 clearance holes"
+  // rough: the glass was never measured, so the window is a guess
+  param window_w = 24 mm in 20..30 mm "Display window width"
+  param window_h = 7 mm in 5..9 mm "Display window height"
+  param pocket_w = 38.6 mm in 38.2..39 mm "Module pocket width"
+  param pocket_h = 12.6 mm in 12.2..13.5 mm "Module pocket height"
+  param skin = 2.3 mm in 1.2..2.5 mm "Plate left in front of modules"
+  // rough: for a common 1.3 inch module in the middle. Measure yours, and set these before printing
+  param big_w = 36.3 mm in 35..37 mm "Middle pocket width"
+  param big_h = 34.3 mm in 33..34.8 mm "Middle pocket height"
+  param big_window_w = 30.4 mm in 28..32 mm "Middle window width"
+  param big_window_h = 15.6 mm in 14..17 mm "Middle window height"
+  param big_window_up = 0 mm in -2..2 mm "Middle window above the pocket's middle"
+  let pitch = 9.525 mm
+  let units = 4
+  let wide = 146.05 mm
+  let tall = units * pitch
+  let col = (wide - pitch) / 2
+
+  // Printed plate, front face at y = 0, bottom edge at z = 0
+  sketch plate_plan on xz(-face_t) { outline = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm) }
+  plate = extrude(plate_plan, face_t)
+
+  // why: full thickness with sparse infill bends half as much as ribs of the same weight, and prints as fast
+  sketch body_plan on xz(-plate_t) { body = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm) }
+  body = extrude(body_plan, plate_t - face_t + 0.4 mm)
+
+  // M5 holes to the panel standard, 1.5 pitches from the top and bottom edges
+  mount_holes = hole(plate.front, at: [[-col, 1.5 * pitch], [col, 1.5 * pitch], [-col, tall - 1.5 * pitch], [col, tall - 1.5 * pitch]], d: mount_d)
+
+  let screens = [[-40.025 mm, 24 mm], [39.975 mm, 24 mm]]
+  let big_at = [0, tall / 2]
+  // Pockets that hold the display modules from behind
+  sketch pocket_plan on xz(-skin) { pockets = repeat(rect(pocket_w, pocket_h), at: screens) + rect(big_w, big_h, center: big_at) }
+  pockets = cut(pocket_plan, depth: plate_t - skin + 0.5 mm)
+  // Windows for the glass
+  sketch window_plan on plate.front { windows = repeat(rect(window_w, window_h, corner: 0.6 mm), at: screens) + rect(big_window_w, big_window_h, center: [0, tall / 2 + big_window_up], corner: 0.6 mm) }
+  windows = cut(window_plan)
+
+  // M3 screws that hold the retainer behind the modules
+  retainer_holes = hole(plate.front, at: [[-22.5 mm, 14.25 mm], [22.5 mm, 14.25 mm], [-22.5 mm, 33.75 mm], [22.5 mm, 33.75 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  // Unlit labels, filled with white in the first printed layer
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  sketch label_plan on plate.front {
+    title = text("DISPLAYS", height: 3.0 mm, stroke: 0.6 mm, at: [-41 mm, 33.4 mm], align: center)
+    t1 = text("MUX 0", height: 2.7 mm, stroke: 0.54 mm, at: [-40.025 mm, 14.2 mm], align: center)
+    t2 = text("1.3 MUX 1", height: 2.7 mm, stroke: 0.54 mm, at: [0 mm, 6.2 mm], align: center)
+    t3 = text("DIRECT", height: 2.7 mm, stroke: 0.54 mm, at: [39.975 mm, 14.2 mm], align: center)
+  }
+  labels = cut(label_plan, depth: label_t)
+
+  // Seats for the frame, the screws and the controls
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, plate_t, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame mounts = axis(mount_holes, at: plate.front, x: [1, 0, 0])
+  frame retainer_screws = axis(retainer_holes, at: plate.front, x: [1, 0, 0])
+  frame retainer_seat = place(origin: [0, plate_t, 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+  frame module_a = place(origin: [-40.025 mm, skin, 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame module_b = place(origin: [0, skin, tall / 2], z: [0, 1, 0], x: [1, 0, 0])
+  frame module_c = place(origin: [39.975 mm, skin, 24 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "M2.5 x 8 socket screw" {
+  material "1018 steel"
+  color "#8b9095"
+  bought
+  designation "ISO 4762 M2.5 x 8"
+
+  sketch head_plan on xy { head = circle(d: 4.5 mm) }
+  head = extrude(head_plan, 2.5 mm)
+  sketch shank_plan on xy { shank = circle(d: 2.5 mm) }
+  shank = extrude(shank_plan, 8 mm, down: true)
+  sketch socket_plan on head.top { socket = ngon(6, across: 2 mm) }
+  socket = cut(socket_plan, depth: 1.1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

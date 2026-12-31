@@ -1,0 +1,30 @@
+partdown 3
+part "Index sleeve" {
+  // Carries the index round the needle's hub without touching it. Runs in the dial's hole. Height 0 is the back of the rear half
+  material "PETG"
+  color "#e9e6da"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  param gear_m = 0.8 mm in 0.8..0.81 mm "Gear tooth size"
+  // rough: 0.2 mm of air all round the needle's hub. Test it before the rest
+  param bore_d = 3.6 mm in 3.5..3.7 mm "Bore"
+  param sleeve_d = 5.5 mm in 5.3..5.6 mm "Outside"
+  param tip_d = 5.2 mm in 5.1..5.3 mm "Seat for the index"
+  param shoulder = 13.6 mm in 9..19 mm "Shoulder"
+  param tip = 1.5 mm in 1..2.4 mm "Seat height"
+  // Just above the needle's zero disc
+  let low = 9 mm
+  sketch gear_plan on xy(low) { teeth = gear(15, module: gear_m, backlash: 0.15 mm, pressure_angle: 25 deg) }
+  wheel = extrude(gear_plan, 2 mm)
+  // why: this rim runs close to the dial, so the index can't tip far
+  sketch rim_plan on wheel.end { rim_shape = circle(d: 9.6 mm) }
+  rim = extrude(rim_plan, 0.85 mm)
+  sketch sleeve_plan on wheel.end { tube_shape = circle(d: sleeve_d) }
+  sleeve = extrude(sleeve_plan, shoulder - low - 2 mm)
+  sketch tip_plan on xy(shoulder - 0.5 mm) { tip_shape = circle(d: tip_d) }
+  tip_body = extrude(tip_plan, tip + 0.5 mm)
+  bore = hole(tip_body.end, at: [0, 0], d: bore_d)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame index_seat = place(origin: [0, 0, shoulder + tip], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(wheel.start, at: [0, 0])
+}

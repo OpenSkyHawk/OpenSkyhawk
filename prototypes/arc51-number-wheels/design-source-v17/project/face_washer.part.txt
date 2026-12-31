@@ -1,0 +1,11 @@
+partdown 3
+// why: spreads the front screws' pull, since acrylic cracks where a small head presses on it
+part "Front washer" {
+  material "304 stainless"
+  bought
+  designation "ISO 7089 M3 x 7 washer, black"
+  color "#2b2c2f"
+  sketch plan on xy { washer = circle(d: 7 mm) - circle(d: 3.2 mm) }
+  washer = extrude(plan, 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Rubber foot" {
+  material "Polyurethane rubber" (density: 1150 kg/m3)
+  color "#17181a"
+  bought
+  designation "Stick-on polyurethane bumper, 12.7 mm wide x 3.5 mm high, flat top"
+
+  param foot_h = 3.5 mm in 3..5 mm "Rubber foot height"
+  // How far it stands out of its 1.2 mm recess
+  let proud = foot_h - 1.2 mm
+  sketch pad_plan on xy { pad = circle(d: 12.7 mm) }
+  pad = extrude(pad_plan, foot_h, down: true)
+  soft_edge = chamfer(edges(pad.bottom, pad.sides), 0.8 mm)
+  frame top = place(origin: [0, 0, -1.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

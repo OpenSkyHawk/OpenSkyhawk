@@ -1,0 +1,14 @@
+partdown 3
+part "Bezel insert" {
+  material "360 brass"
+  color "#c9a45a"
+  bought
+  designation "M{thread:mm} x {length:mm} brass heat-set insert"
+  param length = 5 mm in 3..6 mm "Length"
+  param thread = 2.5 mm in 2..4 mm "Thread"
+  param outer = 3.6 mm in 3.2..5.8 mm "Drawn width"
+  // why: drawn at the hole's size, though it is sold a little wider and melts into the wall
+  sketch plan on xy { ring_shape = circle(d: outer) - circle(d: thread) }
+  body = extrude(plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,106 @@
+partdown 3
+part "Bridge cover" {
+  material "PETG"
+  color "#33383d"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "bridge_cover")
+
+  // why: a trial piece. Each of the Bridge's five lights reaches the outside in a different way, to compare them
+  // Same axes as the Bridge board, whose underside is at 0
+  param board_t = 1.6 mm in 1..2 mm "Board thickness"
+  let room = 15.6 mm
+  let top = 18 mm
+  let head_z = board_t + 3 mm
+  // rough: the lights are taken as 1.1 mm tall. The guides stop 0.2 mm above them
+  let low = 2.9 mm
+  param guide_w = 2 mm in 1.6..2 mm "Width of the bent guides"
+  param skin_t = 0.2 mm in 0.2..0.6 mm "Black over the hidden light, one printed layer"
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+
+  sketch roof_plan on xy(room) { roof = rect(100.9 mm, 73.3 mm, center: [48.85 mm, -35.05 mm], corner: 2 mm) }
+  roof = extrude(roof_plan, top - room)
+  sketch side_plan on xy(board_t + 0.8 mm) { sides = rect(100.9 mm, 73.3 mm, center: [48.85 mm, -35.05 mm], corner: 2 mm) - rect(97.7 mm, 70.1 mm, center: [48.85 mm, -35.05 mm], corner: 0.5 mm) }
+  sides = extrude(side_plan, room - board_t + 0.2 mm)
+  // Four posts stand on the board and take its own screws
+  let post_at = [[4.06 mm, -4.32 mm], [4.70 mm, -65.28 mm], [94.87 mm, -4.32 mm], [94.87 mm, -64.64 mm]]
+  sketch post_plan on xy(board_t) { posts = repeat(circle(d: 8.4 mm), at: post_at) }
+  posts = extrude(post_plan, room - board_t + 1 mm)
+  head_holes = hole(roof.top, at: post_at, d: 2.9 mm, counterbore_d: 5.2 mm, counterbore_depth: top - head_z)
+
+  // One opening for the two bus plugs, and one over the USB module's two buttons. The other headers stay covered
+  sketch open_plan on xy(top) {
+    bus_plugs = rect(18.5 mm, 42.1 mm, center: [9.4 mm, -29.95 mm], corner: 1.5 mm)
+    usb_buttons = rect(5.6 mm, 14.4 mm, center: [78.3 mm, -32.21 mm], corner: 1.5 mm)
+  }
+  openings = cut(open_plan, depth: top - room + 0.5 mm)
+  // The USB plug comes in through the stand's wall, so this side is open there
+  sketch usb_plan on yz(101 mm) { usb_gap = rect(30 mm, 12.6 mm, center: [-32.21 mm, 6.4 mm]) }
+  usb_gap = cut(usb_plan, depth: 5 mm)
+  // Guides a pen down to the Bridge's reset button
+  let pen_low = board_t + 6 mm
+  sketch pen_plan on xy(pen_low) { pen_tube = circle(d: 7 mm, center: [9.21 mm, -56.43 mm]) }
+  pen_tube = extrude(pen_plan, room - pen_low + 1 mm)
+  sketch reset_plan on xy(top) { reset = circle(d: 4.6 mm, center: [9.21 mm, -56.43 mm]) }
+  reset = cut(reset_plan)
+
+  // Black tubes round the two straight lights. They also wall off the bent guides from each other
+  sketch tube_plan on xy(low) {
+    tube_2 = rect(4 mm, 7.4 mm, center: [78.35 mm, -58.99 mm])
+    tube_4 = rect(4.2 mm, 7.4 mm, center: [87.24 mm, -58.99 mm])
+  }
+  tubes = extrude(tube_plan, room - low + 0.5 mm)
+  // Hidden light: a clear guide that stops behind one black layer
+  sketch hidden_low on xy(low) { e = rect(1.4 mm, 2.6 mm, center: [78.35 mm, -58.99 mm]) }
+  sketch hidden_high on xy(top - skin_t) { e = rect(2.4 mm, 5.4 mm, center: [78.35 mm, -58.99 mm]) }
+  hidden_seat = cut(loft: [hidden_low, hidden_high])
+  // Hollow light: an open well, closed by a thin window
+  sketch well_plan on xy(top) { well = rect(2.2 mm, 5.4 mm, center: [87.24 mm, -58.99 mm]) }
+  well = cut(well_plan, depth: top - low)
+
+  // The sloped corner that the 45 degree guide shines through, thickened from inside
+  sketch thick_plan on yz(78.4 mm) { thick = polygon([[-70.3 mm, 11.57 mm], [-70.3 mm, 15.8 mm], [-66.07 mm, 15.8 mm]]) }
+  thick = extrude(thick_plan, 6.86 mm)
+  sketch slope_plan on yz(84.33 mm) { slope = polygon([[-72 mm, 12.7 mm], [-66.4 mm, 18.3 mm], [-72 mm, 18.3 mm]]) }
+  slope = cut(slope_plan, depth: 5 mm)
+  // Side view of each bent guide, along the light's path. Every guide is 2.8 mm thick
+  // 90 degrees: up from the light, off one sloped face, then out through the side
+  sketch side_plan_1 on yz(74.05 mm + guide_w / 2) { side_guide = polygon([[-57.4 mm, low], [-57.4 mm, room - 2.8 mm], [-60.2 mm, room], [-71.7 mm, room], [-71.7 mm, room - 2.8 mm], [-60.2 mm, room - 2.8 mm], [-60.2 mm, low]]) }
+  // 45 degrees: off one steep face, then out through the sloped corner
+  sketch side_plan_3 on yz(81.83 mm + guide_w / 2) { corner_guide = polygon([[-57.4 mm, low], [-57.4 mm, 3.2 mm], [-60.2 mm, 9.96 mm], [-67.47 mm, 17.23 mm], [-69.45 mm, 15.25 mm], [-60.2 mm, 6 mm], [-60.2 mm, low]]) }
+  // Twice 90 degrees: up, along under the roof, then up again through the roof
+  sketch side_plan_5 on yz(91.05 mm + guide_w / 2) { roof_guide = polygon([[-60.2 mm, low], [-60.2 mm, room - 2.8 mm], [-57.4 mm, room], [-45.4 mm, room], [-45.4 mm, top], [-42.6 mm, top], [-42.6 mm, room], [-45.4 mm, room - 2.8 mm], [-57.4 mm, room - 2.8 mm], [-57.4 mm, low]]) }
+  side_window = cut(side_plan_1, depth: guide_w)
+  corner_window = cut(side_plan_3, depth: guide_w)
+  roof_window = cut(side_plan_5, depth: guide_w)
+  // why: an air gap under the guides keeps more of the light inside them than black plastic would
+  sketch gap_plan on xy(room + 0.6 mm) {
+    gap_1 = rect(guide_w - 0.6 mm, 8.6 mm, center: [74.05 mm, -65.1 mm])
+    gap_5 = rect(guide_w - 0.6 mm, 10.8 mm, center: [91.05 mm, -51.6 mm])
+  }
+  gaps = cut(gap_plan, depth: 0.6 mm)
+
+  // Labels that read from the front of the rig. White lines lead to the two windows at the back edge
+  frame up_at = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, -1, 0])
+  sketch light_label_plan on up_at {
+    l1 = text("PWR", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 72.85 mm], align: right)
+    l2 = text("GW ERR", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 76.80 mm], align: right)
+    l3 = text("GW OK", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 80.70 mm], align: right)
+    l4 = text("BR ERR", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 86.04 mm], align: right)
+    l5 = text("BR OK", height: 2.4 mm, stroke: 0.48 mm, at: [39.8 mm, 89.85 mm], align: right)
+    line_1 = rect(15.6 mm, 0.8 mm, center: [63.2 mm, 74.05 mm])
+    line_3 = rect(10.4 mm, 0.8 mm, center: [60.6 mm, 81.83 mm])
+  }
+  light_labels = cut(light_label_plan, depth: label_t)
+  frame flat_at = place(origin: [0, 0, top], z: [0, 0, 1], x: [-1, 0, 0])
+  sketch plug_label_plan on flat_at {
+    p1 = text("BUS IN", height: 3.4 mm, stroke: 0.6 mm, at: [-30.5 mm, 38.8 mm], align: center)
+    p2 = text("BUS OUT", height: 3.4 mm, stroke: 0.6 mm, at: [-32 mm, 17.7 mm], align: center)
+    p3 = text("RESET", height: 3.4 mm, stroke: 0.6 mm, at: [-22 mm, 54.7 mm], align: center)
+    p4 = text("USB BUTTONS", height: 3.4 mm, stroke: 0.6 mm, at: [-54 mm, 30.5 mm], align: center)
+  }
+  plug_labels = cut(plug_label_plan, depth: label_t)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  // The four screw heads sit this far down inside the posts
+  let sink = top - head_z
+  frame screws = axis(head_holes, at: roof.top, x: [1, 0, 0])
+  frame print_bed = place(roof.top, at: [48.85 mm, -35.05 mm])
+}

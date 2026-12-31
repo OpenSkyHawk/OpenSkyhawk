@@ -1,0 +1,21 @@
+partdown 3
+part "Panel hood" {
+  use rib = part("rib.part")
+  use upright = part("panel_upright.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d3b487"
+  made by laser
+  or made by cnc_router
+
+  param hood_w = 700 mm in 600..780 mm "Hood width, full size"
+  param lip = 48 mm in 20..80 mm "Overhang toward the seat, full size"
+
+  let s = rib.s
+  // Seen from above. It rests on the panel and ties the two uprights together
+  sketch plan on xy { outline = rect(hood_w * s, upright.hood_d * s + lip * s, center: [0, (lip * s - upright.hood_d * s) / 2], corner: [96 mm * s, 96 mm * s, 32 mm * s, 32 mm * s]) }
+  board = extrude(plan, rib.sheet)
+  sketch slot_plan on xy { slots = repeat(rect(rib.slot_w, upright.hood_tab_l + rib.slot_play, center: [0, -upright.hood_tab_at]), at: [[-upright.side_x, 0], [upright.side_x, 0]]) }
+  tab_slots = cut(slot_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

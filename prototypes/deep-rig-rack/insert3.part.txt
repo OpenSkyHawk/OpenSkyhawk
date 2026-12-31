@@ -1,0 +1,12 @@
+partdown 3
+part "M3 x 5 heat-set insert" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+  designation "Heat-set insert M3 x 5 x 4"
+  // rough: a plain ring, with the outside diameter noted in the drum radio design
+  param outer_d = 4.6 mm in 4..5.4 mm "Outside diameter"
+  sketch ring_plan on xy { ring = circle(d: outer_d) - circle(d: 3.1 mm) }
+  ring = extrude(ring_plan, 5 mm, down: true)
+  frame mouth = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

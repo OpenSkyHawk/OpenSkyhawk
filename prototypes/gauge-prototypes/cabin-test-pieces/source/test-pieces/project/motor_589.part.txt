@@ -1,0 +1,10 @@
+partdown 3
+part "X27.589 motor" {
+  // The maker's STEP model, with its shaft axis at [0, 0] and its front face at height 0
+  material "PBT" (density: 1310 kg/m3)
+  color "#c9ccd0"
+  bought
+  designation "Switec X27.589 stepper motor, front pins"
+  body = import("x27_589_jst.step", origin: place(origin: [-6 mm, 0, 18.58 mm], z: [0, 0, 1], x: [0, 1, 0]))
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

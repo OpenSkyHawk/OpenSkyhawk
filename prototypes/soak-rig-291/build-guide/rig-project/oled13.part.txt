@@ -1,0 +1,25 @@
+partdown 3
+part "1.3 inch display" {
+  material "PA12"
+  color "#1b3a6b"
+  // rough: weight is an estimate
+  mass 8 g
+  bought
+  designation "1.3 inch OLED module, 128 x 64, I2C"
+
+  // rough: its driver chip isn't known. It's usually an SH1106 or an SSD1306
+  // rough: common sizes, not measured. Measure yours before printing its panel
+  param board_w = 35.5 mm in 34..36 mm "Board width"
+  param board_h = 33.5 mm in 32..34 mm "Board height"
+  param lit_up = 0 mm in -3..3 mm "Lit area above the board's middle"
+  sketch glass_plan on xy { glass = rect(34.5 mm, 21 mm, center: [0, lit_up]) }
+  glass = extrude(glass_plan, 1.5 mm, down: true)
+  sketch board_plan on xy(-1.5 mm) { board = rect(board_w, board_h) }
+  board = extrude(board_plan, 1.2 mm, down: true)
+  // Four solder joints for its header, along the top edge
+  sketch pin_plan on xy(-2.7 mm) { pins = rect(10.2 mm, 2 mm, center: [0, board_h / 2 - 2 mm]) }
+  pins = extrude(pin_plan, 1.8 mm, down: true)
+  color glass.top "#07090c"
+  color pins "#c4c8cb"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

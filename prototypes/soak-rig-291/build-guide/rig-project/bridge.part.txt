@@ -1,0 +1,37 @@
+partdown 3
+part "Gateway Bridge board" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#1f5a3c"
+  bought
+  designation "OpenSkyhawk Gateway Bridge board, 0.2.1"
+
+  // Outline and hole places come from the board's own KiCad file
+  param board_t = 1.6 mm in 1..2 mm "Board thickness"
+  // rough: only the larger parts of the KiCad model. Small surface-mount parts are left out
+  plugs = import("bridge_plugs.step")
+  chips = import("bridge_chips.step")
+  // Pins cut off at the board's face. They stick out about 3.5 mm on the other side
+  pins_off = cut(below: xy(1.6 mm))
+  color plugs "#ddd8c8"
+  color chips "#3f444a"
+  sketch outline_plan on xy { board = rect(98.93 mm, 70.10 mm, center: [49.465 mm, -35.050 mm]) }
+  board = extrude(outline_plan, board_t)
+  // rough: a plain shape for the RP2040-Zero module, lying flat, with its USB socket at the board's end
+  sketch module_plan on xy(1.6 mm) { module = rect(23.5 mm, 18 mm, center: [82.45 mm, -32.21 mm]) }
+  module = extrude(module_plan, 1 mm)
+  sketch usb_plan on xy(2.5 mm) { usb = rect(7.5 mm, 9 mm, center: [91.65 mm, -32.21 mm]) }
+  usb = extrude(usb_plan, 3.3 mm)
+  color module "#3f444a"
+  color usb "#3f444a"
+  // Status lights, from the KiCad file
+  sketch green_leds_plan on xy(board_t - 0.2 mm) { green_leds = repeat(rect(1.4 mm, 2 mm), at: [[74.05 mm, -58.77 mm], [81.83 mm, -58.99 mm], [91.05 mm, -58.99 mm]]) }
+  green_leds = extrude(green_leds_plan, 1 mm)
+  color green_leds "#3ddc55"
+  sketch red_leds_plan on xy(board_t - 0.2 mm) { red_leds = repeat(rect(1.4 mm, 2 mm), at: [[78.35 mm, -58.99 mm], [87.24 mm, -58.99 mm]]) }
+  red_leds = extrude(red_leds_plan, 1 mm)
+  color red_leds "#ff3b30"
+  // Holes for the M2.5 mounting screws
+  holes = hole(board.top, at: [[4.06 mm, -4.32 mm], [4.70 mm, -65.28 mm], [94.87 mm, -4.32 mm], [94.87 mm, -64.64 mm]], d: 2.7 mm)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame screws = axis(holes, at: board.top, x: [1, 0, 0])
+}

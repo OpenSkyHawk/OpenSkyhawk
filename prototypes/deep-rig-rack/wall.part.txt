@@ -1,0 +1,65 @@
+partdown 3
+part "Side wall" {
+  material "PETG"
+  color "#33383d"
+  made by print
+  or made by print, material "PLA"
+
+  param lean = 5 deg in 3..10 deg "Lean back from upright"
+  param heel = 200 mm in 180..206 mm "Rear end, behind the frame's front"
+  param side_t = 6 mm in 5..8 mm "Wall thickness"
+  param flange_t = 6 mm in 5..8 mm "Flange thickness"
+  param brace_w = 16 mm in 12..24 mm "Width of the sloping brace"
+  use floor = part("floor.part", lean: lean, heel: heel, ledge: side_t)
+
+  // Same axes as the floor. This is the right wall as seen from the front, and the left one is its mirror image
+  let at = formula(s, d, is: [s * sin(lean) + d * cos(lean), floor.lift + s * cos(lean) - d * sin(lean)])
+  let wall_in = floor.wall_in
+  let outer = wall_in + side_t
+  let pitch = floor.pitch
+  let top_s = 200.5 mm
+  let bar_d = 29 mm
+  let front_foot = at(-10 mm, 5 mm)
+  let back_d = 5 mm + flange_t
+
+  // A flat triangle: an upright bar behind the frame, a bar along the floor, and a brace. The opening is for hands and plugs
+  sketch side_plan on yz(wall_in) {
+    whole = polygon([front_foot, [front_foot[0], floor.floor_t], [heel, floor.floor_t], [heel, 24 mm], at(top_s, bar_d), at(top_s, 5 mm)])
+    upright = polygon([at(-60 mm, 0), at(-60 mm, bar_d), at(300 mm, bar_d), at(300 mm, 0)])
+    foot_bar = rect(400 mm, 24 mm, center: [100 mm, 12 mm])
+    window = round(offset(whole, -brace_w) - upright - foot_bar, 9 mm)
+    side = whole - window
+  }
+  side = extrude(side_plan, side_t)
+  // Flange against the back of the frame
+  sketch flange_plan on yz(60.5 mm) { flange = polygon([at(-10 mm, 5 mm), at(top_s, 5 mm), at(top_s, back_d), at(-10 mm, back_d)]) }
+  flange = extrude(flange_plan, outer - 60.5 mm)
+  // why: the pull of the panels bends the flange across the print's layers, and a square corner would crack there first
+  flange_root = fillet(edges(flange.side(edge[2]), side.start, concave), 8 mm)
+  // Keeps the flange and its rounding clear of the floor's rail and first block
+  sketch floor_gap on yz(wall_in) { gap = rect(60 mm, 22 mm, center: [20 mm, 10.6 mm]) }
+  root_end = cut(floor_gap, depth: 40 mm)
+
+  // Clearance holes at every row, so panels can go anywhere. The first three hold the frame, and the rest let a panel screw's tip through
+  let row_at = formula(i, is: [68.2625 mm, at(i * pitch, back_d)[0], at(i * pitch, back_d)[1]])
+  frame_rows = hole(flange.side(edge[2]), at: [row_at(2.5), row_at(9.5), row_at(18.5)], d: 5.6 mm)
+  low_rows = hole(flange.side(edge[2]), at: plot(i, from: 3.5, to: 8.5, count: 6, at: row_at(i)), d: 5.6 mm)
+  // why: the one-gauge panel's lower screws reach through the frame here
+  lowest_row = hole(flange.side(edge[2]), at: [row_at(1.5)], d: 5.6 mm)
+  high_rows = hole(flange.side(edge[2]), at: plot(i, from: 10.5, to: 17.5, count: 8, at: row_at(i)), d: 5.6 mm)
+  frame frame_screws = axis(frame_rows, at: flange.side(edge[2]))
+
+  // M3 screws from outside, into the floor's inserts
+  frame drill = place(origin: [outer, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  floor_holes = hole(drill, at: [[floor.screw_y[0], floor.screw_z], [floor.screw_y[1], floor.screw_z], [floor.screw_y[2], floor.screw_z], [floor.screw_y[3], floor.screw_z]], d: 3.4 mm, depth: side_t + 1 mm)
+  frame floor_screws = axis(floor_holes, at: side.end, x: [0, 1, 0])
+
+  // Slots for zip ties, to lead each rig's wires down the upright bar
+  sketch tie_plan on yz(wall_in) { ties = repeat(rect(3 mm, 6 mm, turn: -lean), at: [at(48 mm, 22.5 mm), at(105 mm, 22.5 mm), at(160 mm, 22.5 mm)]) }
+  tie_slots = cut(tie_plan, both: true)
+
+  frame bench = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The left wall is a mirror image, which turns this frame's X the right way round
+  frame bench_mirrored = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(side.end, at: [0, 0])
+}

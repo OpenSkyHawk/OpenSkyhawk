@@ -1,0 +1,18 @@
+partdown 3
+part "Gauge needle" {
+  material "PETG"
+  color "#f4f4f0"
+  made by print(walls: 2, infill: 100, layer: 0.12 mm)
+  or made by laser, material "Acrylic"
+
+  // rough: hole for a 1 mm motor shaft, to be tuned to grip
+  param bore_d = 1 mm in 0.9..1.2 mm "Needle shaft hole"
+  // Hub and pointer
+  sketch needle_plan on xy { needle = circle(d: 6 mm) + slot(from: [0, 0], to: [0, 12.4 mm], width: 2.4 mm, end_width: 1 mm) }
+  needle = extrude(needle_plan, 1.6 mm)
+  sketch hub_plan on needle.top { hub = circle(d: 6 mm) }
+  hub = extrude(hub_plan, 1.4 mm)
+  bore = hole(hub.top, at: [0, 0], d: bore_d)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Pin header row" {
+  // One row of 2.54 mm pins on the front of the main board. They go through the spacer into the sockets in front
+  // Height 0 is the front of the main board
+  material "PA66" (density: 1140 kg/m3)
+  color "#4a4d52"
+  bought
+  designation "Pin header row, 2.54 mm, {long:mm} mm long"
+  param long = 15.24 mm in 12.7..15.24 mm "Row length"
+  // rough: the usual sizes. Measure the real ones first
+  param base_t = 2.5 mm in 2..3 mm "Base"
+  param pin_l = 6 mm in 5..9 mm "Pins, in front of the base"
+  sketch plan on xy { shape = rect(long, 2.5 mm) }
+  body = extrude(plan, base_t)
+  sketch pin_plan on xy(-2.6 mm) { pins = (circle(d: 0.7 mm, center: [long / 2 - 1.27 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 3.81 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 6.35 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 8.89 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 11.43 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 13.97 mm, 0])) & rect(long, 2 mm) }
+  pins = extrude(pin_plan, 2.6 mm + base_t + pin_l)
+  color pins "#c9ccd0"
+  sketch joint_plan on xy(-2.4 mm) { joints = (circle(d: 1.7 mm, center: [long / 2 - 1.27 mm, 0]) + circle(d: 1.7 mm, center: [long / 2 - 3.81 mm, 0]) + circle(d: 1.7 mm, center: [long / 2 - 6.35 mm, 0]) + circle(d: 1.7 mm, center: [long / 2 - 8.89 mm, 0]) + circle(d: 1.7 mm, center: [long / 2 - 11.43 mm, 0]) + circle(d: 1.7 mm, center: [long / 2 - 13.97 mm, 0])) & rect(long, 2 mm) }
+  joints = extrude(joint_plan, 0.8 mm)
+  color joints "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

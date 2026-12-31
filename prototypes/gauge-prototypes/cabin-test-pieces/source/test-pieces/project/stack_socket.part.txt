@@ -1,0 +1,27 @@
+partdown 3
+part "Pin socket row" {
+  // One row of 2.54 mm sockets, for the stacked boards. It opens to the back. With long pins it's a stacking socket, which plugs into another one in front of it
+  // Height 0 is its front, against the board
+  material "PA66" (density: 1140 kg/m3)
+  color "#26282b"
+  bought
+  designation "Pin socket row, 2.54 mm, {long:mm} mm long, pins {pin_l:mm} mm"
+  param long = 15.24 mm in 12.7..15.24 mm "Row length"
+  // rough: the usual height. Measure the real ones first
+  param sock = 8.5 mm in 8..9 mm "Height"
+  param pin_l = 2.6 mm in 2.4..11 mm "Pins, in front of it"
+  // The solder joints on the front of the board. A loose stacking socket has none
+  param pad_d = 1.7 mm in 0.7..1.8 mm "Solder joints, across"
+  sketch plan on xy { shape = rect(long, 2.5 mm) }
+  body = extrude(plan, sock, down: true)
+  sketch pin_plan on xy(-0.3 mm) { pins = (circle(d: 0.7 mm, center: [long / 2 - 1.27 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 3.81 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 6.35 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 8.89 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 11.43 mm, 0]) + circle(d: 0.7 mm, center: [long / 2 - 13.97 mm, 0])) & rect(long, 2 mm) }
+  pins = extrude(pin_plan, pin_l + 0.3 mm)
+  color pins "#c9ccd0"
+  sketch joint_plan on xy(1.6 mm) { joints = (circle(d: pad_d, center: [long / 2 - 1.27 mm, 0]) + circle(d: pad_d, center: [long / 2 - 3.81 mm, 0]) + circle(d: pad_d, center: [long / 2 - 6.35 mm, 0]) + circle(d: pad_d, center: [long / 2 - 8.89 mm, 0]) + circle(d: pad_d, center: [long / 2 - 11.43 mm, 0]) + circle(d: pad_d, center: [long / 2 - 13.97 mm, 0])) & rect(long, 2 mm) }
+  joints = extrude(joint_plan, 0.8 mm)
+  color joints "#c9ccd0"
+  sketch bore_plan on body.end { bores = (circle(d: 0.9 mm, center: [long / 2 - 1.27 mm, 0]) + circle(d: 0.9 mm, center: [long / 2 - 3.81 mm, 0]) + circle(d: 0.9 mm, center: [long / 2 - 6.35 mm, 0]) + circle(d: 0.9 mm, center: [long / 2 - 8.89 mm, 0]) + circle(d: 0.9 mm, center: [long / 2 - 11.43 mm, 0]) + circle(d: 0.9 mm, center: [long / 2 - 13.97 mm, 0])) & rect(long, 2 mm) }
+  bores = cut(bore_plan, depth: sock - 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear = place(origin: [0, 0, -sock], z: [0, 0, 1], x: [1, 0, 0])
+}

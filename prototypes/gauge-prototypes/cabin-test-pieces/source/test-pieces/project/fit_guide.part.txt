@@ -1,0 +1,23 @@
+partdown 3
+part "Test: light guide, clear" {
+  // The real rod and window of the 12 V light, without the number. Its foot is smaller by the rod's own air gap, so that it slides out again
+  material "Clear PETG" (density: 1270 kg/m3)
+  color "#8fe3a0"
+  made by print
+  param row_up = 0.635 mm in 0..1.3 mm "Pin rows, above the shaft"
+  use case = part("case_lower.part", row_up: row_up)
+  use light = part("light_guide.part", stack: case.stack)
+  let low_z = light.end_z + light.skin
+  body = import(light)
+  sketch low_plan on xy(low_z) { low = rect(90 mm, 90 mm) }
+  low = cut(low_plan, depth: 20 mm)
+  sketch others_plan on xy(20 mm) { others = rect(20 mm, 90 mm, center: [light.led_x[1] - light.rod / 2 - 0.3 mm + 10 mm, 0]) }
+  others = cut(others_plan, depth: 90 mm)
+  // Its upper edge follows the rod, so nothing overhangs
+  let foot_low = light.pad_y - 1.9 mm + light.air
+  let foot_top = light.base_y + light.rod / 2
+  sketch foot_plan on xy(light.floor_z) { round = rect(12 mm, 12 mm, center: [light.pad_x[0], light.pad_y]) - rect(3.7 mm - 2 * light.air, foot_top - foot_low, center: [light.pad_x[0], (foot_top + foot_low) / 2]) }
+  foot = cut(foot_plan, depth: 20 mm)
+  frame front_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [light.pad_x[0], light.pad_y, low_z], z: [0, 0, -1], x: [1, 0, 0])
+}

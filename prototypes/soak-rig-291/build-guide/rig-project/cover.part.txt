@@ -1,0 +1,95 @@
+partdown 3
+part "Power board cover" {
+  material "PETG"
+  color "#33383d"
+  made by print(walls: 3, infill: 25, multicolor: true, piece: "pdu_cover")
+
+  // why: the power board's input side comes before its fuses. The cover is meant to keep dropped metal off it
+  // Same axes as the power board, whose underside is at 0
+  param board_t = 1.6 mm in 1..2 mm "Board thickness"
+  param room = 15.6 mm in 15.2..20 mm "Height of the roof's underside"
+  param roof_t = 2.4 mm in 2..4 mm "Roof thickness"
+  let top = room + roof_t
+  let head_z = board_t + 3 mm
+
+  sketch roof_plan on xy(room) { roof = rect(100.63 mm, 67.86 mm, center: [48.315 mm, -31.93 mm], corner: 2 mm) }
+  roof = extrude(roof_plan, roof_t)
+  // Sides that stop just above the board, clear of the deck's thick edge
+  sketch side_plan on xy(board_t + 0.8 mm) { sides = rect(100.63 mm, 67.86 mm, center: [48.315 mm, -31.93 mm], corner: 2 mm) - rect(97.43 mm, 64.66 mm, center: [48.315 mm, -31.93 mm], corner: 0.5 mm) }
+  sides = extrude(side_plan, room - board_t + 0.2 mm)
+  // Four posts stand on the board and take its own screws
+  let post_at = [[90.43 mm, -6.86 mm], [3.75 mm, -6.20 mm], [91.79 mm, -58.90 mm], [3.93 mm, -59.11 mm]]
+  sketch post_plan on xy(board_t) { posts = repeat(circle(d: 8.4 mm), at: post_at) }
+  posts = extrude(post_plan, room - board_t + 1 mm)
+  head_holes = hole(roof.top, at: post_at, d: 2.9 mm, counterbore_d: 5.2 mm, counterbore_depth: top - head_z)
+
+  // why: only the supply plug and the bus plug have openings. The CAN socket beside the supply's takes the same plug, so it stays covered
+  sketch plug_plan on xy(top) {
+    supply_plug = rect(19 mm, 12 mm, center: [75.5 mm, -9.4 mm], corner: 1.5 mm)
+    bus_plug = rect(18.5 mm, 21 mm, center: [10.25 mm, -21.9 mm], corner: 1.5 mm)
+  }
+  plug_openings = cut(plug_plan, depth: roof_t + 0.5 mm)
+  // Windows over the two fuses
+  // why: a mini blade fuse in its holder stands about 16 mm tall, higher than this roof. It can also be swapped with the cover on
+  sketch fuse_plan on xy(top) { fuses = repeat(rect(14 mm, 6.4 mm, corner: 1 mm), at: [[58.04 mm, -15.75 mm], [58.04 mm, -7.5 mm]]) }
+  fuse_windows = cut(fuse_plan, depth: roof_t + 0.5 mm)
+  // Air slots in the two long sides
+  sketch vent_plan on xz { vents = repeat(rect(2.4 mm, 12 mm), at: grid(center: [52 mm, 6 mm], count: [11, 1], step: [6 mm, 6 mm])) }
+  vents = cut(vent_plan, both: true)
+  // Each status light shines up its own clear guide, walled in black, to a larger slot beside its label
+  // why: the lights are only 2 to 3 mm apart, so without walls between them their colors would mix
+  param slot_w = 3.4 mm in 2.4..4.2 mm "Clear slot height, along the row of lights"
+  param slot_l = 6 mm in 4..6.4 mm "Clear slot length, toward its label"
+  param dot_t = 1.2 mm in 0.6..2 mm "Straight part of the slot"
+  let light_y = -51.8 mm
+  // why: the slots sit further from the labels and from each other than the lights do
+  let dot_y = light_y - 2.8 mm
+  // rough: the lights are taken as 1.1 mm tall. The clear plastic stops 0.2 mm above them, so that it never presses on one
+  param led_h = 1.1 mm in 0.6..1.6 mm "Height of the board's lights"
+  let guide_low = board_t + led_h + 0.2 mm
+  sketch guide_plan on xz(-light_y - 3.2 mm) { guide = polygon([[11.9 mm, guide_low], [28.3 mm, guide_low], [37.4 mm, room + 1 mm], [7.8 mm, room + 1 mm]]) }
+  guide = extrude(guide_plan, 10 mm)
+  sketch in_1 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [13.66 mm, light_y]) }
+  sketch out_1 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [11 mm, dot_y]) }
+  channel_1 = cut(loft: [in_1, out_1])
+  sketch in_2 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [16.7 mm, light_y]) }
+  sketch out_2 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [16.8 mm, dot_y]) }
+  channel_2 = cut(loft: [in_2, out_2])
+  sketch in_3 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [19.68 mm, light_y]) }
+  sketch out_3 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [22.6 mm, dot_y]) }
+  channel_3 = cut(loft: [in_3, out_3])
+  sketch in_4 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [24.4 mm, light_y]) }
+  sketch out_4 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [28.4 mm, dot_y]) }
+  channel_4 = cut(loft: [in_4, out_4])
+  sketch in_5 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [26.65 mm, light_y]) }
+  sketch out_5 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [34.2 mm, dot_y]) }
+  channel_5 = cut(loft: [in_5, out_5])
+  // The clear guides fill these channels and end in slots, flush with the roof. They print in the same job
+  sketch dot_plan on xy(top) { dots = repeat(rect(slot_w, slot_l), at: [[11 mm, dot_y], [16.8 mm, dot_y], [22.6 mm, dot_y], [28.4 mm, dot_y], [34.2 mm, dot_y]]) }
+  dot_seats = cut(dot_plan, depth: dot_t)
+  // Guides a pen down to the reset button
+  let pen_low = board_t + 6 mm
+  sketch pen_plan on xy(pen_low) { pen_tube = circle(d: 7 mm, center: [40 mm, -52.3 mm]) }
+  pen_tube = extrude(pen_plan, room - pen_low + 1 mm)
+  sketch reset_plan on xy(top) { reset = circle(d: 4.6 mm, center: [40 mm, -52.3 mm]) }
+  reset = cut(reset_plan)
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  // Labels that read from the front of the rig, each beside its slot. CAN has two: green, then red
+  frame label_at = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, 1, 0])
+  sketch label_plan on label_at {
+    l1 = text("12V", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -12.9 mm], align: left)
+    l2 = text("5V", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -18.7 mm], align: left)
+    l3 = text("3.3V", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -24.5 mm], align: left)
+    l4 = text("CAN", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -33.2 mm], align: left)
+    l5 = text("RST", height: 3.8 mm, stroke: 0.7 mm, at: [-48.4 mm, -41.9 mm], align: left)
+    bus = text("BUS", height: 3.4 mm, stroke: 0.6 mm, at: [-20 mm, -24.5 mm], align: center)
+    psu = text("PSU IN", height: 3.4 mm, stroke: 0.6 mm, at: [-26 mm, -78 mm], align: center)
+  }
+  labels = cut(label_plan, depth: label_t)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  // The four screw heads sit this far down inside the posts
+  let sink = top - head_z
+  frame screws = axis(head_holes, at: roof.top, x: [1, 0, 0])
+  frame print_bed = place(roof.top, at: [48.315 mm, -31.93 mm])
+}

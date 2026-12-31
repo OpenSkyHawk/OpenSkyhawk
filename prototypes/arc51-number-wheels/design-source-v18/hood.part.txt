@@ -1,0 +1,69 @@
+partdown 3
+// why: black, so that only the numbers show. It holds two rows of LEDs above and below the numbers, hidden behind the faceplate
+part "Light holder" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 3, infill: 100, layer: 0.2 mm)
+  or made by print, material "PETG"
+  color "#1b1c1e"
+  let deep = s.face_back + 0.05 mm
+  let rear = s.front - 0.05 mm
+  // Middle of the LEDs, just behind the faceplate
+  let led_y = s.face_back + 2.1 mm
+  let row_x = [-24.6 mm, -13.4 mm, -2.2 mm, 13.4 mm, 24.6 mm]
+  // Step that the backplate's opening holds, and the housing presses forward
+  sketch step_plan on xz(-rear) { step = rect(68.6 mm, 37 mm, center: [-1.1 mm, 0]) }
+  step = extrude(step_plan, s.backplate_t - 0.05 mm)
+  sketch nose_plan on xz(-s.diffuser_back) { nose = rect(67.8 mm, 36 mm, center: [-1.1 mm, 0]) }
+  nose = extrude(nose_plan, s.diffuser_back - deep)
+  // Open space that the light crosses. The thin wall behind it hides the gears and the wheels' edges
+  sketch room_plan on xz(-deep) { room = rect(63.2 mm, 2 * s.strip_out) }
+  room = cut(room_plan, depth: -23.4 mm - deep)
+  // Shelves at both ends that hold the light strips. The strips slide in from the front, with the faceplate off
+  sketch shelf_plan on xz(23.35 mm) { shelves = repeat(rect(1.8 mm, 1 mm), at: [[-31 mm, s.strip_in - 0.5 mm], [31 mm, s.strip_in - 0.5 mm], [-31 mm, 0.5 mm - s.strip_in], [31 mm, 0.5 mm - s.strip_in]]) }
+  shelves = extrude(shelf_plan, 5.45 mm)
+  // Stops behind the strips
+  sketch stop_plan on xz(23.35 mm) { stops = repeat(rect(1.8 mm, 2.6 mm), at: [[-31 mm, 8.9 mm], [31 mm, 8.9 mm], [-31 mm, -8.9 mm], [31 mm, -8.9 mm]]) }
+  stops = extrude(stop_plan, 1.15 mm)
+  // Five windows, one for each digit, with bars between them as on the real radio. Each shows one number at a time
+  // why: 7.6 mm just hides the numbers above and below. Lower would shade the tops and bottoms of the numbers from the lights, and so would a thicker edge
+  sketch window_plan on xz(23.5 mm) { windows = repeat(rect(7.3 mm, 8.4 mm), at: [[-24.6 mm, 0], [-13.4 mm, 0], [-2.2 mm, 0], [13.4 mm, 0], [24.6 mm, 0]]) }
+  windows = cut(window_plan, depth: 0.6 mm)
+  // Wider still at the front, so that light from the far tips of flat-topped LEDs gets past too
+  sketch flare_plan on xz(23.5 mm) { flares = repeat(rect(7.3 mm, 11.6 mm), at: [[-24.6 mm, 0], [-13.4 mm, 0], [-2.2 mm, 0], [13.4 mm, 0], [24.6 mm, 0]]) }
+  flares = cut(flare_plan, depth: 0.4 mm)
+  // The rear edge, one printed layer thick, is what frames each number
+  sketch lip_plan on xz(23.5 mm) { lips = repeat(rect(7.3 mm, 7.6 mm), at: [[-24.6 mm, 0], [-13.4 mm, 0], [-2.2 mm, 0], [13.4 mm, 0], [24.6 mm, 0]]) }
+  lips = cut(lip_plan, depth: 2 mm)
+  sketch wheels_plan on yz(31.2 mm) { wheels = circle(d: s.wheel_d + 0.9 mm) }
+  wheel_room = cut(wheels_plan, depth: 62.4 mm)
+  // Flat patch between the wheels, from the back to the front of the thin wall, with a hole that the white point fills. why: printed as one piece in two colors, so nothing has to be glued
+  sketch patch_plan on xz(23.4 mm) { patch = rect(4.5 mm, 6.5 mm, center: [5.6 mm, -0.5 mm]) }
+  patch = extrude(patch_plan, rear + 23.4 mm, down: true)
+  sketch point_plan on xz(23.4 mm) { point = circle(d: 1.8 mm, center: [5.6 mm, -2.35 mm]) }
+  point = cut(point_plan, depth: 2 mm)
+  // Slots that the LEDs drop into from the front, seated on their rims. Round and flat-topped 3 mm LEDs both fit
+  sketch slots_plan on xy(-9 mm) { slots = repeat(circle(d: s.led_d + 0.3 mm) + rect(s.led_d + 0.3 mm, 4 mm, center: [0, -2 mm]), at: [[row_x[0], led_y], [row_x[1], led_y], [row_x[2], led_y], [row_x[3], led_y], [row_x[4], led_y]]) }
+  low_slots = cut(slots_plan, depth: 6.6 mm)
+  sketch high_slots_plan on xy(15.6 mm) { high = repeat(circle(d: s.led_d + 0.3 mm) + rect(s.led_d + 0.3 mm, 4 mm, center: [0, -2 mm]), at: [[row_x[0], led_y], [row_x[1], led_y], [row_x[2], led_y], [row_x[3], led_y], [row_x[4], led_y]]) }
+  high_slots = cut(high_slots_plan, depth: 6.6 mm)
+  sketch rims_plan on xz(-deep) { rims = repeat(rect(4.2 mm, 1.3 mm), at: [[-24.6 mm, 15.30 mm], [-13.4 mm, 15.30 mm], [-2.2 mm, 15.30 mm], [13.4 mm, 15.30 mm], [24.6 mm, 15.30 mm], [-24.6 mm, -15.30 mm], [-13.4 mm, -15.30 mm], [-2.2 mm, -15.30 mm], [13.4 mm, -15.30 mm], [24.6 mm, -15.30 mm]]) }
+  rims = cut(rims_plan, depth: led_y + 2.1 mm - deep)
+  // Trench for the legs and wires, along both rows and down the left side
+  sketch trench_plan on xz(-deep) { trench = rect(61.5 mm, 1.4 mm, center: [-3.45 mm, 16.4 mm]) + rect(61.5 mm, 1.4 mm, center: [-3.45 mm, -16.4 mm]) + rect(1.8 mm, 34.2 mm, center: [-33.3 mm, 0]) }
+  trench = cut(trench_plan, depth: 3 mm)
+  // Way out for the wires, into the housing
+  sketch way_plan on xz(-deep) { way_out = rect(1.8 mm, 3.6 mm, center: [-33.3 mm, -12.2 mm]) }
+  way_out = cut(way_plan)
+  // Grooves for the two rails that hold this part to the housing. why: open at opposite ends, so that with both rails in the housing's slots it can't slide either way
+  sketch high_groove_plan on yz(40 mm) { high_groove = polygon([[-22 mm, 12.7 mm], [-23.1 mm, 12.7 mm], [-23.9 mm, 11.9 mm], [-24.35 mm, 11.9 mm], [-24.35 mm, 15.8 mm], [-23.9 mm, 15.8 mm], [-23.1 mm, 15 mm], [-22 mm, 15 mm]]) }
+  high_groove = cut(high_groove_plan, depth: 40 mm + s.rail_x + 0.2 mm)
+  sketch low_groove_plan on yz(s.rail_x + 0.2 mm) { low_groove = polygon([[-22 mm, -12.7 mm], [-23.1 mm, -12.7 mm], [-23.9 mm, -11.9 mm], [-24.35 mm, -11.9 mm], [-24.35 mm, -15.8 mm], [-23.9 mm, -15.8 mm], [-23.1 mm, -15 mm], [-22 mm, -15 mm]]) }
+  low_groove = cut(low_groove_plan, depth: 40 mm + s.rail_x + 0.2 mm)
+  // Arrow that points up. why: this part also fits upside down, and then the windows miss the wheels
+  sketch arrow_plan on xz(-deep) { arrow = polygon([[5.6 mm, 14.3 mm], [3.7 mm, 12.4 mm], [4.9 mm, 12.4 mm], [4.9 mm, 10.9 mm], [6.3 mm, 10.9 mm], [6.3 mm, 12.4 mm], [7.5 mm, 12.4 mm]]) }
+  arrow = cut(arrow_plan, depth: 0.4 mm)
+  // Back down, so that nothing needs supports
+  frame print_bed = place(step.start, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

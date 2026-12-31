@@ -1,0 +1,77 @@
+partdown 3
+part "Selector knob" {
+  material "PLA"
+  color "#2c2e30"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "knob")
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3), warning "One color only, so the light guide would need casting in clear resin"
+
+  param skirt_d = 30 mm in 28..40 mm "Skirt diameter"
+  param height = 13.2 mm in 11..18 mm "Height"
+  // rough: the shaft is 6.0 mm over its teeth in a catalog model, and printed holes come out a little small
+  param bore_d = 6 mm in 5.6..6.5 mm "Shaft hole diameter"
+  param roof = 2 mm in 1.2..4 mm "Roof over the shaft"
+  param grip_w = 6 mm in 4..9 mm "Grip width at the top"
+  param relief_d = 10.5 mm in 9.5..11 mm "Bushing relief diameter"
+  param line_w = 1.4 mm in 1.2..2 mm "Indicator line width"
+  param dark_wall = 1.2 mm in 0.8..2 mm "Dark wall beside the line"
+
+  let skirt_h = 2.4 mm
+  let fin_w = line_w + 2 * dark_wall
+  let tip_y = 13.4 mm
+  let tip_z = skirt_h + 0.6 mm
+  let slope = (height - 0.8 mm - tip_z) / (tip_y - 5 mm)
+  // The line's upper end, just short of the cone
+  let line_end_y = 6.8 mm
+  let line_end_z = tip_z + (tip_y - line_end_y) * slope
+  // The light ring is wider at its top, so it can't drop out
+  let ring_h = 1.2 mm
+  let ring_in = 7 mm
+  let ring_out = skirt_d / 2 - 1.8 mm
+  let ring_lock = 0.4 mm
+  let bore_top = height - roof
+  let mouth = 1.2 mm + (relief_d - bore_d) / 2
+
+  // The tall finger grip, leaning in toward its top, runs out to the skirt's rim
+  sketch grip_plan on xy(1 mm) { bar = rect(grip_w + 4 mm, skirt_d / 2 + 2 mm, center: [0, -skirt_d / 4 - 1 mm]) }
+  grip = extrude(grip_plan, height - 1 mm, draft: 9 deg, upright: [bottom, top])
+
+  // The grip ends flush with the round skirt
+  sketch rim_plan on xy { disc = circle(d: skirt_d) }
+  rim_trim = cut(rim_plan, both: true, outside: true)
+
+  // The low skirt
+  skirt = extrude(rim_plan, skirt_h)
+
+  // The body rises from the skirt as a cone
+  sketch hub_section on xz { half = polygon([[0, 1 mm], [10 mm, 1 mm], [10 mm, skirt_h], [5.3 mm, height], [0, height]]) }
+  hub = revolve(hub_section, axis: y)
+
+  // The thin sloping fin opposite the grip is the pointer, toward +Y
+  sketch pointer_side on yz { wedge = polygon([[0, 1 mm], [tip_y, 1 mm], [tip_y, tip_z], [5 mm, height - 0.8 mm], [0, height - 0.8 mm]]) }
+  pointer = extrude(pointer_side, fin_w, both: true)
+
+  // Slot for the light, straight up through the pointer from the ring to its slope
+  // why: 1.4 mm is three passes of a 0.4 mm nozzle, and 1.2 mm is three dark passes on each side
+  sketch slot_side on yz { slot = polygon([[line_end_y, ring_h * 0.75], [tip_y, ring_h * 0.75], [tip_y, skirt_h], [tip_y + 2 mm, skirt_h], [tip_y + 2 mm, line_end_z + 2 mm], [line_end_y, line_end_z + 2 mm]]) }
+  light_slot = cut(slot_side, depth: line_w, both: true)
+
+  // Soft edges for the fingers
+  grip_end = fillet(edges(grip.top, rim_trim.walls), 2.2 mm)
+  top_edge = fillet(edges(hub.top + grip.top, convex), 0.5 mm)
+  skirt_edge = chamfer(edges(skirt.bottom, skirt.sides), 0.4 mm)
+
+  // Ring-shaped channel under the skirt for the light guide
+  // why: a full ring can catch a light below it at every knob position
+  sketch ring_section on xz { channel = polygon([[ring_in, 0], [ring_out, 0], [ring_out + ring_lock, ring_h], [ring_in - ring_lock, ring_h]]) }
+  ring_channel = cut(ring_section, axis: y)
+
+  // Clears the end of the switch's threaded bushing, then leads the shaft into its hole
+  // why: the 45 degree cone needs no support when printed flat side down
+  sketch relief_section on xz { half = polygon([[0, 0], [relief_d / 2, 0], [relief_d / 2, 1.2 mm], [bore_d / 2, mouth], [0, mouth]]) }
+  relief = cut(relief_section, axis: y)
+
+  // Plain blind hole: the shaft's toothed end bites into it, at any angle
+  sketch bore_plan on xy(bore_top) { bore = circle(d: bore_d) }
+  shaft_bore = cut(bore_plan, depth: bore_top)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

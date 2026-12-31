@@ -1,0 +1,10 @@
+partdown 3
+part "Wide washer" {
+  material "304 stainless"
+  bought
+  designation "ISO 7093 M3 x 9 washer"
+  color "#a9adb1"
+  sketch plan on xy { washer = circle(d: 9 mm) - circle(d: 3.2 mm) }
+  washer = extrude(plan, 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

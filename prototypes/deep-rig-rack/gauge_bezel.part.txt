@@ -1,0 +1,12 @@
+partdown 3
+part "Gauge bezel stand-in" {
+  // rough: a plain ring at the outer size of the cabin gauge's bezel. Its weight is counted in the gauge stand-in
+  material "PETG"
+  color "#33373b"
+  bought
+  designation "Existing design: cabin gauge bezel"
+  mass 1 g
+  sketch ring_plan on xz(7.9375 mm) { ring = circle(d: 54.9 mm) - circle(d: 47.3 mm) }
+  ring = extrude(ring_plan, 5.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "PanelGroup base board" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#1f5a3c"
+  bought
+  designation "OpenSkyhawk PanelGroup base board, 0.1.0 or 0.2.0"
+
+  // Outline and hole places come from the board's own KiCad file
+  param board_t = 1.6 mm in 1..2 mm "Board thickness"
+  sketch outline_plan on xy { board = rect(98.04 mm, 78.49 mm, center: [49.020 mm, -39.245 mm]) }
+  board = extrude(outline_plan, board_t)
+  // Holes for the M2.5 mounting screws
+  holes = hole(board.top, at: [[4.70 mm, -73.91 mm], [4.06 mm, -4.70 mm], [94.23 mm, -4.06 mm], [92.96 mm, -73.91 mm]], d: 2.7 mm)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame screws = axis(holes, at: board.top, x: [1, 0, 0])
+}

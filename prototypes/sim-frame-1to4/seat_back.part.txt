@@ -1,0 +1,27 @@
+partdown 3
+part "Seat back" {
+  use side = part("seat_side.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e6cfa8"
+  made by laser
+  or made by cnc_router
+
+  param back_l = 800 mm in 700..860 mm "Back height above the pan, full size"
+  param head_w = 250 mm in 200..300 mm "Headrest width, full size"
+
+  // Lies flat: x across the seat, y up the back from the pan. Its tabs end flush with the seat's sides
+  let s = side.s
+  let w = side.between / 2
+  let head = head_w * s / 2
+  let top = back_l * s
+  sketch plan on xy {
+    board = polygon([
+      [-w, -50 mm * s], [w, -50 mm * s], [w, 520 mm * s], [head, 600 mm * s], [head, top], [-head, top], [-head, 600 mm * s], [-w, 520 mm * s]
+    ], corner: [16 mm * s, 16 mm * s, 60 mm * s, 60 mm * s, 50 mm * s, 50 mm * s, 60 mm * s, 60 mm * s])
+    tabs = repeat(rect(side.between + 2 * side.t, side.tab), at: [[0, side.back_tabs[0]], [0, side.back_tabs[1]]])
+    outline = board + tabs
+  }
+  back = extrude(plan, side.t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head_spot = place(origin: [0, top - 100 mm * s, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

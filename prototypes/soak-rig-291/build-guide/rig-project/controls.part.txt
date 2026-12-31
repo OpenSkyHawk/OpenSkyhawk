@@ -1,0 +1,143 @@
+partdown 3
+part "Controls panel" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 2, infill: 15, multicolor: true, piece: "controls")
+
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  param face_t = 2.4 mm in 2..3 mm "Thickness under the controls"
+  param mount_d = 5.6 mm in 5.2..6 mm "M5 clearance holes"
+  // rough: M7 hole and nut are guesses; try 7.0, 7.2 and 7.4 on a test print
+  param m7_d = 7.2 mm in 6.8..7.6 mm "Pot and encoder holes"
+  param web = 2.4 mm in 2..3 mm "Plate left under the nuts"
+  param toggle_d = 12 mm in 11.8..12.8 mm "Toggle hole"
+  // why: 1 mm must stay between the recess and the blind socket for the locating pin
+  param web_keyed = 3 mm in 2.8..3.2 mm "Plate left under keyed switch nuts"
+  // rough: the clip's neck is 6.2 mm and its fingers 7.1 mm, from the seller's drawing. Try 6.4, 6.5 and 6.6
+  param led_d = 6.5 mm in 6.2..6.9 mm "LED clip holes"
+  param rotary12_d = 9.75 mm in 9.5..10.2 mm "12-way switch hole"
+  param rotary8_d = 9 mm in 8.8..9.5 mm "8-way switch hole"
+  param web_rotary8 = 2.4 mm in 2..2.6 mm "Plate left under the 8-way nut"
+  param button_d = 15.8 mm in 15.6..16.4 mm "Pushbutton hole"
+  let pitch = 9.525 mm
+  let units = 6
+  let wide = 146.05 mm
+  let tall = units * pitch
+  let col = (wide - pitch) / 2
+
+  // Printed plate, front face at y = 0, bottom edge at z = 0
+  sketch plate_plan on xz(-face_t) { outline = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm) }
+  plate = extrude(plate_plan, face_t)
+
+  // why: full thickness with sparse infill bends half as much as ribs of the same weight, and prints as fast
+  // Pockets leave a thin plate only where a control's neck needs it
+  sketch body_plan on xz(-plate_t) {
+    full = rect(wide, tall, center: [0, tall / 2], corner: 1.5875 mm)
+    pockets = repeat(circle(d: 18 mm), at: [[-48.685 mm, 41.15 mm], [-24.345 mm, 17.15 mm]]) + repeat(rect(16.2 mm, 13.6 mm), at: [[-48.685 mm, 35.55 mm], [-24.345 mm, 11.55 mm]]) + rect(18.4 mm, 17.600 mm, center: [0.005 mm, 41.150 mm]) + rect(18.4 mm, 17.600 mm, center: [-48.685 mm, 17.150 mm]) + repeat(circle(d: 29 mm), at: [[-24.345 mm, 41.15 mm]]) + repeat(circle(d: 17.6 mm), at: [[0.005 mm, 17.15 mm]]) + repeat(circle(d: 20 mm), at: [[24.345 mm, 41.15 mm]]) + repeat(circle(d: 13 mm), at: [[24.345 mm, 17.15 mm]]) + rect(20.000 mm, 29.900 mm, center: [48.700 mm, 17.150 mm])
+    body = full - pockets
+  }
+  body = extrude(body_plan, plate_t - face_t + 0.4 mm)
+  // Raised seats, 3 mm in all, where a switch has a locating pin and where the LED clip grips
+  sketch seat_plan on xz(-web_keyed) { seats = circle(d: 28.4 mm, center: [-24.345 mm, 41.15 mm]) + rect(18.8 mm, 29.3 mm, center: [48.685 mm, 17.15 mm]) + circle(d: 13.4 mm, center: [24.345 mm, 17.15 mm]) }
+  seats = extrude(seat_plan, web_keyed - face_t + 0.4 mm)
+  // M5 holes to the panel standard, 1.5 pitches from the top and bottom edges
+  mount_holes = hole(plate.front, at: [[-col, 1.5 * pitch], [col, 1.5 * pitch], [-col, tall - 1.5 * pitch], [col, tall - 1.5 * pitch]], d: mount_d)
+
+  // Pots (upper left, lower second) with their nuts on the face, under the knobs
+  pot_holes = hole(plate.front, at: [[-48.685 mm, 41.15 mm], [-24.345 mm, 17.15 mm]], d: m7_d)
+  // Encoders (upper middle, lower left)
+  encoder_holes = hole(plate.front, at: [[0.005 mm, 41.15 mm], [-48.685 mm, 17.15 mm]], d: m7_d)
+  // 12-way rotary switch
+  twelve_way_hole = hole(plate.front, at: [-24.345 mm, 41.15 mm], d: rotary12_d)
+  // why: the 8-way switch has a 4.6 mm bushing, so the plate must stay thin here
+  eight_way_hole = hole(plate.front, at: [0.005 mm, 17.15 mm], d: rotary8_d)
+  // Lit pushbutton, held by its bezel in front and its nut behind
+  button_hole = hole(plate.front, at: [24.345 mm, 41.15 mm], d: button_d)
+  // LED clip
+  led_hole = hole(plate.front, at: [24.345 mm, 17.15 mm], d: led_d)
+  // why: the toggle is at the far right because its body would hit the 12-way switch
+  toggle_hole = hole(plate.front, at: [48.685 mm, 17.15 mm], d: toggle_d)
+  // Blind sockets for the pins that stop the switches turning
+  sketch pin_plan on xz(-1 mm) { pins = repeat(circle(d: 3.2 mm), at: [[-24.345 mm, 50.65 mm], [48.685 mm, 26.65 mm]]) }
+  pin_sockets = cut(pin_plan, depth: 2.4 mm)
+  // rough: from the supplier's drawing and a STEP file, not measured
+  param tab_r = 7.85 mm in 6..9 mm "Pot tab distance"
+  sketch tab_plan on plate.back {
+    // why: a tab on either side of the shaft fits
+    tabs = repeat(rect(1.6 mm, 3.1 mm, center: [-tab_r, 0]) + rect(1.6 mm, 3.1 mm, center: [tab_r, 0]), at: [[48.685 mm, 41.15 mm], [24.345 mm, 17.15 mm], [-0.005 mm, 41.15 mm], [48.685 mm, 17.15 mm]])
+    encoder_tabs = repeat(rect(2.4 mm, 1.4 mm, center: [0, -6.2 mm]), at: [[-0.005 mm, 41.15 mm], [48.685 mm, 17.15 mm]])
+  }
+  // why: the pot's tab stands about 1.7 mm proud
+  tab_slots = cut(tab_plan, depth: 1.9 mm)
+  // why: drawings of the 8-way switch give a tab 1.2, 1.7 or 2 mm tall. The knob covers this spot
+  sketch rotary_tab_plan on plate.back { rotary_tab = rect(2.2 mm, 1.1 mm, center: [-0.005 mm, 24.6 mm]) }
+  rotary_slot = cut(rotary_tab_plan, depth: 2 mm)
+
+  // Unlit labels, filled with white in the first printed layer
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  sketch label_plan on plate.front {
+    twelve = move(spin(rect(0.7 mm, 1.6 mm, center: [0, 11.6 mm]), count: 12), by: [-24.345 mm, 41.15 mm])
+    five = move(turn(spin(rect(0.7 mm, 1.6 mm, center: [0, 10.6 mm]), count: 5, step: 45 deg), -90 deg), by: [0.005 mm, 17.15 mm])
+    u1 = text("POT GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [-48.685 mm, 29.55 mm], align: center)
+    u2 = text("LADDER GPIO", height: 2.5 mm, stroke: 0.5 mm, at: [-24.345 mm, 25.2 mm], align: center)
+    u3 = text("ENC GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [0.005 mm, 29.55 mm], align: center)
+    u4 = text("PUSH GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [24.345 mm, 29.55 mm], align: center)
+    title = text("BOARD A", height: 3.0 mm, stroke: 0.6 mm, at: [48.685 mm, 40 mm], align: center)
+    d2 = text("POT ADS", height: 2.7 mm, stroke: 0.54 mm, at: [-24.345 mm, 1.65 mm], align: center)
+    d5 = text("2-POS MCP", height: 2.7 mm, stroke: 0.54 mm, at: [48.685 mm, 1.65 mm], align: center)
+  }
+  labels = cut(label_plan, depth: label_t)
+
+  // rough: 1 mm of black PETG should stop the light. Hold a scrap over a lit LED to check
+  param skin = 1 mm in 0.8..1.6 mm "Black in front of the light"
+  // Three lit labels at the bottom. Clear plastic fills them, behind one thin black layer that is flush with the face
+  // rough: one black layer should hide the letters until the backlight is on. Test a scrap over a lit LED
+  param cover_t = 0.2 mm in 0.2..0.6 mm "Black over the lit marks, one printed layer"
+  sketch lit_plan on xz(-cover_t) {
+    k2 = text("ENC MCP", height: 2.7 mm, stroke: 0.54 mm, at: [-48.685 mm, 1.65 mm], align: center)
+    k0 = text("5-POS MCP", height: 2.4 mm, stroke: 0.48 mm, at: [0.005 mm, 1.65 mm], align: center)
+    k1 = text("LED", height: 2.4 mm, stroke: 0.48 mm, at: [24.345 mm, 5.05 mm], align: center)
+    k3 = text("MCP", height: 2.4 mm, stroke: 0.48 mm, at: [24.345 mm, 1.65 mm], align: center)
+  }
+  lit = cut(lit_plan, depth: skin - cover_t)
+  // rough: no 3 mm LED was measured. Print a scrap with 3.1, 3.2 and 3.3 mm holes and try yours
+  param lamp_d = 3.2 mm in 3..3.5 mm "Holes for the 3 mm LEDs"
+  param lamp_flange_d = 4.1 mm in 3.8..4.6 mm "Recess for the LED's base ring"
+  param lamp_l = 4 mm in 3..5.5 mm "LED length from its base ring to its flat top"
+  // The flat tops sit this far behind the clear layer, so that each LED reaches the marks beside it
+  let box_t = 2.2 mm
+  let clear_t = 0.4 mm
+  let lamp_back = skin + clear_t + box_t + lamp_l + 1 mm
+  // why: the middle block is wide, so that a press on the switch above it passes round the light box, where the plate is thin
+  sketch lamp_boss_plan on xz(-lamp_back) { blocks = rect(18 mm, 5.8 mm, center: [-48.685 mm, 3.1 mm]) + rect(26 mm, 7.6 mm, center: [0.005 mm, 4 mm]) + rect(7 mm, 7.6 mm, center: [24.345 mm, 4.2 mm]) }
+  lamp_boss = extrude(lamp_boss_plan, lamp_back - plate_t + 1 mm)
+  // Bed for the clear layer, then a small pocket in front of the LEDs that the clear plastic fills
+  sketch window_plan on xz(-skin) { windows = rect(21.6 mm, 4 mm, center: [-48.685 mm, 2.9 mm]) + rect(23.4 mm, 4 mm, center: [0.005 mm, 2.9 mm]) + rect(11.4 mm, 7.2 mm, center: [24.345 mm, 4.25 mm]) }
+  windows = cut(window_plan, depth: clear_t)
+  sketch box_plan on xz(-skin - clear_t) { boxes = rect(20.4 mm, 4 mm, center: [-48.685 mm, 2.9 mm]) + rect(22.2 mm, 4 mm, center: [0.005 mm, 2.9 mm]) + rect(10.2 mm, 6.9 mm, center: [24.345 mm, 4.25 mm]) }
+  boxes = cut(box_plan, depth: box_t)
+  // Each LED goes in from behind, flat top toward the clear layer, until its base ring stops
+  lamp_holes = hole(lamp_boss.back, at: [[53.885 mm, 2.9 mm], [43.485 mm, 2.9 mm], [5.4 mm, 2.9 mm], [-5.4 mm, 2.9 mm], [-24.345 mm, 4.2 mm]], d: lamp_d, depth: lamp_l + 1.1 mm, counterbore_d: lamp_flange_d, counterbore_depth: 1 mm)
+
+  // Post for one zip tie, so that all of this panel's wires leave as one bundle
+  sketch tie_plan on xz(-12 mm) { post = rect(10 mm, 4 mm, center: [49 mm, 40 mm], corner: 0.8 mm) }
+  tie_post = extrude(tie_plan, 10 mm)
+  sketch tie_hole_plan on xz(-6.5 mm) { hole = rect(3.4 mm, 20 mm, center: [49 mm, 40 mm]) }
+  tie_hole = cut(tie_hole_plan, depth: 2.6 mm)
+
+  // Seats for the frame, the screws and the controls
+  frame face = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, plate_t, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame mounts = axis(mount_holes, at: plate.front, x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+  frame pots = axis(pot_holes, at: plate.back, x: [1, 0, 0])
+  frame encoders = axis(encoder_holes, at: plate.back, x: [1, 0, 0])
+  frame twelve_way = place(origin: [-24.345 mm, web_keyed, 41.15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame eight_way = axis(eight_way_hole, at: plate.back, x: [1, 0, 0])
+  frame toggle = place(origin: [48.685 mm, web_keyed, 17.15 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame button = axis(button_hole, at: plate.front, x: [1, 0, 0])
+  // The LED string's resistor sits here, in line with its wire
+  frame resistor_at = place(origin: [34.5 mm, 16 mm, 17 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame lamps = axis(lamp_holes, at: lamp_boss.back, x: [1, 0, 0])
+  frame led = axis(led_hole, at: plate.front, x: [1, 0, 0])
+}

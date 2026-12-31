@@ -1,0 +1,30 @@
+partdown 3
+part "Power board" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#1f5a3c"
+  bought
+  designation "OpenSkyhawk PDU board, 0.2.0"
+
+  // Outline and hole places come from the board's own KiCad file
+  param board_t = 1.6 mm in 1..2 mm "Board thickness"
+  // rough: only the larger parts of the KiCad model. Small surface-mount parts are left out
+  plugs = import("pdu_plugs.step")
+  chips = import("pdu_chips.step")
+  // Pins cut off at the board's face. They stick out about 3.5 mm on the other side
+  pins_off = cut(below: xy(1.6 mm))
+  color plugs "#ddd8c8"
+  color chips "#3f444a"
+  sketch outline_plan on xy { board = rect(96.63 mm, 63.86 mm, center: [48.315 mm, -31.930 mm]) }
+  board = extrude(outline_plan, board_t)
+  // Status lights, from the KiCad file
+  sketch green_leds_plan on xy(board_t - 0.2 mm) { green_leds = repeat(rect(1.4 mm, 2 mm), at: [[13.66 mm, -51.82 mm], [16.7 mm, -51.82 mm], [19.68 mm, -51.82 mm], [24.4 mm, -51.84 mm]]) }
+  green_leds = extrude(green_leds_plan, 1 mm)
+  color green_leds "#3ddc55"
+  sketch red_leds_plan on xy(board_t - 0.2 mm) { red_leds = repeat(rect(1.4 mm, 2 mm), at: [[26.65 mm, -51.81 mm]]) }
+  red_leds = extrude(red_leds_plan, 1 mm)
+  color red_leds "#ff3b30"
+  // Holes for the M2.5 mounting screws
+  holes = hole(board.top, at: [[90.43 mm, -6.86 mm], [3.75 mm, -6.20 mm], [91.79 mm, -58.90 mm], [3.93 mm, -59.11 mm]], d: 2.7 mm)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame screws = axis(holes, at: board.top, x: [1, 0, 0])
+}

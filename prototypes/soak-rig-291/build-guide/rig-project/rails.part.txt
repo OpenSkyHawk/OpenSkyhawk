@@ -1,0 +1,28 @@
+partdown 3
+part "Panel frame (already printed)" {
+  material "PLA"
+  color "#3a3f44"
+  // why: the user has already printed this frame, so nothing here should be changed to suit the panels
+  bought
+  designation "Existing printed 20-unit frame, 166.05 x 210.5 x 5 mm"
+
+  param insert_hole = 6.4 mm in 5.6..7.2 mm "Hole for an M5 threaded insert"
+  let pitch = 9.525 mm
+  let frame_t = 5 mm
+  let stack = 20 * pitch
+  // Frame ring, front face at y = 0, bottom of the panel stack at z = 0
+  sketch ring_plan on xz(-frame_t) {
+    ring = rect(166.05 mm, 210.5 mm, center: [0, stack / 2], corner: 2 mm) - rect(120.05 mm, 170.5 mm, center: [0, stack / 2])
+  }
+  ring = extrude(ring_plan, frame_t)
+  // Printed with a 4.7 mm hole every pitch on both sides. The 22 that this rig uses are drilled out for threaded inserts
+  left_holes = hole(ring.front, at: [[-68.2625 mm, 4.5 * pitch], [-68.2625 mm, 7.5 * pitch], [-68.2625 mm, 10.5 * pitch], [-68.2625 mm, 11.5 * pitch], [-68.2625 mm, 13.5 * pitch], [-68.2625 mm, 16.5 * pitch], [-68.2625 mm, 17.5 * pitch]], d: 4.7 mm)
+  left_drilled = hole(ring.front, at: [[-68.2625 mm, 1.5 * pitch], [-68.2625 mm, 2.5 * pitch], [-68.2625 mm, 3.5 * pitch], [-68.2625 mm, 5.5 * pitch], [-68.2625 mm, 6.5 * pitch], [-68.2625 mm, 8.5 * pitch], [-68.2625 mm, 9.5 * pitch], [-68.2625 mm, 12.5 * pitch], [-68.2625 mm, 14.5 * pitch], [-68.2625 mm, 15.5 * pitch], [-68.2625 mm, 18.5 * pitch]], d: insert_hole)
+  right_holes = hole(ring.front, at: [[68.2625 mm, 4.5 * pitch], [68.2625 mm, 7.5 * pitch], [68.2625 mm, 10.5 * pitch], [68.2625 mm, 11.5 * pitch], [68.2625 mm, 13.5 * pitch], [68.2625 mm, 16.5 * pitch], [68.2625 mm, 17.5 * pitch]], d: 4.7 mm)
+  right_drilled = hole(ring.front, at: [[68.2625 mm, 1.5 * pitch], [68.2625 mm, 2.5 * pitch], [68.2625 mm, 3.5 * pitch], [68.2625 mm, 5.5 * pitch], [68.2625 mm, 6.5 * pitch], [68.2625 mm, 8.5 * pitch], [68.2625 mm, 9.5 * pitch], [68.2625 mm, 12.5 * pitch], [68.2625 mm, 14.5 * pitch], [68.2625 mm, 15.5 * pitch], [68.2625 mm, 18.5 * pitch]], d: insert_hole)
+  frame shiftbus = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame displays = place(origin: [0, 0, 4 * pitch], z: [0, 1, 0], x: [1, 0, 0])
+  frame controls = place(origin: [0, 0, 8 * pitch], z: [0, 1, 0], x: [1, 0, 0])
+  frame gauges = place(origin: [0, 0, 14 * pitch], z: [0, 1, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

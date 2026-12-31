@@ -1,0 +1,3647 @@
+{
+ "title": "Build it",
+ "about": "Print the panels, fit the controls and wire the rig up",
+ "show": "build",
+ "format": "4.162",
+ "inputs": [
+  "15 deg <= main.lean <= 25 deg",
+  "90 mm <= main.rear_room <= 100 mm",
+  "main.plate_t = 5 mm",
+  "6.8 mm <= controls.m7_d <= 7.6 mm",
+  "6.8 mm <= lights.m7_d <= 7.6 mm",
+  "6.2 mm <= controls.led_d <= 6.9 mm",
+  "6.2 mm <= lights.led_d <= 6.9 mm",
+  "11.8 mm <= controls.toggle_d <= 12.8 mm",
+  "11.8 mm <= lights.toggle_d <= 12.8 mm",
+  "15.6 mm <= controls.button_d <= 16.4 mm",
+  "20 mm <= displays.window_w <= 30 mm",
+  "5 mm <= displays.window_h <= 9 mm",
+  "5.9 mm <= knob.shaft_d <= 6.4 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material} filament, black, for panels and stand",
+   "parts": [
+    "gauges.part",
+    "controls.part",
+    "displays.part",
+    "lights.part",
+    "floor.part",
+    "wall_left.part",
+    "wall_right.part",
+    "deck.part",
+    "clamp.part",
+    "carrier.part",
+    "knob.part",
+    "retainer.part",
+    "cover.part",
+    "bridge_cover.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, clear",
+   "parts": [
+    "controls_clear.part",
+    "gauges_clear.part",
+    "cover_clear.part",
+    "bridge_cover_clear.part"
+   ],
+   "note": "A few grams, plus what the color changes use, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "needle.part",
+    "cover_white.part",
+    "bridge_cover_white.part",
+    "controls_white.part",
+    "gauges_white.part",
+    "displays_white.part",
+    "lights_white.part",
+    "knob_white.part"
+   ],
+   "note": "A few grams, plus what the color changes use, for: {parts}. The labels need PETG, like the panels",
+   "inputs": [
+    "material = PLA or PETG or ABS"
+   ]
+  },
+  {
+   "name": "M3 × 5 mm set screw, cup point",
+   "note": "One for each knob",
+   "count": 7
+  },
+  {
+   "name": "Thin stranded hookup wire",
+   "note": "24 AWG, in several colors, for everything except the bus and supply cables"
+  },
+  {
+   "name": "18 AWG stranded wire",
+   "note": "For the 12 V, 5 V and ground wires of the supply and bus cables"
+  },
+  {
+   "name": "Electronics solder"
+  },
+  {
+   "name": "Heat-shrink tubing",
+   "note": "Assorted small sizes"
+  },
+  {
+   "name": "Zip ties, 2.5 mm wide or less",
+   "note": "A bag of 100, about 150 mm long"
+  },
+  {
+   "name": "Thin foam tape",
+   "note": "About 1 mm thick, to cushion the displays behind"
+  },
+  {
+   "name": "Double-sided foam tape, 4 mm thick",
+   "note": "Holds each small module clear of the plastic. It must not conduct"
+  },
+  {
+   "name": "1 kΩ resistor, 1%, leaded, 1/4 W",
+   "note": "For the 12-position ladder. All 11 must be the same, with wire leads",
+   "count": 11
+  },
+  {
+   "name": "10 kΩ resistor, leaded, 1/4 W",
+   "note": "Pull-ups: 13 on the controls panel's switches and encoders, and 5 on the ShiftBus panel's two 74HC165 modules",
+   "count": 18
+  },
+  {
+   "name": "1 kΩ resistor for the green LEDs, leaded",
+   "note": "One in line with each of the five 5 mm LEDs. If they are too dim, go down to 470 Ω at the lowest. Keep each at 4 mA or less",
+   "count": 5
+  },
+  {
+   "name": "1 kΩ resistor for the pushbutton's lamp, leaded",
+   "note": "The button's sheet lists a 3 V lamp but no current. If it is too dim, go down to 470 Ω at the lowest",
+   "count": 1
+  },
+  {
+   "name": "1 kΩ resistor for the analog filters, leaded",
+   "note": "One each for the pot on PA0, the ladder on PA1 and the pot on the ADS1115's A0",
+   "count": 3
+  },
+  {
+   "name": "100 nF ceramic capacitor, leaded",
+   "note": "One each for the same three analog lines",
+   "count": 3
+  },
+  {
+   "name": "On/off switch or jumper for the supply's green wire",
+   "note": "For the 24-pin plug's PS_ON# wire, to ground",
+   "count": 1
+  },
+  {
+   "name": "Mini-Fit Jr plugs and crimps",
+   "note": "Seven 8-pin, for the three bus cables and the test lead, one 4-pin for the supply cable and two 2-pin for the LED strings. Allow 65 contacts. For 18 AWG wire use genuine Molex 5556 contacts. The XD-5557-T contacts only take 20 AWG or thinner"
+  },
+  {
+   "name": "8-pin JST XH plug and crimps",
+   "note": "Two for board A and two for board B",
+   "count": 4
+  },
+  {
+   "name": "7-pin JST XH plug and crimps",
+   "note": "For board B's J_SR",
+   "count": 1
+  },
+  {
+   "name": "2 × 7 socket housing, 2.54 mm, and crimps",
+   "note": "One for J11 on each of boards A and B",
+   "count": 2
+  },
+  {
+   "name": "Blade fuses for the power board: 5 A and 2 A",
+   "note": "One of each, if they aren't fitted already"
+  },
+  {
+   "name": "Jumper cap, 2.54 mm",
+   "note": "CAN termination on the power board and board A",
+   "count": 2
+  }
+ ],
+ "tools": [
+  "3D printer",
+  "Calipers",
+  "Soldering iron",
+  "Wire strippers",
+  "4 mm hex key for the M5 cap screws",
+  "3 mm hex key for the M5 flat screws",
+  "2 mm hex key for the M3 flat screws",
+  "1.5 mm hex key for the set screws",
+  "Small socket set or needle-nose pliers for the nuts",
+  "1 mm drill bit in a pin vise",
+  "M3 tap",
+  "2 mm hex key for the M2.5 screws",
+  "Side cutters",
+  "Heat gun",
+  "Multimeter",
+  "Screwdriver for the supply's screws",
+  "Crimp tool for Mini-Fit and JST XH contacts",
+  "Hot glue gun",
+  "Current-limited bench supply",
+  "ST-Link programmer",
+  "USB-serial adapter with a 3-pin XH lead",
+  "USB-C data cable",
+  "Drill with a bit for the M5 inserts' holes"
+ ],
+ "before": [
+  {
+   "title": "Measure your controls before printing",
+   "note": "Several sizes here are guesses. Compare each with your part:\nPot and encoder neck: under {controls.m7_d as length:1}\nLED clip: its neck under {controls.led_d as length:1}, and its shoulder at least 3.1 mm behind its rim. The plate is 3 mm there\nToggle neck: under {controls.toggle_d as length:1}\nToggle body: at most {toggle.body_w as length} × {toggle.body_l as length}\nDisplay's lit area: under {displays.window_w as length} × {displays.window_h as length}\nFlat-top LED: body under {controls.lamp_d as length:1}, base ring under {controls.lamp_flange_d as length:1}, {controls.lamp_l as length} from ring to top\nChange any that don't fit in the design first.",
+   "do": {
+    "tool": "calipers",
+    "scrap": [
+     "12 mm",
+     "20 mm"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "Measure the supply, boards and motors too",
+   "note": "These sizes also come from listings, photos or model files. Check them before you print the stand:\nSupply: {psu.case_w as length} × {psu.case_d as length} × {psu.case_h as length}, and where its four rear screws, socket and switch are\nThe mains cord's plug: how wide its molded body is. The window leaves room for about 30 mm\nHow far its cable plugs stick out. The stand leaves {54 mm as length}\nBridge: where its USB socket sits, and the size of your USB plug's molded body. The opening is {30 mm as length} × {17 mm as length}\n1.3 inch display: board under {displays.big_w as length:1} × {displays.big_h as length:1}, and where its lit area is\nThe small modules: length, width and where their pins are\nMotor: its two rear pegs. Print the gauge clamp bar first and try a motor in it.\nBridge: how high its small USB module sits. From the board's top to the middle of the USB socket should be 7.5 mm at most. If it's higher, don't print the left wall or the Bridge's cover yet\nA fitted fuse on the power board: its cover now has a window over each\nM5 inserts: the design takes 7 mm wide ones, 6 mm long or shorter. If yours are another width, change “Hole for the M5 threaded inserts” to about 0.6 mm less"
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "controls.part",
+    "controls_clear.part",
+    "controls_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "blank": [
+    "#1d1f21"
+   ],
+   "steps": [
+    {
+     "title": "Panel 1: print the controls in three colors",
+     "note": "Load black, clear and white PETG. White is only in the first 0.2 mm layer, for the unlit labels, so the printer loads it once per plate. The first layer is solid black over the lit labels. Clear starts right above it, 0.2 mm up, and runs for 3.4 mm, about 17 layers. Each of those layers uses black and clear, so expect a longer print and more purged plastic.\nPrint it face down, as the print file has it, on a clean plate. No supports.\nOn an H2C, keep black on one nozzle. The other should then need just one change, from white to clear.\nThis panel also tests the holes for the others.\nIn the slicer's preview, check that every small white letter shows in the first layer, and every clear one in the second. If the printed labels look gray, raise “White label thickness” to 0.4 mm.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Panel 1: check the lit labels",
+     "note": "Hold the panel over a lit LED in a dim room. ENC MCP, 5-POS MCP and LED MCP should glow through their one black layer, and disappear with the LED off.\nIf they are too dim, the black layer is too dense: lower the first layer in the slicer, or use a black that lets more light through.\nIf they show with the LED off, raise “Black over the lit marks” to 0.4 mm.\nIf the black around them glows, raise “Black in front of the light”. Do the same for the gauges panel, which is made the same way."
+    },
+    {
+     "title": "Panel 1: try each control in its hole",
+     "note": "Drop each one in without its wires.\nIf one is too tight or too loose, change that hole's size in the design. Do it on the ShiftBus panel too, then print again.",
+     "do": {
+      "tool": "calipers",
+      "on": "pot_holes + encoder_holes + toggle_hole + led_hole"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "gauges.part",
+    "gauges_clear.part",
+    "gauges_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "blank": [
+    "#1d1f21"
+   ],
+   "steps": [
+    {
+     "title": "Panel 2: print the gauges in three colors",
+     "note": "Black, clear and white again, face down, once the first panel looks right. Its marks are white in the first 0.2 mm layer, with clear behind the seven lit ones, so they show with the backlight off too. The bar that clamps the motors shares the plate, flat side down.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "displays.part",
+    "displays_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "blank": [
+    "#1d1f21"
+   ],
+   "steps": [
+    {
+     "title": "Panel 3: print the displays in two colors",
+     "note": "Black and white, face down. White is only in the first 0.2 mm layer, for the unlit labels. The retainer shares the plate.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lights.part",
+    "lights_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "blank": [
+    "#1d1f21"
+   ],
+   "steps": [
+    {
+     "title": "Panel 4: print the ShiftBus panel in two colors",
+     "note": "Black and white, face down. White is only in the first 0.2 mm layer, for the unlit labels. The carrier for its modules shares the plate. The carrier prints with its posts up.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "knob.part",
+    "knob_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print all seven knobs in two colors",
+     "note": "They print face down, with the white pointer lines in the first layer. No supports.\nThey can share a plate with the panels, which use white in that same layer. On a plate of their own they need only black and white.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "needle.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the gauge needles",
+     "note": "Print a spare or two in the same go.",
+     "do": "printer_3d"
+    },
+    {
+     "title": "Clear the needle holes",
+     "note": "Turn a 1 mm drill bit through each by hand.\nThe needle should just grip the motor's shaft.",
+     "do": {
+      "tool": "pin_vise",
+      "on": "bore"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "floor.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Stand: print the base frame",
+     "note": "It lies on its flat underside, ribs up. Keep it out of the front left corner of an X1 Carbon's bed. Add a 5 mm brim and keep drafts away, so that the corners don't lift. No supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wall_left.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Stand: print the left wall",
+     "note": "It lies flat on its outside and takes most of a plate, so print it alone. Add a 5 mm brim and keep drafts away, so that the corners don't lift. No supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "wall_right.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Stand: print the right wall",
+     "note": "It lies flat on its outside and takes most of a plate, so print it alone. Add a 5 mm brim and keep drafts away, so that the corners don't lift. No supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "deck.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Stand: print the deck",
+     "note": "It lies on its flat underside, standoffs up. Add a 5 mm brim and keep drafts away, so that the corners don't lift. No supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cover.part",
+    "cover_clear.part",
+    "cover_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Stand: print the power board's cover in three colors",
+     "note": "Load black, clear and white PETG. White is only in the first 0.2 mm layer, for the labels. It lies on its flat roof, posts up, and the clear light guides run from the roof to just above the board's lights. No supports.\nMost layers use black and clear, so expect a longer print and more purged plastic. Of an X1 Carbon and an H2C, the H2C should waste less.\nIf the labels look gray, raise “White label thickness” to 0.4 mm.\nBefore you screw it on, check that the clear ends don't touch the lights. If they do, raise “Height of the board's lights” in the design.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bridge_cover.part",
+    "bridge_cover_clear.part",
+    "bridge_cover_white.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Stand: print the Bridge's cover in three colors",
+     "note": "This one is a trial, and the rig works without it. It can share a plate with the power board's cover, in the same three colors and face down. No supports: the sloped guides lean at 45°.\nIn the slicer, keep supports off and check that the bent guides stay separate from the black tubes between them.\nBefore you screw it on, check that no clear end touches a light.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Read first: the order, wires and colors",
+   "note": "The build goes in this order. Finish one group before you start the next:\nPanel 1, 8 steps: the controls\nPanel 2, 7 steps: the gauges\nPanel 3, 3 steps: the displays\nPanel 4, 5 steps: ShiftBus\nStand, 12 steps: inserts, boards, covers and base\nConnect, 9 steps: mount the panels and join them to the boards\nPower, 8 steps: supply, deck, cables, checks and first start\nEvery wiring step lists the exact pins. Follow the pin numbers and the names printed on each module, since a listing's photo can differ from the board you get. On the small modules, the drawings show each wire at its named pin. Elsewhere they show only the route.\nWire: 18 AWG for the supply and bus power, 24 AWG for everything else.\nA thick gray line in a drawing is a cable with several wires inside. Every wire gets its own pin, and no two pins may touch.\nColors in the drawings: red is 12 V, orange is 5 V, white is 3.3 V, black is ground, blue is SDA, yellow is SCL. If you run out of a color, tag both ends with the pin name.\nOn a JST XH or Mini-Fit plug, the housing mirrors the board's header. Find pin 1 on the board first, crimp one cable, and check it end to end before you make the rest.\nNever plug or unplug a wire with the power on. After each step, meter that 3.3 V and ground aren't shorted.\nThe drawing first joins each printed part's white, black and clear pieces. Yours come off the printer as one piece.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.controls_clear",
+      "p1_controls.controls_white"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p2_gauges.gauges_clear",
+      "p2_gauges.gauges_white"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p3_displays.displays_white"
+     ],
+     "on": "p3_displays.displays",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p4_shiftbus.lights_white"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "bridge_cover_guides",
+      "bridge_cover_labels"
+     ],
+     "on": "bridge_cover",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "pdu_cover_dots",
+      "pdu_cover_labels"
+     ],
+     "on": "pdu_cover",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (1 of 9): prepare the controls",
+   "note": "Start with this panel, since it tests every hole size. Solder a wire about 300 mm long to each leg listed, with heat-shrink over each joint, and tag it.\nRead “Add the resistors” first. Four wires don't go on the leg itself, but on the far end of a resistor: both pots' middle legs, the big switch's middle contact and the LED's long leg.\nEach pot: hold it with the shaft toward you and the legs down. Left leg to ground, middle leg is the signal, right leg to 3.3 V.\nBend both pots' legs straight back, away from the panel, or trim about 4 mm off them. At full length the upper pot's legs almost touch the encoder below it.\nEach encoder: the side with three legs is A, C, B. C goes to ground. The two legs on the other side are its push button: either one is the signal, and the other goes to ground. To check, meter across them: it beeps only while you press the shaft. Tag the signals SW1 for the upper encoder and SW2 for the lower one.\n5-position switch, the smaller one: its middle leg to ground, and one wire from each of positions 1 to 5. Put its stop ring under the nut for five positions, and the big switch's for twelve.\nToggle: middle terminal to ground, and one wire from one outer terminal.\nPushbutton: leave it bare for now. Its wires and two resistors go on once it's in the panel, because the resistors don't fit through its hole.\n5 mm LED: long leg is the signal, short leg to ground.\nJoin the ground wires into one, and the pots' 3.3 V wires into one.\nThree labels are hidden on purpose: ENC MCP, 5-POS MCP and LED MCP, along the bottom edge. They sit under one thin black layer, and are meant to show only when the backlight is on. Before you print the full panel, print a scrap with one black layer over a clear letter, and hold it over a lit LED.",
+   "show": [
+    "p1_controls.pots",
+    "p1_controls.encoders",
+    "p1_controls.twelve_way",
+    "p1_controls.eight_way",
+    "p1_controls.toggle",
+    "p1_controls.button",
+    "p1_controls.led"
+   ]
+  },
+  {
+   "title": "Panel 1 (2 of 9): solder the resistor ladder",
+   "note": "Look at the back of the big switch. Its 12 outer legs are numbered 1 to 12, and one more leg sits inside the ring. That one is the middle contact.\nUse 11 leaded 1 kΩ, 1% resistors, one from each leg to the next. Put none between 12 and 1.\nThey are longer than the gap, so stand each on end: one lead along leg 1, then fold the other lead over and down to leg 2. Go on round to leg 12.\nSolder each leg once, with both its leads on it. Let no bare lead touch another leg.\nLeg 1 also gets the ground wire, leg 12 the 3.3 V wire, and the middle contact the signal wire. If the positions count backward, swap the two end wires.\nKeep it all within about 12 mm behind the legs and 36 mm across.\nMeter from ground to the middle contact: it should rise by about 1 kΩ per position, from 0 to 11 kΩ.\nThe drawing leaves out the middle contact's wire. It goes on in the next step, with its resistor.",
+   "wires": [
+    {
+     "color": "black",
+     "d": "1.4 mm",
+     "from": [
+      "p1_controls.twelve_way",
+      "2.72 mm",
+      "10.14 mm",
+      "-17.2 mm"
+     ],
+     "to": [
+      "-21.34 mm",
+      "89.69 mm",
+      "139.64 mm"
+     ],
+     "via": [
+      [
+       "-21.95 mm",
+       "71.27 mm",
+       "129.95 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    },
+    {
+     "color": "white",
+     "d": "1.4 mm",
+     "from": [
+      "p1_controls.twelve_way",
+      "-2.72 mm",
+      "10.14 mm",
+      "-17.2 mm"
+     ],
+     "to": [
+      "-27.34 mm",
+      "89.69 mm",
+      "139.64 mm"
+     ],
+     "via": [
+      [
+       "-26.74 mm",
+       "71.27 mm",
+       "129.95 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "add": "p1_controls.ladder",
+     "on": "p1_controls.twelve_way",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (3 of 9): add the resistors",
+   "note": "All of these are leaded, and each one stands on the control's own leg, pointing straight back. There is no perfboard. Cover every joint and bare lead with heat-shrink.\n10 kΩ pull-ups, 12 of them here: one on each signal leg of both encoders (A, B and the push button), on the toggle's outer terminal, and on positions 1 to 5 of the small switch. Solder the leg's signal wire to the same joint.\nJoin their far ends with one white 3.3 V wire, which goes from control to control. Leave a spare end on it for the pushbutton, whose resistors come later. The pots' right legs and the big switch's leg 12 are on it too.\n1 kΩ for the light: one on the 5 mm LED's long leg. Solder the signal wire to the resistor's far end.\nFilters, 3 of them: a 1 kΩ on each pot's middle leg, and one on the big switch's middle contact. Solder the signal wire to the resistor's far end. Then solder a 100 nF capacitor from that same end to the ground wire beside it.\nNever join a signal leg straight to 3.3 V. Turning or pressing that control would short 3.3 V to ground.\nMeter from the white wire to each of the 12 signal wires, with that switch open: about 10 kΩ. From the white wire to ground: not a short. The pots and the ladder make it read a few kΩ.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.pull_ups[0]",
+      "p1_controls.pull_ups[1]",
+      "p1_controls.pull_ups[2]"
+     ],
+     "on": "p1_controls.encoders[0]",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.pull_ups[3]",
+      "p1_controls.pull_ups[4]",
+      "p1_controls.pull_ups[5]"
+     ],
+     "on": "p1_controls.encoders[1]",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.pull_ups[6]",
+      "p1_controls.pull_ups[7]",
+      "p1_controls.pull_ups[8]",
+      "p1_controls.pull_ups[9]",
+      "p1_controls.pull_ups[10]"
+     ],
+     "on": "p1_controls.eight_way",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.pull_ups[11]"
+     ],
+     "on": "p1_controls.toggle",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.lamp_resistors[0]"
+     ],
+     "on": "p1_controls.led",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.filter_resistors[0]",
+      "p1_controls.pot_caps[0]"
+     ],
+     "on": "p1_controls.pots[0]",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.filter_resistors[1]",
+      "p1_controls.pot_caps[1]"
+     ],
+     "on": "p1_controls.pots[1]",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.filter_resistors[2]",
+      "p1_controls.ladder_cap"
+     ],
+     "on": "p1_controls.twelve_way",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "show": [
+    "p1_controls.pots",
+    "p1_controls.encoders",
+    "p1_controls.twelve_way",
+    "p1_controls.ladder",
+    "p1_controls.eight_way",
+    "p1_controls.toggle",
+    "p1_controls.led"
+   ],
+   "wires": [
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": [
+      "p1_controls.filter_resistors[2]",
+      "1.27 mm",
+      "0 mm",
+      "-28.1 mm"
+     ],
+     "to": [
+      "-24.34 mm",
+      "92.51 mm",
+      "138.61 mm"
+     ],
+     "via": [
+      [
+       "-21.74 mm",
+       "71.10 mm",
+       "123.63 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (4 of 9): fit and wire the five red LEDs",
+   "note": "Do this first, while the sockets are easy to reach.\nPush each LED in from behind, flat top first, until its base ring stops. Hold it with a dab of hot glue. Turn each LED so that its long leg points to the side with the zip-tie post.\nStart at the LED nearest that post. Solder one end of the 120 Ω resistor to its long leg, and a red wire to the resistor's other end. The resistor sits in line with the wire.\nJoin the five in a row with short wires, each short leg to the next LED's long leg. Solder a black wire to the last LED's short leg and bring it back to the post.\nSlide the heat-shrink on before you solder each joint. Clip the spare legs.\nLeave about 300 mm on the red and black wires.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.label_leds"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.led_resistor"
+     ],
+     "on": "p1_controls.controls",
+     "from": "+y"
+    }
+   ],
+   "wires": [
+    {
+     "color": "green",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.label_leds[4]",
+      "-1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "to": [
+      "p1_controls.label_leds[3]",
+      "1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.label_leds[3]",
+      "-1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "to": [
+      "p1_controls.label_leds[2]",
+      "1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.label_leds[2]",
+      "-1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "to": [
+      "p1_controls.label_leds[1]",
+      "1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.label_leds[1]",
+      "-1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "to": [
+      "p1_controls.label_leds[0]",
+      "1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.led_resistor",
+      "-7.5 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "to": [
+      "p1_controls.label_leds[4]",
+      "1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.led_resistor",
+      "7.5 mm",
+      "0 mm",
+      "0 mm"
+     ],
+     "to": [
+      "49 mm",
+      "51.51 mm",
+      "131.24 mm"
+     ],
+     "ends": [
+      "solder"
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "from": [
+      "p1_controls.label_leds[0]",
+      "-1.27 mm",
+      "0 mm",
+      "-4 mm"
+     ],
+     "to": [
+      "49 mm",
+      "54.8 mm",
+      "130.04 mm"
+     ],
+     "ends": [
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (5 of 9): cover the resistor",
+   "note": "Slide a 24 mm piece of heat-shrink along the wire until it covers the resistor and both its joints, then shrink it.\nCover the other joints the same way. No bare metal should show.\nMeter from the red wire to the black one: it must not be a short. To test the string, feed it 12 V from a current-limited supply set to 20 mA. All five should light evenly.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.led_sleeve"
+     ],
+     "on": "p1_controls.controls",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (6 of 9): fit the button and LED",
+   "note": "Do these before their neighbors, while there is finger room.\nButton: take off its ring nut, push it in from the front, and tighten the nut from behind.\nThen solder its four pins. Two are the switch, and the two marked + and - are its 3 V lamp. To check, meter across the switch pair: it beeps only while you press.\nSwitch: one pin gets the signal wire PUSH and a 10 kΩ to the white 3.3 V wire. The other goes to ground.\nLamp: + gets a 1 kΩ, with the wire LAMP + on its far end. - goes to ground.\nLED: push its plastic clip in from the front until it clicks. Then push the LED into the clip from behind until it snaps in. The LED also locks the clip.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.button",
+      "p1_controls.led_clip"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.led"
+     ],
+     "on": "p1_controls.led_clip",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls.pull_ups[12]",
+      "p1_controls.lamp_resistors[1]"
+     ],
+     "on": "p1_controls.button",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (7 of 9): fit the pots and encoders",
+   "note": "Take off the nuts. Push each part in from behind, with any small tab in its slot.\nIf a tab doesn't meet its slot, snip it off. Many encoders have none.\nPut the nut on from the front and tighten it gently.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.pots",
+      "p1_controls.encoders"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (8 of 9): fit the switches",
+   "note": "Put them in from behind, with each pin or tab in its socket.\nTighten the nuts on the front face.\nIf the 5-position switch's nut won't catch, leave out its washer.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.twelve_way",
+      "p1_controls.eight_way",
+      "p1_controls.toggle"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 1 (9 of 9): knobs and wires",
+   "note": "Run the M3 tap through each knob's side hole.\nSlide the knob on, leaving about 1 mm between it and the nut.\nThe set screw is on the same side as the white line. If the shaft has a flat, turn the flat to face the screw.\nTighten the set screw gently.\nCheck that every wire is tagged, then zip-tie them into one bundle at the post behind the panel.\nThe port expander and analog input go on the right wall, not here, so that the sensor jig keeps its space.\n22 wires leave this panel. Tag each one like this. They get connected once the panel is on the stand.\nTo board A's J11: POT 1 to pin 4. 12-POS, the big switch's middle contact, to pin 6. ENC 1 A to pin 8, ENC 1 B to pin 10, SW1 to pin 9. PUSH to pin 12. LAMP + to pin 3.\nTo the port expander on the right wall: ENC 2 A to A0, ENC 2 B to A1, TOGGLE to A2, SW2 to A3. The 5-position switch's 5P-1 to 5P-5 go to B0 to B4. LED to B7.\nTo the analog module on the right wall: POT 2 to A0.\nShared: 3V3 to J11 pins 1 and 2, GND to pins 13 and 14.\nBacklight: BL + to J_BL1 pin 1. BL - to J_BL1 pin 2. Never join BL - to GND.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.pots_knob",
+      "p1_controls.encoders_knob",
+      "p1_controls.twelve_way_knob",
+      "p1_controls.eight_way_knob"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (1 of 8): seat the gauge motors",
+   "note": "Lay the gauge panel face down.\nSet each motor on it with its shaft through the hole. The round body sits lower on the panel than the shaft.\nThe two pegs and four solder pins point up at you, away from the panel.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.motors"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (2 of 8): fit and wire the five red LEDs",
+   "note": "Push them in from behind and glue them, as on the first panel: two on each outer dial and one on the middle dial. Turn each LED so that its long leg points to the side with the zip-tie post.\nStart at the LED nearest that post. Solder one end of the 120 Ω resistor to its long leg, and a red wire to the resistor's other end. The resistor sits in line with the wire.\nJoin the five in a row with short wires, each short leg to the next LED's long leg. Solder a black wire to the last LED's short leg and bring it back to the post.\nSlide the heat-shrink on before you solder each joint. Clip the spare legs.\nLeave about 300 mm on the red and black wires.\nIt's wired exactly like panel 1's string, so see that step's drawing.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.mark_leds"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p2_gauges.led_resistor"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (3 of 8): cover the resistor",
+   "note": "Slide a 24 mm piece of heat-shrink along the wire until it covers the resistor and both its joints, then shrink it.\nCover the other joints the same way. No bare metal should show.\nMeter from the red wire to the black one: it must not be a short. To test the string, feed it 12 V from a current-limited supply set to 20 mA. All five should light evenly.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.led_sleeve"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (4 of 8): clamp the motors",
+   "note": "Lower the bar over the motors. Each motor's two pegs go into the bar, and its four pins come through the round holes. Don't force it: open up a tight hole a little.\nHold it on and turn the panel over.\nDrive the M3 screws in from the front until snug. They cut their own threads.\nTurn each shaft by hand to check that it moves freely.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.clamp"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p2_gauges.clamp_screws"
+     ],
+     "on": "p2_gauges.clamp",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (5 of 8): solder the motors to their drivers",
+   "note": "Each motor has two coils with two pins each. Meter to find the pairs: the two pins of one coil read a few hundred ohms, and pins of different coils read open.\nSolder one coil's two pins to OUT1 and OUT2, and the other coil's to OUT3 and OUT4. Never split a pair.\nOn each driver, join EEP to VCC with a short wire. Without it the driver stays asleep and its motor is dead. Leave ULT unconnected.\nLeave the small J2 pads on the board open, since the EEP wire does their job. Ignore the seller's card, which mixes up EEP and ULT.\nCover each motor pin with heat-shrink. The pin names are on the board's back, so stick each driver over its motor with its chip against the 4 mm foam and the names facing you, upright and clear of the motor pins, and zip-tie it through the four slots.\nIf a needle later turns the wrong way, swap IN1 and IN2 on that driver.\nThe drawing shows the left motor's wires. Do all three the same way.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.driver_a",
+      "p2_gauges.driver_b",
+      "p2_gauges.driver_c"
+     ],
+     "on": "p2_gauges.clamp",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "green",
+      "purple",
+      "gray",
+      "brown"
+     ],
+     "d": "1.2 mm",
+     "from": [
+      [
+       "p2_gauges.motors[0]",
+       "-11.27 mm",
+       "-2.5 mm",
+       "-14.6 mm"
+      ],
+      [
+       "p2_gauges.motors[0]",
+       "-11.27 mm",
+       "-9.5 mm",
+       "-14.6 mm"
+      ],
+      [
+       "p2_gauges.motors[0]",
+       "11.27 mm",
+       "-9.5 mm",
+       "-14.6 mm"
+      ],
+      [
+       "p2_gauges.motors[0]",
+       "11.27 mm",
+       "-2.5 mm",
+       "-14.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p2_gauges.driver_a",
+       "-3.81 mm",
+       "6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "-1.27 mm",
+       "6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "1.27 mm",
+       "6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "3.81 mm",
+       "6.7 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (6 of 8): join the drivers' 5 V",
+   "note": "Use 24 AWG wire: orange for 5 V, black for ground.\nJoin the three drivers' VCC pins, left to middle to right. Join their GND pins the same way.\nSolder one more pair to the left driver's VCC and GND, long enough to reach board B on the left wall with slack, about 400 mm. Tag them 5V and GND.\nVCC is the 5 V motor supply. Never give it 12 V.\nMeter it: 5V to every VCC and to every EEP beeps, GND to every GND beeps, and 5V to GND is not a short.",
+   "show": [
+    "p2_gauges.driver_a",
+    "p2_gauges.driver_b",
+    "p2_gauges.driver_c"
+   ],
+   "moves": [
+    {
+     "on": "p2_gauges.gauges",
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (7 of 8): solder the drivers' input wires",
+   "note": "Solder four 24 AWG wires, about 400 mm long, to IN1, IN2, IN3 and IN4 on each driver. Along the top edge the pins read IN1, IN2, VCC, GND, IN3, IN4, so the four aren't all side by side.\nLeft gauge, marked GPIO: the four wires get single contacts for board B's J11. Tag them PA0, PA1, PA2 and PA3 in that order.\nMiddle gauge, marked MCP: leave the ends bare. Tag them B0, B1, B2 and B3 in that order. They get soldered to board B's port expander later.\nRight gauge, marked 595: braid the four wires and leave the ends bare. Tag them E, F, G and H in that order. They get soldered to the ShiftBus panel's OUT 1 later.\nZip-tie the wires to the post at the panel's edge.\nThe drawing shows the left driver. These are four separate wires, and no two pins may touch. Do all three the same way.\n16 wires leave this panel. They get connected once it's on the stand.\nLeft gauge: PA0, PA1, PA2 and PA3 to board B's J11, pins 4, 6, 8 and 10.\nMiddle gauge: B0 to B3 to the same names on board B's port expander.\nRight gauge: E to H to the same names on the ShiftBus panel's OUT 1.\nMotor supply: 5V and GND to the bus cable at board B.\nBacklight: BL + to board B's J_BL1 pin 1. BL - to pin 2. Never join BL - to GND.",
+   "show": [
+    "p2_gauges.driver_a",
+    "p2_gauges.driver_b",
+    "p2_gauges.driver_c"
+   ],
+   "wires": [
+    {
+     "color": [
+      "green",
+      "purple",
+      "gray",
+      "brown"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p2_gauges.driver_a",
+       "6.35 mm",
+       "-6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "3.81 mm",
+       "-6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "-3.81 mm",
+       "-6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "-6.35 mm",
+       "-6.7 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "-30.17 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ],
+      [
+       "-32.71 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ],
+      [
+       "-40.34 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ],
+      [
+       "-42.88 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 2 (8 of 8): press on the needles",
+   "note": "Turn each shaft gently counterclockwise to its stop.\nPress the needle on lightly, pointing at the lowest tick on the left.\nLeave a small gap so that it doesn't rub the panel.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.needles"
+     ],
+     "on": "p2_gauges.motors",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "press",
+     "with": "hand",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 3 (1 of 3): fit the displays",
+   "note": "Lay the display panel face down and drop the displays in, glass first. The 1.3 inch one goes in the middle, pins toward the top edge.\nCheck that each shows squarely in its window.\nPut foam tape on the retainer where it meets the boards, off any solder joint.\nDrive its M3 screws in from the front until just snug.",
+   "moves": [
+    {
+     "add": [
+      "p3_displays.display_a",
+      "p3_displays.display_b",
+      "p3_displays.display_c"
+     ],
+     "on": "p3_displays.displays",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p3_displays.retainer"
+     ],
+     "on": "p3_displays.displays",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p3_displays.retainer_screws"
+     ],
+     "on": "p3_displays.retainer",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key",
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 3 (2 of 3): solder the displays and I2C switch",
+   "note": "Only the left and middle displays go through the I2C switch. The right one, marked DIRECT, gets its own cable to board B in the next step.\nStick the I2C switch, the purple TCA9548A board, to the retainer's back on 4 mm foam, names facing you and upright, and zip-tie it.\nLeft display, 0.91 inch: SDA to SD0 and SCL to SC0 on the switch.\nMiddle display, 1.3 inch: SDA to SD1 and SCL to SC1. The switch counts from 0, and the panel's labels match it.\nI2C switch: VIN to 3.3 V, GND to ground, A0, A1 and A2 to ground, RST to 3.3 V. Leave its other SD and SC pins empty.\nBoth displays' VCC to 3.3 V and GND to ground. Check each display's pin order, since some put GND first and others VCC.\nCheck that no screw tip or solder joint touches the switch.\nThe drawing leaves out the middle display's VCC and GND, which join the switch's VIN and GND like the left one's.",
+   "moves": [
+    {
+     "add": [
+      "p3_displays.i2c_switch"
+     ],
+     "on": "p3_displays.retainer",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "white",
+      "black",
+      "yellow",
+      "blue"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p3_displays.display_a",
+       "-17.8 mm",
+       "-3.81 mm",
+       "-2.7 mm"
+      ],
+      [
+       "p3_displays.display_a",
+       "-17.8 mm",
+       "-1.27 mm",
+       "-2.7 mm"
+      ],
+      [
+       "p3_displays.display_a",
+       "-17.8 mm",
+       "1.27 mm",
+       "-2.7 mm"
+      ],
+      [
+       "p3_displays.display_a",
+       "-17.8 mm",
+       "3.81 mm",
+       "-2.7 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p3_displays.i2c_switch",
+       "13.97 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "11.43 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "-8.89 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "-6.35 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": [
+      "yellow",
+      "blue"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p3_displays.display_b",
+       "1.27 mm",
+       "14.75 mm",
+       "-4.6 mm"
+      ],
+      [
+       "p3_displays.display_b",
+       "3.81 mm",
+       "14.75 mm",
+       "-4.6 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p3_displays.i2c_switch",
+       "-13.97 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "-11.43 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 3 (3 of 3): make its two board cables",
+   "note": "Cable 1 comes from the I2C switch. Leave its other end bare, and tag the four wires SDA, SCL, GND and 3.3 V, from VIN. They get soldered to board B's port expander later.\nCable 2 comes straight from the right display, marked DIRECT, and skips the switch. Put an 8-pin XH plug on it and label it B I2C2.\nPin 1: SDA. Pin 2: SCL. Pin 3: ground. Pin 5: 3.3 V. Leave the rest empty.\nDon't join the two cables' SDA or SCL wires. All three displays share one address, so they must stay apart.\nLeave about 400 mm on cable 1 and 300 mm on cable 2, and zip-tie them at the retainer.",
+   "show": [
+    "p3_displays.i2c_switch",
+    "p3_displays.display_c"
+   ],
+   "wires": [
+    {
+     "color": [
+      "blue",
+      "yellow",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p3_displays.i2c_switch",
+       "8.89 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "6.35 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "11.43 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ],
+      [
+       "p3_displays.i2c_switch",
+       "13.97 mm",
+       "9.1 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "-16.11 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ],
+      [
+       "-18.65 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ],
+      [
+       "-13.57 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ],
+      [
+       "-11.03 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    },
+    {
+     "color": [
+      "blue",
+      "yellow",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p3_displays.display_c",
+       "17.8 mm",
+       "-3.81 mm",
+       "-2.7 mm"
+      ],
+      [
+       "p3_displays.display_c",
+       "17.8 mm",
+       "-1.27 mm",
+       "-2.7 mm"
+      ],
+      [
+       "p3_displays.display_c",
+       "17.8 mm",
+       "1.27 mm",
+       "-2.7 mm"
+      ],
+      [
+       "p3_displays.display_c",
+       "17.8 mm",
+       "3.81 mm",
+       "-2.7 mm"
+      ]
+     ],
+     "to": [
+      [
+       "57.78 mm",
+       "24.63 mm",
+       "74.92 mm"
+      ],
+      [
+       "57.78 mm",
+       "25.5 mm",
+       "77.31 mm"
+      ],
+      [
+       "57.78 mm",
+       "26.37 mm",
+       "79.7 mm"
+      ],
+      [
+       "57.78 mm",
+       "27.24 mm",
+       "82.08 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 4 (1 of 6): fit the ShiftBus controls",
+   "note": "Solder the encoder's and toggle's wires on first, about 150 mm long.\nEncoder: A, C and B, with C to ground, and the push button's two legs on the other side. Toggle: middle terminal to ground, and one wire from each outer terminal. The LEDs get their resistors and wires in a later step.\nThe encoder and toggle go in from behind.\nPush the four LED clips in from the front until they click. Then push each LED into its clip from behind until it snaps in. The LED also locks the clip.\nThe toggle lies on its side, so it throws left and right. That keeps its body inside the panel.\nTighten the encoder's and toggle's nuts on the front face.",
+   "moves": [
+    {
+     "add": [
+      "p4_shiftbus.bus_encoder",
+      "p4_shiftbus.bus_toggle"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "p4_shiftbus.bus_clips"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p4_shiftbus.bus_leds"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 4 (2 of 6): knob",
+   "note": "Tap the knob's side hole M3, slide it on, and tighten the set screw gently.",
+   "moves": [
+    {
+     "add": [
+      "p4_shiftbus.bus_encoder_knob"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 4 (3 of 6): solder the shift registers",
+   "note": "Stick IN 1, IN 2 and OUT 1 to the back of the carrier on 4 mm foam, names facing you and upright. From left to right they are OUT 1, IN 2, IN 1. IN is a red 74HC165 and OUT is a purple 74HC595. OUT 2 goes on the carrier's front. Zip-tie each and mark its number on it.\nIN 2 to IN 1: join the six pins that face each other with short wires. SER_OUT goes to SER_IN, and the other five go to the pin with the same name.\nOUT 1 to IN 2: join VCC to VCC, GND to GND, and SRCLK to CLK. Don't join RCLK to SH/LD: they are different signals.\nOUT 1 to OUT 2: SEROUT to SERIN, then RCLK, SRCLK, GND and VCC each to the same name.\nThen the fixed pins. On the IN modules, CE to GND, and IN 2's SER_IN to GND. On both OUT modules, OE to GND and SRCLR to VCC.\nVCC here is 3.3 V. These four never get 5 V.\nThe same name on a module's left and right side is one pin. Check that with a meter, and that your modules have these names.\nAdd no resistors to the clock, load and latch wires. The board already has them.",
+   "moves": [
+    {
+     "add": [
+      "p4_shiftbus.shift_out[1]"
+     ],
+     "on": "p4_shiftbus.carrier",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p4_shiftbus.shift_in[0]",
+      "p4_shiftbus.shift_in[1]",
+      "p4_shiftbus.shift_out[0]"
+     ],
+     "on": "p4_shiftbus.carrier",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "purple",
+      "gray",
+      "yellow",
+      "black",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p4_shiftbus.shift_in[1]",
+       "-13.6 mm",
+       "-7.5 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "-13.6 mm",
+       "-4.96 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "-13.6 mm",
+       "-2.42 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "-13.6 mm",
+       "0.12 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "-13.6 mm",
+       "2.66 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "-13.6 mm",
+       "5.2 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p4_shiftbus.shift_in[0]",
+       "13.6 mm",
+       "-7.5 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "13.6 mm",
+       "-4.96 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "13.6 mm",
+       "-2.42 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "13.6 mm",
+       "0.12 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "13.6 mm",
+       "2.66 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "13.6 mm",
+       "5.2 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": [
+      "yellow",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p4_shiftbus.shift_in[1]",
+       "13.6 mm",
+       "-2.42 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "13.6 mm",
+       "2.66 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[1]",
+       "13.6 mm",
+       "5.2 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p4_shiftbus.shift_out[0]",
+       "-13.8 mm",
+       "-2.54 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "-13.8 mm",
+       "5.08 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "-13.8 mm",
+       "7.62 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    },
+    {
+     "color": [
+      "purple",
+      "gray",
+      "yellow",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p4_shiftbus.shift_out[0]",
+       "-13.8 mm",
+       "-7.62 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "-13.8 mm",
+       "-5.08 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "13.8 mm",
+       "-2.54 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "13.8 mm",
+       "5.08 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "13.8 mm",
+       "7.62 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p4_shiftbus.shift_out[1]",
+       "13.8 mm",
+       "-7.62 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[1]",
+       "13.8 mm",
+       "-5.08 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[1]",
+       "13.8 mm",
+       "-2.54 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[1]",
+       "13.8 mm",
+       "5.08 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[1]",
+       "13.8 mm",
+       "7.62 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ],
+     "via": [
+      [
+       "p4_shiftbus.carrier",
+       "18 mm",
+       "-16.5 mm",
+       "58 mm"
+      ],
+      [
+       "p4_shiftbus.carrier",
+       "2 mm",
+       "-16.5 mm",
+       "40 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Panel 4 (4 of 6): add the pull-ups",
+   "note": "The red modules have no pull-ups of their own. Without them, an open switch leaves its input floating, and it reads at random.\nStand a leaded 10 kΩ resistor in each input that's in use: A, B and C on IN 1, and A and B on IN 2. Solder it, and leave about 2 mm of lead between the board and the resistor.\nIN 1: run one bare wire along the three top leads, then down to D.\nIN 2: run one bare wire along the two top leads, then down to C.\nTie the unused inputs together: D to H on IN 1, and C to H on IN 2. Then join H to the VCC pin beside it.\nNever join IN 1's A, B or C, or IN 2's A or B, straight to VCC. Turning or pressing that control would short 3.3 V to ground.\nMeter from each input in use to VCC: about 10 kΩ. From VCC to GND there must be no short.",
+   "moves": [
+    {
+     "add": [
+      "p4_shiftbus.pull_ups"
+     ],
+     "on": "p4_shiftbus.carrier",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "show": [
+    "p4_shiftbus.shift_in"
+   ]
+  },
+  {
+   "title": "Panel 4 (5 of 6): solder the controls and LEDs",
+   "note": "Encoder: A to IN 1's input A, B to IN 1's input B. On its other side are the push button's two legs: either one to IN 1's input C, and the other to ground.\nToggle: one outer terminal to IN 2's input A, the other to IN 2's input B.\nLEDs: solder a leaded 1 kΩ resistor to each long leg, then a wire to the resistor, and cover both joints with heat-shrink. LED 1 goes to OUT 1's A, 2 to OUT 1's B, 3 to OUT 2's A, 4 to OUT 2's B.\nGround is one black wire that goes from part to part: IN 1's GND, the encoder's C, the button's ground leg, the toggle's middle terminal, then the short legs of LEDs 1, 2, 3 and 4.\nLeave OUT 1's E, F, G and H empty. The right gauge's braid is soldered there when you connect the panels.\nThe inputs' holes already hold the pull-ups. Solder each signal wire to the resistor's lower lead, right at the board.\nTie the wires that stay in this panel into one bundle. Keep it apart from the board cable.\nSolder with the carrier lying loose behind the panel. Screw it on in the next step.\nThe drawing shows the carrier already in its place, so that the wires look the way they end up. It leaves out the heat-shrink.",
+   "wires": [],
+   "moves": [
+    {
+     "add": [
+      "p4_shiftbus.bus_resistors"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": "p4_shiftbus.carrier",
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.342,
+      0.9397
+     ]
+    }
+   ],
+   "show": [
+    "p4_shiftbus.bus_encoder",
+    "p4_shiftbus.bus_toggle",
+    "p4_shiftbus.bus_leds"
+   ]
+  },
+  {
+   "title": "Panel 4 (6 of 6): make its board cable and close it up",
+   "note": "Put a 7-pin XH plug on the cable to board B and label it B SR:\nPin 1: CLK on IN 1. Pin 2: SERIN on OUT 1. Pin 3: SER_OUT on IN 1. Pin 4: GND on IN 1. Pin 5: VCC on IN 1. Pin 6: SH/LD on IN 1. Pin 7: RCLK on OUT 1.\nPins 2 and 7 go to OUT 1, at the other end of the row. The rest are all on IN 1's right side.\nMeter every wire end to end, and 3.3 V to ground for a short.\nHold the carrier's posts to the panel's back and drive four M3 screws in from the front until snug.\nLeave about 300 mm of cable and zip-tie it at the post behind the panel.\nWhat leaves this panel: only the 7-wire cable, labeled B SR, which plugs into J_SR on board B. Its wires need no tags of their own, since each has its place in the plug.\nWhat arrives later: the right gauge's four wires from the gauges panel, tagged E, F, G and H to match OUT 1's pins.",
+   "moves": [
+    {
+     "add": "p4_shiftbus.carrier_screws",
+     "on": "p4_shiftbus.carrier",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "up": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "on": "p4_shiftbus.lights",
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "yellow",
+      "blue",
+      "black",
+      "white",
+      "gray"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p4_shiftbus.shift_in[0]",
+       "-13.6 mm",
+       "-2.42 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "-13.6 mm",
+       "-7.5 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "-13.6 mm",
+       "2.66 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "-13.6 mm",
+       "5.2 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_in[0]",
+       "-13.6 mm",
+       "-4.96 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "-35.6 mm",
+       "75.49 mm",
+       "22.5 mm"
+      ],
+      [
+       "-35.6 mm",
+       "77.23 mm",
+       "27.27 mm"
+      ],
+      [
+       "-35.6 mm",
+       "73.75 mm",
+       "17.72 mm"
+      ],
+      [
+       "-35.6 mm",
+       "72.88 mm",
+       "15.34 mm"
+      ],
+      [
+       "-35.6 mm",
+       "76.36 mm",
+       "24.88 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "purple"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "p4_shiftbus.shift_out[0]",
+       "13.8 mm",
+       "-7.62 mm",
+       "5.72 mm"
+      ],
+      [
+       "p4_shiftbus.shift_out[0]",
+       "13.8 mm",
+       "-5.08 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "56.8 mm",
+       "77.27 mm",
+       "27.38 mm"
+      ],
+      [
+       "56.8 mm",
+       "76.4 mm",
+       "25.0 mm"
+      ]
+     ],
+     "ends": [
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stand (1 of 12): press the M5 inserts into the frame",
+   "note": "Try one insert in a scrap print with the same hole first.\nThe frame has 4.7 mm holes. Drill out the 22 that the drawing fills to 6.4 mm, straight and slowly, with the frame flat on scrap wood. PLA melts if the bit gets hot.\nSet the iron to about 220 °C for PLA. Press each insert in straight, and let it sink by itself. Lay the frame face down on a flat piece of metal or tile, and press until the insert touches it.\nAll 22 go in from the back like this. The front must end up flush, or the panels won't sit flat.\nA 6 mm insert then stands 1 mm out of the back. The walls have a pocket for each one. Scrape off any plastic that squeezed out.",
+   "moves": [
+    {
+     "add": [
+      "left_low_insert",
+      "left_mid_insert",
+      "left_high_insert",
+      "right_low_insert",
+      "right_mid_insert",
+      "right_high_insert",
+      "p1_controls_inserts",
+      "p2_gauges_inserts",
+      "p3_displays_inserts",
+      "p4_shiftbus_inserts"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "press",
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Stand (2 of 12): press the M5 inserts into the base and deck",
+   "note": "Set the iron to about 250 °C for PETG.\nPress five inserts into each side of the base frame and two into each side of the deck, flush with the outside face.\nLet them cool, then run a screw into each by hand to check that it goes in straight.",
+   "moves": [
+    {
+     "add": [
+      "left_floor_inserts"
+     ],
+     "on": "floor",
+     "from": "-x",
+     "by": "press",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "right_floor_inserts"
+     ],
+     "on": "floor",
+     "from": "+x",
+     "by": "press",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "left_deck_inserts"
+     ],
+     "on": "deck",
+     "from": "-x",
+     "by": "press",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "right_deck_inserts"
+     ],
+     "on": "deck",
+     "from": "+x",
+     "by": "press",
+     "up": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Stand (3 of 12): fit the boards to the walls",
+   "note": "Lay each wall flat, posts up. Handle the boards by their edges.\nBoard A goes on the right wall, seen from the front, and board B on the left. Board B must be a 0.2.0 board, because only that one has J_SR. Board A can be 0.1.0 or 0.2.0. The big bus plugs go at the bottom.\nDrive the M2.5 screws slowly, since they cut their own threads, and stop when snug.\nHold the controls panel's port expander and analog input on the right wall, through the slots above board A, with one loose zip tie each and no foam tape yet. They come out again when you solder the panel's wires to them.\nThe second port expander goes on the left wall, above board B. Hold it the same way.\nFit board A's CAN termination jumper, J_CAN_TERM, now. Leave board B's off.",
+   "moves": [
+    {
+     "add": [
+      "panel_group_a"
+     ],
+     "on": "right_wall",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": [
+      "panel_group_a_screws"
+     ],
+     "on": "panel_group_a",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "expander_a",
+      "analog_in"
+     ],
+     "on": "right_wall",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "panel_group_b"
+     ],
+     "on": "left_wall",
+     "from": "+x",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "panel_group_b_screws"
+     ],
+     "on": "panel_group_b",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "expander_b"
+     ],
+     "on": "left_wall",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Stand (4 of 12): solder board A's modules",
+   "note": "The black board is the MCP23017 port expander, and the blue one is the ADS1115 analog module. The port expander's names face you, with its chip against the foam. Its inner row is port B and its outer row is port A.\nPort expander: VCC and RESET to 3.3 V. GND to ground. The address pins A0, A1 and A2, on the single-row side beside RESET, also go to ground. Don't mix them up with port A's A0, A1 and A2, in the outer row of the other side.\nAnalog module: VDD to 3.3 V. GND and ADDR to ground.\nCable A I2C1, an 8-pin XH plug from the port expander. Pin 1: SDA. Pin 2: SCL. Pin 3: ground. Pin 5: 3.3 V. Pin 6: ITA. Pin 7: ITB.\nCable A I2C2, an 8-pin XH plug from the analog module. Pin 1: SDA. Pin 2: SCL. Pin 3: ground. Pin 5: 3.3 V.\nThe pull-ups, filters and LED resistors are already on the controls panel. Nothing else goes here.\nThe drawing shows only the two plug cables.",
+   "show": [
+    "expander_a",
+    "analog_in",
+    "panel_group_a"
+   ],
+   "wires": [
+    {
+     "color": [
+      "blue",
+      "yellow",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "expander_a",
+       "-3.81 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_a",
+       "-6.35 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_a",
+       "-8.89 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_a",
+       "-11.43 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "panel_group_a",
+       "54.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "52.22 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "49.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "44.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "gray"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "expander_a",
+       "8.89 mm",
+       "-8.8 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_a",
+       "8.89 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "panel_group_a",
+       "42.22 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "39.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "white",
+      "black",
+      "yellow",
+      "blue"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "analog_in",
+       "11.43 mm",
+       "7 mm",
+       "5.72 mm"
+      ],
+      [
+       "analog_in",
+       "8.89 mm",
+       "7 mm",
+       "5.72 mm"
+      ],
+      [
+       "analog_in",
+       "6.35 mm",
+       "7 mm",
+       "5.72 mm"
+      ],
+      [
+       "analog_in",
+       "3.81 mm",
+       "7 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "panel_group_a",
+       "48.66 mm",
+       "-68.33 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "43.66 mm",
+       "-68.33 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "41.16 mm",
+       "-68.33 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_a",
+       "38.66 mm",
+       "-68.33 mm",
+       "9 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "on": "right_wall",
+     "up": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Stand (5 of 12): solder board B's port expander",
+   "show": [
+    "expander_b",
+    "panel_group_b"
+   ],
+   "note": "This black MCP23017 board drives the middle gauge's motor from board B. Its names face you, with its chip against the foam.\nIt has two rows of pins on one side. The inner row is port B, and the outer row is port A. Check with a meter first: the outer pin of the VCC/GND pair should beep to GND.\nPort expander: RESET to VCC. The address pins A0, A1 and A2, beside RESET, to GND.\nCable B I2C1, an 8-pin XH plug from the port expander into J_I2C1. Pin 1: SDA. Pin 2: SCL. Pin 3: ground. Pin 5: 3.3 V. Pin 6: ITA. Pin 7: ITB. Leave pins 4 and 8 empty.\nTwo more sets of wires get soldered to this board after the panels are mounted: the middle gauge's four and the displays panel's four.",
+   "wires": [
+    {
+     "color": [
+      "blue",
+      "yellow",
+      "black",
+      "white"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "expander_b",
+       "-3.81 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "-6.35 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "-8.89 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "-11.43 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "panel_group_b",
+       "54.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_b",
+       "52.22 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_b",
+       "49.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_b",
+       "44.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "gray"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "expander_b",
+       "8.89 mm",
+       "-8.8 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "8.89 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ]
+     ],
+     "to": [
+      [
+       "panel_group_b",
+       "42.22 mm",
+       "-8.04 mm",
+       "9 mm"
+      ],
+      [
+       "panel_group_b",
+       "39.72 mm",
+       "-8.04 mm",
+       "9 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "plug"
+     ]
+    }
+   ],
+   "moves": [
+    {
+     "on": "left_wall",
+     "up": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Stand (6 of 12): load and check the firmware, before the covers go on",
+   "note": "The covers hide the programming headers, so do this now. Power one board at a time from a current-limited bench supply, with no panel plugged in.\nBoards A and B run on 5 V. Make a test lead: an 8-pin Mini-Fit plug with +5 V on pin 3 and ground on pin 4, and nothing on pins 1 and 2, which are 12 V. Set the supply to 5.0 V and 0.3 A, and plug it into J_BUS_IN.\nThe ST-Link goes on J_SWD: pin 2 is SWDIO, pin 3 SWCLK, pin 4 reset, pin 5 ground. Leave pin 1, 3.3 V, off while the board has its own power.\nBoard A is node 1 and board B is node 2. From the firmware branch's Firmware/Examples/SoakRig folder, run “pio run -d BoardA -t bootstrap” for a blank board, or “-t upload” for one that already has the bootloader. Do the same with BoardB. This writes each board's node number too.\nBoard A waits forever at startup if its analog module isn't connected, so plug in A I2C2 before you power it.\nCheck that the power board and both halves of the Bridge already run their own firmware.\nTo watch a board start, connect a USB-serial adapter to J_DIAG at 115200 baud: pin 1 is the board's RX, pin 2 its TX, pin 3 ground.\nA single board on its own shows an error light, because nothing answers on the CAN bus. That is normal here.",
+   "show": [
+    "panel_group_a",
+    "panel_group_b",
+    "bridge",
+    "pdu"
+   ]
+  },
+  {
+   "title": "Stand (7 of 12): fit the Bridge and power board to the deck",
+   "note": "The Bridge goes on the left with its USB end at the edge and against the raised block. The power board goes on the right, fuses up.\nIf the power board is a 0.2.0, check that it has the ground wire fix at C21 and C22.\nCheck its two fuses: 5 A for the 12 V line and 2 A for the 5 V line. Fit its CAN termination jumper now too, since the cover goes over it.\nLeave the Bridge's CAN termination jumper off, since its cover hides that too.",
+   "moves": [
+    {
+     "add": [
+      "bridge"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "pdu"
+     ],
+     "on": "deck",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Stand (8 of 12): put the two covers on",
+   "note": "Put the covers on and drive four M2.5 × 10 screws down through each one's posts and board. Boards A and B take M2.5 × 8.\nThe power board's cover is there to keep loose metal off the power board's input side, which has no fuse of its own. It also covers J3, the CAN socket, because the supply's plug fits it too. Its two windows leave room for the fuses, which stand taller than the roof. They also leave them open, so pull the mains cord before you touch or change one.",
+   "moves": [
+    {
+     "add": [
+      "bridge_cover"
+     ],
+     "on": "bridge",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "bridge_screws"
+     ],
+     "on": "bridge_cover",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "pdu_cover"
+     ],
+     "on": "pdu",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "pdu_screws"
+     ],
+     "on": "pdu_cover",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stand (9 of 12): know the lights on the covers",
+   "note": "The power board's cover has five clear light guides for its lights: 12 V, 5 V, 3.3 V, then green and red for CAN. Press reset through the hole marked RST with a thin pen.\nThe Bridge's cover tries five ways to bring a light out:\nPWR, green: bends 90° and comes out of the back edge\nGW OK, green: bends 45° through the sloped corner\nBR OK, green: two 90° bends, then up through the top\nGW ERR, red: straight up, hidden behind one black layer\nBR ERR, red: an open well with a white window\nOnly the two bus plugs, USB, its two buttons and RESET have openings. Take the cover off to reach the other headers. Without the cover, use M2.5 × 8 screws.",
+   "show": [
+    "pdu_cover",
+    "bridge_cover"
+   ]
+  },
+  {
+   "title": "Stand (10 of 12): join the walls with the panel frame",
+   "note": "Lay the frame face down and stand the walls on it, with the holes lined up. Have someone steady them.\nDrive three M5 × 10 screws from behind on each side, into the inserts, until snug.",
+   "moves": [
+    {
+     "add": [
+      "right_wall"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "up": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "left_wall"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ]
+    },
+    {
+     "add": [
+      "right_low_screw",
+      "right_mid_screw",
+      "right_high_screw"
+     ],
+     "on": "right_wall",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "left_low_screw",
+      "left_mid_screw",
+      "left_high_screw"
+     ],
+     "on": "left_wall",
+     "from": [
+      0,
+      0.9397,
+      -0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stand (11 of 12): stick on the rubber feet",
+   "note": "Turn the base frame over and wipe the four round recesses clean. Press a rubber foot hard into each.",
+   "moves": [
+    {
+     "add": [
+      "rubber_feet"
+     ],
+     "on": "floor",
+     "from": "-z",
+     "by": "press",
+     "with": "hand",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Stand (12 of 12): screw on the base frame",
+   "note": "Slide it up between the walls, ribs up and feet down.\nDrive five M5 × 12 flat screws into it from each side. Their heads end up level with the wall. Start all ten by hand in their inserts before you tighten any, because the cones pull each hole into line.\nTighten only until the heads are level, since more can crack the wall. Don't use longer ones.",
+   "moves": [
+    {
+     "add": [
+      "floor"
+     ],
+     "on": "left_wall",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": [
+      "left_floor_screws"
+     ],
+     "on": "floor",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "right_floor_screws"
+     ],
+     "on": "floor",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect (1 of 9): mount the controls panel",
+   "note": "The supply and deck go in later, so that you can see and reach all the wiring from the back and from above. Without the supply's weight the rig is light, so steady it with a hand.\nFeed the wire bundle through the frame first.\nStart all four M5 × 10 screws, then snug them. Each panel goes on or comes off by itself, in any order.\nIts place is the middle one. The frame's top bar is in the way of its switches in the top one.",
+   "moves": [
+    {
+     "add": [
+      "p1_controls.controls"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p1_controls_screws"
+     ],
+     "on": "p1_controls.controls",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect (2 of 9): mount the gauges panel",
+   "note": "Bundle through first, then four M5 × 10 screws.\nKeep your hands off the needles.",
+   "moves": [
+    {
+     "add": [
+      "p2_gauges.gauges"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p2_gauges_screws"
+     ],
+     "on": "p2_gauges.gauges",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect (3 of 9): mount the displays panel",
+   "note": "Bundle through first, then four M5 × 10 screws.\nIt can also swap places with the ShiftBus panel.",
+   "moves": [
+    {
+     "add": [
+      "p3_displays.displays"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p3_displays_screws"
+     ],
+     "on": "p3_displays.displays",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect (4 of 9): mount the ShiftBus panel",
+   "note": "Its carrier goes through the frame's opening with it. Bundle through first, then four M5 × 10 screws.",
+   "moves": [
+    {
+     "add": [
+      "p4_shiftbus.lights"
+     ],
+     "on": "rails",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ]
+    },
+    {
+     "add": [
+      "p4_shiftbus_screws"
+     ],
+     "on": "p4_shiftbus.lights",
+     "from": [
+      0,
+      -0.9397,
+      0.342
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect (5 of 9): connect the controls panel to board A",
+   "note": "Leave a loose loop, so that the panel can come off and lie face down in front of the rig. \nJ11 on board A takes a 2 × 7 housing:\nPins 1 and 2: 3.3 V. Pins 13 and 14: ground.\nPin 3, PB0: LAMP +, the pushbutton's lamp.\nPin 4, PA0: POT 1. Pin 6, PA1: 12-POS, the ladder.\nPin 8, PA2: ENC 1 A. Pin 10, PA3: ENC 1 B. Pin 12, PA4: PUSH, the pushbutton switch. Pin 9, PA5: SW1, encoder 1's push button.\nLeave pins 5, 7 and 11 empty.\nPort expander: outer row, ENC 2 A to A0, ENC 2 B to A1, TOGGLE to A2 and SW2, encoder 2's push button, to A3. Inner row, 5P-1 to 5P-5 to B0 to B4, and LED to B7.\nAnalog module: POT 2 to A0.\nTo reach these two modules, unplug A I2C1 and A I2C2 from board A, slip the modules out of their zip ties and bring them out through the open rear. When they're soldered, put them back on 4 mm foam, zip-tie them at both ends, and plug both cables in again: the port expander's into J_I2C1, the analog module's into J_I2C2. Keep the analog input no further back than its slots.\nBacklight to J_BL1: BL + to pin 1, which is +12 V, and BL - to pin 2. Pin 2 is a switched return, not ground, so join it to nothing else.\nThe drawing shows the small rotary switch's position 1. Positions 2 to 5 go to the next four pins.\nIt leaves out encoder 1, the pushbutton and the toggle, whose pins are listed here.\nEach wire goes straight to its pin. The resistors and capacitors are already on the panel.",
+   "show": [
+    "p1_controls.controls",
+    "panel_group_a",
+    "right_wall"
+   ],
+   "wires": [
+    {
+     "color": "red",
+     "d": "1.6 mm",
+     "from": [
+      "49 mm",
+      "51.51 mm",
+      "131.24 mm"
+     ],
+     "to": [
+      "panel_group_a",
+      "68.46 mm",
+      "-8.01 mm",
+      "14.4 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "via": [
+      [
+       "49 mm",
+       "69.62 mm",
+       "122.52 mm"
+      ]
+     ]
+    },
+    {
+     "color": "black",
+     "d": "1.6 mm",
+     "from": [
+      "49 mm",
+      "54.8 mm",
+      "130.04 mm"
+     ],
+     "to": [
+      "panel_group_a",
+      "68.46 mm",
+      "-13.51 mm",
+      "14.4 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "via": [
+      [
+       "52 mm",
+       "69.62 mm",
+       "122.52 mm"
+      ]
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "2.6 mm",
+     "from": "p1_controls.pots[0]",
+     "to": [
+      "panel_group_a",
+      "91.06 mm",
+      "-51.84 mm",
+      "10.1 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": "p1_controls.twelve_way",
+     "to": [
+      "panel_group_a",
+      "91.06 mm",
+      "-54.38 mm",
+      "10.1 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "purple"
+     ],
+     "d": "1.4 mm",
+     "from": "p1_controls.encoders[1]",
+     "to": [
+      [
+       "expander_a",
+       "6.35 mm",
+       "-8.8 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_a",
+       "3.81 mm",
+       "-8.8 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "solder"
+     ]
+    },
+    {
+     "color": [
+      "green"
+     ],
+     "d": "1.4 mm",
+     "from": "p1_controls.eight_way",
+     "to": [
+      [
+       "expander_a",
+       "6.35 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "solder"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": "p1_controls.led",
+     "to": [
+      "expander_a",
+      "-11.43 mm",
+      "-6.26 mm",
+      "5.72 mm"
+     ],
+     "ends": [
+      "attached",
+      "solder"
+     ]
+    },
+    {
+     "color": "green",
+     "d": "1.4 mm",
+     "from": "p1_controls.pots[1]",
+     "to": [
+      "analog_in",
+      "-3.81 mm",
+      "7 mm",
+      "5.72 mm"
+     ],
+     "ends": [
+      "attached",
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect (6 of 9): connect the gauges panel",
+   "note": "Leave a loose loop, so that the panel can come off and lie face down in front of the rig. \nLeft gauge to board B's J11, by tag: PA0 to pin 4, PA1 to pin 6, PA2 to pin 8, PA3 to pin 10. This plug goes on board B, not A, although the panel's post is on the other side.\nMiddle gauge: solder its four wires, tagged B0 to B3, straight to the pins of the same names on board B's port expander, in the inner row.\nTo reach it, unplug B I2C1 from board B, slip the port expander out of its zip tie and bring it out through the open rear.\nRight gauge: solder its braid to OUT 1 on the back of the ShiftBus panel, tags E, F, G and H to the pins of the same names. Use the pin named H, not SEROUT. Zip-tie the braid to the ShiftBus panel's carrier, so that nothing pulls on the joints. From then on, those two panels come off together.\nBacklight to board B's J_BL1: BL + to pin 1, BL - to pin 2.\nTie the pair tagged 5V and GND out of the way. It gets connected in the last Connect step.\nThe drawing shows the left gauge's cable and the middle gauge's four wires.",
+   "show": [
+    "p2_gauges.gauges",
+    "panel_group_b",
+    "left_wall"
+   ],
+   "wires": [
+    {
+     "color": "gray",
+     "d": "2.6 mm",
+     "from": [
+      "-36.52 mm",
+      "86.92 mm",
+      "163.26 mm"
+     ],
+     "to": [
+      "panel_group_b",
+      "91.06 mm",
+      "-55.65 mm",
+      "10.1 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    },
+    {
+     "color": [
+      "green",
+      "purple",
+      "gray",
+      "brown"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "6.35 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ],
+      [
+       "3.81 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ],
+      [
+       "-3.81 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ],
+      [
+       "-6.34 mm",
+       "86.92 mm",
+       "163.26 mm"
+      ]
+     ],
+     "to": [
+      [
+       "expander_b",
+       "6.35 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "3.81 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "1.27 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "-1.27 mm",
+       "-6.26 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect (7 of 9): connect the displays and ShiftBus panels to board B",
+   "note": "Leave a loose loop, so that the panel can come off and lie face down in front of the rig. \nSolder the I2C switch's cable to board B's port expander while it's still out. SDA goes to SDA/SI and SCL to SCL/SCK, onto the joints that already hold cable B I2C1's wires. For power use the VCC/GND pair beside ITA and ITB: ground to the outer pin, 3.3 V to the inner one.\nMeter 3.3 V to ground for a short. Then put the port expander back on the left wall on 4 mm foam, zip-tie it at both ends, and plug B I2C1 into J_I2C1 again. Put a tie round its new wires through the slot above it, so that nothing pulls on the joints.\nPlug B I2C2, from the right display, into J_I2C2. It's the same size as B I2C1, so check the labels.\nPlug B SR into J_SR.\nZip-tie the bundles to the posts above the boards. Let nothing hang below the base frame or in the supply's space at the back.\nThe drawing leaves out the switch cable's 3.3 V wire.",
+   "show": [
+    "p3_displays.displays",
+    "p4_shiftbus.lights",
+    "panel_group_b",
+    "left_wall"
+   ],
+   "wires": [
+    {
+     "color": [
+      "blue",
+      "yellow",
+      "black"
+     ],
+     "d": "1.4 mm",
+     "from": [
+      [
+       "-16.11 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ],
+      [
+       "-18.65 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ],
+      [
+       "-13.57 mm",
+       "43.71 mm",
+       "62.35 mm"
+      ]
+     ],
+     "to": [
+      [
+       "expander_b",
+       "-3.81 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "-6.35 mm",
+       "9.0 mm",
+       "5.72 mm"
+      ],
+      [
+       "expander_b",
+       "11.43 mm",
+       "-8.8 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "attached",
+      "solder"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "2.6 mm",
+     "from": [
+      "57.78 mm",
+      "25.93 mm",
+      "78.5 mm"
+     ],
+     "to": [
+      "panel_group_b",
+      "43.03 mm",
+      "-68.33 mm",
+      "9.0 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "2.6 mm",
+     "from": [
+      "-35.6 mm",
+      "75.14 mm",
+      "21.54 mm"
+     ],
+     "to": [
+      "panel_group_b",
+      "90.03 mm",
+      "-32.66 mm",
+      "9.0 mm"
+     ],
+     "ends": [
+      "attached",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect (8 of 9): make the three bus cables",
+   "note": "Make three bus cables with an 8-pin Mini-Fit plug on each end, wired pin to pin: 1 and 2 are 12 V, 3 is 5 V, 4, 7 and 8 are ground, 5 is CANH and 6 is CANL. Use 18 AWG for power and ground, and twist the CAN pair in 24 AWG or thicker.\nMeter each cable end to end: pin 1 to pin 1, and so on. No two pins may be joined, except 4, 7 and 8 once they're plugged in.\nCut each to length against the rig, with enough slack to unplug it. Label them: power board to Bridge, Bridge to board B, and board B to board A.",
+   "show": [
+    "pdu",
+    "bridge"
+   ]
+  },
+  {
+   "title": "Connect (9 of 9): feed 5 V to the motor drivers",
+   "note": "The panel connectors carry no 5 V, so the three drivers take it from the bus, after the power board's fuse.\nTake the bus cable labeled board B to board A. At its board B end, which goes into J_BUS_OUT, splice in the gauges panel's pair: 5V to the pin 3 wire, and GND to the pin 4 wire. Leave some slack, and cover each splice with heat-shrink.\nNever use pins 1 and 2, which are 12 V. The three drivers are already joined on the panel.\nBefore you solder the splice, meter which cable wires go to pins 3 and 4.\nThen plug in what you can reach now: the spliced end into board B's J_BUS_OUT, its other end into board A's J_BUS_IN, and the Bridge to board B cable into board B's J_BUS_IN. Leave that one's Bridge end loose.",
+   "show": [
+    "p2_gauges.driver_a",
+    "p2_gauges.driver_b",
+    "p2_gauges.driver_c"
+   ],
+   "wires": [
+    {
+     "color": [
+      "orange",
+      "black"
+     ],
+     "d": "1.7 mm",
+     "from": [
+      [
+       "panel_group_b",
+       "12.23 mm",
+       "-25.7 mm",
+       "14.4 mm"
+      ],
+      [
+       "panel_group_b",
+       "12.23 mm",
+       "-29.9 mm",
+       "14.4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "p2_gauges.driver_a",
+       "1.27 mm",
+       "-6.7 mm",
+       "5.72 mm"
+      ],
+      [
+       "p2_gauges.driver_a",
+       "-1.27 mm",
+       "-6.7 mm",
+       "5.72 mm"
+      ]
+     ],
+     "ends": [
+      "solder",
+      "solder"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Power (1 of 8): put in the power supply",
+   "note": "First tie every bundle toward the front and the walls, clear of the supply's space at the back. Nothing may be pinched under or behind it.\nLeave its mains cord unplugged through the whole build, and never open its case.\nLower it onto the two ledges on its long edge, with its socket at the left wall's window and its fan facing the open rear.\nDrive its own four 6-32 screws through the slots. They must reach no more than 6 mm into the case.\nPlug in only the cables that came with this supply. Another supply's cables can fit and still be wired differently.",
+   "moves": [
+    {
+     "add": [
+      "psu"
+     ],
+     "on": "floor",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "psu_screws"
+     ],
+     "on": "psu",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Power (2 of 8): fit the deck",
+   "note": "Look down from above first. No wire may lie across the walls' screw holes or under the deck's edge.\nLower it between the walls, above the supply, with the Bridge's USB socket at the left wall's opening.\nDrive two M5 × 12 flat screws in from each side, until their heads are level with the wall.",
+   "moves": [
+    {
+     "add": [
+      "deck"
+     ],
+     "on": "left_wall",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": [
+      "left_deck_screws"
+     ],
+     "on": "deck",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "right_deck_screws"
+     ],
+     "on": "deck",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Power (3 of 8): make and test the supply cable",
+   "note": "This cable goes from the supply to J1 on the power board: pin 1 is +12 V, pin 2 is +5 V, and pins 3 and 4 are ground. This supply has +5 V only on its drive cables.\nUse a drive cable that came with the supply. Read the wire size printed on it and use crimps made for that size.\nThis cable has no fuse, so only the supply's own cutoff protects it. Keep it short, cover every joint with heat-shrink, and keep it clear of sharp edges.\nLabel the plug “J1 ONLY”. Fit the switch or jumper on the 24-pin plug between pin 16, PS_ON#, and pin 15 or 17, both ground. PS_ON# is usually green, but some cables are all black, so go by the pin number.\nWith the power board unplugged, switch the supply on and meter each pin. Then switch off, pull out the mains cord, and wait until the meter reads zero.\nInsulate every spare plug and bare end.\nTie the spare plugs into one bundle with the cable, beside the supply. Nothing should lie in the fan's way.",
+   "show": [
+    "psu",
+    "pdu"
+   ]
+  },
+  {
+   "title": "Power (4 of 8): plug in and tie the cables",
+   "note": "Mains cord out. Bring the supply cable up on the right, in front of the deck, to J1. J1 is the smaller of the cover's two plug openings. Never push this plug into any other socket, least of all J3, the CAN socket that the cover hides.\nPlug in the rest of the bus cables: the power board's J_BUS_OUT to the Bridge's J_BUS_IN, and the loose cable from board B's J_BUS_IN to the Bridge's J_BUS_OUT. Check that board B's J_BUS_OUT still goes to board A's J_BUS_IN. Zip-tie each cable near its plug.\nBoard A's J_BUS_OUT is for a second rack later. Its cable goes out through the opening just behind it. Tie it to the two slots above that opening.\nThe CAN termination jumper is on at the power board and at board A, and off at the Bridge and board B. When a rack is connected, take board A's off and fit the rack's own. If that rack has a power supply of its own, connect only CAN and ground, never its 12 V or 5 V.\nPush the mains plug fully home in the supply before you switch on. If the wall stops it, use a slimmer cord or trim the window, since a half-seated plug can overheat.\nPlug the USB cable straight in through the left wall. If its plug doesn't go fully home, the opening or the plug's body is the wrong size, so don't force it.\nTie the mains cord to the pair of slots in the left wall, so that a tug pulls on the tie.",
+   "show": [
+    "deck",
+    "pdu",
+    "bridge",
+    "left_wall"
+   ],
+   "wires": [
+    {
+     "color": "gray",
+     "d": "6 mm",
+     "from": [
+      "psu",
+      "0.0 mm",
+      "-135.0 mm",
+      "43.0 mm"
+     ],
+     "to": [
+      "pdu",
+      "74.69 mm",
+      "-9.4 mm",
+      "14.4 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "6 mm",
+     "from": [
+      "pdu",
+      "10.55 mm",
+      "-21.98 mm",
+      "14.4 mm"
+     ],
+     "to": [
+      "bridge",
+      "9.73 mm",
+      "-40.62 mm",
+      "14.4 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "6 mm",
+     "from": [
+      "bridge",
+      "9.81 mm",
+      "-19.47 mm",
+      "14.4 mm"
+     ],
+     "to": [
+      "panel_group_b",
+      "9.41 mm",
+      "-44.75 mm",
+      "14.4 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    },
+    {
+     "color": "gray",
+     "d": "6 mm",
+     "from": [
+      "panel_group_b",
+      "9.48 mm",
+      "-23.6 mm",
+      "14.4 mm"
+     ],
+     "to": [
+      "panel_group_a",
+      "9.41 mm",
+      "-44.75 mm",
+      "14.4 mm"
+     ],
+     "ends": [
+      "plug",
+      "plug"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Power (5 of 8): set it on the bench",
+   "note": "Leave about 50 mm clear behind the fan, and don't cover the vents.\nThe weight and rubber feet are meant to hold it for a normal press. Steady it with a hand for anything stiffer, above all at the top.\nLift it by the base frame, not by the panels.",
+   "show": [
+    "floor",
+    "left_wall",
+    "right_wall"
+   ]
+  },
+  {
+   "title": "Power (6 of 8): check it before you power it",
+   "note": "Mains cord out. Check with a meter that 12 V, 5 V, 3.3 V and ground aren't shorted to each other.\nCheck that each LED string's red wire is on pin 1 and its black wire on pin 2.\nConnect everything before you power it. Board A won't start without its analog module, and inputs left unplugged send false signals.",
+   "show": [
+    "p1_controls.controls",
+    "p4_shiftbus.lights",
+    "p3_displays.displays",
+    "p2_gauges.gauges"
+   ]
+  },
+  {
+   "title": "Power (7 of 8): power it up and read the lights",
+   "note": "All three gauges run to their low stops when they start, to find zero. The needles sweep about a third of a turn, not the whole dial.\nThe Bridge's three green lights should come on and its two red ones should stay dark once it's running. Compare how bright each one looks, from the front and from behind. GW OK blinks slowly until DCS sends data. GW ERR lights when the USB plug has power but no computer, as on a phone charger. With USB unplugged, both GW lights go dark. BR ERR lights only when something is wrong. Boards A and B have three each, inside: look down through the gap behind the panels, from the side opposite the board.\nThe supply's own switch, by the mains socket, turns off everything but the Bridge's USB side, so unplug USB too. If anything smells or gets hot, use it at once and pull the cord.\nOnly the power board and the Bridge have covers. The other boards are open, so keep loose metal and drinks away.\nBefore you leave it running unattended, run it for an hour while you watch, and feel the supply cable, plugs and drivers for heat with the mains cord out.",
+   "show": [
+    "p1_controls.controls",
+    "p4_shiftbus.lights",
+    "p3_displays.displays",
+    "p2_gauges.gauges"
+   ]
+  },
+  {
+   "title": "Power (8 of 8): test every control",
+   "note": "Start SkyHawkClient and DCS with the A-4E-C, and check that the client lists the power board, board A and board B with no errors.\nTurn or press each control on the controls and ShiftBus panels, and watch it move in the cockpit.\nPot 1 sets the instrument lights: both backlit panels should dim together, and the right display should show the same value.\nPress the pushbutton, which is Master Test: all the caution LEDs on both panels should light together.\nOpen the canopy: the left gauge and left display should follow. Lower the hook: the middle gauge and middle display. Move the flaps: the right gauge.\nNothing should be hot after an hour. Then start the long run that ticket #291 describes.\nPress each encoder's knob too. On the controls panel, the top one flips the taxi light switch and the lower one the UHF radio's squelch switch. On the ShiftBus panel, it holds in the ASN-41 latitude knob's button.",
+   "show": [
+    "p1_controls.controls",
+    "p2_gauges.gauges",
+    "p3_displays.displays",
+    "p4_shiftbus.lights"
+   ]
+  }
+ ],
+ "flexible": [
+  "p1_controls.pots",
+  "p1_controls.encoders",
+  "p1_controls.twelve_way",
+  "p1_controls.eight_way",
+  "p1_controls.toggle",
+  "p1_controls.button",
+  "p1_controls.led",
+  "p4_shiftbus.bus_encoder",
+  "p4_shiftbus.bus_toggle",
+  "p4_shiftbus.bus_leds",
+  "p1_controls.label_leds",
+  "p2_gauges.mark_leds",
+  "p1_controls.controls_clear",
+  "p2_gauges.gauges_clear",
+  "psu",
+  "pdu_cover_dots",
+  "pdu_cover_labels",
+  "p1_controls.controls_white",
+  "p2_gauges.gauges_white",
+  "p3_displays.displays_white",
+  "p4_shiftbus.lights_white",
+  "bridge_cover_guides",
+  "bridge_cover_labels",
+  "p2_gauges.led_resistor",
+  "p1_controls.led_resistor",
+  "p1_controls.led_sleeve",
+  "p2_gauges.led_sleeve",
+  "p1_controls.led_clip",
+  "p4_shiftbus.bus_clips"
+ ]
+}

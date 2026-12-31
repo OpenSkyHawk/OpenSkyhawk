@@ -1,0 +1,22 @@
+partdown 3
+part "Drum housing stand-in" {
+  // rough: plain blocks at the outer sizes of the ARC-51 number wheels design, not the real housing. Its face is a part of its own
+  // rough: weight and balance point come from that design's session, less its panel, encoders and knobs, with four M5 screws added. Not weighed
+  material "PLA"
+  color "#b9bfc6"
+  bought
+  designation "Existing design: ARC-51 number wheels, without knobs"
+  param rig_mass = 395 g in 300..1200 g "Weight of the drum housing"
+  mass rig_mass
+  com [-4 mm, 72 mm, 27.6 mm]
+
+  // Panel's back face at y = 0, its lower edge at z = 0, numbers in the middle of 6 units
+  let panel_t = 7.9375 mm
+  let mid = 28.575 mm
+  // Housing to its rim, wire cover at the left, then the driver board and its power plug
+  sketch housing_plan on xz { housing = rect(80.4 mm, 52.5 mm, center: [-5.8 mm, mid - 0.25 mm]) }
+  housing = extrude(housing_plan, 154.6 mm - panel_t, down: true)
+  sketch plug_plan on xz(panel_t - 154.6 mm) { plug = rect(40 mm, 30 mm, center: [0, mid]) }
+  plug = extrude(plug_plan, 19.6 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Backplate" {
+  use s = part("module.part")
+  material "Acrylic"
+  made by laser
+  color "#232427"
+  param body_hole = 12.6 mm in 12..14 mm "Hole for an encoder's body"
+  let knobs = [[-s.knob_gap, -s.knob_drop], [0, -s.knob_drop], [s.knob_gap, -s.knob_drop]]
+  sketch plan on xz(-s.front) {
+    plate = rect(s.panel_w, s.panel_h, center: [0, s.panel_mid])
+    // A little larger than the diffuser's, since the light holder's step sits in it
+    opening = rect(69 mm, 37.4 mm, center: [-1.1 mm, 0])
+    bodies = repeat(rect(body_hole, body_hole), at: knobs)
+    screws = repeat(circle(d: 3.4 mm), at: [[-24 mm, 22.2 mm], [24 mm, 22.2 mm], [-32.6 mm, -22 mm], [30 mm, -22 mm]])
+    mounts = repeat(circle(d: s.mount_hole), at: [[-s.mount_x, s.mount_up], [s.mount_x, s.mount_up], [-s.mount_x, s.mount_low], [s.mount_x, s.mount_low]])
+    outline = plate - opening - bodies - screws - mounts
+  }
+  plate = extrude(plan, s.backplate_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

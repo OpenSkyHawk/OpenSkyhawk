@@ -1,0 +1,31 @@
+partdown 3
+part "Gauge motor" {
+  material "ABS"
+  color "#e6e3da"
+  // rough: weight is an estimate
+  mass 7 g
+  bought
+  designation "X27.168 stepper motor"
+
+  // rough: sizes read from a STEP file of the motor, not measured on a real one
+  param plate_t = 5 mm in 2..6 mm "Plate thickness"
+  param deep = 9.6 mm in 9..10 mm "Body depth"
+
+  // Round body, centred 6 mm below the shaft
+  sketch body_plan on xy { can = circle(d: 30 mm, center: [0, -6 mm]) }
+  body = extrude(body_plan, deep, down: true)
+  // Two pegs and four solder pins, all on the back
+  sketch peg_plan on xy(-deep) { pegs = circle(d: 3.6 mm, center: [0, 4.2 mm]) + circle(d: 2 mm, center: [-9 mm, -15.6 mm]) }
+  pegs = extrude(peg_plan, 4.5 mm, down: true)
+  sketch pin_plan on xy(-deep) { pins = repeat(circle(d: 0.5 mm), at: [[-11.27 mm, -2.5 mm], [11.27 mm, -2.5 mm], [-11.27 mm, -9.5 mm], [11.27 mm, -9.5 mm]]) }
+  pins = extrude(pin_plan, 5 mm, down: true)
+  color pins "#c4c8cb"
+  sketch hub_plan on xy { hub = circle(d: 2 mm) }
+  hub = extrude(hub_plan, 2.3 mm)
+  sketch shaft_plan on xy { shaft = circle(d: 1 mm) }
+  shaft = extrude(shaft_plan, 8.9 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: the needle runs 1.1 mm in front of the panel, and the shaft fills 2.8 mm of its 3 mm hub
+  frame tip = place(origin: [0, 0, plate_t + 1.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

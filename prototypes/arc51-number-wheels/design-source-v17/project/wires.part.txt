@@ -1,0 +1,15 @@
+partdown 3
+// Stand-in for the wires inside, laid along the way that they should take
+part "Wires" {
+  material "PVC" (density: 1400 kg/m3)
+  bought
+  designation "The wires inside: three motor cables, 5 thin wires for the sensors and 3 for the lights"
+  color "#8a3f3a"
+  sensor_links = tube(along: [[19.5 mm, 18.84 mm, 18.84 mm], [-22 mm, 18.84 mm, 18.84 mm]], d: 1.7 mm)
+  sensor_wires = tube(along: [[-19.5 mm, 18.46 mm, 18.46 mm], [-38.7 mm, 18.46 mm, 18.46 mm], [-38.7 mm, 18.46 mm, -8.3 mm], [-38.7 mm, 97 mm, -7.2 mm], [-38.7 mm, 105 mm, 9.1 mm], [-38.7 mm, 108 mm, 9.1 mm]], d: 3 mm, bend: 1.8 mm)
+  light_wires = tube(along: [[-33.3 mm, -26.9 mm, -12.2 mm], [-33.3 mm, 20 mm, -12.2 mm], [-33.3 mm, 26.5 mm, -10.7 mm], [-38.4 mm, 26.5 mm, -10.7 mm], [-38.4 mm, 90 mm, -10.7 mm], [-38.4 mm, 98.5 mm, -10 mm], [-38.4 mm, 106.5 mm, 6.6 mm], [-38.4 mm, 108 mm, 6.6 mm]], d: 1.7 mm, bend: 1.5 mm)
+  motor_a = tube(along: [[-14.65 mm, 80.1 mm, 0 mm], [-14.65 mm, 85 mm, 0 mm], [-38.7 mm, 85 mm, 1 mm], [-38.7 mm, 47 mm, 1 mm], [-42.3 mm, 47 mm, 1 mm], [-42.3 mm, 87 mm, 1 mm], [-38.7 mm, 93 mm, 1 mm], [-38.7 mm, 101 mm, 12.5 mm], [-38.7 mm, 108 mm, 12.5 mm]], d: 3.4 mm, bend: 1.79 mm)
+  motor_b = tube(along: [[7.35 mm, 60.1 mm, 0 mm], [7.35 mm, 64.8 mm, 0 mm], [7.35 mm, 73.2 mm, 18.2 mm], [-38.7 mm, 73.2 mm, 18.2 mm], [-38.7 mm, 73.2 mm, 5 mm], [-38.7 mm, 47 mm, 5 mm], [-42.3 mm, 47 mm, 5 mm], [-42.3 mm, 88 mm, 5 mm], [-42.3 mm, 97 mm, 12.5 mm], [-42.3 mm, 108 mm, 12.5 mm]], d: 3.4 mm, bend: 1.79 mm)
+  motor_c = tube(along: [[17.25 mm, 100.1 mm, 0 mm], [17.25 mm, 104.6 mm, 0 mm], [-20 mm, 104.6 mm, 0 mm], [-29 mm, 94 mm, -3 mm], [-38.7 mm, 94 mm, -3 mm], [-38.7 mm, 47 mm, -3 mm], [-42.3 mm, 47 mm, -3 mm], [-42.3 mm, 92 mm, -3 mm], [-42.3 mm, 104 mm, 8.9 mm], [-42.3 mm, 108 mm, 8.9 mm]], d: 3.4 mm, bend: 1.79 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

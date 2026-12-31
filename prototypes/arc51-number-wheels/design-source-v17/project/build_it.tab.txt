@@ -1,0 +1,862 @@
+{
+ "title": "Build it",
+ "about": "Print, wire and assemble the radio wheels",
+ "show": "build",
+ "format": "4.160",
+ "buy": [
+  {
+   "name": "{material} filament, black",
+   "parts": [
+    "tens_wheel.part",
+    "ones_wheel.part",
+    "khz_wheel.part",
+    "hood.part",
+    "rail.part",
+    "knob.part"
+   ],
+   "note": "Matte black hides everything but the numbers. The trial rails are only for a housing without rail slots."
+  },
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "ink_tens.part",
+    "ink_ones.part",
+    "ink_khz.part",
+    "ink_dot.part"
+   ],
+   "note": "For the numbers and the decimal point. Each prints together with its black part. The color changes use up more white than the numbers do."
+  },
+  {
+   "name": "{material} filament, any color",
+   "parts": [
+    "axle.part",
+    "motor_gear.part",
+    "tens_idler.part",
+    "khz_idler.part",
+    "spacer.part"
+   ]
+  },
+  {
+   "name": "{material} filament, any color",
+   "parts": [
+    "left_half.part",
+    "right_half.part",
+    "wire_cover.part",
+    "sensor_bar.part"
+   ],
+   "note": "PETG, not PLA: the motors run warm and could soften PLA. Pick a color that blocks light."
+  },
+  {
+   "name": "Acrylic sheet, 1/16 in, black two-ply for engraving",
+   "parts": [
+    "faceplate.part"
+   ],
+   "note": "Plain black acrylic does for a test. To skip the laser at first, 3D print the trial panel in black PLA: it replaces all three layers."
+  },
+  {
+   "name": "Acrylic sheet, 1/8 in, white 2447",
+   "parts": [
+    "diffuser.part"
+   ]
+  },
+  {
+   "name": "Acrylic sheet, 1/8 in, black",
+   "parts": [
+    "backplate.part"
+   ]
+  },
+  {
+   "name": "Acrylic sheet, 1/16 in, white translucent",
+   "parts": [
+    "strip.part"
+   ],
+   "note": "For the two light strips, which you can leave out. A scrap of each type you have is enough. Each pair needs about 65 × 15 mm. With the trial panel you can print two strips in white PLA instead."
+  },
+  {
+   "name": "Resistors, 1/4 W: two of 150 Ω, three of 10 kΩ",
+   "note": "One 150 Ω for each row of five LEDs. The 10 kΩ ones are for the sensors."
+  },
+  {
+   "name": "Wire, 28 or 30 AWG, five colors",
+   "note": "About 2 m of each, at most 0.9 mm across its insulation. No wire goes inside a wheel any more."
+  },
+  {
+   "name": "Controller board",
+   "note": "It needs 12 outputs for the motor drivers, 3 inputs for the sensors and 6 inputs for the knobs, all at 3.3 V. Yours may do."
+  },
+  {
+   "name": "JST-XH plugs: three 5-pin, one 7-pin, one 8-pin, one 10-pin",
+   "note": "Motors often come with a 5-pin plug that fits. Try yours first."
+  },
+  {
+   "name": "Mini-Fit Jr plug, 2 × 2, for power"
+  },
+  {
+   "name": "12 V power supply, 1 A or more",
+   "note": "For the motors, sensors and lights"
+  },
+  {
+   "name": "Super glue gel or 5-minute epoxy",
+   "note": "A few drops"
+  },
+  {
+   "name": "Solder and thin heat-shrink tube"
+  },
+  {
+   "name": "Small cable ties, 2.5 mm wide (up to 3.6 mm fits)",
+   "note": "About 10"
+  },
+  {
+   "name": "M5 socket cap screws, four, with what your rails take",
+   "note": "About 20 mm long: the panel under the heads is 6.35 mm thick. The heads must be 8.5 mm across, and go through the faceplate's holes."
+  }
+ ],
+ "tools": [
+  "3D printer that changes colors",
+  "Calipers",
+  "2 mm hex key",
+  "10 mm wrench",
+  "Soldering iron",
+  "Wire cutters",
+  "Tweezers",
+  "Marker",
+  "Laser cutter",
+  "1.3 mm hex key",
+  "Multimeter",
+  "4 mm hex key"
+ ],
+ "inputs": [
+  "module.wheel_d = 45 mm",
+  "module.axle_d = 10 mm",
+  "module.magnet_w = 5 mm",
+  "module.led_d = 3 mm",
+  "module.insert_d = 4.6 mm",
+  "module.insert_l = 5 mm",
+  "module.insert_hole = 4 mm",
+  "module.face_t = 1.5875 mm",
+  "module.diffuser_t = 3.175 mm",
+  "module.backplate_t = 3.175 mm",
+  "1.4 mm <= module.strip_t <= 1.8 mm"
+ ],
+ "flexible": [
+  "ink_tens",
+  "ink_ones",
+  "ink_khz",
+  "wires",
+  "cables"
+ ],
+ "before": [
+  {
+   "title": "Measure your inserts, motors, sensors and encoders",
+   "note": "Inserts, M3: nine 5 mm long and twelve 3 mm long, sold as M3 x 5 x 4 and M3 x 3 x 4. Use the same kit as in the motor seat test, since its 4.0 mm holes held them well.\nMotor: 28 mm across, screw holes 35 mm apart, shaft 5 mm with flats 3 mm apart. The box where its cable comes out is 14.6 mm wide, and 16.6 mm across its side lips.\nSensor: about 4.1 × 3 × 1.55 mm.\nMagnet: a 5 mm cube.\nEncoder: 12 mm square body, 7 mm thread, 6 mm splined shaft, and its small key 6.5 mm from the shaft.\nLight strips: the slots take sheet from 1.4 to 1.8 mm thick.\nThese are usual sizes. If yours differ, change the design before you print or cut."
+  },
+  {
+   "title": "Test the fits with a few small prints",
+   "note": "Passed on the real parts, so don't print these again: the motor's seat, the wheel on the axle, the motor gear on its shaft, the gear teeth against each other, and M3 inserts and screws in upright 4.0 mm holes. The housing uses those same sizes.\nPrint the screw hole test before the housing, in PETG at 0.2 mm, with no supports. It has one deep screw hole from the right half, and one 4.0 mm insert hole that lies flat, like the two in the front of each half.\nAn M3 x 12 screw should drop in, sit flat at the bottom of the deep hole and come out below it. If a thin skin of plastic covers the hole, push the screw through it.\nMelt an insert into the lying hole. It should go in straight and hold a screw as firmly as an upright one.\nThe lip and the cable tie slots passed their tests too. The whole lip is much longer than the test piece, so it may close a little tighter. Sand its edge lightly if so.\nThe knob on the encoder is still to be tried. It doesn't hold up the housing.\nLaser cut test holes of 7.0, 7.2 and 7.4 mm in white scrap for the encoder’s thread.\nIf a fit is wrong, change that part’s size by 0.05 to 0.1 mm and try again."
+  },
+  {
+   "title": "Test a magnet and sensor on the bench",
+   "note": "Do this before you print the wheels. The distances are only calculated, and nobody has tried them yet.\nPower an A3144 from 12 V and ground, with a 10 kΩ resistor from its output to 3.3 V. Never pull the output up to 12 V.\nLay the magnet on one side of a 1.7 mm piece of plastic, south pole toward it. Hold the sensor's marked face 0.8 mm off the other side. The output should drop from 3.3 V to 0.\nThen find how far away it still works. By estimate, the gap to the plastic can grow from 0.8 to about 4 mm.\nIf nothing happens, turn the magnet over."
+  },
+  {
+   "title": "Try the two colors on the ones wheel",
+   "note": "Print the small test first, in black and white, with the gear end on the bed and no supports.\nCheck that you can read every number, and that 0, 4, 6, 8 and 9 have open middles. White should look solid, and black shouldn't be smeared with white.\nIf white looks gray, or black bleeds into it, raise the slicer's flushing amount between black and white.\nThen print all three wheels on one plate, so that they share the color changes."
+  },
+  {
+   "title": "Know which side to print on",
+   "note": "Lay the left half on its left side and the right half on its right side, open sides up. Lay the wire cover on its flat outside, and the light holder on its back.\nPrint each wheel on its gear end, with its white numbers in the same print, and the sensor bar with its wire groove down.\nNone of the parts should need supports. Turn them off, so that none get stuck inside."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Mark the south pole on every magnet",
+   "note": "Stack the three magnets, so that they all face the same way.\nHold the stack to the marked face of a powered sensor. The end that switches it is south. Dot that end, slide the magnet off, and dot the next.\nThey're small and strong. Keep them away from children, since swallowing them is dangerous."
+  },
+  {
+   "title": "Glue a magnet into each wheel",
+   "note": "The white numbers are part of each wheel, printed in the same job.\nSlide it into the pocket at the wheel's rim, from the open end, with its dot toward the numbers. It must not stick out past the pocket.\nKeep glue out of the center hole.\nThe magnet makes the wheel a little heavier on one side. The motor should hold that easily.",
+   "moves": [
+    {
+     "add": "ink_tens",
+     "on": "tens_wheel",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": "magnets[0]",
+     "on": "tens_wheel",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "ink_ones",
+     "on": "ones_wheel",
+     "from": "-x"
+    },
+    {
+     "add": "magnets[1]",
+     "on": "ones_wheel",
+     "from": "-x",
+     "glue": true
+    },
+    {
+     "add": "ink_khz",
+     "on": "khz_wheel",
+     "from": "-x"
+    },
+    {
+     "add": "magnets[2]",
+     "on": "khz_wheel",
+     "from": "-x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Wire the sensors into their bar",
+   "note": "Push each sensor into its seat with its marked face outward, level with the bar. Bend its legs through the slot to the grooved side.\nHold it with a tiny drop of glue. Nothing may stick up, since the wheels turn 0.8 mm away.\nIn the groove, run short links from sensor to sensor: one joins the three 12 V legs, and one the three ground legs. Give each signal its own wire, and label them tens, ones and kHz.\nThat makes five wires, about 30 cm long: 12 V, ground and three signals. They leave at the bar's long plain end. Use wire up to 1.6 mm across its insulation.\nInsulate every joint, and keep the joints in the deep parts of the groove, between the sensors. The wires must stay on the grooved side, away from the wheels.",
+   "moves": [
+    {
+     "on": "sensor_bar",
+     "up": "-y"
+    },
+    {
+     "add": "sensors[0]",
+     "on": "sensor_bar",
+     "from": [
+      0,
+      -0.70711,
+      -0.70711
+     ],
+     "glue": true
+    },
+    {
+     "add": "sensors[1]",
+     "on": "sensor_bar",
+     "from": [
+      0,
+      -0.70711,
+      -0.70711
+     ],
+     "glue": true
+    },
+    {
+     "add": "sensors[2]",
+     "on": "sensor_bar",
+     "from": [
+      0,
+      -0.70711,
+      -0.70711
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Wire the two rows of LEDs",
+   "note": "The white decimal point is part of the holder. Print the two together, the holder in black and the point in white, at 0.2 mm layers.\nDrop the ten LEDs into their slots from the front, tips toward the middle, until their rims stop. Start with round, diffused ones. Flat-topped 3 mm ones fit the same slots, but use one kind for both rows.\nJoin each row in a chain: long leg of one to short leg of the next. Lay the legs in the trench.\nThree wires, about 40 cm long, leave through the slot at the left: 12 V to both rows, and a return from each.\nTest each row now on 12 V, through its 150 Ω. Never connect an LED straight to 12 V.\nCover the joints with thin black tape, level with the front.",
+   "moves": [
+    {
+     "on": "hood",
+     "up": "+y"
+    },
+    {
+     "add": "ink_dot",
+     "on": "hood",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "leds[0]",
+      "leds[1]",
+      "leds[2]",
+      "leds[3]",
+      "leds[4]",
+      "leds[5]",
+      "leds[6]",
+      "leds[7]",
+      "leds[8]",
+      "leds[9]"
+     ],
+     "on": "hood",
+     "from": "-y",
+     "up": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Melt the brass inserts into the housing",
+   "note": "Do this before anything else goes in.\nSet the soldering iron to about 240 °C for PETG, with an insert tip if you have one.\nHold each insert straight on its hole, and let its heat do the work. Push gently until it's level, not deeper. The holes go deeper than the inserts.\nLeft half, open side: five long (5 mm) ones round the edge. The rest on this side are short (3 mm) ones: six on the motor posts, and one in the gear's pin.\nIts front takes two long ones, and its outer side four short ones for the wire cover.\nRight half: two long ones in its front, and a short one in the gear's pin inside.\nThe board's four posts at the back, two in each half, take small M2 inserts. Use less force there.\nLet them cool before you touch them. The iron burns, so air the room.",
+   "moves": [
+    {
+     "on": "left_half",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "short_inserts[3]",
+      "short_inserts[4]",
+      "short_inserts[5]",
+      "short_inserts[6]",
+      "inserts[0]",
+      "inserts[1]",
+      "inserts[2]",
+      "inserts[3]",
+      "inserts[4]",
+      "short_inserts[7]",
+      "short_inserts[0]",
+      "short_inserts[1]"
+     ],
+     "on": "left_half",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "inserts[5]",
+      "inserts[7]"
+     ],
+     "on": "left_half",
+     "from": "-y",
+     "up": "-y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "inserts[6]",
+      "inserts[8]"
+     ],
+     "on": "right_half",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "short_inserts[2]",
+     "on": "right_half",
+     "from": "-x",
+     "up": "-x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "small_inserts[0]",
+      "small_inserts[2]"
+     ],
+     "on": "left_half",
+     "from": "+y",
+     "up": "+y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "small_inserts[1]",
+      "small_inserts[3]"
+     ],
+     "on": "right_half",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "short_inserts[8]",
+      "short_inserts[9]",
+      "short_inserts[10]",
+      "short_inserts[11]"
+     ],
+     "on": "left_half",
+     "from": "-x",
+     "up": "-x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Screw in the tens and kHz motors",
+   "note": "First read the voltage printed on each of the three motors. It must say 12 V. A 5 V motor looks the same, and would overheat.\nLay the left half on its side, open side up.\nSet the tens motor on the low posts in the middle, with the M3 x 8 screws. Stop as soon as they're snug.\nPush its gear on now, teeth toward the motor, until it stops where the shaft turns round. The kHz motor covers it later.\nThen set the kHz motor on the tall posts at the back. Its gear goes on later, since the ones motor has to pass.\nTurn each plug end-on, and feed it out through the largest opening in the side. Pull the kHz motor's cable gently until it lies nearly straight along the back wall. Keep its spare length outside, since about 2 cm of slack inside could reach a gear.\nNever twist a motor's shaft by hand, since that can strip its gears.",
+   "moves": [
+    {
+     "on": "left_half",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "motors[0]",
+      "shafts[0]"
+     ],
+     "on": "left_half",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "motor_screws[0]",
+      "motor_screws[1]"
+     ],
+     "on": "motors[0]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "motor_gears[0]",
+     "on": "shafts[0]",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "motors[2]",
+      "shafts[2]"
+     ],
+     "on": "left_half",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "motor_screws[2]",
+      "motor_screws[3]"
+     ],
+     "on": "motors[2]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Stand the axle and sensor bar in the left half",
+   "note": "The axle's flat fits the flat in its socket. Push it all the way down.\nFeed the sensors' five wires through the small opening behind the bar's socket. Then push the bar in, sensors toward the axle.\nIt stands loose at the top until the right half goes on.",
+   "moves": [
+    {
+     "add": "axle",
+     "on": "left_half",
+     "from": "+x",
+     "up": "+x"
+    },
+    {
+     "add": "sensor_bar",
+     "on": "left_half",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Add the tens wheel",
+   "note": "Slide the 22 to 39 wheel onto the axle, gear up. It should spin freely, and not touch the sensor.\nPut the short spacer ring on top of it. The wheels and spacers should slide about 0.5 mm along the axle once the housing is closed.\nPut the smaller loose gear on its pin, teeth up, then the wide washer and an M3 x 8 screw. The gear must still spin, and slide about 0.4 mm.\nTurn the wheel a little until all three gears mesh.",
+   "moves": [
+    {
+     "add": "tens_wheel",
+     "on": "axle",
+     "from": "+x",
+     "up": "+x"
+    },
+    {
+     "add": "short_spacer",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "tens_idler",
+     "on": "left_half",
+     "from": "+x"
+    },
+    {
+     "add": "idler_washer",
+     "on": "left_half",
+     "from": "+x"
+    },
+    {
+     "add": "idler_screw",
+     "on": "idler_washer",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Add the ones wheel and its motor",
+   "note": "Slide on the 0 to 9 wheel, then the long spacer ring.\nThis motor hangs upside down. Push its gear on first. It's the one with a round recess in its toothed end. That end goes toward the motor, and the gear goes on until it stops.\nLower the motor straight down onto the middle posts, and turn the wheel a little until the teeth mesh. Use the two short M3 x 6 screws.\nLead its cable down behind the small guard wall, and out through the opening near the top. Between the guard wall and the roof it can't reach the gear, so it needs no tie.",
+   "moves": [
+    {
+     "add": "ones_wheel",
+     "on": "axle",
+     "from": "+x",
+     "up": "+x"
+    },
+    {
+     "add": "long_spacer",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "shafts[1]",
+     "on": "motors[1]",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": "ones_motor_gear",
+     "on": "shafts[1]",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "motors[1]",
+     "on": "left_half",
+     "from": "+x",
+     "up": "+x"
+    },
+    {
+     "add": [
+      "short_motor_screws[0]",
+      "short_motor_screws[1]"
+     ],
+     "on": "motors[1]",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Slide the lights into the left half",
+   "note": "Two rails hold the light holder to the housing, so it stays put with the panel off. Do this before the kHz wheel goes on, while there's still room to see the rails.\nPush one rail into the upper groove in the holder's back, from the right end. Push the other into the lower groove, from the left end. The wide side of each rail points away from the holder. They should slide by hand. If one is tight, scrape the groove's edges lightly.\nLead the lights' three wires through the slot in the left half's front, along the closed tunnel, and out through the lower small opening in the side. Pull them through with tweezers.\nTurn the holder so that the small arrow on its front points up. The white point is then to the right of the middle window, seen from the front.\nThen slide the holder and its rails sideways into the left half. The rails go into the two slots just behind its front wall. Take up the wires as you go, and push until the rails stop.\nIt can still slide out until the right half goes on. That half has the same slots, and traps the rails.\nTurn the wheels. They pass 0.8 mm behind the rails, and none may rub.\nIs your housing from before version 14? It has no slots, so use two trial rails in place of the real ones. With the holder flat against the front, glue their tops to the window's upper and lower edges with super glue gel, on the left half only. Keep glue off the holder and the right half.",
+   "moves": [
+    {
+     "on": "hood",
+     "up": "+y"
+    },
+    {
+     "add": "rails[0]",
+     "on": "hood",
+     "from": "+x"
+    },
+    {
+     "add": "rails[1]",
+     "on": "hood",
+     "from": "-x"
+    },
+    {
+     "add": "hood",
+     "on": "left_half",
+     "from": "+x",
+     "up": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Add the kHz wheel and its loose gear",
+   "note": "Push the last gear onto the kHz motor, teeth away from the motor, until it stops.\nSlide on the 00 to 95 wheel.\nPut the larger loose gear on the pin in the right half, teeth toward the wall, then the other wide washer and an M3 x 5 screw. A longer one would hit the end of its hole. The gear must still spin.\nIf any motor gear slides off easily, fix it with a tiny drop of glue on the shaft's flat, away from the motor.\nCheck that all three wheels spin freely.",
+   "moves": [
+    {
+     "add": "motor_gears[1]",
+     "on": "shafts[2]",
+     "from": "+x",
+     "up": "+x",
+     "by": "press"
+    },
+    {
+     "add": "khz_wheel",
+     "on": "axle",
+     "from": "+x"
+    },
+    {
+     "add": "khz_idler",
+     "on": "right_half",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": "khz_washer",
+     "on": "right_half",
+     "from": "-x"
+    },
+    {
+     "add": "khz_screw",
+     "on": "khz_washer",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Test before you close it",
+   "note": "Run the tens and ones motors both ways from your board, at 12 V. Start at 400 full steps a second, which turns a wheel once in about 7 seconds. The kHz wheel can't turn until the housing is closed.\nHold the sensor bar in line, and turn the kHz wheel by hand.\nEach sensor should switch once a turn. If one doesn't, check which way its magnet faces.\nIt's much easier to fix now than later.",
+   "show": [
+    "motors",
+    "sensors",
+    "sensor_bar",
+    "tens_wheel",
+    "ones_wheel",
+    "khz_wheel"
+   ]
+  },
+  {
+   "title": "Close it with the right half",
+   "note": "All the wires leave through the left half's side, so none crosses the join. Pull any slack in the kHz motor's cable out through the side opening once more. Check that no wire lies on the edge.\nLower the right half over the axle, the sensor bar and the two light rails. The axle and bar go into sockets, and the rails into their slots. Then the left half's lip slides inside the right half's edge, and lines the two up. Press gently all the way round until no gap shows.\nIf it stops short, don't force it. Nudge the kHz wheel until its loose gear drops between the teeth.\nPut the five M3 x 12 screws down the deep holes. Tighten a little at a time, just until snug.\nCheck that the wheels still turn, and run the kHz motor. If they turn stiffly, sand a little off one spacer ring's end.",
+   "moves": [
+    {
+     "add": "right_half",
+     "on": "left_half",
+     "from": "+x",
+     "up": "+x"
+    },
+    {
+     "add": "case_screws",
+     "on": "right_half",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Fit the encoders to the white layer",
+   "note": "Solder three wires to the encoder’s A, B and common pins first, about 30 cm long.\nLay the black backplate behind the white layer. Each encoder’s body goes through the backplate and sits on the back of the white one, with its key in the small slot.\nAdd the washer and nut on the white layer’s front. Don’t overtighten, since acrylic cracks.",
+   "moves": [
+    {
+     "on": "diffuser",
+     "up": "+y"
+    },
+    {
+     "add": "backplate",
+     "on": "diffuser",
+     "from": "+y"
+    },
+    {
+     "add": "encoder_shafts[0]",
+     "on": "encoders[0]",
+     "from": "-y"
+    },
+    {
+     "add": "encoders[0]",
+     "on": "diffuser",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "encoder_shafts[1]",
+     "on": "encoders[1]",
+     "from": "-y"
+    },
+    {
+     "add": "encoders[1]",
+     "on": "diffuser",
+     "from": "+y"
+    },
+    {
+     "add": "encoder_shafts[2]",
+     "on": "encoders[2]",
+     "from": "-y"
+    },
+    {
+     "add": "encoders[2]",
+     "on": "diffuser",
+     "from": "+y"
+    },
+    {
+     "add": "encoder_washers[0]",
+     "on": "diffuser",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "encoder_nuts[0]",
+     "on": "encoder_washers[0]",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "encoder_washers[1]",
+     "on": "diffuser",
+     "from": "-y"
+    },
+    {
+     "add": "encoder_nuts[1]",
+     "on": "encoder_washers[1]",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    },
+    {
+     "add": "encoder_washers[2]",
+     "on": "diffuser",
+     "from": "-y"
+    },
+    {
+     "add": "encoder_nuts[2]",
+     "on": "encoder_washers[2]",
+     "from": "-y",
+     "by": "screw",
+     "with": "wrench"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the strips and stack the layers",
+   "note": "Lead the knobs' three cables straight across behind the panel to the housing's left side, and up onto that side. Nothing runs along the underside. Make the cables about 33, 35 and 39 cm long, for the left, middle and right knob. That leaves about 5 cm spare. The wire cover goes over them later.\nSet the stack on the housing, over the light holder, which already sits there. Slide a light strip into the slot in front of each row of LEDs, from the front, until it stops. Don't glue them.\nLay the faceplate on top, and put in the four M3 x 14 screws, each with a 7 mm washer under its head, just until snug. The washers matter: they keep the acrylic from cracking.\nLook through the window as you turn each wheel. None may rub.\nTo swap the strips or reach an LED later, take off the knobs and the faceplate. The housing stays closed, and the light holder stays on it.\nWith the printed trial panel instead, slide the strips into the light holder first. Then set the panel over it and put in the same screws. To change the strips, take the panel off.",
+   "moves": [
+    {
+     "on": "diffuser",
+     "up": "-y"
+    },
+    {
+     "add": "diffuser",
+     "on": "left_half",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "strips[0]",
+      "strips[1]"
+     ],
+     "on": "hood",
+     "from": "-y"
+    },
+    {
+     "add": "faceplate",
+     "on": "diffuser",
+     "from": "-y"
+    },
+    {
+     "add": "face_washers",
+     "on": "faceplate",
+     "from": "-y"
+    },
+    {
+     "add": "face_screws",
+     "on": "face_washers",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Lay the wires and put their cover on",
+   "note": "Lay the sensors' and lights' wires flat along the housing's side toward the back.\nFold each motor cable's spare length flat between the front of the cover's space and the back, in two layers. There's room for about 5 to 10 cm of spare in each. Shorten the cable if yours has more.\nLead the knobs' three cables back along the side too, low down, under the others.\nTie them all loosely at the four pairs of holes in the housing's side. Push each tie in at one hole, and its curved way leads it out at the other. The first pair, near the front, holds the knobs' cables. All are closed inside, so no tie can reach the gears. Then a pull can't reach a joint.\nAt the back, the housing's side has one open notch. Lay all the cables in there with their plugs on, the knobs' first, and let them hang out of the back.\nFit the 8-pin plug: sensors' 12 V, ground and three signals, lights' 12 V and two returns.\nPut the cover on, with the knobs' cables in the notch in its front end. Check that it pinches nothing, and fasten it with the four M3 x 16 screws.",
+   "moves": [
+    {
+     "add": "wires",
+     "on": "left_half",
+     "from": "-x",
+     "up": "-x"
+    },
+    {
+     "add": "wire_cover",
+     "on": "left_half",
+     "from": "-x"
+    },
+    {
+     "add": "cover_screws",
+     "on": "wire_cover",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Push the knobs on",
+   "note": "Press each knob straight onto its splined shaft. It should feel snug, and not slip.",
+   "moves": [
+    {
+     "add": "knobs[0]",
+     "on": "encoder_shafts[0]",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "knobs[1]",
+     "on": "encoder_shafts[1]",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "knobs[2]",
+     "on": "encoder_shafts[2]",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Set the circuit board into the back",
+   "note": "Behind the board, lead the knobs' three cables down to the bottom. Their 10-pin plug can be on already.\nBend all the cables out of the open back. Slide the board in, plugs outward, so that the cables drop into its two open notches: the motors', sensors' and lights' at the left edge, the knobs' at the bottom.\nCheck that no cable is pinched behind the board. Then put in four M2 x 6 screws, just until snug. The two right holes are slots, in case the halves sit a little off.\nHold the power plug's corner of the board as you push plugs in.\nTo open the housing later, take out the two right screws first.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "left_half",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "board_screws",
+     "on": "board",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Connect the electronics",
+   "note": "Switch the power off first.\nThe board in the picture is only a stand-in: 66 × 47 mm, with room for seven plugs and two notches for cables. It has to be designed before you can do this step. Until then, use three small ULN2003 driver boards.\nMotors: one 5-pin plug each. The red wire and the drivers' COM pin go to +12 V.\nSensors: +12 V and ground. Each signal gets its own 10 kΩ resistor to 3.3 V, never to 12 V.\nLights: two strings of five LEDs, one for each row. Each runs from +12V_BACKLIGHT through its own 150 Ω, then its LEDs, to BACKLIGHT_SW_RETURN.\nMeasure your LEDs first. Resistor = (12 V − all five volts) ÷ current. Keep each string under 15 mA. Five at 2.0 V each leave 2 V, so 150 Ω gives 13 mA. If they add up to less than 9.7 V, use a larger resistor.\nThe chips run on 3.3 V. Join all the grounds.\nLeave a little slack, and tie the cables so that a pull can't reach a plug.\nThe knobs only tell the simulator what you turned. The simulator then moves the wheels.",
+   "moves": [
+    {
+     "add": "cables",
+     "on": "board",
+     "from": "+y",
+     "up": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Mount the panel on its rails",
+   "note": "Pass the housing between the rails from the front. Keep every cable out of the strips behind the panel's two sides, where the rails run.\nPut an M5 screw through each corner hole. Its head goes through the black faceplate and sits on the white layer. Start all four by hand, then tighten them gently in a cross, since acrylic cracks.",
+   "show": [
+    "faceplate",
+    "diffuser",
+    "backplate",
+    "knobs"
+   ]
+  },
+  {
+   "title": "Compare the light strips",
+   "note": "In a dark room, look at the numbers with no strips first. Then try one pair at a time. The notches at one end, one to four, tell the types apart.\nThe estimate says that strips help flat-topped LEDs. Round ones may look just as even without any, and brighter than with a dense sheet.\nTake a photo of each with the same camera settings, and keep the pair that you like best.\nSwitch the 12 V off each time you open the front.",
+   "show": [
+    "strips",
+    "hood",
+    "leds",
+    "tens_wheel",
+    "ones_wheel",
+    "khz_wheel",
+    "ink_tens",
+    "ink_ones",
+    "ink_khz",
+    "ink_dot"
+   ]
+  },
+  {
+   "title": "Find zero on each wheel",
+   "note": "This way of finding zero is still an estimate, so test it on one wheel first.\nAt every start, turn each wheel slowly until its sensor switches, always from the same direction.\nThen turn on until its first number, 22, 0 or 00, is centered in the window. Save those motor steps as that wheel's offset.\nOne turn of a wheel is 2,717.2 full steps, and one number is 135.9. Count from zero and round only at the end, so that errors don't add up.",
+   "show": [
+    "tens_wheel",
+    "ones_wheel",
+    "khz_wheel",
+    "ink_tens",
+    "ink_ones",
+    "ink_khz",
+    "sensors",
+    "sensor_bar"
+   ]
+  }
+ ],
+ "cut": {
+  "laser": {
+   "kerf": "0.15 mm"
+  }
+ }
+}

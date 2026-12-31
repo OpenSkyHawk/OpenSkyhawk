@@ -1,0 +1,29 @@
+partdown 3
+part "Controls panel, clear labels" {
+  material "PETG"
+  color "#e9f3f5"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "controls")
+
+  param skin = 1 mm in 0.8..1.6 mm "Black in front of the light"
+  param backing = 0.4 mm in 0.4..1 mm "Clear layer behind the marks"
+  param fill = 2.2 mm in 1.6..3 mm "Clear plastic between that layer and the LEDs"
+
+  // Thin sheet of clear plastic that joins the marks
+  sketch window_plan on xz(-skin) { windows = rect(21.6 mm, 4 mm, center: [-48.685 mm, 2.9 mm]) + rect(23.4 mm, 4 mm, center: [0.005 mm, 2.9 mm]) + rect(11.4 mm, 7.2 mm, center: [24.345 mm, 4.25 mm]) }
+  windows = extrude(window_plan, backing, down: true)
+  // why: solid clear plastic up to the LEDs, in place of an air gap. Its layer lines scatter the light, and the black above it prints on something solid
+  sketch fill_plan on xz(-skin - backing) { fills = rect(20.4 mm, 4 mm, center: [-48.685 mm, 2.9 mm]) + rect(22.2 mm, 4 mm, center: [0.005 mm, 2.9 mm]) + rect(10.2 mm, 6.9 mm, center: [24.345 mm, 4.25 mm]) }
+  fills = extrude(fill_plan, fill, down: true)
+
+  // The lit marks themselves, from the light up to the thin black layer
+  param cover_t = 0.2 mm in 0.2..0.6 mm "Black over the lit marks, one printed layer"
+  sketch lit_plan on xz(-cover_t) {
+    k2 = text("ENC MCP", height: 2.7 mm, stroke: 0.54 mm, at: [-48.685 mm, 1.65 mm], align: center)
+    k0 = text("5-POS MCP", height: 2.4 mm, stroke: 0.48 mm, at: [0.005 mm, 1.65 mm], align: center)
+    k1 = text("LED", height: 2.4 mm, stroke: 0.48 mm, at: [24.345 mm, 5.05 mm], align: center)
+    k3 = text("MCP", height: 2.4 mm, stroke: 0.48 mm, at: [24.345 mm, 1.65 mm], align: center)
+  }
+  marks = extrude(lit_plan, skin - cover_t, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

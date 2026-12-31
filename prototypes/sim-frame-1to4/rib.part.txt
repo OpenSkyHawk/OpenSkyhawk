@@ -1,0 +1,116 @@
+partdown 3
+part "Rib" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dcc096"
+  made by laser then engrave
+  or made by cnc_router then engrave
+
+  // why: sizes are typed full size, and this one setting shrinks them all. The user chose 1:4
+  param model_scale: ratio = 0.25 in 0.1..1 "Scale (0.25 is 1:4)"
+  // rough: the sheet is a guess until the user measures theirs with calipers. It doesn't follow the scale
+  param sheet = 3 mm in 2..20 mm "Measured sheet thickness"
+  // why: finished slots are this much wider than the sheet, so parts slide together and glue fills the rest
+  param slot_play = 0.1 mm in 0..0.6 mm "Extra slot width"
+  // rough: the width the laser burns away. Only the cut files use it, never these finished sizes
+  param kerf = 0.15 mm in 0..0.4 mm "Laser kerf"
+
+  // Full-size sizes
+  // which of the six this is, counted from the front. Each has its own width
+  param rib_no: count = 1 in 1..6 "Rib number, from the front"
+  param inside_w = 900 mm in 760..1000 mm "Inside width at the seat back, full size"
+  // why: the user wants the frame to narrow toward the front. The widths are our own round numbers
+  param front_w = 700 mm in 640..900 mm "Inside width at the front rib, full size"
+  param widest_y = 340 mm in 200..760 mm "Seat back, behind the middle, full size"
+  param inside_l = 1600 mm in 1400..1800 mm "Length, full size"
+  // why: the user wants to sit deeper in it. Over 500 mm, a full-size side needs a joint on their laser
+  param side_h = 600 mm in 420..640 mm "Side height, full size"
+  param lean = 4 deg in 0..8 deg "Inward lean of the sides"
+  param beam_h = 64 mm in 56..90 mm "Depth of the base beam, full size"
+  // why: height above the foot board, not the ground
+  param console_h = 240 mm in 200..270 mm "Console top above the foot board, full size"
+  // why: 146 mm panels plus a 14.5 mm border each side
+  param console_w = 175 mm in 160..200 mm "Console width, full size"
+
+  let s = model_scale
+  let slot_w = sheet + slot_play
+  let beam = beam_h * s
+  let height = side_h * s
+  let floor_z = beam + sheet
+  let console_z = floor_z + console_h * s
+  let shelf_z = console_z - sheet
+  let half_w = inside_w * s / 2
+  let length = inside_l * s
+  let arm_w = formula(z, is: (88 mm - 28 mm * z / height) * s)
+
+  // Ribs along the length: six, evenly spaced
+  let first_y = -length / 2 + 40 mm * s
+  let pitch = (length - 80 mm * s) / 5
+  let spots = [first_y, first_y + pitch, first_y + 2 * pitch, first_y + 3 * pitch, first_y + 4 * pitch, first_y + 5 * pitch]
+
+  // The sides run in straight lines: half the inside width at any place along the frame
+  let run = (half_w - front_w * s / 2) / (widest_y * s - first_y)
+  let angle = atan(run)
+  let half_at = formula(y, is: front_w * s / 2 + (y - first_y) * run)
+  // Half the inside width at the middle. Other files add y * run to it
+  let half_mid = half_at(0 mm)
+  let here = half_at(spots[rib_no - 1])
+  let inner = formula(z, is: here + (console_z - z) * tan(lean))
+  // why: the angled rails cross the ribs askew, so these slots are a little wider
+  let slot_a = sheet / cos(angle) + sheet * tan(angle) + slot_play
+
+  // Rails: where they cross the ribs, and how deep
+  let tip_x = here - console_w * s
+  let low_in = 120 mm * s
+  let low_out = 300 mm * s
+  let console_rail_in = console_w * s - 26 mm * s
+  let console_rail_x = here - console_rail_in
+  let console_rail_h = 80 mm * s
+  let top_rail_h = 80 mm * s
+  let top_rail_x = inner(height) + arm_w(height) / 2
+  let top_rail_out = top_rail_x - here
+
+  // The outline seen from the front: an open U with a bracket under each console
+  let gusset_z = 128 mm * s
+  let tip_low = shelf_z - console_rail_h
+  sketch front_view on xz {
+    outer = polygon([[-inner(0) - arm_w(0), 0], [inner(0) + arm_w(0), 0], [inner(height) + arm_w(height), height], [-inner(height) - arm_w(height), height]], corner: [56 mm * s, 56 mm * s, 12 mm * s, 12 mm * s])
+    opening = polygon([
+      [-inner(beam), beam], [inner(beam), beam], [inner(gusset_z), gusset_z], [tip_x, tip_low], [tip_x, shelf_z], [inner(shelf_z), shelf_z], [inner(height + 20 mm), height + 20 mm],
+      [-inner(height + 20 mm), height + 20 mm], [-inner(shelf_z), shelf_z], [-tip_x, shelf_z], [-tip_x, tip_low], [-inner(gusset_z), gusset_z]
+    ], corner: [32 mm * s, 32 mm * s, 48 mm * s, 14 mm * s, 0, 0, 0, 0, 0, 0, 14 mm * s, 48 mm * s])
+    outline = outer - opening
+  }
+  rib = extrude(front_view, sheet, both: true)
+
+  // Half-depth slots, all open upward, so every rail drops in from above
+  sketch slot_view on xz {
+    low = repeat(rect(slot_w, beam, center: [0, beam]), at: [[-low_out, 0], [-low_in, 0], [low_in, 0], [low_out, 0]])
+    under_console = repeat(rect(slot_a, console_rail_h, center: [0, shelf_z]), at: [[-console_rail_x, 0], [console_rail_x, 0]])
+    shoulder = repeat(rect(slot_a, top_rail_h, center: [0, height]), at: [[-top_rail_x, 0], [top_rail_x, 0]])
+  }
+  rail_slots = cut(slot_view)
+
+  // Lets panel wiring run the length of each console
+  sketch cable_view on xz { holes = repeat(circle(d: 56 mm * s), at: [[-here + 52 mm * s, shelf_z - 66 mm * s], [here - 52 mm * s, shelf_z - 66 mm * s]]) }
+  cable_holes = cut(cable_view)
+
+  // why: the six differ in width, so each carries its number, 1 at the front
+  // The other five land far off to the side, where the window leaves them out
+  let number_at = formula(n, is: [(low_in + low_out) / 2 + (n - rib_no) * 1000 mm, 16 mm * s])
+  sketch number_view on rib.front {
+    n1 = text("1", height: 32 mm * s, at: number_at(1), align: center)
+    n2 = text("2", height: 32 mm * s, at: number_at(2), align: center)
+    n3 = text("3", height: 32 mm * s, at: number_at(3), align: center)
+    n4 = text("4", height: 32 mm * s, at: number_at(4), align: center)
+    n5 = text("5", height: 32 mm * s, at: number_at(5), align: center)
+    n6 = text("6", height: 32 mm * s, at: number_at(6), align: center)
+    window = rect(100 mm * s, 120 mm * s, center: number_at(rib_no))
+    number = (n1 + n2 + n3 + n4 + n5 + n6) & window
+  }
+  rib_number = cut(number_view, depth: 0.3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The wood left beside each angled slot
+  let web = (arm_w(height) - slot_a) / 2
+  check web >= sheet
+}

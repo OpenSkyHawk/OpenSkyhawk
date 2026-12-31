@@ -1,0 +1,21 @@
+partdown 3
+// why: reaches the kHz motor, which sits furthest back
+part "kHz idler gear" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1200 kg/m3)
+  color "#d9a441"
+  // why: fixed, since the shafts' places and the wheel's speed depend on it
+  let teeth_n = 40
+  let face_w = 1.6 mm
+  // z = 0 is the toothed face, which prints on the bed
+  sketch gear_plan on xy { teeth = gear(teeth_n, module: s.tooth, backlash: 0.15 mm) }
+  teeth = extrude(gear_plan, face_w)
+  sketch hub_plan on xy { hub = circle(d: 14 mm) }
+  hub = extrude(hub_plan, 3.5 mm)
+  sketch bore_plan on xy { bore = circle(d: 8.2 mm) }
+  bore = cut(bore_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(teeth.start, at: [0, 0])
+}

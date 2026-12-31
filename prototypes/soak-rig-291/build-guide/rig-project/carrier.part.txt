@@ -1,0 +1,30 @@
+partdown 3
+part "ShiftBus carrier" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 3, infill: 15)
+
+  // Stands behind the ShiftBus panel and holds its four shift register modules
+  // why: at 27 mm tall it comes out through the frame's opening with its panel, past the panel above
+  param stand = 48 mm in 40..50 mm "Distance from the panel's back"
+  param carrier_t = 3 mm in 2.4..4 mm "Carrier thickness"
+  param pilot_d = 2.6 mm in 2.4..2.8 mm "Holes the M3 screws cut into"
+  let posts_at = [[-30 mm, -10 mm], [48 mm, -10 mm], [-30 mm, 10 mm], [48 mm, 10 mm]]
+  sketch plate_plan on xy(stand) {
+    tie_slots = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 2 mm), at: [[-20 mm, -11.4 mm], [-20 mm, 11.4 mm], [10.5 mm, -11.4 mm], [10.5 mm, 11.4 mm], [35 mm, -11.4 mm], [35 mm, 11.4 mm]])
+    plate = rect(97 mm, 27 mm, center: [10.5 mm, 0], corner: 3 mm) - tie_slots
+  }
+  plate = extrude(plate_plan, carrier_t)
+  sketch post_plan on xy { posts = repeat(circle(d: 7 mm), at: posts_at) }
+  posts = extrude(post_plan, stand + 1 mm)
+  sketch pilot_plan on xy { pilots = repeat(circle(d: pilot_d), at: posts_at) }
+  pilots = cut(pilot_plan, depth: 20 mm, both: true)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_1 = place(origin: [-22 mm, 0, stand + carrier_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_2 = place(origin: [10.5 mm, 0, stand + carrier_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame rear_3 = place(origin: [43 mm, 0, stand + carrier_t], z: [0, 0, 1], x: [1, 0, 0])
+  // The fourth module is on the front, behind the toggle
+  frame front_1 = place(origin: [-11 mm, 0, stand], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(plate.top, at: [10.5 mm, 0])
+}

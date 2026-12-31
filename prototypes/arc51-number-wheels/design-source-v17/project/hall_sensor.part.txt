@@ -1,0 +1,17 @@
+partdown 3
+part "Hall sensor" {
+  material "Epoxy" (density: 1800 kg/m3)
+  bought
+  // rough: flat TO-92 style package, legs trimmed
+  designation "A3144 on/off hall sensor, 3 legs"
+  color "#26272a"
+  sketch body_plan on xy { body = rect(4.1 mm, 3 mm) }
+  body = extrude(body_plan, 1.55 mm)
+  sketch leg_plan on xy(0.6 mm) { legs = repeat(rect(0.45 mm, 1.8 mm, center: [0, 2.2 mm]), at: [[-1.27 mm, 0], [0, 0], [1.27 mm, 0]]) }
+  legs = extrude(leg_plan, 0.4 mm)
+  // Bent back, away from the wheel
+  sketch bend_plan on xy(1 mm) { bends = repeat(rect(0.45 mm, 0.4 mm, center: [0, 2.9 mm]), at: [[-1.27 mm, 0], [0, 0], [1.27 mm, 0]]) }
+  bends = extrude(bend_plan, 1.9 mm, down: true)
+  color legs.sides + legs.start + legs.end "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

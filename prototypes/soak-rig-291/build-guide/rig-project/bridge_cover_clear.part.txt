@@ -1,0 +1,31 @@
+partdown 3
+part "Bridge cover, clear light guides" {
+  material "PETG"
+  color "#e9f3f5"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "bridge_cover")
+
+  param guide_w = 2 mm in 1.6..2 mm "Width of the bent guides"
+  param skin_t = 0.2 mm in 0.2..0.6 mm "Black over the hidden light, one printed layer"
+  param label_t = 0.2 mm in 0.2..0.8 mm "White window thickness, one printed layer"
+  let room = 15.6 mm
+  let top = 18 mm
+  let low = 2.9 mm
+  // Side view of each bent guide, along the light's path. Every guide is 2.8 mm thick
+  // 90 degrees: up from the light, off one sloped face, then out through the side
+  sketch side_plan_1 on yz(74.05 mm - guide_w / 2) { side_guide = polygon([[-57.4 mm, low], [-57.4 mm, room - 2.8 mm], [-60.2 mm, room], [-71.7 mm, room], [-71.7 mm, room - 2.8 mm], [-60.2 mm, room - 2.8 mm], [-60.2 mm, low]]) }
+  // 45 degrees: off one steep face, then out through the sloped corner
+  sketch side_plan_3 on yz(81.83 mm - guide_w / 2) { corner_guide = polygon([[-57.4 mm, low], [-57.4 mm, 3.2 mm], [-60.2 mm, 9.96 mm], [-67.47 mm, 17.23 mm], [-69.45 mm, 15.25 mm], [-60.2 mm, 6 mm], [-60.2 mm, low]]) }
+  // Twice 90 degrees: up, along under the roof, then up again through the roof
+  sketch side_plan_5 on yz(91.05 mm - guide_w / 2) { roof_guide = polygon([[-60.2 mm, low], [-60.2 mm, room - 2.8 mm], [-57.4 mm, room], [-45.4 mm, room], [-45.4 mm, top], [-42.6 mm, top], [-42.6 mm, room], [-45.4 mm, room - 2.8 mm], [-57.4 mm, room - 2.8 mm], [-57.4 mm, low]]) }
+  side_guide = extrude(side_plan_1, guide_w)
+  corner_guide = extrude(side_plan_3, guide_w)
+  roof_guide = extrude(side_plan_5, guide_w)
+  // Hidden light: stops behind one black layer
+  sketch hidden_low on xy(low) { e = rect(1.4 mm, 2.6 mm, center: [78.35 mm, -58.99 mm]) }
+  sketch hidden_high on xy(top - skin_t) { e = rect(2.4 mm, 5.4 mm, center: [78.35 mm, -58.99 mm]) }
+  hidden_guide = loft([hidden_low, hidden_high])
+  // Hollow light: a thin clear backing behind the white window
+  sketch window_plan on xy(top - label_t) { window = rect(2.2 mm, 5.4 mm, center: [87.24 mm, -58.99 mm]) }
+  window = extrude(window_plan, 0.6 mm, down: true)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

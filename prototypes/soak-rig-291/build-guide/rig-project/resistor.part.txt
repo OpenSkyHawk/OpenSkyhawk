@@ -1,0 +1,27 @@
+partdown 3
+part "120 ohm resistor" {
+  material "Steatite"
+  mass 0.3 g
+  color "#d9c08f"
+  bought
+  designation "120 ohm, 1/4 W, through-hole"
+
+  sketch body_plan on yz(-3.2 mm) { body = circle(d: 2.4 mm) }
+  body = extrude(body_plan, 6.4 mm)
+  sketch lead_plan on yz(-7.5 mm) { leads = circle(d: 0.6 mm) }
+  leads = extrude(lead_plan, 15 mm)
+  // Color bands: brown, red, brown, gold
+  sketch band_plan on yz(-2.4 mm) { band_1 = circle(d: 2.6 mm) }
+  band_1 = extrude(band_plan, 0.6 mm)
+  color band_1 "#6b3a1e"
+  sketch band_plan_2 on yz(-1.2 mm) { band_2 = circle(d: 2.6 mm) }
+  band_2 = extrude(band_plan_2, 0.6 mm)
+  color band_2 "#c4201c"
+  sketch band_plan_3 on yz(0) { band_3 = circle(d: 2.6 mm) }
+  band_3 = extrude(band_plan_3, 0.6 mm)
+  color band_3 "#6b3a1e"
+  sketch band_plan_4 on yz(1.8 mm) { band_4 = circle(d: 2.6 mm) }
+  band_4 = extrude(band_plan_4, 0.6 mm)
+  color band_4 "#c9a227"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

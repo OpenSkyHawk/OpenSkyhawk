@@ -1,0 +1,69 @@
+partdown 3
+part "I2C switch module" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#5d2350"
+  bought
+  designation "TCA9548A I2C switch module, HW-617"
+
+  // why: names and order from the seller's photo
+  // rough: size scaled from the pins in the photo, to within about 1 to 2 mm. Heights are guesses. Check names against yours
+  param long = 31 mm in 28..34 mm "Module length"
+  param wide = 21 mm in 18..22.5 mm "Module width"
+  // rough: stands on a foam pad, which gives the solder joints room
+  param pad = 4 mm in 3..8 mm "Foam pad under it"
+  sketch pad_plan on xy { pad_shape = rect(long - 9 mm, wide - 7 mm) }
+  pad_block = extrude(pad_plan, pad)
+  sketch board_plan on xy(pad) { board = rect(long, wide) }
+  board = extrude(board_plan, 1.6 mm)
+  // As you face the names, right way up
+  let top = pad + 1.6 mm
+  frame face = place(origin: [0, 0, top], z: [0, 0, 1], x: [-1, 0, 0])
+  frame up = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, -1, 0])
+  frame down = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, 1, 0])
+  sketch ring_plan on face { rings = repeat(circle(d: 1.9 mm) - circle(d: 1 mm), at: [[-13.97 mm, -9.1 mm], [-11.43 mm, -9.1 mm], [-8.89 mm, -9.1 mm], [-6.35 mm, -9.1 mm], [-3.81 mm, -9.1 mm], [-1.27 mm, -9.1 mm], [1.27 mm, -9.1 mm], [3.81 mm, -9.1 mm], [6.35 mm, -9.1 mm], [8.89 mm, -9.1 mm], [11.43 mm, -9.1 mm], [13.97 mm, -9.1 mm], [-13.97 mm, 9.1 mm], [-11.43 mm, 9.1 mm], [-8.89 mm, 9.1 mm], [-6.35 mm, 9.1 mm], [-3.81 mm, 9.1 mm], [-1.27 mm, 9.1 mm], [1.27 mm, 9.1 mm], [3.81 mm, 9.1 mm], [6.35 mm, 9.1 mm], [8.89 mm, 9.1 mm], [11.43 mm, 9.1 mm], [13.97 mm, 9.1 mm]]) }
+  rings = extrude(ring_plan, 0.12 mm)
+  sketch bore_plan on face { bores = repeat(circle(d: 1 mm), at: [[-13.97 mm, -9.1 mm], [-11.43 mm, -9.1 mm], [-8.89 mm, -9.1 mm], [-6.35 mm, -9.1 mm], [-3.81 mm, -9.1 mm], [-1.27 mm, -9.1 mm], [1.27 mm, -9.1 mm], [3.81 mm, -9.1 mm], [6.35 mm, -9.1 mm], [8.89 mm, -9.1 mm], [11.43 mm, -9.1 mm], [13.97 mm, -9.1 mm], [-13.97 mm, 9.1 mm], [-11.43 mm, 9.1 mm], [-8.89 mm, 9.1 mm], [-6.35 mm, 9.1 mm], [-3.81 mm, 9.1 mm], [-1.27 mm, 9.1 mm], [1.27 mm, 9.1 mm], [3.81 mm, 9.1 mm], [6.35 mm, 9.1 mm], [8.89 mm, 9.1 mm], [11.43 mm, 9.1 mm], [13.97 mm, 9.1 mm]]) }
+  bores = extrude(bore_plan, 0.03 mm)
+  sketch chip_plan on face { chip = rect(7.8 mm, 4.4 mm, center: [0 mm, 0 mm]) }
+  chip = extrude(chip_plan, 1.2 mm)
+  sketch face_names on face {
+    chip_name = text("TCA9548A", height: 1.1 mm, stroke: 0.20 mm, at: [0 mm, 2.75 mm], align: center)
+  }
+  face_text = extrude(face_names, 0.1 mm)
+  sketch up_names on up {
+    t1 = text("VIN", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, 13.40 mm], align: left)
+    t2 = text("GND", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, 10.86 mm], align: left)
+    t3 = text("SDA", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, 8.32 mm], align: left)
+    t4 = text("SCL", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, 5.77 mm], align: left)
+    t5 = text("RST", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, 3.24 mm], align: left)
+    t6 = text("A0", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, 0.70 mm], align: left)
+    t7 = text("A1", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, -1.84 mm], align: left)
+    t8 = text("A2", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, -4.38 mm], align: left)
+    t9 = text("SD0", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, -6.92 mm], align: left)
+    t10 = text("SC0", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, -9.46 mm], align: left)
+    t11 = text("SD1", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, -12.00 mm], align: left)
+    t12 = text("SC1", height: 1.15 mm, stroke: 0.20 mm, at: [-7.60 mm, -14.54 mm], align: left)
+    t13 = text("SC7", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, 13.40 mm], align: right)
+    t14 = text("SD7", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, 10.86 mm], align: right)
+    t15 = text("SC6", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, 8.32 mm], align: right)
+    t16 = text("SD6", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, 5.77 mm], align: right)
+    t17 = text("SC5", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, 3.24 mm], align: right)
+    t18 = text("SD5", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, 0.70 mm], align: right)
+    t19 = text("SC4", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, -1.84 mm], align: right)
+    t20 = text("SD4", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, -4.38 mm], align: right)
+    t21 = text("SC3", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, -6.92 mm], align: right)
+    t22 = text("SD3", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, -9.46 mm], align: right)
+    t23 = text("SC2", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, -12.00 mm], align: right)
+    t24 = text("SD2", height: 1.15 mm, stroke: 0.20 mm, at: [7.60 mm, -14.54 mm], align: right)
+  }
+  up_text = extrude(up_names, 0.1 mm)
+  color pad_block "#1d1f21"
+  color rings "#d9b45a"
+  color bores "#0c0d0e"
+  color chip "#202225"
+  color face_text "#f2f2ee"
+  color up_text "#f2f2ee"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The same seat turned half round, so that the names read upright from the panel's front
+  frame seat_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Test: front section" {
+  // The cabin gauge's real front section, whole
+  material "PETG"
+  made by print
+  use real = part("front_section.part", stack_t: 7.9375 mm, hollow: 8.975 mm, side_pocket_r: 23.85 mm, side_pocket_h: 19.7 mm)
+  body = import(real)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, real.rear_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame insert_a = place(origin: [real.strap_x, real.strap_y, real.rear_z + 0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame insert_b = place(origin: [real.strap_x, -real.strap_y, real.rear_z + 0.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, real.rear_z], z: [0, 0, -1], x: [1, 0, 0])
+}

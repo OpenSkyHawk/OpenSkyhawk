@@ -1,0 +1,19 @@
+partdown 3
+part "Pan head screw" {
+  material "304 stainless"
+  color "#3b3e42"
+  bought
+  designation "ISO 7045 M{thread:mm} x {length:mm} pan head, black"
+  param length = 16 mm in 5..40 mm "Length"
+  param thread = 2.5 mm in 2..4 mm "Thread"
+  param head_d = 5 mm in 3.8..9 mm "Head, across"
+  param head_h = 2 mm in 1.5..3.5 mm "Head, height"
+  sketch shank_plan on xy { rod = circle(d: thread) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { disc = circle(d: head_d) }
+  head = extrude(head_plan, head_h)
+  crown = fillet(edges(head.end, head.sides), 0.32 * thread)
+  sketch slot_plan on head.end { cross = rect(1.04 * thread, 0.6 mm) + rect(0.6 mm, 1.04 * thread) }
+  recess = cut(slot_plan, depth: 1.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

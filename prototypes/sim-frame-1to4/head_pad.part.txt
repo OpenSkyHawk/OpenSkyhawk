@@ -1,0 +1,12 @@
+partdown 3
+part "Headrest pad" {
+  use side = part("seat_side.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#c98f5a"
+  made by laser
+  or made by cnc_router
+
+  sketch plan on xy { outline = rect(200 mm * side.s, 140 mm * side.s, corner: 40 mm * side.s) }
+  pad = extrude(plan, side.t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

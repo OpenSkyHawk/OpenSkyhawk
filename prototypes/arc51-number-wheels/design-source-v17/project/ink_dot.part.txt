@@ -1,0 +1,12 @@
+partdown 3
+// why: the decimal point is printed in white together with the black light holder, and fills the hole there
+part "Decimal point" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 3, infill: 100, layer: 0.2 mm)
+  color "#f1efe6"
+  sketch plan on xz(23.4 mm) { point = circle(d: 2.4 mm, center: [6.3 mm, -2.4 mm]) }
+  point = extrude(plan, 23.4 mm + s.front - 0.05 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(point.start, at: [0, 0])
+}

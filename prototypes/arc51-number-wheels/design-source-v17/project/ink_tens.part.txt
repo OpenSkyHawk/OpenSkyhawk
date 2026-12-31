@@ -1,0 +1,64 @@
+partdown 3
+// White numbers, printed together with the black wheel. They fill the hollows in it exactly
+part "White numbers 22 to 39" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 100, layer: 0.2 mm, multicolor: true, piece: "tens wheel")
+  color "#f1efe6"
+  let step = pi * s.wheel_d / 20
+  let tall = s.digit_h - s.digit_line
+  let low = -tall / 2
+  sketch ring_plan on yz(-18.9 mm) { ring = circle(d: s.wheel_d) }
+  ring = extrude(ring_plan, 17.9 mm)
+  // Numbers rise going down the wheel, as on the real radio
+  // Everything but the numbers goes, one half of the ring at a time
+  sketch front_plan on xz {
+    n0 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, 0 * step + low], align: center)
+    n1 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -1 * step + low], align: center)
+    n2 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -2 * step + low], align: center)
+    n3 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -3 * step + low], align: center)
+    n4 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -4 * step + low], align: center)
+    n5 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, -5 * step + low], align: center)
+    n16 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 4 * step + low], align: center)
+    n17 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 3 * step + low], align: center)
+    n18 = text("2", height: tall, stroke: s.digit_line, at: [-3.8 mm, 0 * step + low], align: center)
+    n19 = text("3", height: tall, stroke: s.digit_line, at: [-3.8 mm, -1 * step + low], align: center)
+    n20 = text("4", height: tall, stroke: s.digit_line, at: [-3.8 mm, -2 * step + low], align: center)
+    n21 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, -3 * step + low], align: center)
+    n22 = text("6", height: tall, stroke: s.digit_line, at: [-3.8 mm, -4 * step + low], align: center)
+    n23 = text("7", height: tall, stroke: s.digit_line, at: [-3.8 mm, -5 * step + low], align: center)
+    n34 = text("8", height: tall, stroke: s.digit_line, at: [-3.8 mm, 4 * step + low], align: center)
+    n35 = text("9", height: tall, stroke: s.digit_line, at: [-3.8 mm, 3 * step + low], align: center)
+    rest = rect(22.9 mm, 10.02 * step, center: [-9.45 mm, -0.5 * step]) - n0 - n1 - n2 - n3 - n4 - n5 - n16 - n17 - n18 - n19 - n20 - n21 - n22 - n23 - n34 - n35
+  }
+  front = cut(front_plan, depth: s.digit_deep + 0.1 mm, wrap: ring.sides)
+  // Everything but the numbers goes, one half of the ring at a time
+  sketch rear_plan on xz {
+    n6 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, 14 * step + low], align: center)
+    n7 = text("2", height: tall, stroke: s.digit_line, at: [-15 mm, 13 * step + low], align: center)
+    n8 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 12 * step + low], align: center)
+    n9 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 11 * step + low], align: center)
+    n10 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 10 * step + low], align: center)
+    n11 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 9 * step + low], align: center)
+    n12 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 8 * step + low], align: center)
+    n13 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 7 * step + low], align: center)
+    n14 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 6 * step + low], align: center)
+    n15 = text("3", height: tall, stroke: s.digit_line, at: [-15 mm, 5 * step + low], align: center)
+    n24 = text("8", height: tall, stroke: s.digit_line, at: [-3.8 mm, 14 * step + low], align: center)
+    n25 = text("9", height: tall, stroke: s.digit_line, at: [-3.8 mm, 13 * step + low], align: center)
+    n26 = text("0", height: tall, stroke: s.digit_line, at: [-3.8 mm, 12 * step + low], align: center)
+    n27 = text("1", height: tall, stroke: s.digit_line, at: [-3.8 mm, 11 * step + low], align: center)
+    n28 = text("2", height: tall, stroke: s.digit_line, at: [-3.8 mm, 10 * step + low], align: center)
+    n29 = text("3", height: tall, stroke: s.digit_line, at: [-3.8 mm, 9 * step + low], align: center)
+    n30 = text("4", height: tall, stroke: s.digit_line, at: [-3.8 mm, 8 * step + low], align: center)
+    n31 = text("5", height: tall, stroke: s.digit_line, at: [-3.8 mm, 7 * step + low], align: center)
+    n32 = text("6", height: tall, stroke: s.digit_line, at: [-3.8 mm, 6 * step + low], align: center)
+    n33 = text("7", height: tall, stroke: s.digit_line, at: [-3.8 mm, 5 * step + low], align: center)
+    rest = rect(22.9 mm, 10.02 * step, center: [-9.45 mm, 9.5 * step]) - n6 - n7 - n8 - n9 - n10 - n11 - n12 - n13 - n14 - n15 - n24 - n25 - n26 - n27 - n28 - n29 - n30 - n31 - n32 - n33
+  }
+  rear = cut(rear_plan, depth: s.digit_deep + 0.1 mm, wrap: ring.sides.near([-9.45 mm, s.wheel_d / 2, 0]))
+  // Hollow, so that only the numbers stay
+  sketch core_plan on yz { core = circle(d: s.wheel_d - 2 * s.digit_deep) }
+  core = cut(core_plan)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+assembly "Gauges plate with its labels" {
+  // why: these print as one object, so they are a set of their own
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  use gauges = part("gauges.part", plate_t: plate_t)
+  use gauges_white = part("gauges_white.part", label_t: gauges.label_t)
+  joint gauges_white_in = fixed(gauges.face, gauges_white.seat, same_way: true)
+  use gauges_clear = part("gauges_clear.part", skin: gauges.skin, label_t: gauges.label_t)
+  joint gauges_clear_in = fixed(gauges.face, gauges_clear.seat, same_way: true)
+}

@@ -1,0 +1,40 @@
+partdown 3
+assembly "Panel 2: gauges" {
+  // One panel, complete with everything that comes off the frame with it
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  // The plate with its labels and clear layer, which print as one object
+  use plate = assembly("p2_gauges_plate.asm", plate_t: plate_t)
+
+  use mark_leds = part("led3.part", copies: 5, lamp_l: plate.gauges.lamp_l)
+  joint mark_leds_in = fixed(plate.gauges.lamps, mark_leds.seat)
+
+  // Motors, needles and the bar that clamps them
+  use led_resistor = part("resistor.part")
+  joint led_resistor_at = fixed(plate.gauges.resistor_at, led_resistor.seat, same_way: true)
+  use led_sleeve = part("sleeve.part")
+  joint led_sleeve_at = fixed(plate.gauges.resistor_at, led_sleeve.seat, same_way: true)
+  use motors = part("motor.part", copies: 3, plate_t: plate_t)
+  joint motor_a_on = fixed(plate.gauges.motor_a, motors[0].seat)
+  joint motor_b_on = fixed(plate.gauges.motor_b, motors[1].seat)
+  joint motor_c_on = fixed(plate.gauges.motor_c, motors[2].seat)
+  use needles = part("needle.part", copies: 3)
+  joint needle_1 = revolute(motors[0].tip, needles[0].base, same_way: true, limit: -150..150 deg, at: 60 deg)
+  joint needle_2 = revolute(motors[1].tip, needles[1].base, same_way: true, limit: -150..150 deg, at: 0 deg)
+  joint needle_3 = revolute(motors[2].tip, needles[2].base, same_way: true, limit: -150..150 deg, at: -60 deg)
+  fit needles_pressed = pressed(motors, needles)
+  use clamp = part("clamp.part")
+  joint clamp_on = fixed(plate.gauges.clamp_seat, clamp.base, same_way: true)
+  use clamp_screws = part("screw3.part", copies: 4)
+  joint clamp_bolted = fixed(plate.gauges.clamp_screws, clamp_screws.seat, same_way: true)
+  fit clamp_threads = threaded(clamp_screws, clamp)
+
+  // Its three motor drivers, each tied to the bar on a foam pad
+  use driver_a = part("mod_drv.part")
+  joint driver_a_on = fixed(clamp.driver_a, driver_a.seat, same_way: true)
+  use driver_b = part("mod_drv.part")
+  joint driver_b_on = fixed(clamp.driver_b, driver_b.seat, same_way: true)
+  use driver_c = part("mod_drv.part")
+  joint driver_c_on = fixed(clamp.driver_c, driver_c.seat, same_way: true)
+
+  check no_collisions(sweep: [])
+}

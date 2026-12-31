@@ -1,0 +1,17 @@
+partdown 3
+part "Display panel, white labels" {
+  material "PETG"
+  color "#f4f4f1"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "displays")
+
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  // why: the panel prints face down, so the white is only in the first layer. The letters match the panel's
+  sketch label_plan on xz(0) {
+    title = text("DISPLAYS", height: 3.0 mm, stroke: 0.6 mm, at: [-41 mm, 33.4 mm], align: center)
+    t1 = text("MUX 0", height: 2.7 mm, stroke: 0.54 mm, at: [-40.025 mm, 14.2 mm], align: center)
+    t2 = text("1.3 MUX 1", height: 2.7 mm, stroke: 0.54 mm, at: [0 mm, 6.2 mm], align: center)
+    t3 = text("DIRECT", height: 2.7 mm, stroke: 0.54 mm, at: [39.975 mm, 14.2 mm], align: center)
+  }
+  labels = extrude(label_plan, label_t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

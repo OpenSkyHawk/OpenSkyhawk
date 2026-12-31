@@ -1,0 +1,100 @@
+partdown 3
+part "Base frame" {
+  material "PETG"
+  color "#33383d"
+  made by print(walls: 4, infill: 25)
+  use psu = part("psu.part")
+
+  param lean = 20 deg in 15..25 deg "Lean back from upright"
+  // why: the sensor jig reaches up to 77 mm behind the frame's front, and its plugs and wires need about 20 mm more
+  param rear_room = 97 mm in 90..100 mm "Clear depth behind the controls panel"
+  // For M5 inserts 7 mm wide
+  param insert_hole = 6.4 mm in 5.6..7.2 mm "Hole for an M5 threaded insert"
+  param floor_t = 5 mm in 4..6 mm "Thickness of the flat strips"
+  param side_t = 5.7 mm in 5..6 mm "Side wall thickness"
+  param deck_t = 4 mm in 3..5 mm "Deck thickness"
+
+  // The whole body's layout. The other parts read it from here. X is across, Y is back, and the floor's underside is at 0
+  let pitch = 9.525 mm
+  // why: as low as the frame's flanges allow, so that the panels fill the front
+  let lift = 10 mm * cos(lean) + 11 mm * sin(lean) + floor_t + 1.4 mm
+  // A point s up the frame and d behind its front, as seen from the side
+  let at = formula(s, d, is: [s * sin(lean) + d * cos(lean), lift + s * cos(lean) - d * sin(lean)])
+  let toe = at(-10 mm, 5 mm)
+  // why: this far out, the boards and their plugs stay clear of a jig 90 mm wide
+  let wall_in = 97 mm
+  let outer = wall_in + side_t
+  // why: the supply stands on edge right behind the jig's space, which ends at the top of the controls panel
+  let psu_front = at(14 * pitch, rear_room)[0] + 0.4 mm
+  let psu_rear = psu_front + psu.case_h
+  // why: this leaves room behind the supply for a screw into each side wall
+  let heel = psu_rear + 12 mm
+  let psu_mid_y = psu_rear - psu.case_h / 2
+  let psu_mid_z = floor_t + psu.case_w / 2
+  let deck_low = floor_t + psu.case_w + 2 mm
+  let deck_top = deck_low + deck_t
+
+  // why: lifting the rig by its front pulls hardest on the two front screws
+  let right_y = [32 mm, 58 mm, 108 mm, 160 mm, psu_rear + 6 mm]
+  let left_y = [32 mm, 58 mm, 86 mm, 118 mm, psu_rear + 6 mm]
+  let screw_z = floor_t + 11 mm
+  // why: an open frame. Each strip has a job: the sides take the walls' screws, two ledges carry the supply, and the ends carry the feet
+  let side_out = wall_in - 0.3 mm
+  let side_mid = wall_in - 5.3 mm
+  let ledge_front = psu_front - 4.8 mm
+  let ledge_rear = psu_rear + 0.8 mm
+  sketch base_plan on xy {
+    right_side = rect(10 mm, heel - toe[0], center: [side_mid, (heel + toe[0]) / 2])
+    left_side = rect(10 mm, heel - toe[0], center: [-side_mid, (heel + toe[0]) / 2])
+    front = rect(2 * side_out, 15 mm, center: [0, toe[0] + 7.5 mm])
+    // The supply's lower edges stand on these two ledges, which are open between them
+    ledge_1 = rect(2 * side_out, 14 mm, center: [0, ledge_front + 7 mm])
+    ledge_2 = rect(2 * side_out, 14 mm, center: [0, ledge_rear - 2.8 mm])
+    // Corners that stop the frame leaning out of square
+    corner_1 = polygon([[side_out, toe[0]], [side_out - 32 mm, toe[0] + 14 mm], [side_out - 9 mm, toe[0] + 37 mm]])
+    corner_2 = polygon([[side_out - 9 mm, ledge_front - 22 mm], [side_out - 9 mm, ledge_front + 35 mm], [side_out - 31 mm, ledge_front + 13 mm], [side_out - 31 mm, ledge_front + 1 mm]])
+    corner_3 = polygon([[side_out - 9 mm, ledge_rear - 31 mm], [side_out - 9 mm, ledge_rear], [side_out - 31 mm, ledge_rear - 9 mm]])
+    corner_4 = polygon([[-side_out, toe[0]], [9 mm - side_out, toe[0] + 37 mm], [32 mm - side_out, toe[0] + 14 mm]])
+    corner_5 = polygon([[9 mm - side_out, ledge_front - 22 mm], [31 mm - side_out, ledge_front + 1 mm], [31 mm - side_out, ledge_front + 13 mm], [9 mm - side_out, ledge_front + 35 mm]])
+    corner_6 = polygon([[9 mm - side_out, ledge_rear - 31 mm], [31 mm - side_out, ledge_rear - 9 mm], [9 mm - side_out, ledge_rear]])
+    pads_right = repeat(rect(19 mm, 19 mm, center: [side_out - 9.5 mm, 0]), at: [[0, toe[0] + 9.5 mm], [0, heel - 9.5 mm]])
+    pads_left = repeat(rect(19 mm, 19 mm, center: [9.5 mm - side_out, 0]), at: [[0, toe[0] + 9.5 mm], [0, heel - 9.5 mm]])
+  }
+  plate = extrude(base_plan, floor_t)
+  let edge_front = 22 mm
+  let rail_h = 9 mm
+  sketch rail_plan on xy {
+    right_rail = polygon([[side_out - 10 mm, edge_front], [side_out, edge_front], [side_out, heel], [side_out - 10 mm, heel]])
+    left_rail = polygon([[-side_out, edge_front], [10 mm - side_out, edge_front], [10 mm - side_out, psu_front - 0.8 mm], [-side_out, psu_front - 0.8 mm]])
+  }
+  rails_up = extrude(rail_plan, rail_h)
+  // Lips that keep the supply's foot in place, and stop the ledges sagging when the rig is lifted
+  sketch lip_plan on xy {
+    front_lip = rect(2 * side_out, 4 mm, center: [0, ledge_front + 2 mm])
+    rear_lip = rect(2 * side_out, 4.2 mm, center: [0, ledge_rear + 2.1 mm])
+  }
+  lips = extrude(lip_plan, floor_t + 12 mm)
+  // Blocks that the side walls' screws go into
+  sketch block_plan on xy {
+    // The last block on each side ends level with the walls
+    rear_blocks = repeat(rect(10 mm, heel - ledge_rear, center: [0, (heel + ledge_rear) / 2]), at: [[side_mid, 0], [-side_mid, 0]])
+    right_blocks = repeat(rect(10 mm, 15 mm, center: [side_mid, 0]), at: [[0, right_y[0]], [0, right_y[1]], [0, right_y[2]], [0, right_y[3]]])
+    left_blocks = repeat(rect(10 mm, 15 mm, center: [-side_mid, 0]), at: [[0, left_y[0]], [0, left_y[1]], [0, left_y[2]], [0, left_y[3]]])
+  }
+  blocks = extrude(block_plan, floor_t + 18 mm)
+
+  // Holes for threaded inserts, which take the M5 screws through the side walls
+  frame right_drill = place(origin: [wall_in - 0.3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  right_holes = hole(right_drill, at: [[right_y[0], screw_z], [right_y[1], screw_z], [right_y[2], screw_z], [right_y[3], screw_z], [right_y[4], screw_z]], d: insert_hole, depth: 9 mm)
+  frame left_drill = place(origin: [0.3 mm - wall_in, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  left_holes = hole(left_drill, at: [[-left_y[0], screw_z], [-left_y[1], screw_z], [-left_y[2], screw_z], [-left_y[3], screw_z], [-left_y[4], screw_z]], d: insert_hole, depth: 9 mm)
+  // Recesses that hold stick-on rubber feet, at the corners
+  pad_recesses = hole(plate.bottom, at: [[88 mm, -toe[0] - 9 mm], [88 mm, 9 mm - heel], [-88 mm, -toe[0] - 9 mm], [-88 mm, 9 mm - heel]], d: 13.2 mm, depth: 1.2 mm)
+  frame pads = axis(pad_recesses, at: plate.bottom, x: [1, 0, 0])
+
+  frame bench = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rig = place(origin: [0, 0, lift], z: [0, sin(lean), cos(lean)], x: [1, 0, 0])
+  // The supply stands on edge, socket to the left and fan to the rear
+  frame psu_seat = place(origin: [-wall_in, psu_rear, psu_mid_z], z: [0, -1, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

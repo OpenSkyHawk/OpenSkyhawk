@@ -1,0 +1,55 @@
+partdown 3
+part "Rotary encoder" {
+  material "304 stainless"
+  color "#2a2c2f"
+  // rough: weight is an estimate
+  mass 8 g
+  bought
+  designation "EC11 rotary encoder, M7 x 0.75 neck, 6 mm shaft"
+
+  // rough: sizes from a STEP file of an EC11 with a push switch, not measured on yours
+  param plate_t = 5 mm in 2..6 mm "Plate thickness"
+  param web = 2.6 mm in 1.6..3 mm "Plate under the nut"
+  // Metal cap, plastic base with feet, and the two side clips
+  sketch cap_plan on xy { cap = rect(11.8 mm, 12 mm, corner: 1 mm) }
+  cap = extrude(cap_plan, 1.5 mm, down: true)
+  color cap "#b9bcc0"
+  sketch base_plan on xy(-1.5 mm) { base = rect(11.8 mm, 12 mm, corner: 1 mm) }
+  base = extrude(base_plan, 3 mm, down: true)
+  sketch feet_plan on xy(-4.4 mm) { feet = repeat(rect(1.9 mm, 1.5 mm), at: [[-4.95 mm, -5.25 mm], [4.95 mm, -5.25 mm], [-4.95 mm, 5.25 mm], [4.95 mm, 5.25 mm]]) }
+  feet = extrude(feet_plan, 2.06 mm, down: true)
+  sketch clip_plan on xy { clips = repeat(rect(0.5 mm, 2 mm), at: [[-6.1 mm, 0], [6.1 mm, 0]]) }
+  clips = extrude(clip_plan, 9.4 mm, down: true)
+  color clips "#b9bcc0"
+  // Three legs, A, C and B, on the tab's side, and the push switch's two legs on the other
+  sketch bend_plan on xy(-2.7 mm) { bends = repeat(rect(1.5 mm, 2 mm), at: [[-2.45 mm, -6.9 mm], [0, -6.9 mm], [2.45 mm, -6.9 mm], [-2.45 mm, 6.3 mm], [2.45 mm, 6.3 mm]]) }
+  bends = extrude(bend_plan, 0.3 mm, down: true)
+  sketch leg_plan on xy(-2.7 mm) { legs = repeat(rect(0.8 mm, 0.3 mm), at: [[-2.45 mm, -7.75 mm], [0, -7.75 mm], [2.45 mm, -7.75 mm], [-2.45 mm, 7.15 mm], [2.45 mm, 7.15 mm]]) }
+  legs = extrude(leg_plan, 7.2 mm, down: true)
+  color bends "#c9ccd0"
+  color legs "#c9ccd0"
+  // Tab that stops the body turning
+  sketch tab_plan on xy(-1.4 mm) { tab = rect(1.9 mm, 0.7 mm, center: [0, -6.15 mm]) }
+  tab = extrude(tab_plan, 1.95 mm)
+  color tab "#b9bcc0"
+  // Threaded neck and ribbed shaft with a slot across its end
+  sketch neck_plan on xy { neck = circle(d: 6.9 mm) }
+  neck = extrude(neck_plan, 7 mm)
+  color neck "#b9bcc0"
+  sketch shaft_plan on xy { shaft = circle(d: 6 mm) - spin(circle(d: 0.8 mm, center: [3.1 mm, 0]), count: 18) }
+  shaft = extrude(shaft_plan, 20.2 mm)
+  sketch slot_plan on xy(20.2 mm) { slot_shape = rect(7 mm, 1 mm) }
+  shaft_slot = cut(slot_plan, depth: 11 mm)
+  color shaft "#b9bcc0"
+  // Nut, tightened against the plate
+  sketch nut_plan on xy(web) { nut = ngon(6, across: 10 mm) }
+  nut = extrude(nut_plan, 2 mm)
+  color nut "#b9bcc0"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Ends of the legs that get a resistor or capacitor soldered on
+  frame leg_a = place(origin: [-2.45 mm, -7.75 mm, -9.95 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame leg_b = place(origin: [2.45 mm, -7.75 mm, -9.95 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame leg_sw = place(origin: [2.45 mm, 7.15 mm, -9.95 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame knob = place(origin: [0, 0, plate_t + 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

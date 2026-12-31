@@ -1,0 +1,34 @@
+partdown 3
+part "Bridge cover, white labels" {
+  material "PETG"
+  color "#f4f4f1"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "bridge_cover")
+
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  let top = 18 mm
+  // why: the cover prints face down, so the white is only in the first layer
+  // Labels that read from the front of the rig. White lines lead to the two windows at the back edge
+  frame up_at = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, -1, 0])
+  sketch light_label_plan on up_at {
+    l1 = text("PWR", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 72.85 mm], align: right)
+    l2 = text("GW ERR", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 76.80 mm], align: right)
+    l3 = text("GW OK", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 80.70 mm], align: right)
+    l4 = text("BR ERR", height: 2.4 mm, stroke: 0.48 mm, at: [54.6 mm, 86.04 mm], align: right)
+    l5 = text("BR OK", height: 2.4 mm, stroke: 0.48 mm, at: [39.8 mm, 89.85 mm], align: right)
+    line_1 = rect(15.6 mm, 0.8 mm, center: [63.2 mm, 74.05 mm])
+    line_3 = rect(10.4 mm, 0.8 mm, center: [60.6 mm, 81.83 mm])
+  }
+  light_labels = extrude(light_label_plan, label_t, down: true)
+  frame flat_at = place(origin: [0, 0, top], z: [0, 0, 1], x: [-1, 0, 0])
+  sketch plug_label_plan on flat_at {
+    p1 = text("BUS IN", height: 3.4 mm, stroke: 0.6 mm, at: [-30.5 mm, 38.8 mm], align: center)
+    p2 = text("BUS OUT", height: 3.4 mm, stroke: 0.6 mm, at: [-32 mm, 17.7 mm], align: center)
+    p3 = text("RESET", height: 3.4 mm, stroke: 0.6 mm, at: [-22 mm, 54.7 mm], align: center)
+    p4 = text("USB BUTTONS", height: 3.4 mm, stroke: 0.6 mm, at: [-54 mm, 30.5 mm], align: center)
+  }
+  plug_labels = extrude(plug_label_plan, label_t, down: true)
+  // The hollow light's window, which spreads the light
+  sketch window_plan on xy(top) { window = rect(2.2 mm, 5.4 mm, center: [87.24 mm, -58.99 mm]) }
+  window = extrude(window_plan, label_t, down: true)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

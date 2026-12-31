@@ -1,0 +1,13 @@
+partdown 3
+part "Heat-set insert" {
+  use s = part("module.part")
+  material "360 brass"
+  bought
+  param length = 5 mm in 3..6 mm "Length"
+  designation "M3 brass heat-set insert, {length:mm} long, for a 4 mm hole"
+  color "#c9a24a"
+  // z = 0 is the end that sits flush with the plastic
+  sketch plan on xy { ring = circle(d: s.insert_d) - circle(d: 3 mm) }
+  ring = extrude(plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,40 @@
+partdown 3
+part "Gauge clamp bar" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 2, infill: 15)
+  or made by machine, material "6061-T6"
+
+  param motor_t = 9.6 mm in 9..10 mm "Motor thickness"
+  param bar_t = 4 mm in 3..6 mm "Bar thickness"
+  param pilot_d = 2.6 mm in 2.4..2.8 mm "Holes the M3 screws cut into"
+
+  // rough: peg sizes come from the motor's STEP file. Print one end of this bar and try a motor in it first
+  param peg_fit = 0.3 mm in 0.1..0.5 mm "Extra room round each motor peg"
+
+  // Bar behind the three motors. The two pegs on each motor's back sit in it and stop the motor turning. The four solder pins come through round holes
+  // why: the bar's middle keeps the motor driver off the pins beside it
+  let motors_at = [[-36.525 mm, 0], [0.005 mm, 0], [36.475 mm, 0]]
+  sketch bar_plan on xy(motor_t) {
+    one = circle(d: 3.6 mm + peg_fit, center: [0, -10.2 mm]) + circle(d: 2 mm + peg_fit, center: [-9 mm, 9.6 mm]) + repeat(circle(d: 4.4 mm), at: [[-11.27 mm, -3.5 mm], [11.27 mm, -3.5 mm], [-11.27 mm, 3.5 mm], [11.27 mm, 3.5 mm]])
+    tie_ends = repeat(rect(3 mm, 1.9 mm), at: [[-4.2 mm, -10.2 mm], [4.2 mm, -10.2 mm], [-4.2 mm, 10.2 mm], [4.2 mm, 10.2 mm]])
+    bar = rect(106 mm, 33 mm, corner: 4 mm) - repeat(one + tie_ends, at: motors_at)
+  }
+  bar = extrude(bar_plan, bar_t)
+  // Grooves that keep the drivers' zip ties off the motors
+  sketch groove_plan on xy(motor_t) { grooves = repeat(rect(3 mm, 22.3 mm, center: [-4.2 mm, 0]) + rect(3 mm, 22.3 mm, center: [4.2 mm, 0]), at: motors_at) }
+  grooves = cut(groove_plan, depth: 3 mm, both: true)
+  // Four legs that stand on the panel's back between the motors
+  let legs_at = [[-18.25 mm, -12.5 mm], [18.25 mm, -12.5 mm], [-18.25 mm, 12.5 mm], [18.25 mm, 12.5 mm]]
+  sketch leg_plan on xy { legs = repeat(circle(d: 8 mm), at: legs_at) }
+  legs = extrude(leg_plan, motor_t + 0.5 mm)
+  // Screw holes, open at both ends
+  sketch pilot_plan on xy { pilots = repeat(circle(d: pilot_d), at: legs_at) }
+  pilots = cut(pilot_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // One motor driver behind each motor, labels and pins to the rear
+  frame driver_a = place(origin: [-36.525 mm, 0, motor_t + bar_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame driver_b = place(origin: [0.005 mm, 0, motor_t + bar_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame driver_c = place(origin: [36.475 mm, 0, motor_t + bar_t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.top, at: [0, 0])
+}

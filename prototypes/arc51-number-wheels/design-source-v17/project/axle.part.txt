@@ -1,0 +1,19 @@
+partdown 3
+// Fixed axle. The wheels turn on it, and its flat keeps it from turning
+part "Axle" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print, material "PETG"
+  color "#b9bcc0"
+  let long = 68.4 mm
+  sketch round_plan on yz(-35.4 mm) {
+    round_part = circle(d: s.axle_d)
+    // Narrow flat to lie on the printer's bed
+    flat_cut = rect(12 mm, 2 mm, center: [0, -s.axle_d / 2 - 0.4 mm])
+    outline = round_part - flat_cut
+  }
+  axle = extrude(round_plan, long)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(axle.bottom, at: [0, 0])
+}

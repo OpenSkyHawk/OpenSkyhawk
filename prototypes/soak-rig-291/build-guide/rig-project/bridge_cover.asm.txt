@@ -1,0 +1,9 @@
+partdown 3
+assembly "Bridge cover with its labels and lights" {
+  // why: these print as one object, so they are a set of their own
+  use shell = part("bridge_cover.part")
+  use guides = part("bridge_cover_clear.part", guide_w: shell.guide_w, skin_t: shell.skin_t, label_t: shell.label_t)
+  joint guides_in = fixed(shell.mount, guides.mount, same_way: true)
+  use labels = part("bridge_cover_white.part", label_t: shell.label_t)
+  joint labels_in = fixed(shell.mount, labels.mount, same_way: true)
+}

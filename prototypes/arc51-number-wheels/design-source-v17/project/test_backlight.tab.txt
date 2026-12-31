@@ -1,0 +1,283 @@
+{
+ "title": "Test front lights",
+ "about": "Estimate: compare LEDs and light strips",
+ "show": "model",
+ "format": "4.160",
+ "headline": "Dimmest spot: {lo / hi * 100:0}%",
+ "note": "Estimate, not measured. I assumed beams of 60° for round LEDs and 110° for flat-topped ones, each giving the same total light. I assumed light sheet passes 80%, medium 55%, dense 30%, and that denser sheet spreads light wider. It leaves out bounced light. Your sheets will differ.",
+ "look": [
+  0,
+  -1,
+  0.12
+ ],
+ "hide": [
+  "bracket",
+  "board",
+  "bracket_screws",
+  "small_inserts",
+  "board_screws",
+  "wires",
+  "cables",
+  "left_half",
+  "right_half",
+  "motors",
+  "shafts",
+  "motor_screws",
+  "case_screws",
+  "motor_gears",
+  "tens_idler",
+  "khz_idler",
+  "idler_washer",
+  "idler_screw",
+  "short_motor_screws",
+  "wire_cover",
+  "cover_screws",
+  "short_inserts",
+  "knobs",
+  "encoders",
+  "encoder_shafts",
+  "encoder_nuts",
+  "encoder_washers",
+  "face_screws",
+  "inserts",
+  "khz_washer",
+  "khz_screw",
+  "ones_motor_gear",
+  "sensor_bar",
+  "sensors",
+  "magnets"
+ ],
+ "let": {
+  "zu": "module.digit_h / 2",
+  "zd": "0 mm - module.digit_h / 2",
+  "x0": "tens_wheel.xmax - 2.2 mm - 15 mm",
+  "p000": "(Row(kind, strip, x0 + -2 mm, zd) + low * Row(kind, strip, x0 + -2 mm, 0 mm - zd))",
+  "p001": "(Row(kind, strip, x0 + 0 mm, zd) + low * Row(kind, strip, x0 + 0 mm, 0 mm - zd))",
+  "p002": "(Row(kind, strip, x0 + 2 mm, zd) + low * Row(kind, strip, x0 + 2 mm, 0 mm - zd))",
+  "p010": "(Row(kind, strip, x0 + -2 mm, 0 mm) + low * Row(kind, strip, x0 + -2 mm, 0 mm - 0 mm))",
+  "p011": "(Row(kind, strip, x0 + 0 mm, 0 mm) + low * Row(kind, strip, x0 + 0 mm, 0 mm - 0 mm))",
+  "p012": "(Row(kind, strip, x0 + 2 mm, 0 mm) + low * Row(kind, strip, x0 + 2 mm, 0 mm - 0 mm))",
+  "p020": "(Row(kind, strip, x0 + -2 mm, zu) + low * Row(kind, strip, x0 + -2 mm, 0 mm - zu))",
+  "p021": "(Row(kind, strip, x0 + 0 mm, zu) + low * Row(kind, strip, x0 + 0 mm, 0 mm - zu))",
+  "p022": "(Row(kind, strip, x0 + 2 mm, zu) + low * Row(kind, strip, x0 + 2 mm, 0 mm - zu))",
+  "hi0": "max(p000, p001, p002, p010, p011, p012, p020, p021, p022)",
+  "lo0": "min(p000, p001, p002, p010, p011, p012, p020, p021, p022)",
+  "av0": "(p000 + p001 + p002 + p010 + p011 + p012 + p020 + p021 + p022) / 9",
+  "x1": "tens_wheel.xmax - 2.2 mm - 3.8 mm",
+  "p100": "(Row(kind, strip, x1 + -2 mm, zd) + low * Row(kind, strip, x1 + -2 mm, 0 mm - zd))",
+  "p101": "(Row(kind, strip, x1 + 0 mm, zd) + low * Row(kind, strip, x1 + 0 mm, 0 mm - zd))",
+  "p102": "(Row(kind, strip, x1 + 2 mm, zd) + low * Row(kind, strip, x1 + 2 mm, 0 mm - zd))",
+  "p110": "(Row(kind, strip, x1 + -2 mm, 0 mm) + low * Row(kind, strip, x1 + -2 mm, 0 mm - 0 mm))",
+  "p111": "(Row(kind, strip, x1 + 0 mm, 0 mm) + low * Row(kind, strip, x1 + 0 mm, 0 mm - 0 mm))",
+  "p112": "(Row(kind, strip, x1 + 2 mm, 0 mm) + low * Row(kind, strip, x1 + 2 mm, 0 mm - 0 mm))",
+  "p120": "(Row(kind, strip, x1 + -2 mm, zu) + low * Row(kind, strip, x1 + -2 mm, 0 mm - zu))",
+  "p121": "(Row(kind, strip, x1 + 0 mm, zu) + low * Row(kind, strip, x1 + 0 mm, 0 mm - zu))",
+  "p122": "(Row(kind, strip, x1 + 2 mm, zu) + low * Row(kind, strip, x1 + 2 mm, 0 mm - zu))",
+  "hi1": "max(p100, p101, p102, p110, p111, p112, p120, p121, p122)",
+  "lo1": "min(p100, p101, p102, p110, p111, p112, p120, p121, p122)",
+  "av1": "(p100 + p101 + p102 + p110 + p111 + p112 + p120 + p121 + p122) / 9",
+  "x2": "ones_wheel.xmax - 2.2 mm - 3.8 mm",
+  "p200": "(Row(kind, strip, x2 + -2 mm, zd) + low * Row(kind, strip, x2 + -2 mm, 0 mm - zd))",
+  "p201": "(Row(kind, strip, x2 + 0 mm, zd) + low * Row(kind, strip, x2 + 0 mm, 0 mm - zd))",
+  "p202": "(Row(kind, strip, x2 + 2 mm, zd) + low * Row(kind, strip, x2 + 2 mm, 0 mm - zd))",
+  "p210": "(Row(kind, strip, x2 + -2 mm, 0 mm) + low * Row(kind, strip, x2 + -2 mm, 0 mm - 0 mm))",
+  "p211": "(Row(kind, strip, x2 + 0 mm, 0 mm) + low * Row(kind, strip, x2 + 0 mm, 0 mm - 0 mm))",
+  "p212": "(Row(kind, strip, x2 + 2 mm, 0 mm) + low * Row(kind, strip, x2 + 2 mm, 0 mm - 0 mm))",
+  "p220": "(Row(kind, strip, x2 + -2 mm, zu) + low * Row(kind, strip, x2 + -2 mm, 0 mm - zu))",
+  "p221": "(Row(kind, strip, x2 + 0 mm, zu) + low * Row(kind, strip, x2 + 0 mm, 0 mm - zu))",
+  "p222": "(Row(kind, strip, x2 + 2 mm, zu) + low * Row(kind, strip, x2 + 2 mm, 0 mm - zu))",
+  "hi2": "max(p200, p201, p202, p210, p211, p212, p220, p221, p222)",
+  "lo2": "min(p200, p201, p202, p210, p211, p212, p220, p221, p222)",
+  "av2": "(p200 + p201 + p202 + p210 + p211 + p212 + p220 + p221 + p222) / 9",
+  "x3": "khz_wheel.xmax - 2.2 mm - 15 mm",
+  "p300": "(Row(kind, strip, x3 + -2 mm, zd) + low * Row(kind, strip, x3 + -2 mm, 0 mm - zd))",
+  "p301": "(Row(kind, strip, x3 + 0 mm, zd) + low * Row(kind, strip, x3 + 0 mm, 0 mm - zd))",
+  "p302": "(Row(kind, strip, x3 + 2 mm, zd) + low * Row(kind, strip, x3 + 2 mm, 0 mm - zd))",
+  "p310": "(Row(kind, strip, x3 + -2 mm, 0 mm) + low * Row(kind, strip, x3 + -2 mm, 0 mm - 0 mm))",
+  "p311": "(Row(kind, strip, x3 + 0 mm, 0 mm) + low * Row(kind, strip, x3 + 0 mm, 0 mm - 0 mm))",
+  "p312": "(Row(kind, strip, x3 + 2 mm, 0 mm) + low * Row(kind, strip, x3 + 2 mm, 0 mm - 0 mm))",
+  "p320": "(Row(kind, strip, x3 + -2 mm, zu) + low * Row(kind, strip, x3 + -2 mm, 0 mm - zu))",
+  "p321": "(Row(kind, strip, x3 + 0 mm, zu) + low * Row(kind, strip, x3 + 0 mm, 0 mm - zu))",
+  "p322": "(Row(kind, strip, x3 + 2 mm, zu) + low * Row(kind, strip, x3 + 2 mm, 0 mm - zu))",
+  "hi3": "max(p300, p301, p302, p310, p311, p312, p320, p321, p322)",
+  "lo3": "min(p300, p301, p302, p310, p311, p312, p320, p321, p322)",
+  "av3": "(p300 + p301 + p302 + p310 + p311 + p312 + p320 + p321 + p322) / 9",
+  "x4": "khz_wheel.xmax - 2.2 mm - 3.8 mm",
+  "p400": "(Row(kind, strip, x4 + -2 mm, zd) + low * Row(kind, strip, x4 + -2 mm, 0 mm - zd))",
+  "p401": "(Row(kind, strip, x4 + 0 mm, zd) + low * Row(kind, strip, x4 + 0 mm, 0 mm - zd))",
+  "p402": "(Row(kind, strip, x4 + 2 mm, zd) + low * Row(kind, strip, x4 + 2 mm, 0 mm - zd))",
+  "p410": "(Row(kind, strip, x4 + -2 mm, 0 mm) + low * Row(kind, strip, x4 + -2 mm, 0 mm - 0 mm))",
+  "p411": "(Row(kind, strip, x4 + 0 mm, 0 mm) + low * Row(kind, strip, x4 + 0 mm, 0 mm - 0 mm))",
+  "p412": "(Row(kind, strip, x4 + 2 mm, 0 mm) + low * Row(kind, strip, x4 + 2 mm, 0 mm - 0 mm))",
+  "p420": "(Row(kind, strip, x4 + -2 mm, zu) + low * Row(kind, strip, x4 + -2 mm, 0 mm - zu))",
+  "p421": "(Row(kind, strip, x4 + 0 mm, zu) + low * Row(kind, strip, x4 + 0 mm, 0 mm - zu))",
+  "p422": "(Row(kind, strip, x4 + 2 mm, zu) + low * Row(kind, strip, x4 + 2 mm, 0 mm - zu))",
+  "hi4": "max(p400, p401, p402, p410, p411, p412, p420, p421, p422)",
+  "lo4": "min(p400, p401, p402, p410, p411, p412, p420, p421, p422)",
+  "av4": "(p400 + p401 + p402 + p410 + p411 + p412 + p420 + p421 + p422) / 9",
+  "hi": "max(hi0, hi1, hi2, hi3, hi4)",
+  "lo": "min(lo0, lo1, lo2, lo3, lo4)",
+  "best": "max(av0, av1, av2, av3, av4)",
+  "worst": "min(av0, av1, av2, av3, av4)",
+  "point": "Dot(kind, strip, 0) + low * Dot(kind, strip, 1)",
+  "mean": "(av0 + av1 + av2 + av3 + av4) / 5",
+  "r0": "Row(0, 0, x0 + -2 mm, zd) + Row(0, 0, x0 + 0 mm, zd) + Row(0, 0, x0 + 2 mm, zd) + Row(0, 0, x0 + -2 mm, 0 mm) + Row(0, 0, x0 + 0 mm, 0 mm) + Row(0, 0, x0 + 2 mm, 0 mm) + Row(0, 0, x0 + -2 mm, zu) + Row(0, 0, x0 + 0 mm, zu) + Row(0, 0, x0 + 2 mm, zu)",
+  "r1": "Row(0, 0, x1 + -2 mm, zd) + Row(0, 0, x1 + 0 mm, zd) + Row(0, 0, x1 + 2 mm, zd) + Row(0, 0, x1 + -2 mm, 0 mm) + Row(0, 0, x1 + 0 mm, 0 mm) + Row(0, 0, x1 + 2 mm, 0 mm) + Row(0, 0, x1 + -2 mm, zu) + Row(0, 0, x1 + 0 mm, zu) + Row(0, 0, x1 + 2 mm, zu)",
+  "r2": "Row(0, 0, x2 + -2 mm, zd) + Row(0, 0, x2 + 0 mm, zd) + Row(0, 0, x2 + 2 mm, zd) + Row(0, 0, x2 + -2 mm, 0 mm) + Row(0, 0, x2 + 0 mm, 0 mm) + Row(0, 0, x2 + 2 mm, 0 mm) + Row(0, 0, x2 + -2 mm, zu) + Row(0, 0, x2 + 0 mm, zu) + Row(0, 0, x2 + 2 mm, zu)",
+  "r3": "Row(0, 0, x3 + -2 mm, zd) + Row(0, 0, x3 + 0 mm, zd) + Row(0, 0, x3 + 2 mm, zd) + Row(0, 0, x3 + -2 mm, 0 mm) + Row(0, 0, x3 + 0 mm, 0 mm) + Row(0, 0, x3 + 2 mm, 0 mm) + Row(0, 0, x3 + -2 mm, zu) + Row(0, 0, x3 + 0 mm, zu) + Row(0, 0, x3 + 2 mm, zu)",
+  "r4": "Row(0, 0, x4 + -2 mm, zd) + Row(0, 0, x4 + 0 mm, zd) + Row(0, 0, x4 + 2 mm, zd) + Row(0, 0, x4 + -2 mm, 0 mm) + Row(0, 0, x4 + 0 mm, 0 mm) + Row(0, 0, x4 + 2 mm, 0 mm) + Row(0, 0, x4 + -2 mm, zu) + Row(0, 0, x4 + 0 mm, zu) + Row(0, 0, x4 + 2 mm, zu)",
+  "ref": "2 * (r0 + r1 + r2 + r3 + r4) / 45"
+ },
+ "maps": [
+  {
+   "name": "Glow",
+   "range": [
+    0,
+    1
+   ],
+   "shownAs": "ratio",
+   "colors": [
+    "#1a0302",
+    "#4a0905",
+    "#8c120a",
+    "#d92012",
+    "#ff4a30"
+   ],
+   "parts": [
+    "ink_tens",
+    "ink_ones",
+    "ink_khz"
+   ],
+   "value": "if(y < 0 mm - 21.9 mm, min(1, (Row(kind, strip, x, z) + low * Row(kind, strip, x, 0 mm - z)) / hi), 0)"
+  },
+  {
+   "name": "Glow",
+   "range": [
+    0,
+    1
+   ],
+   "shownAs": "ratio",
+   "colors": [
+    "#1a0302",
+    "#4a0905",
+    "#8c120a",
+    "#d92012",
+    "#ff4a30"
+   ],
+   "parts": [
+    "ink_dot"
+   ],
+   "value": "min(1, point / hi)"
+  }
+ ],
+ "marks": [
+  {
+   "at": [
+    "x0",
+    "-31 mm",
+    "10.5 mm"
+   ],
+   "text": "{av0 / best * 100:0}%"
+  },
+  {
+   "at": [
+    "x1",
+    "-31 mm",
+    "10.5 mm"
+   ],
+   "text": "{av1 / best * 100:0}%"
+  },
+  {
+   "at": [
+    "x2",
+    "-31 mm",
+    "10.5 mm"
+   ],
+   "text": "{av2 / best * 100:0}%"
+  },
+  {
+   "at": [
+    "x3",
+    "-31 mm",
+    "10.5 mm"
+   ],
+   "text": "{av3 / best * 100:0}%"
+  },
+  {
+   "at": [
+    "x4",
+    "-31 mm",
+    "10.5 mm"
+   ],
+   "text": "{av4 / best * 100:0}%"
+  }
+ ],
+ "rows": [
+  {
+   "name": "Strip: 0 none, 1 light, 2 medium, 3 dense",
+   "slider": "strip",
+   "range": [
+    0,
+    3
+   ],
+   "start": 1,
+   "step": 1,
+   "parts": [
+    "strips"
+   ],
+   "note": "How milky the sheet is. The strips are loose, so you can swap them or leave them out."
+  },
+  {
+   "name": "LEDs: 0 round, 1 flat-topped",
+   "slider": "kind",
+   "range": [
+    0,
+    1
+   ],
+   "start": 0,
+   "step": 1,
+   "parts": [
+    "leds"
+   ],
+   "note": "Both are 3 mm and fit the same slots. Flat-topped ones spread light much wider."
+  },
+  {
+   "name": "Brightness",
+   "value": "{mean / ref * 100:0}% of bare round LEDs",
+   "color": "#17181a",
+   "note": "Averaged over all five numbers, against round LEDs with no strip."
+  },
+  {
+   "name": "Least even number",
+   "value": "{min(lo0 / hi0, lo1 / hi1, lo2 / hi2, lo3 / hi3, lo4 / hi4) * 100:0}%",
+   "warn": "0.6 - min(lo0 / hi0, lo1 / hi1, lo2 / hi2, lo3 / hi3, lo4 / hi4)",
+   "note": "Its dimmest spot against its own brightest. I aimed for at least 60%."
+  },
+  {
+   "name": "Decimal point",
+   "value": "{point / best * 100:0}% of a number",
+   "warn": "0.25 - point / best",
+   "color": "#d92012",
+   "parts": [
+    "ink_dot"
+   ],
+   "note": "It sits between two LEDs, so it's dimmer. The aim is at least 25%."
+  },
+  {
+   "name": "Dimmest number",
+   "value": "{worst / best * 100:0}% of the brightest",
+   "note": "Averaged over each number. The labels show all five."
+  },
+  {
+   "name": "Bottom row's brightness",
+   "slider": "low",
+   "range": [
+    0,
+    1
+   ],
+   "start": 1,
+   "shownAs": "ratio",
+   "note": "Set it to 0 to see why there are two rows."
+  }
+ ]
+}

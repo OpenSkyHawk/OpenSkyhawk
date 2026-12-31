@@ -1,0 +1,35 @@
+partdown 3
+// Holds all three sensors just behind the wheels. Its ends sit in the two housing halves, like the axle's
+part "Sensor bar" {
+  use s = part("module.part")
+  material "PETG"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by print, material "PLA"
+  color "#33363a"
+  // x runs along the axle, y points away from it
+  let spots = [-13.85 mm, -2.65 mm, 24.15 mm]
+  sketch bar_plan on yz(-34.3 mm) { bar = rect(4.3 mm, 6.6 mm, center: [s.sensor_r + 2.15 mm, 0]) }
+  bar = extrude(bar_plan, 67 mm)
+  // Wide groove for the wires and their solder joints, on the side away from the wheels. It runs out at the long plain end
+  param groove_w = 4.6 mm in 3..5 mm "Wire groove width"
+  sketch groove_plan on yz(28.5 mm) { groove = rect(3 mm, groove_w, center: [s.sensor_r + 3.9 mm, 0]) }
+  groove = cut(groove_plan, depth: 65 mm)
+  // Deeper wherever no sensor sits in front of it
+  sketch deep_plan on yz(28.5 mm) { deep = rect(4 mm, groove_w, center: [s.sensor_r + 3.2 mm, 0]) }
+  deep = cut(deep_plan, depth: 65 mm)
+  // Thicker again behind each sensor, so that its seat has a floor
+  sketch backs_plan on xz(-s.sensor_r - 1 mm) { backs = repeat(rect(4.9 mm, 6 mm), at: [[spots[0], 0], [spots[1], 0], [spots[2], 0]]) }
+  backs = extrude(backs_plan, 1.4 mm, down: true)
+  // Seats for the sensors, facing the wheels
+  sketch seats_plan on xz(1 mm - s.sensor_r) { seats = repeat(rect(3.3 mm, 4.4 mm), at: [[spots[0], 0], [spots[1], 0], [spots[2], 0]]) }
+  seats = cut(seats_plan, depth: 2.6 mm)
+  // Their legs go through to the back, bent away from the wheels
+  sketch legs_plan on xz(1 mm - s.sensor_r) { legs = repeat(rect(3 mm, 4.4 mm, center: [-2.9 mm, 0]), at: [[spots[0], 0], [spots[1], 0], [spots[2], 0]]) }
+  legs = cut(legs_plan, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Groove down, sensor seats up
+  frame print_bed = place(origin: [0, s.sensor_r + 4.3 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame sensor_0 = place(origin: [-13.85 mm, s.sensor_r + 1.55 mm, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame sensor_1 = place(origin: [-2.65 mm, s.sensor_r + 1.55 mm, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame sensor_2 = place(origin: [24.15 mm, s.sensor_r + 1.55 mm, 0], z: [0, -1, 0], x: [0, 0, 1])
+}

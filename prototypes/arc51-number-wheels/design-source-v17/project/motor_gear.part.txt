@@ -1,0 +1,26 @@
+partdown 3
+part "Motor gear" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 60, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1200 kg/m3)
+  color "#c98a2b"
+  param length = 7.6 mm in 6..12 mm "Length along the shaft"
+  param shaft_d = 5 mm in 4.8..5.4 mm "Motor shaft"
+  param shaft_flat = 3 mm in 2.8..3.4 mm "Across the shaft's flats"
+  param play = 0.15 mm in 0..0.4 mm "Extra in the shaft hole"
+  param relief_t = 0.01 mm in 0.01..3 mm "Round recess, for the ones motor only"
+  let face_w = 1.6 mm
+  // why: thin, so that it stays clear of the wheels on both sides. Teeth at the far end from the motor
+  sketch gear_plan on xy(length - face_w) { teeth = gear(s.pinion_teeth, module: s.tooth, backlash: 0.15 mm) - spin(circle(d: 5.5 mm, center: [9 mm, 0]), count: 6) }
+  teeth = extrude(gear_plan, face_w)
+  sketch hub_plan on xy { hub = circle(d: 10 mm) }
+  hub = extrude(hub_plan, length)
+  sketch bore_plan on xy { bore = circle(d: shaft_d + play) & rect(8 mm, shaft_flat + play) }
+  bore = cut(bore_plan)
+  // why: lets the round part of the shaft in, where the gear sits right up against its motor
+  sketch relief_plan on xy(length) { relief = circle(d: shaft_d + play + 0.1 mm) }
+  relief = cut(relief_plan, depth: relief_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(teeth.end, at: [0, 0])
+}

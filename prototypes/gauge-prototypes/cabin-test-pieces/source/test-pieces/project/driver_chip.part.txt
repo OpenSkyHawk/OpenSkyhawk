@@ -1,0 +1,14 @@
+partdown 3
+part "DRV8833 motor driver" {
+  // The chip that drives the motor, in its HTSSOP-16 package, at its data sheet's usual sizes. Height 0 is the back of the board
+  material "Black plastic" (density: 1800 kg/m3)
+  color "#17181a"
+  bought
+  designation "DRV8833PWPR motor driver, HTSSOP-16"
+  sketch plan on xy { shape = rect(4.4 mm, 5 mm) }
+  body = extrude(plan, 1.2 mm, down: true)
+  sketch lead_plan on xy { leads = repeat(rect(6.4 mm, 0.25 mm), at: grid(center: [0, 0], count: [1, 8], step: [1 mm, 0.65 mm])) }
+  leads = extrude(lead_plan, 0.5 mm, down: true)
+  color leads "#c9ccd0"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,50 @@
+partdown 3
+part "Bore fit gauge" {
+  use knob = part("knob.part")
+  // why: print it in the knob's dark filament, since fit differs between spools
+  material "PLA"
+  color "#2c2e30"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+
+  param pitch = 12 mm in 11..16 mm "Spacing"
+
+  let lead = 0.6 mm
+  // why: each hole grips the shaft over the same length as the knob does
+  let grip_h = knob.bore_top - knob.mouth
+  let bar_h = grip_h + 2 * lead
+
+  // One bar holds all six trial holes, and gives leverage to pull it off
+  sketch bar_plan on xy { outline = rect(6 * pitch + 3 mm, 12 mm, corner: 2 mm) }
+  bar = extrude(bar_plan, bar_h)
+  foot_edge = chamfer(edges(bar.bottom, bar.sides), 0.4 mm)
+
+  // Round holes from tight to loose
+  // why: fixed sizes, since the engraved figures state them
+  sketch holes_plan on bar.top {
+    hole_0 = circle(d: 5.8 mm, center: [-2.5 * pitch, 0])
+    hole_1 = circle(d: 5.9 mm, center: [-1.5 * pitch, 0])
+    hole_2 = circle(d: 6.0 mm, center: [-0.5 * pitch, 0])
+    hole_3 = circle(d: 6.1 mm, center: [0.5 * pitch, 0])
+    hole_4 = circle(d: 6.2 mm, center: [1.5 * pitch, 0])
+    hole_5 = circle(d: 6.3 mm, center: [2.5 * pitch, 0])
+  }
+  holes = cut(holes_plan)
+
+  // Both ends lead the shaft in, and absorb a spread first layer
+  top_leads = chamfer(edges(bar.top, holes.walls), lead)
+  bottom_leads = chamfer(edges(bar.bottom, holes.walls), lead)
+
+  // Each hole's diameter in mm
+  sketch marks_plan on bar.front {
+    mark_0 = text("5.8", height: 4 mm, font: bold, at: [-2.5 * pitch, bar_h / 2 - 2 mm], align: center)
+    mark_1 = text("5.9", height: 4 mm, font: bold, at: [-1.5 * pitch, bar_h / 2 - 2 mm], align: center)
+    mark_2 = text("6.0", height: 4 mm, font: bold, at: [-0.5 * pitch, bar_h / 2 - 2 mm], align: center)
+    mark_3 = text("6.1", height: 4 mm, font: bold, at: [0.5 * pitch, bar_h / 2 - 2 mm], align: center)
+    mark_4 = text("6.2", height: 4 mm, font: bold, at: [1.5 * pitch, bar_h / 2 - 2 mm], align: center)
+    mark_5 = text("6.3", height: 4 mm, font: bold, at: [2.5 * pitch, bar_h / 2 - 2 mm], align: center)
+  }
+  marks = cut(marks_plan, depth: 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(bar.bottom, at: [0, 0])
+}

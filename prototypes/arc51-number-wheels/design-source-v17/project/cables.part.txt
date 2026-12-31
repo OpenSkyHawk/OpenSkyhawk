@@ -1,0 +1,17 @@
+partdown 3
+// Stand-in for the cables outside, one for each plug that serves this unit
+part "Cables to the board" {
+  material "PVC" (density: 1400 kg/m3)
+  bought
+  designation "Cables outside: three motors, one for the sensors and lights, one for all knobs"
+  color "#8a3f3a"
+  motor_a = tube(along: [[-38.7 mm, 108.1 mm, 12.5 mm], [-38.7 mm, 113.2 mm, 12.5 mm], [-27.7 mm, 113.2 mm, 12.5 mm], [-27.7 mm, 134.5 mm, 12.5 mm], [-18.55 mm, 134.5 mm, 19.375 mm], [-18.55 mm, 131 mm, 19.375 mm]], d: 3.4 mm, bend: 1.79 mm)
+  motor_b = tube(along: [[-42.3 mm, 108.1 mm, 12.5 mm], [-42.3 mm, 116.8 mm, 12.5 mm], [-31.3 mm, 116.8 mm, 12.5 mm], [-31.3 mm, 138.2 mm, 12.5 mm], [-1.25 mm, 138.2 mm, 19.375 mm], [-1.25 mm, 131 mm, 19.375 mm]], d: 3.4 mm, bend: 1.79 mm)
+  motor_c = tube(along: [[-42.3 mm, 108.1 mm, 8.9 mm], [-42.3 mm, 116.8 mm, 8.9 mm], [-31.3 mm, 116.8 mm, 8.9 mm], [-31.3 mm, 138.2 mm, 8.9 mm], [16.05 mm, 138.2 mm, 10 mm], [16.05 mm, 138.2 mm, 19.375 mm], [16.05 mm, 131 mm, 19.375 mm]], d: 3.4 mm, bend: 1.79 mm)
+  sensors = tube(along: [[-38.7 mm, 108.1 mm, 8.9 mm], [-38.7 mm, 113.2 mm, 8.9 mm], [-27.7 mm, 113.2 mm, 8.9 mm], [-27.7 mm, 134.6 mm, 8.9 mm], [-30.375 mm, 134.6 mm, -5.35 mm], [-30.375 mm, 131 mm, -5.35 mm]], d: 3.4 mm, bend: 2.2 mm)
+  // They run behind the panel straight to the left side, and from there inside the wire cover
+  left_knob = tube(along: [[-50 mm, -11.4 mm, -27.9 mm], [-50 mm, -7 mm, -27.9 mm], [-41.1 mm, -7 mm, -27.9 mm], [-41.1 mm, -7 mm, -10.4 mm], [-41.1 mm, 115 mm, -10.4 mm], [-41.1 mm, 115 mm, 5.55 mm], [-14.55 mm, 115 mm, 5.55 mm], [-14.55 mm, 115 mm, -21.6 mm], [-14.55 mm, 140 mm, -21.6 mm], [9.5 mm, 140 mm, -19.875 mm], [9.5 mm, 131 mm, -19.875 mm]], d: 2.6 mm, bend: 1.4 mm)
+  middle_knob = tube(along: [[0 mm, -11.4 mm, -27.9 mm], [0 mm, -4.3 mm, -27.9 mm], [-41.1 mm, -4.3 mm, -27.9 mm], [-41.1 mm, -4.3 mm, -13.1 mm], [-41.1 mm, 117.65 mm, -13.1 mm], [-41.1 mm, 117.65 mm, 5.55 mm], [-11.75 mm, 117.65 mm, 5.55 mm], [-11.75 mm, 117.65 mm, -21.6 mm], [-11.75 mm, 137 mm, -21.6 mm], [3 mm, 137 mm, -19.875 mm], [3 mm, 131 mm, -19.875 mm]], d: 2.6 mm, bend: 1.4 mm)
+  right_knob = tube(along: [[50 mm, -11.4 mm, -27.9 mm], [50 mm, -1.6 mm, -27.9 mm], [-38.4 mm, -1.6 mm, -27.9 mm], [-38.4 mm, -1.6 mm, -13.1 mm], [-38.4 mm, 112.35 mm, -13.1 mm], [-38.4 mm, 112.35 mm, 5.55 mm], [-8.95 mm, 112.35 mm, 5.55 mm], [-8.95 mm, 112.35 mm, -21.6 mm], [-8.95 mm, 134 mm, -21.6 mm], [-3.5 mm, 134 mm, -19.875 mm], [-3.5 mm, 131 mm, -19.875 mm]], d: 2.6 mm, bend: 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

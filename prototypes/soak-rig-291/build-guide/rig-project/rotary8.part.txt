@@ -1,0 +1,45 @@
+partdown 3
+part "8-way rotary switch" {
+  material "PA66"
+  color "#1d1f21"
+  // rough: weight is an estimate
+  mass 13 g
+  bought
+  designation "SR16-1-1-8-20V rotary switch, 8 positions"
+
+  // rough: shape from a STEP file of the SR16, with the DAIER RS16-1-8 drawing's lengths. Nothing here is measured
+  param plate_t = 5 mm in 2..6 mm "Plate thickness"
+  param web = 2 mm in 1.6..3 mm "Plate under the nut"
+  // why: the drawings give a neck of 4.6 or 6.5 mm, so this is the shorter
+  param neck_l = 4.6 mm in 4..7 mm "Threaded neck length"
+  sketch body_plan on xy { can = circle(d: 16 mm) }
+  body = extrude(body_plan, 9.5 mm, down: true)
+  sketch base_plan on xy(-9.5 mm) { base = circle(d: 15.4 mm) }
+  base_half = extrude(base_plan, 0.6 mm, down: true)
+  color base_half "#e4e2da"
+  // rough: tab height is 1.2, 1.7 or 2 mm, depending on the drawing
+  sketch tab_plan on xy { tab = rect(2 mm, 0.9 mm, center: [0, 7.45 mm]) }
+  tab = extrude(tab_plan, 1.7 mm)
+  // Eight solder legs in a ring, and the middle contact's leg
+  sketch leg_plan on xy(-9.5 mm) { legs = turn(spin(rect(0.5 mm, 1 mm, center: [7.1 mm, 0]), count: 8), 22.5 deg) + rect(0.5 mm, 1 mm, center: [2.65 mm, 0]) }
+  legs = extrude(leg_plan, 5 mm, down: true)
+  color legs "#c9ccd0"
+  // Threaded neck and ribbed shaft
+  sketch neck_plan on xy { neck = circle(d: 8.8 mm) }
+  neck = extrude(neck_plan, neck_l)
+  sketch shaft_plan on xy { shaft = circle(d: 6 mm) - spin(circle(d: 0.8 mm, center: [3.1 mm, 0]), count: 18) }
+  shaft = extrude(shaft_plan, 20 mm)
+  // Nut, tightened against the plate
+  sketch nut_plan on xy(web) { nut = ngon(6, across: 12 mm) }
+  nut = extrude(nut_plan, 2 mm)
+  color nut "#b9bcc0"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Ends of the legs that get a resistor or capacitor soldered on
+  frame leg_1 = place(origin: [2.717 mm, 6.560 mm, -14.55 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame leg_2 = place(origin: [-2.717 mm, 6.560 mm, -14.55 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame leg_3 = place(origin: [-6.560 mm, 2.717 mm, -14.55 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame leg_4 = place(origin: [-6.560 mm, -2.717 mm, -14.55 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame leg_5 = place(origin: [-2.717 mm, -6.560 mm, -14.55 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame knob = place(origin: [0, 0, plate_t + 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

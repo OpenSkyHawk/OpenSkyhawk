@@ -1,0 +1,41 @@
+partdown 3
+// why: one gauge instead of the prototype panel's four, whose sides are wider than the frame's opening
+part "One-gauge panel" {
+  // One printed piece in place of the gauge panel's three acrylic layers. Any gauge made for that panel's round holes goes in from behind, with its bezel on the front
+  // Panel's back at y = 0, front toward -y, lower edge at z = 0
+  material "PLA"
+  color "#1b1c1e"
+  made by print
+  or made by print, material "PETG"
+  // why: 7 units, since the lower mounting screws of a 6-unit panel would need the holes that hold the frame to the walls
+  let units = 7
+  let pitch = 9.525 mm
+  let panel_h = units * pitch
+  // why: the gauge has a flange 55.4 wide behind the panel. This height clears the frame's lower bar by 0.7 and leaves 1.6 of panel above the hole
+  param gauge_z = 38.4 mm in 38.1..38.6 mm "Gauge's middle, above the panel's lower edge"
+  // why: 0.2 wider than the gauge design's laser-cut hole, as printed holes come out a little small. The bezel covers it
+  param gauge_hole = 53.4 mm in 53.2..53.8 mm "Round hole for the gauge"
+  // why: every gauge's rear half is made for this thickness
+  let thick = 7.9375 mm
+  let head_deep = 1.5875 mm
+  let mount_x = 68.2625 mm
+  let mount_low = 1.5 * pitch
+  let mount_up = panel_h - 1.5 * pitch
+  let mount = 5.8 mm
+  let recess = 9.9 mm
+  let mounts_at = [[-mount_x, mount_up], [mount_x, mount_up], [-mount_x, mount_low], [mount_x, mount_low]]
+  sketch plan on xz { outline = rect(146.05 mm, panel_h, center: [0, panel_h / 2]) - circle(d: gauge_hole, center: [0, gauge_z]) - repeat(circle(d: mount), at: mounts_at) }
+  plate = extrude(plan, thick)
+  // Room for the M5 heads, open to the panel's side edges
+  sketch heads_plan on xz(thick) { heads = repeat(circle(d: recess), at: mounts_at) + repeat(rect(12 mm, recess), at: [[-mount_x - 6 mm, mount_up], [mount_x + 6 mm, mount_up], [-mount_x - 6 mm, mount_low], [mount_x + 6 mm, mount_low]]) }
+  heads = cut(heads_plan, depth: head_deep)
+  // Two one-layer steps behind each head's room. why: the first bridges straight across, and the second rests on it, so no supports are needed
+  sketch first_plan on xz(thick - head_deep) { first = repeat(rect(mount, recess), at: mounts_at) }
+  first = cut(first_plan, depth: 0.2 mm)
+  sketch second_plan on xz(thick - head_deep) { second = repeat(rect(mount, mount), at: mounts_at) }
+  second = cut(second_plan, depth: 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The gauge's own axes: its middle on the panel's back, facing forward
+  frame gauge = place(origin: [0, 0, gauge_z], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

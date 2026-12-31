@@ -1,0 +1,14 @@
+partdown 3
+part "M5 threaded insert" {
+  material "Brass"
+  color "#c9a24a"
+  bought
+  designation "M5 heat-set insert, 7 mm wide, {long:mm} long"
+
+  // why: the real one is about 7 mm wide and melts into this hole. Drawn at the size of the hole
+  param hole_d = 6.4 mm in 5.6..7.2 mm "Hole that the insert melts into"
+  param long = 6 mm in 3..8 mm "Insert length"
+  sketch ring_plan on xy { ring = circle(d: hole_d) - circle(d: 4.7 mm) }
+  ring = extrude(ring_plan, long, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

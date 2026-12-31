@@ -1,0 +1,14 @@
+partdown 3
+// why: separate, so that each wheel prints flat on its teeth without supports
+part "Axle spacer" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 100, layer: 0.1 mm)
+  or made by print, material "PETG"
+  color "#26282b"
+  param length = 4.85 mm in 1..15 mm "Length"
+  sketch plan on yz { tube = circle(d: 12.8 mm) - circle(d: s.axle_d + s.run_play) }
+  tube = extrude(plan, length)
+  frame axle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(tube.start, at: [0, 0])
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "Cabin gauge stand-in" {
+  // rough: plain blocks at the outer sizes of the cabin pressure gauge in the "Gauge motor prototypes" design, the one with a homing sensor
+  // rough: weight worked out from that model's volumes, with four M5 screws added. Not weighed
+  material "PETG"
+  color "#33373b"
+  bought
+  designation "Existing design: cabin pressure gauge, X27.589 motor"
+  param rig_mass = 79 g in 50..250 g "Weight of the gauge"
+  mass rig_mass
+  com [0, 5 mm, 0]
+  // The gauge's middle on the panel's back face, front toward -y
+  let panel_t = 7.9375 mm
+  sketch ears_plan on xz {
+    flange = circle(d: 55.4 mm) + repeat(circle(d: 9 mm), at: [[23 mm, 13 mm], [-23 mm, 13 mm]])
+  }
+  flange = extrude(ears_plan, 4.05 mm, down: true)
+  sketch can_plan on xz(-4 mm) { can = circle(d: 52.4 mm) + repeat(circle(d: 9 mm), at: [[23 mm, 13 mm], [-23 mm, 13 mm]]) }
+  can = extrude(can_plan, 25.35 mm, down: true)
+  // Through the panel's round hole
+  sketch guide_plan on xz { guide = circle(d: 52.8 mm) }
+  guide = extrude(guide_plan, panel_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

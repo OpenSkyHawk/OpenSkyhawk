@@ -1,0 +1,26 @@
+partdown 3
+part "20U panel frame" {
+  material "PETG"
+  color "#6b7178"
+  made by print
+  or made by print, material "PLA"
+  // why: sizes are measured from the user's own print file, frame_20U_h4.7_rounded.stl. Print that file, or this copy of it
+
+  let pitch = 9.525 mm
+  let frame_t = 5 mm
+  let stack = 20 * pitch
+  // Ring with its front face at y = 0 and the bottom of the panel stack at z = 0
+  sketch ring_plan on xz(-frame_t) {
+    ring = rect(166.05 mm, 210.5 mm, center: [0, stack / 2]) - rect(120.05 mm, 170.5 mm, center: [0, stack / 2], corner: 3 mm)
+  }
+  ring = extrude(ring_plan, frame_t)
+  // Holes that M5 screws cut into, one every unit on both sides
+  left_holes = hole(ring.front, at: row(from: [-68.2625 mm, 1.5 * pitch], to: [-68.2625 mm, 18.5 * pitch], count: 18), d: 4.7 mm)
+  right_holes = hole(ring.front, at: row(from: [68.2625 mm, 1.5 * pitch], to: [68.2625 mm, 18.5 * pitch], count: 18), d: 4.7 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Bottom edge of each panel
+  frame gauge_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drum_seat = place(origin: [0, 0, 7 * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor_seat = place(origin: [0, 0, 13 * pitch], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.front, at: [0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+assembly "Controls plate with its labels" {
+  // why: these print as one object, so they are a set of their own
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  use controls = part("controls.part", plate_t: plate_t)
+  use controls_white = part("controls_white.part", label_t: controls.label_t)
+  joint controls_white_in = fixed(controls.face, controls_white.seat, same_way: true)
+  use controls_clear = part("controls_clear.part", skin: controls.skin, cover_t: controls.cover_t, fill: controls.box_t)
+  joint controls_clear_in = fixed(controls.face, controls_clear.seat, same_way: true)
+  // Only for the picture: the hidden labels, as they look with the backlight on
+  use glow = part("controls_glow.part")
+  joint glow_on = fixed(controls.face, glow.seat, same_way: true)
+}

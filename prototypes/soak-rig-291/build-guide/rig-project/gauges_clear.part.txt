@@ -1,0 +1,23 @@
+partdown 3
+part "Gauge panel, clear marks" {
+  material "PETG"
+  color "#e9f3f5"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "gauges")
+
+  param skin = 1 mm in 0.8..1.6 mm "Black in front of the light"
+  param backing = 0.4 mm in 0.2..0.6 mm "Clear layer behind the marks"
+
+  // Clear sheet that joins the marks and spreads the light
+  sketch window_plan on xz(-skin) { windows = repeat(rect(20.2 mm, 7 mm), at: [[-36.525 mm, 42 mm], [36.475 mm, 42 mm]]) + rect(8.2 mm, 7 mm, center: [0.005 mm, 42 mm]) }
+  window = extrude(window_plan, backing, down: true)
+
+  // The lit marks themselves, from the light up to the white first layer
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  sketch lit_plan on xz(-label_t) {
+    lit_tick = rect(0.7 mm, 2.6 mm, center: [0, 14.6 mm])
+    lit_dials = repeat(turn(spin(lit_tick, count: 3, step: 30 deg), -30 deg), at: [[-36.525 mm, 28.55 mm], [36.475 mm, 28.55 mm]]) + move(lit_tick, by: [0.005 mm, 28.55 mm])
+  }
+  marks = extrude(lit_plan, skin - label_t, down: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

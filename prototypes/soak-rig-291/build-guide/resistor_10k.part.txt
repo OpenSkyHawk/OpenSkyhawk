@@ -1,0 +1,30 @@
+partdown 3
+part "10k ohm pull-up resistor" {
+  material "Steatite"
+  mass 0.3 g
+  color "#d9c08f"
+  bought
+  designation "10 kohm, 1/4 W, through-hole"
+
+  // Stands on end in an input's hole. Origin is the hole, on the module's face
+  sketch low_plan on xy(0.05 mm) { low_lead = circle(d: 0.6 mm) }
+  low_lead = extrude(low_plan, 4 mm)
+  sketch body_plan on xy(4 mm) { body = circle(d: 2.2 mm) }
+  body = extrude(body_plan, 6.3 mm)
+  sketch top_plan on xy(10.2 mm) { top_lead = circle(d: 0.6 mm) }
+  top_lead = extrude(top_plan, 2 mm)
+  // Color bands: brown, black, orange, gold
+  sketch band_plan on xy(9 mm) { band_1 = circle(d: 2.4 mm) }
+  band_1 = extrude(band_plan, 0.6 mm)
+  color band_1 "#6b3a1e"
+  sketch band_plan_2 on xy(7.8 mm) { band_2 = circle(d: 2.4 mm) }
+  band_2 = extrude(band_plan_2, 0.6 mm)
+  color band_2 "#1a1a1a"
+  sketch band_plan_3 on xy(6.6 mm) { band_3 = circle(d: 2.4 mm) }
+  band_3 = extrude(band_plan_3, 0.6 mm)
+  color band_3 "#e07b1a"
+  sketch band_plan_4 on xy(4.8 mm) { band_4 = circle(d: 2.4 mm) }
+  band_4 = extrude(band_plan_4, 0.6 mm)
+  color band_4 "#c9a227"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,67 @@
+partdown 3
+part "Square bezel" {
+  // It is trim: the gauge is closed without it. The same four screws hold it and the gauge
+  // Square with bowed sides, like the real panel's gauge
+  material "PETG"
+  color "#33373b"
+  made by print(multicolor: true, piece: "bezel")
+  or made by print(process: "SLS"), material "PA12"
+  // why: about as high as the real one, going by the project's notes and the user's side view
+  param high = 5.6 mm in 4.6..12 mm "Height above the panel"
+  param lip_t = 1.2 mm in 0.8..3 mm "Lip in front of the window"
+  // why: 47.289 mm is the user's own size, from their Fusion prototype
+  param view_d = 47.289 mm in 46..47.8 mm "Window opening"
+  // The panel has one round hole for each gauge and four small ones for its screws, at 45 degrees
+  // why: the user wants the screws to pass through the panel itself, not beside it in the big hole
+  param panel_hole = 51.2 mm in 51..52 mm "Round hole through the panel"
+  // The mounting screws. Everything round them follows these sizes
+  // why: M3 suits this size of gauge, and the user has its inserts. A 4 mm hole for them is tested
+  param screw_d = 3 mm in 2.5..4 mm "Mounting screws"
+  param head_d = 5.6 mm in 4..9 mm "Their heads, across"
+  param screw_insert_d = 4 mm in 3.2..5.8 mm "Their insert holes"
+  param boss_wall = 1.8 mm in 1.4..2.5 mm "Wall round the inserts"
+  // why: the heads must stand well clear of the window, in the middle of the corners
+  param screw_at = 20 mm in 19.8..21.5 mm "Screws, sideways and up from the middle"
+  param ear_r = 4.1 mm in 3.8..6.5 mm "Corner radius round each screw"
+  let panel_screw_d = screw_d + 0.4 mm
+  // Inside the gauge: the ring, the window and the dials keep the size they had
+  let gauge_d = 49.3 mm
+  // The skirt fills the hole, 0.25 smaller all round, so a print 0.2 mm too large in a hole 0.2 mm too small still goes in. The front section laps 2.1 mm behind the panel
+  let guide_d = panel_hole - 0.5 mm
+  let flange_d = 55.4 mm
+  let screw_x = screw_at
+  let screw_y = screw_at
+  let glass_t = 1/16 inch
+  // Window, dial, diffuser and ring all share this size
+  let disc_d = gauge_d - 0.4 mm
+  let dial_scale = view_d / 44.64 mm
+  // The back of the window, above the front of the panel
+  let glass_h = high - lip_t - glass_t - 0.1 mm
+  // why: the real gauge is about 48 mm wide at the corners and bows out between them. 53 mm covers 0.9 mm of panel round the hole
+  param middle_w = 53 mm in 52.6..55 mm "Width at the middle"
+  // Each side is one long arc that runs smoothly into the round corners, which are centered on the screws
+  let m = middle_w / 2
+  let bow = (screw_x * screw_x + (m - screw_x) * (m - screw_x) - ear_r * ear_r) / (2 * (m - screw_x - ear_r))
+  let k = bow - m
+  let c = (sqrt(2 * bow * bow - k * k) - k) / 2
+  sketch plan on xy {
+    side = path([-c, -c], arc([c, -c], radius: bow, way: ccw), arc([c, c], radius: bow, way: ccw), arc([-c, c], radius: bow, way: ccw), arc([-c, -c], radius: bow, way: ccw))
+    outline = round(side, ear_r)
+  }
+  ring_body = extrude(plan, high)
+  // The window drops in from behind, against the lip
+  sketch pocket_plan on ring_body.bottom { pocket = circle(d: gauge_d) }
+  pocket = cut(pocket_plan, depth: high - lip_t)
+  sketch opening_plan on ring_body.top { opening = circle(d: view_d) }
+  opening = cut(opening_plan)
+  // Skirt through the panel's hole, down to the panel's white layer. The clear band goes on from there
+  // why: the user wants the gauge closed all round where it passes the panel, and suggested that the bezel do it
+  sketch skirt_plan on xy { skirt = circle(d: guide_d) - circle(d: gauge_d) }
+  skirt = extrude(skirt_plan, 1.6375 mm, down: true)
+  screws = hole(ring_body.top, at: mirrored([[screw_x, screw_y]], across: both), d: panel_screw_d)
+  rim = chamfer(edges(ring_body.top, ring_body.sides), 0.5 mm)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame front = place(origin: [0, 0, high], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_seat = place(origin: [0, 0, glass_h], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring_body.top, at: [0, 0])
+}

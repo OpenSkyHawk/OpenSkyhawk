@@ -1,0 +1,24 @@
+partdown 3
+// why: reaches the tens motor, which has no room beside the wheels
+part "Tens idler gear" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 4, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1200 kg/m3)
+  color "#d9a441"
+  // why: fixed, since the shafts' places and the wheel's speed depend on it
+  let teeth_n = 20
+  let face_w = 1.6 mm
+  // z = 0 is the toothed face, which prints on the bed
+  sketch gear_plan on xy { teeth = gear(teeth_n, module: s.tooth, backlash: 0.15 mm) }
+  teeth = extrude(gear_plan, face_w)
+  sketch hub_plan on xy { hub = circle(d: 12.6 mm) }
+  hub = extrude(hub_plan, 9 mm)
+  sketch bore_plan on xy { bore = circle(d: 8.1 mm) }
+  bore = cut(bore_plan)
+  // Hollow for the washer and the screw's head
+  sketch head_plan on xy { head_room = circle(d: 9.8 mm) }
+  head_room = cut(head_plan, both: true, depth: 5.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(teeth.start, at: [0, 0])
+}

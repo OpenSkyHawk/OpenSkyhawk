@@ -1,0 +1,128 @@
+partdown 3
+// Every size that more than one part needs
+part "Sizes" {
+  material "PLA"
+  // rough: wheel sizes scaled from a photo of the real radio, taking its plate as 146.05 wide
+  param wheel_d = 45 mm in 40..50 mm "Number wheel diameter"
+  param ring_t = 1.6 mm in 1.2..2.4 mm "Number wheel wall"
+  param digit_h = 6.5 mm in 5..6.8 mm "Digit height"
+  param digit_line = 0.9 mm in 0.6..1.2 mm "Digit line width"
+  // why: two white lines deep, with as much black left behind them
+  param digit_deep = 0.8 mm in 0.6..0.9 mm "Depth of the white numbers"
+  param tooth = 1 mm in 0.9..1.05 mm "Gear module"
+  param wheel_teeth: count = 40 in 40..60 "Teeth on a wheel"
+  param pinion_teeth: count = 30 in 20..40 "Teeth on a motor gear"
+  param gear_w = 2.2 mm in 2..3 mm "Wheel gear width"
+  param axle_d = 10 mm in 9..11 mm "Axle"
+  param run_play = 0.3 mm in 0.1..0.6 mm "Play between wheel and axle"
+  param slip_play = 0.2 mm in 0.05..0.4 mm "Play where parts slide on"
+  // The kit's M3 inserts, sold as M3 x 3 x 4 and M3 x 5 x 4. The hole and its 0.5 mm lead-in fitted on the printed motor seat, so leave them. rough: the outside is drawn at the widest it may be
+  param insert_d = 4.6 mm in 4..5.4 mm "Insert's outside diameter"
+  param insert_l = 5 mm in 3..6 mm "Length of the longer inserts"
+  param insert_hole = 4 mm in 3.7..4.8 mm "Hole that an insert melts into"
+  param led_d = 3 mm in 2.8..3.2 mm "LED diameter"
+  // The light holder's slots take 1.4 to 1.8, since real 1/16 in sheet varies
+  param strip_t = 1.6 mm in 1.4..1.8 mm "Light strip's sheet"
+  // rough: the circuit board doesn't exist yet. Its connectors, not its chips, set this size
+  // why: boards under 100 x 100 mm are much cheaper to have made, so these stop at 95
+  param board_w = 66 mm in 60..95 mm "Circuit board's width"
+  param board_h = 47 mm in 45..95 mm "Circuit board's height"
+  param board_t = 1.6 mm in 0.8..2 mm "Circuit board's thickness"
+  param board_hole_in = 3.5 mm in 3..4 mm "From the board's edges to its screw holes"
+  param board_gap = 8 mm in 7..12 mm "Space behind the circuit board, where the cables come in"
+  // rough: a common M2 heat-set insert. Measure yours
+  param small_insert_d = 3.6 mm in 3..4 mm "M2 insert's outside diameter"
+  param small_insert_l = 4 mm in 2.5..4 mm "M2 insert length"
+  param small_insert_hole = 3.2 mm in 2.8..3.6 mm "Hole that an M2 insert melts into"
+  param magnet_w = 5 mm in 4..5 mm "Magnet cube"
+  param face_t = 1.5875 mm in 1..3 mm "Faceplate thickness"
+  param diffuser_t = 3.175 mm in 2..5 mm "Diffuser thickness"
+  param backplate_t = 3.175 mm in 2..5 mm "Backplate thickness"
+  // rough: 45 in the photo of the real radio. One more leaves 2 mm of plastic between an outer knob's body and the insert beside it
+  param knob_gap = 50 mm in 48..52 mm "Knob spacing"
+  param knob_drop = 28.5 mm in 27..30 mm "Knobs below the numbers"
+  // Solid end of a wheel, beside its gear
+  let web_t = 1.6 mm
+  // Magnet's outer face, from the axle. This leaves at least 1.5 mm of plastic outside it
+  let magnet_out = wheel_d / 2 - 1.7 mm
+  // Sensors' faces, from the axle
+  let sensor_r = wheel_d / 2 + 0.8 mm
+  let ring_in = wheel_d / 2 - ring_t
+  let split = 5.8 mm
+  // Housing's inner back wall. Its outer walls run on past it, as a rim round the circuit board
+  let back = 111 mm
+  let rim_wall = 2 mm
+  let board_y = back + board_gap
+  // The rim ends a little past the board, so that its edges and chips are hidden, but fingers still reach the plugs
+  let rim = board_y + board_t + 3.4 mm
+  let wall = 2.4 mm
+  // The lip that lines up the housing's halves. It stands on the left half, inside a thinner edge of the right half
+  param lip_h = 2 mm in 1.5..2.5 mm "Height of the housing's lip"
+  param lip_play = 0.2 mm in 0.1..0.3 mm "Play beside the housing's lip"
+  // The right half's thinner edge outside the lip
+  let lip_skin = 0.9 mm
+  // why: the lip must never touch the bottom, or the halves would stay apart
+  let lip_deep = lip_h + 0.4 mm
+  let half_w = 36.9 mm
+  // Rails that hold the light holder to the housing: half their length, and the slots for them just behind the housing's front wall
+  let rail_x = 30.3 mm
+  let rail_slot_deep = 2 mm
+  let rail_slot_top = 17.7 mm
+  // why: narrower on this side, since a selector of the real panel sits right beside it
+  let right_w = 34.4 mm
+  // Housing's roof and floor, outside
+  let house_top = 26 mm
+  let house_low = -26.5 mm
+  // The circuit board sits in the middle of the housing's back
+  let board_z = (house_top + house_low) / 2
+  let board_x = (right_w - half_w) / 2
+  // The cables' one open way through the left wall. why: just big enough for all of them, with a third to spare
+  let side_low = 4 mm
+  let side_top = 14.8 mm
+  // The knob cables' open way into the front end of the wire cover. It is open toward the housing, so the cables are laid in
+  let knob_in_low = -15.5 mm
+  let knob_in_top = -7.5 mm
+  let knob_in_deep = 6 mm
+  // Slots for cable ties: their width, and the clear height all along their curve. Ties up to 3.6 mm wide pass
+  let tie_w = 4 mm
+  let tie_gap = 2 mm
+  // The width that all the cockpit's panels share
+  param panel_w = 146.05 mm in 146..146.1 mm "Panel width"
+  // From the motor's dimensioned drawing. The motor and all its seats follow these
+  param motor_can = 28 mm in 27..30 mm "Motor body across"
+  param motor_depth = 19 mm in 17..22 mm "Motor body depth"
+  param motor_off = 8 mm in 7..9 mm "Shaft to body's middle"
+  param motor_ears = 35 mm in 33..37 mm "Motor screw spacing"
+  param motor_ear_w = 7 mm in 6..9 mm "Motor ear width"
+  param motor_ear_t = 1 mm in 0.5..1.5 mm "Motor ear thickness"
+  param motor_cap_w = 14.6 mm in 13..18 mm "Cable box width"
+  param motor_cap_r = 17 mm in 15..20 mm "Cable box from body's middle"
+  // rough: this and the lips are scaled from the drawing, give or take 0.3 mm
+  param motor_cap_t = 17 mm in 14..19 mm "Cable box depth"
+  param motor_lip_w = 16.6 mm in 15..20 mm "Across the box's side lips"
+  param motor_lip_r = 13.6 mm in 12..16 mm "Side lips from body's middle"
+  param seat_play = 0.3 mm in 0..1 mm "Gap round motor body"
+  param cap_play = 1 mm in 0..2 mm "Gap beside cable box and lips"
+  // why: Dzus rails take a panel in whole steps of 3/8 in. 9 leaves about the same open space above the display and below the knobs. 13 is the real radio's panel, counted on a picture of it
+  param panel_units: count = 9 in 9..13 "Panel height in Dzus units"
+  let pitch = 9.525 mm
+  let panel_h = panel_units * pitch
+  // Middle of the panel, above the middle of the numbers. At 9 units there's the same 11.3 mm above the top screws' washers as below the knobs, and at 13 the numbers sit where the real radio has them
+  let panel_mid = -5.9 mm + (panel_units - 9) * 5.65 mm
+  // Mounts, the same as in the panel plugin: half a step in from each side, and 1.5 steps from the top and the bottom
+  let mount_x = panel_w / 2 - pitch / 2
+  let mount_up = panel_mid + panel_h / 2 - 1.5 * pitch
+  let mount_low = panel_mid - panel_h / 2 + 1.5 * pitch
+  param mount_hole = 5.6 mm in 5.2..6 mm "Hole for an M5 mount screw"
+  param mount_recess = 9.5 mm in 9..9.5 mm "Faceplate hole round an M5 head"
+  // why: 5.4 mm further from the wheels than it could be, so that the lights fit in between, in the two layers behind the faceplate
+  let face_back = -29 mm
+  let diffuser_back = face_back + diffuser_t
+  // Housing's front, against the backplate
+  let front = diffuser_back + backplate_t
+  // Inner side of the light strips' slots, above and below the middle of the numbers, and their outer side
+  let strip_in = 8.2 mm
+  let strip_out = 10.1 mm
+  sketch token_plan on xy { outline = circle(d: 5 mm) }
+  token = extrude(token_plan, 1 mm)
+}

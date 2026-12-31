@@ -1,0 +1,187 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.162",
+ "physics": 8,
+ "result": "simulated",
+ "about": "The rigs' weights are estimates. Friction is typical, not measured.",
+ "place": "workbench",
+ "grips": {
+  "sensor_rig": {
+   "kind": "claw",
+   "at": [
+    0,
+    "-26 mm",
+    "28.6 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ]
+  }
+ },
+ "props": {
+  "screwdriver": {
+   "model": "screwdriver",
+   "at": [
+    "230 mm",
+    "-20 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "70 deg"
+   ]
+  },
+  "notebook": {
+   "model": "notebook",
+   "at": [
+    "-260 mm",
+    "60 mm",
+    0
+   ]
+  },
+  "mug": {
+   "model": "mug",
+   "at": [
+    "270 mm",
+    "170 mm",
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "-32 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   "70 mm",
+   "110 mm"
+  ],
+  "span": "620 mm"
+ },
+ "scenes": [
+  {
+   "title": "Push the top knob",
+   "duration": "5 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "main.lean <= 7 deg"
+   ],
+   "sliders": [
+    {
+     "name": "Push",
+     "id": "p",
+     "range": [
+      "1 N",
+      "15 N"
+     ],
+     "value": "4 N",
+     "step": "1 N",
+     "shownAs": "force",
+     "on": "sensor_rig"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "push": [
+      "sensor_rig",
+      0,
+      "-26 mm",
+      "28.6 mm"
+     ],
+     "force": [
+      0,
+      "p",
+      0
+     ],
+     "ramp": "0.4 s",
+     "reach": "60 mm",
+     "button": "Push the knob"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Lean",
+     "tilt": "floor"
+    }
+   ]
+  },
+  {
+   "title": "Nudge the side",
+   "duration": "5 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "main.lean <= 7 deg"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "0.8 s",
+     "push": [
+      "rack_frame",
+      "-83 mm",
+      0,
+      "190 mm"
+     ],
+     "force": [
+      "3 N",
+      0,
+      0
+     ],
+     "ramp": "0.3 s",
+     "reach": "60 mm",
+     "button": "Nudge it"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Lean",
+     "tilt": "floor"
+    }
+   ]
+  },
+  {
+   "title": "Clamped to the bench",
+   "duration": "5 s",
+   "design": {
+    "fixed": true
+   },
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "main.lean <= 7 deg"
+   ],
+   "steps": [
+    {
+     "t": "0.8 s",
+     "for": "1.2 s",
+     "push": [
+      "sensor_rig",
+      0,
+      "-26 mm",
+      "28.6 mm"
+     ],
+     "force": [
+      0,
+      "15 N",
+      0
+     ],
+     "ramp": "0.4 s",
+     "button": "Push hard"
+    }
+   ]
+  }
+ ]
+}

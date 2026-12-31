@@ -1,0 +1,23 @@
+partdown 3
+part "Altitude index" {
+  // The low-altitude marker: a dark arm under the needle with a white triangle at the scale's edge. Height 0 is the front
+  material "PLA"
+  color "#1d2024"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // rough: 0.05 mm of press. Try it on the printed sleeve
+  param bore_d = 5.15 mm in 5..5.3 mm "Sleeve hole"
+  param tip_r = 22.4 mm in 18..22.8 mm "Reach"
+  param hub_t = 1.4 mm in 1.2..2.4 mm "Hub height"
+  param arm_t = 0.9 mm in 0.8..1.4 mm "Arm thickness"
+  sketch hub_plan on xy { hub_shape = circle(d: 7.6 mm) }
+  hub = extrude(hub_plan, hub_t, down: true)
+  sketch arm_plan on xy { arm_shape = polygon([[-0.7 mm, 0], [0.7 mm, 0], [0.7 mm, tip_r - 2 mm], [-0.7 mm, tip_r - 2 mm]]) }
+  arm = extrude(arm_plan, arm_t, down: true)
+  sketch mark_plan on xy { mark_shape = polygon([[0, tip_r - 3 mm], [1.4 mm, tip_r], [-1.4 mm, tip_r]]) }
+  mark = extrude(mark_plan, arm_t, down: true)
+  color mark "#f4f1e6"
+  bore = hole(hub.start, at: [0, 0], d: bore_d)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(hub.start, at: [0, 0])
+}

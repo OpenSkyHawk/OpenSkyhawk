@@ -1,0 +1,18 @@
+partdown 3
+part "Light guide" {
+  use knob = part("knob.part")
+  // Print in clear PLA, or in white if the line looks patchy
+  material "PLA"
+  color "#eef3f2"
+  made by print(walls: 4, infill: 100, multicolor: true, piece: "knob")
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3), warning "Would have to be cast or glued into the knob"
+
+  // Gathers light under the skirt, at any knob position
+  sketch ring_section on xz { half = polygon([[knob.ring_in, 0], [knob.ring_out, 0], [knob.ring_out + knob.ring_lock, knob.ring_h], [knob.ring_in - knob.ring_lock, knob.ring_h]]) }
+  ring = revolve(ring_section, axis: y)
+
+  // Carries it straight up to the line, flush with the pointer's slope and tip
+  sketch riser_side on yz { profile = polygon([[knob.line_end_y, knob.ring_h * 0.75], [knob.tip_y, knob.ring_h * 0.75], [knob.tip_y, knob.tip_z], [knob.line_end_y, knob.line_end_z]]) }
+  riser = extrude(riser_side, knob.line_w, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

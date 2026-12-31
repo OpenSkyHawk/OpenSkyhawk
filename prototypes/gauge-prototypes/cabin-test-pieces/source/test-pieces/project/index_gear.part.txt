@@ -1,0 +1,27 @@
+partdown 3
+part "Index motor gear" {
+  // Presses on the index motor's 1 mm shaft and turns once for each turn of the index. Height 0 is the back of the rear half
+  // Its hub ends in the well of the index's zero disc, which stands on the same shaft
+  material "PETG"
+  color "#1b1d20"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  param gear_m = 0.8 mm in 0.8..0.81 mm "Gear tooth size"
+  // rough: pick the hole from the fit strip that presses on firmly
+  param bore_d = 1.2 mm in 0.9..1.6 mm "Shaft hole"
+  sketch gear_plan on xy(9 mm) { teeth = gear(15, module: gear_m, backlash: 0.15 mm, pressure_angle: 25 deg, turn: 12 deg) }
+  wheel = extrude(gear_plan, 2 mm)
+  // why: this motor sits behind the needle's motor, so a long hub reaches back to its shaft
+  param hub_low = -13.2 mm in -14..-10 mm "Lower end of the hub"
+  sketch hub_plan on xy(hub_low) { hub_shape = circle(d: 4.4 mm) }
+  hub = extrude(hub_plan, 9.4 mm - hub_low)
+  // Slimmer at the end, to fit the disc's well
+  sketch slim_plan on xy(hub_low + 2.7 mm) { slim = circle(d: 6 mm) - circle(d: 3.2 mm) }
+  slim = cut(slim_plan, depth: 2.7 mm)
+  // Fits the rib in the disc's well, only one way round
+  sketch notch_plan on xy(hub_low + 2.7 mm) { notch_shape = rect(2.4 mm, 1.25 mm, center: [1.5 mm, 0]) }
+  notch = cut(notch_plan, depth: 2.7 mm)
+  bore = hole(hub.start, at: [0, 0], d: bore_d, depth: 5 mm)
+  frame axis = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(wheel.end, at: [0, 0])
+}

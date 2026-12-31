@@ -1,0 +1,14 @@
+partdown 3
+part "Seat brace" {
+  use side = part("seat_side.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#caa574"
+  made by laser
+  or made by cnc_router
+
+  sketch front_view on xz {
+    outline = rect(side.between, side.brace_h) + rect(side.between + 2 * side.t, side.brace_tab)
+  }
+  brace = extrude(front_view, side.t, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

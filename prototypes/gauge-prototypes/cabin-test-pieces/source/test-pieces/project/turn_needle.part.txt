@@ -1,0 +1,39 @@
+partdown 3
+part "Continuous altimeter needle" {
+  // Prints face down. The hub reaches down through the panel to grip the motor's 1 mm shaft
+  material "PLA"
+  color "#f3efe2"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1180 kg/m3)
+  // rough: pick the hole from the fit strip that presses on firmly
+  param bore_d = 1.2 mm in 0.9..1.6 mm "Shaft hole"
+  param lift = 1.2 mm in 0.8..5 mm "Height above the faceplate"
+  param tip_r = 18 mm in 15..31 mm "Needle length"
+  param root_w = 3.2 mm in 1.5..4 mm "Blade width at the hub"
+  param mid_r = 9 mm in 6..14 mm "Where the taper changes"
+  param mid_w = 2.4 mm in 1.5..4 mm "Blade width there"
+  param cap_d = 12 mm in 7..13 mm "Hub disc"
+  param blade_t = 1.8 mm in 1..2 mm "Blade thickness"
+  param stack = 7.9375 mm in 0..8 mm "Dial, above the back of the panel"
+  param hub_low = 1.2 mm in -14..2 mm "Lower end of the hub"
+  let top = stack + lift + blade_t
+  sketch blade_plan on xy(top) {
+    cap = circle(d: cap_d)
+    blade = polygon([[-root_w / 2, 0], [root_w / 2, 0], [mid_w / 2, mid_r], [0.35 mm, tip_r], [-0.35 mm, tip_r], [-mid_w / 2, mid_r]])
+    all = cap + blade
+  }
+  blade = extrude(blade_plan, blade_t, down: true)
+  sketch hub_plan on xy(hub_low) { hub_shape = circle(d: 5 mm) }
+  hub = extrude(hub_plan, top - hub_low - 0.4 mm)
+  // Slimmer at the end, to fit the disc's well
+  sketch slim_plan on xy(hub_low + 2.7 mm) { slim = circle(d: 6 mm) - circle(d: 3.2 mm) }
+  slim = cut(slim_plan, depth: 2.7 mm)
+  bore = hole(hub.start, at: [0, 0], d: bore_d, depth: 7.4 mm)
+  lead = chamfer(edges(bore.wall, hub.start), 0.2 mm)
+  // Fits the rib in the zero disc's well, only one way round
+  sketch notch_plan on xy(hub_low + 2.7 mm) { notch_shape = rect(2.4 mm, 1.25 mm, center: [1.5 mm, 0]) }
+  notch = cut(notch_plan, depth: 2.7 mm)
+  frame axis_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_seat = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, top], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,49 @@
+partdown 3
+part "Panel upright" {
+  use rib = part("rib.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#dcc096"
+  made by laser
+  or made by cnc_router
+
+  // rough: where the panel stands and how it leans are guesses until the user measures their reach
+  param panel_y = 272 mm in 250..300 mm "Panel's lower edge ahead of the middle, full size"
+  param tilt = 12 deg in 0..18 deg "Panel lean, top away from the seat"
+  param panel_h = 400 mm in 340..480 mm "Panel height above the consoles, full size"
+  param hood_d = 240 mm in 180..280 mm "Hood depth, full size"
+
+  let s = rib.s
+  let low_y = -panel_y * s
+  // why: they stand on the consoles, to leave all the room between those for legs
+  let side_x = rib.half_mid + low_y * rib.run - rib.console_w * s + 32 mm * s
+  let low_z = rib.console_z + 6 mm * s
+  let rise = panel_h * s
+  let cheek = 38 mm * s
+  // A point in the panel's own lean: up along it, and ahead of it
+  let at = formula(up, ahead, is: [low_y - up * sin(tilt) - ahead * cos(tilt), low_z + up * cos(tilt) - ahead * sin(tilt)])
+  let base_back = low_y + cheek / cos(tilt)
+  let base_front = low_y - 228 mm * s
+
+  // Seen from the side, standing on a console
+  let tab_l = 80 mm * s
+  let tab_y = [low_y - 168 mm * s, low_y - 32 mm * s]
+  let hood_tab_at = 110 mm * s
+  let hood_tab_l = 100 mm * s
+  sketch side_view on yz {
+    body = polygon([[base_front, rib.console_z], [base_back, rib.console_z], at(rise, -cheek), at(rise, hood_d * s - 24 mm * s)], corner: [32 mm * s, 0, 8 mm * s, 40 mm * s])
+    feet = repeat(rect(tab_l, 2 * rib.sheet, center: [0, rib.console_z]), at: [[tab_y[0], 0], [tab_y[1], 0]])
+    hood_tab = polygon([at(rise - 3 mm, hood_tab_at - hood_tab_l / 2), at(rise - 3 mm, hood_tab_at + hood_tab_l / 2), at(rise + rib.sheet, hood_tab_at + hood_tab_l / 2), at(rise + rib.sheet, hood_tab_at - hood_tab_l / 2)])
+    outline = body + feet + hood_tab
+  }
+  upright = extrude(side_view, rib.sheet, both: true)
+
+  // The panel slides down into this
+  sketch slot_view on yz { lean = polygon([at(rise / 2, -rib.slot_w / 2), at(rise / 2, rib.slot_w / 2), at(rise + 4 mm, rib.slot_w / 2), at(rise + 4 mm, -rib.slot_w / 2)]) }
+  panel_slot = cut(slot_view)
+
+  // Opens the side up, and lets wiring through
+  sketch window_view on yz { window = polygon([[base_front + 48 mm * s, rib.console_z + 48 mm * s], [base_back - 80 mm * s, rib.console_z + 48 mm * s], at(rise * 0.45, 36 mm * s), at(rise * 0.5, 180 mm * s)], corner: 20 mm * s) }
+  window = cut(window_view)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

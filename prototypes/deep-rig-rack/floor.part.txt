@@ -1,0 +1,101 @@
+partdown 3
+part "Floor tray" {
+  material "PETG"
+  color "#33383d"
+  made by print
+  or made by print, material "PLA"
+
+  param lean = 5 deg in 3..10 deg "Lean back from upright"
+  param heel = 200 mm in 180..206 mm "Rear end, behind the frame's front"
+  param toe = 32 mm in 25..42 mm "Front end, ahead of the frame's front"
+  param floor_t = 5 mm in 4..6 mm "Floor thickness"
+  param wall_in = 84 mm in 82..90 mm "Middle to the inside of a side wall"
+  param ledge = 6 mm in 5..8 mm "Ledge under each side wall"
+  param stand_h = 6 mm in 5..8 mm "Standoff height under board C"
+  param insert_hole = 4 mm in 3.9..4.2 mm "Holes for the M3 inserts"
+
+  // The layout that the other parts read. X is across, Y is back, and the underside is at 0
+  let pitch = 9.525 mm
+  // why: the frame's lower edge passes over the rails that run out to the front feet
+  let lift = 26 mm
+  // A point s up the frame and d behind its front, as seen from the side
+  let at = formula(s, d, is: [s * sin(lean) + d * cos(lean), lift + s * cos(lean) - d * sin(lean)])
+  let side_out = wall_in - 0.3 mm
+  // why: the walls stand on this ledge, so their load goes straight into the floor and not through the screws
+  let edge = wall_in + ledge
+  let screw_y = [48 mm, 90 mm, 134 mm, heel - 12 mm]
+  let screw_z = 13 mm
+
+  // Board C lies with its bus plugs to the rear and J11 to the front
+  let board_x = 39.2 mm
+  let board_y = 132 mm
+  let boss_at = [[board_x - 73.91 mm, board_y - 4.7 mm], [board_x - 4.7 mm, board_y - 4.06 mm], [board_x - 4.06 mm, board_y - 94.23 mm], [board_x - 73.91 mm, board_y - 92.96 mm]]
+  let cable_x = 0.7 mm
+  let tie_y = [148 mm, heel - 8 mm]
+
+  // An open frame, to save plastic. The sides take the walls, two bars carry board C, and the ends carry the feet
+  sketch base_plan on xy {
+    sides = repeat(rect(18 mm, heel + toe, center: [0, (heel - toe) / 2]), at: [[edge - 9 mm, 0], [9 mm - edge, 0]])
+    front = rect(2 * side_out, 14 mm, center: [0, 7 mm - toe])
+    board_front = rect(2 * side_out, 14 mm, center: [0, board_y - 93.6 mm])
+    board_rear = rect(2 * side_out, 14 mm, center: [0, board_y - 4.4 mm])
+    rear = rect(2 * side_out, 16 mm, center: [0, heel - 8 mm])
+    // Spine under the bus cable
+    spine = rect(28 mm, heel - board_y + 4 mm, center: [cable_x, (heel + board_y - 4 mm) / 2])
+    pads = repeat(rect(20 mm, 20 mm), at: [[edge - 10 mm, 10 mm - toe], [10 mm - edge, 10 mm - toe], [edge - 10 mm, heel - 10 mm], [10 mm - edge, heel - 10 mm]])
+  }
+  plate = extrude(base_plan, floor_t)
+  // Rails that stiffen the reach to the front and rear feet
+  sketch rail_plan on xy {
+    rails = repeat(rect(18 mm, heel + toe, center: [0, (heel - toe) / 2]), at: [[side_out - 9 mm, 0], [9 mm - side_out, 0]])
+    heels = repeat(rect(20 mm, 20 mm, center: [0, heel - 10 mm]), at: [[side_out - 10 mm, 0], [10 mm - side_out, 0]])
+    front_rib = rect(2 * side_out, 4 mm, center: [0, 2 mm - toe])
+  }
+  rails_up = extrude(rail_plan, 14 mm)
+  // Outer half of each toe, over the foot. It slopes away before the wall, since a step there would start a crack
+  let toe_side = [[-toe, 0], [3.5 mm, 0], [3.5 mm, floor_t], [4 mm - toe / 2, 14 mm], [-toe, 14 mm]]
+  sketch toe_plan on yz(side_out - 8 mm) { right_toe = polygon(toe_side) }
+  right_toe = extrude(toe_plan, ledge + 8.3 mm)
+  sketch toe_plan_left on yz(-edge) { left_toe = polygon(toe_side) }
+  left_toe = extrude(toe_plan_left, ledge + 8.3 mm)
+  // why: the loaded rack weighs only about a kilogram, so this flat pad lets a bench clamp hold it for knob and button tests
+  sketch clamp_plan on xy { clamp_pad = rect(46 mm, 30 mm, center: [0, 15 mm - toe]) }
+  clamp_pad = extrude(clamp_plan, 14 mm)
+  // Blocks that hold the inserts for the side walls
+  sketch block_plan on xy {
+    blocks_right = repeat(rect(18 mm, 16 mm, center: [side_out - 9 mm, 0]), at: [[0, screw_y[0]], [0, screw_y[1]], [0, screw_y[2]], [0, screw_y[3]]])
+    blocks_left = repeat(rect(18 mm, 16 mm, center: [9 mm - side_out, 0]), at: [[0, screw_y[0]], [0, screw_y[1]], [0, screw_y[2]], [0, screw_y[3]]])
+  }
+  blocks = extrude(block_plan, 21 mm)
+  // why: taller rails right behind the frame, where leaning on the rack bends the floor most
+  sketch knee_plan on xy { knees = repeat(rect(18 mm, 84 mm, center: [0, 48 mm]), at: [[side_out - 9 mm, 0], [9 mm - side_out, 0]]) }
+  knees = extrude(knee_plan, 21 mm)
+  // Holes for M3 x 5 heat-set inserts, with room for the screw's tip
+  frame right_drill = place(origin: [side_out, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  right_inserts = hole(right_drill, at: [[screw_y[0], screw_z], [screw_y[1], screw_z], [screw_y[2], screw_z], [screw_y[3], screw_z]], d: insert_hole, depth: 8.5 mm)
+  frame left_drill = place(origin: [-side_out, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  left_inserts = hole(left_drill, at: [[-screw_y[0], screw_z], [-screw_y[1], screw_z], [-screw_y[2], screw_z], [-screw_y[3], screw_z]], d: insert_hole, depth: 8.5 mm)
+
+  // Standoffs for board C, with holes that the M2.5 screws cut into
+  sketch boss_plan on xy { bosses = repeat(circle(d: 8 mm), at: boss_at) }
+  bosses = extrude(boss_plan, floor_t + stand_h)
+  pilots = hole(bosses.top, at: boss_at, d: 2.1 mm, depth: 9 mm)
+
+  // Two zip ties hold the bus cable, so that a pull lands on the floor and not on the plug
+  sketch tie_plan on xy { ties = repeat(rect(3 mm, 6 mm), at: [[cable_x - 8 mm, tie_y[0]], [cable_x + 8 mm, tie_y[0]], [cable_x - 8 mm, tie_y[1]], [cable_x + 8 mm, tie_y[1]]]) }
+  tie_slots = cut(tie_plan)
+  // Grooves that keep the ties off the bench
+  sketch groove_plan on plate.bottom { grooves = repeat(rect(19 mm, 6 mm), at: [[cable_x, -tie_y[0]], [cable_x, -tie_y[1]]]) }
+  tie_grooves = cut(groove_plan, depth: 1.8 mm)
+
+  // Recesses for stick-on rubber feet
+  pad_recesses = hole(plate.bottom, at: [[edge - 10 mm, toe - 10 mm], [10 mm - edge, toe - 10 mm], [edge - 10 mm, 10 mm - heel], [10 mm - edge, 10 mm - heel]], d: 13.2 mm, depth: 1.2 mm)
+  frame pads = axis(pad_recesses, at: plate.bottom, x: [1, 0, 0])
+
+  frame right_seats = axis(right_inserts, at: rails_up.right.near([side_out, 50 mm, 9 mm]), x: [0, 1, 0])
+  frame left_seats = axis(left_inserts, at: rails_up.left.near([-side_out, 50 mm, 9 mm]), x: [0, -1, 0])
+  frame bench = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rig = place(origin: [0, 0, lift], z: [0, sin(lean), cos(lean)], x: [1, 0, 0])
+  frame board = place(origin: [board_x, board_y, floor_t + stand_h], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

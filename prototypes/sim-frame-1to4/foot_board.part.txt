@@ -1,0 +1,18 @@
+partdown 3
+part "Foot board" {
+  use rib = part("rib.part")
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#e6cfa8"
+  made by laser
+  or made by cnc_router
+
+  // Lies on the first three ribs, clear of the seat, so the seat stays separate
+  let s = rib.s
+  let front = -rib.length / 2
+  let back = rib.spots[2] + 12 mm * s
+  let side = formula(y, is: rib.half_mid + y * rib.run - 20 mm * s)
+  sketch plan on xy { outline = polygon([[-side(front), front], [side(front), front], [side(back), back], [-side(back), back]], corner: 24 mm * s) }
+  board = extrude(plan, rib.sheet)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

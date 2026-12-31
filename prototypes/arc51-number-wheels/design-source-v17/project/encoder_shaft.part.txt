@@ -1,0 +1,10 @@
+partdown 3
+part "Encoder shaft" {
+  material "360 brass"
+  bought
+  designation ""
+  color "#d0d3d6"
+  sketch plan on xy(0.1 mm) { shaft = circle(d: 6 mm) }
+  shaft = extrude(plan, 19.9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

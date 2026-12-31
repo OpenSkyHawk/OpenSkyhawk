@@ -1,0 +1,9 @@
+partdown 3
+assembly "Power board cover with its labels and lights" {
+  // why: these print as one object, so they are a set of their own
+  use shell = part("cover.part")
+  use dots = part("cover_clear.part", slot_w: shell.slot_w, slot_l: shell.slot_l, dot_t: shell.dot_t, top: shell.top, guide_low: shell.guide_low)
+  joint dots_in = fixed(shell.mount, dots.mount, same_way: true)
+  use labels = part("cover_white.part", label_t: shell.label_t, top: shell.top)
+  joint labels_in = fixed(shell.mount, labels.mount, same_way: true)
+}

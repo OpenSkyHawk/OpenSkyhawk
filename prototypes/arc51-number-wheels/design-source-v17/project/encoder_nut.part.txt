@@ -1,0 +1,10 @@
+partdown 3
+part "Encoder nut" {
+  material "360 brass"
+  bought
+  designation ""
+  color "#c2c5c8"
+  sketch plan on xy { nut = ngon(6, across: 10 mm) - circle(d: 7 mm) }
+  nut = extrude(plan, 2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

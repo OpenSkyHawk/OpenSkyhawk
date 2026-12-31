@@ -1,0 +1,62 @@
+partdown 3
+part "Port expander module" {
+  material "FR-4" (density: 1850 kg/m3)
+  color "#17191c"
+  bought
+  designation "MCP23017 port expander module, CJMCU-2317"
+
+  // why: the names are on the back, so the back faces you and the chip faces the foam. In the two-row side the inner row is port B and the outer row is port A
+  // rough: size scaled from the pins in the photo, to within about 1 to 2 mm. Heights are guesses. Check names against yours
+  param long = 25.8 mm in 22.8..28.8 mm "Module length"
+  param wide = 20.2 mm in 17.2..21.7 mm "Module width"
+  // rough: stands on a foam pad, which gives the solder joints room
+  param pad = 4 mm in 3..8 mm "Foam pad under it"
+  sketch pad_plan on xy { pad_shape = rect(long - 9 mm, wide - 7 mm) }
+  pad_block = extrude(pad_plan, pad)
+  sketch board_plan on xy(pad) { board = rect(long, wide) }
+  board = extrude(board_plan, 1.6 mm)
+  // As you face the names, right way up
+  let top = pad + 1.6 mm
+  frame face = place(origin: [0, 0, top], z: [0, 0, 1], x: [-1, 0, 0])
+  frame up = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, -1, 0])
+  frame down = place(origin: [0, 0, top], z: [0, 0, 1], x: [0, 1, 0])
+  sketch ring_plan on face { rings = repeat(circle(d: 1.9 mm) - circle(d: 1 mm), at: [[-11.43 mm, 8.8 mm], [-8.89 mm, 8.8 mm], [-6.35 mm, 8.8 mm], [-3.81 mm, 8.8 mm], [-1.27 mm, 8.8 mm], [1.27 mm, 8.8 mm], [3.81 mm, 8.8 mm], [6.35 mm, 8.8 mm], [8.89 mm, 8.8 mm], [11.43 mm, 8.8 mm], [-11.43 mm, 6.26 mm], [-8.89 mm, 6.26 mm], [-6.35 mm, 6.26 mm], [-3.81 mm, 6.26 mm], [-1.27 mm, 6.26 mm], [1.27 mm, 6.26 mm], [3.81 mm, 6.26 mm], [6.35 mm, 6.26 mm], [8.89 mm, 6.26 mm], [11.43 mm, 6.26 mm], [-11.43 mm, -9 mm], [-8.89 mm, -9 mm], [-6.35 mm, -9 mm], [-3.81 mm, -9 mm], [-1.27 mm, -9 mm], [1.27 mm, -9 mm], [3.81 mm, -9 mm], [6.35 mm, -9 mm], [8.89 mm, -9 mm], [11.43 mm, -9 mm]]) }
+  rings = extrude(ring_plan, 0.12 mm)
+  sketch bore_plan on face { bores = repeat(circle(d: 1 mm), at: [[-11.43 mm, 8.8 mm], [-8.89 mm, 8.8 mm], [-6.35 mm, 8.8 mm], [-3.81 mm, 8.8 mm], [-1.27 mm, 8.8 mm], [1.27 mm, 8.8 mm], [3.81 mm, 8.8 mm], [6.35 mm, 8.8 mm], [8.89 mm, 8.8 mm], [11.43 mm, 8.8 mm], [-11.43 mm, 6.26 mm], [-8.89 mm, 6.26 mm], [-6.35 mm, 6.26 mm], [-3.81 mm, 6.26 mm], [-1.27 mm, 6.26 mm], [1.27 mm, 6.26 mm], [3.81 mm, 6.26 mm], [6.35 mm, 6.26 mm], [8.89 mm, 6.26 mm], [11.43 mm, 6.26 mm], [-11.43 mm, -9 mm], [-8.89 mm, -9 mm], [-6.35 mm, -9 mm], [-3.81 mm, -9 mm], [-1.27 mm, -9 mm], [1.27 mm, -9 mm], [3.81 mm, -9 mm], [6.35 mm, -9 mm], [8.89 mm, -9 mm], [11.43 mm, -9 mm]]) }
+  bores = extrude(bore_plan, 0.03 mm)
+  sketch face_names on face {
+    chip_name = text("MCP23017", height: 1.05 mm, stroke: 0.19 mm, at: [-8.55 mm, -3.92 mm], align: center)
+  }
+  face_text = extrude(face_names, 0.1 mm)
+  sketch up_names on up {
+    t1 = text("A2", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, 10.96 mm], align: left)
+    t2 = text("A1", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, 8.42 mm], align: left)
+    t3 = text("A0", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, 5.88 mm], align: left)
+    t4 = text("RESET", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, 3.33 mm], align: left)
+    t5 = text("NC/SO", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, 0.80 mm], align: left)
+    t6 = text("NC/CS", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, -1.75 mm], align: left)
+    t7 = text("SDA/SI", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, -4.29 mm], align: left)
+    t8 = text("SCL/SCK", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, -6.82 mm], align: left)
+    t9 = text("GND", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, -9.37 mm], align: left)
+    t10 = text("VCC", height: 0.95 mm, stroke: 0.18 mm, at: [-7.60 mm, -11.90 mm], align: left)
+    t11 = text("VCC/GND", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, 10.96 mm], align: right)
+    t12 = text("ITB/ITA", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, 8.42 mm], align: right)
+    t13 = text("B0/A0", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, 5.88 mm], align: right)
+    t14 = text("B1/A1", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, 3.33 mm], align: right)
+    t15 = text("B2/A2", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, 0.80 mm], align: right)
+    t16 = text("B3/A3", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, -1.75 mm], align: right)
+    t17 = text("B4/A4", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, -4.29 mm], align: right)
+    t18 = text("B5/A5", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, -6.82 mm], align: right)
+    t19 = text("B6/A6", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, -9.37 mm], align: right)
+    t20 = text("B7/A7", height: 0.95 mm, stroke: 0.18 mm, at: [4.86 mm, -11.90 mm], align: right)
+  }
+  up_text = extrude(up_names, 0.1 mm)
+  color pad_block "#1d1f21"
+  color rings "#d9b45a"
+  color bores "#0c0d0e"
+  color face_text "#f2f2ee"
+  color up_text "#f2f2ee"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The same seat turned half round, so that the names read upright from the panel's front
+  frame seat_turned = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+}

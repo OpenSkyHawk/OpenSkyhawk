@@ -1,0 +1,47 @@
+partdown 3
+part "Light guide" {
+  // Clear windows for the three power lights, with the numbers 12, 5 and 3.3 on the back of the case, and a loose rod from each window to just above its light
+  // Prints in one piece with the lower half, as its second filament. Height 0 is the front of the motor board
+  material "Clear PETG" (density: 1270 kg/m3)
+  color "#8fe3a0"
+  made by print(multicolor: true, piece: "lower half")
+  use board = part("gauge_board.part")
+  // Front of the motor board to the front of the main board
+  param stack = 13.6 mm in 13..36 mm "Front board to rear board"
+  // why: 5.4 for the tall capacitor and 2 of air
+  param room = 7.5 mm in 7..14 mm "Room behind the rear board"
+  param back_t = 2.6 mm in 2.4..4 mm "Back thickness"
+  param skin = 0.6 mm in 0.4..1 mm "Case in front of the windows"
+  param rod = 2 mm in 1.6..2.2 mm "Rod, across"
+  // why: air round a rod keeps more of the light in it than plastic against plastic would
+  param air = 0.35 mm in 0.3..0.4 mm "Air round the rods"
+  param tip_gap = 0.6 mm in 0.3..1.5 mm "Above the lights"
+  let main_z = -stack
+  let main_back = main_z - board.board_t
+  let floor_z = main_back - room
+  let end_z = floor_z - back_t
+  // The lights stand 0.8 mm off the back of the board, in the order 12 V, 5 V, 3.3 V as seen from the front
+  let tip_z = main_back - 0.8 mm - tip_gap
+  let led_x = [0.9 mm, 4.4 mm, 7.9 mm]
+  let led_y = -20.55 mm
+  // why: the lights are 3.5 mm apart, too close for readable numbers, so the rods lean apart
+  let pad_x = [0.9 mm, 5.55 mm, 10.9 mm]
+  let pad_y = -21.8 mm
+  let base_y = -21.2 mm
+  sketch pad_plan on xy(end_z + skin) { pads = rect(3.7 mm, 3.8 mm, center: [pad_x[0], pad_y]) + rect(2.8 mm, 3.8 mm, center: [pad_x[1], pad_y]) + rect(4.7 mm, 3.8 mm, center: [pad_x[2], pad_y]) }
+  pads = extrude(pad_plan, back_t - skin)
+  sketch rod_low_0 on xy(floor_z - 0.2 mm) { r = rect(rod, rod, center: [pad_x[0], base_y]) }
+  sketch rod_high_0 on xy(tip_z) { r = rect(rod, rod, center: [led_x[0], led_y]) }
+  rod_0 = loft([rod_low_0, rod_high_0])
+  sketch rod_low_1 on xy(floor_z - 0.2 mm) { r = rect(rod, rod, center: [pad_x[1], base_y]) }
+  sketch rod_high_1 on xy(tip_z) { r = rect(rod, rod, center: [led_x[1], led_y]) }
+  rod_1 = loft([rod_low_1, rod_high_1])
+  sketch rod_low_2 on xy(floor_z - 0.2 mm) { r = rect(rod, rod, center: [pad_x[2], base_y]) }
+  sketch rod_high_2 on xy(tip_z) { r = rect(rod, rod, center: [led_x[2], led_y]) }
+  rod_2 = loft([rod_low_2, rod_high_2])
+  // The numbers go through the skin and are flush with the back
+  frame back_view = place(origin: [0, 0, end_z], z: [0, 0, -1], x: [-1, 0, 0])
+  sketch number_plan on back_view { numbers = text("12", height: 2.6 mm, stroke: 0.52 mm, at: [-pad_x[0], pad_y - 1.3 mm], align: center) + text("5", height: 2.6 mm, stroke: 0.52 mm, at: [-pad_x[1], pad_y - 1.3 mm], align: center) + text("3.3", height: 2.6 mm, stroke: 0.52 mm, at: [-pad_x[2], pad_y - 1.3 mm], align: center) }
+  numbers = extrude(number_plan, skin + 0.1 mm, down: true)
+  frame front_face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

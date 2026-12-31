@@ -1,0 +1,23 @@
+partdown 3
+part "Gauge panel, white labels" {
+  material "PETG"
+  color "#f4f4f1"
+  made by print(walls: 2, infill: 100, multicolor: true, piece: "gauges")
+
+  param label_t = 0.2 mm in 0.2..0.8 mm "White label thickness, one printed layer"
+  let shafts = [[-36.525 mm, 28.55 mm], [0.005 mm, 28.55 mm], [36.475 mm, 28.55 mm]]
+  // why: the panel prints face down, so the white is only in the first layer. The letters match the panel's
+  sketch label_plan on xz(0) {
+    tick = rect(0.7 mm, 2.6 mm, center: [0, 14.6 mm])
+    dial = turn(spin(tick, count: 4, step: 30 deg), -150 deg) + turn(spin(tick, count: 4, step: 30 deg), 60 deg)
+    dials = repeat(dial, at: shafts)
+    side_ticks = move(turn(tick, 30 deg) + turn(tick, -30 deg), by: [0.005 mm, 28.55 mm])
+    lit_dials = repeat(turn(spin(tick, count: 3, step: 30 deg), -30 deg), at: [[-36.525 mm, 28.55 mm], [36.475 mm, 28.55 mm]]) + move(tick, by: [0.005 mm, 28.55 mm])
+    title = text("GAUGES", height: 3.0 mm, stroke: 0.6 mm, at: [0 mm, 49.4 mm], align: center)
+    t1 = text("GPIO", height: 2.7 mm, stroke: 0.54 mm, at: [-36.525 mm, 5 mm], align: center)
+    t2 = text("MCP", height: 2.7 mm, stroke: 0.54 mm, at: [0 mm, 5 mm], align: center)
+    t3 = text("595", height: 2.7 mm, stroke: 0.54 mm, at: [36.475 mm, 5 mm], align: center)
+  }
+  labels = extrude(label_plan, label_t, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

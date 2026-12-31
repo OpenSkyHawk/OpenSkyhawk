@@ -1,0 +1,21 @@
+partdown 3
+part "0.91 inch display" {
+  material "PA12"
+  color "#1b3a6b"
+  // rough: weight is an estimate
+  mass 3 g
+  bought
+  designation "0.91 inch OLED module, 128 x 32, I2C"
+
+  // rough: board outline is from the module spec; the glass was never measured. Origin is the glass front
+  param plate_t = 5 mm in 2..6 mm "Plate thickness"
+
+  // Glass, with the circuit board behind it
+  sketch glass_plan on xy { glass = rect(30 mm, 11.5 mm) }
+  glass = extrude(glass_plan, 1.4 mm, down: true)
+  sketch board_plan on xy(-1.4 mm) { board = rect(38 mm, 12 mm) }
+  board = extrude(board_plan, 1.2 mm, down: true)
+  color glass.top "#07090c"
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

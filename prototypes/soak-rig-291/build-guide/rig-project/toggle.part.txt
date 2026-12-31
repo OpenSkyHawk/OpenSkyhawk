@@ -1,0 +1,33 @@
+partdown 3
+part "12 mm toggle switch" {
+  material "304 stainless"
+  color "#b4b8ba"
+  // rough: weight is an estimate
+  mass 28 g
+  bought
+  designation "MTS-10x-L1 toggle switch, 12 mm neck"
+
+  // rough: the body, neck length and lever were never measured; all of these are guesses
+  param plate_t = 5 mm in 2..6 mm "Plate thickness"
+  param web = 2.6 mm in 1.6..3 mm "Plate under the nut"
+  param body_w = 18 mm in 12..24 mm "Toggle body width"
+  param body_l = 28.5 mm in 14..34 mm "Toggle body height"
+  param body_deep = 20 mm in 12..32 mm "Toggle body depth"
+  // Body, screw terminals and locating pin
+  sketch body_plan on xy { box = rect(body_w, body_l, corner: 1 mm) }
+  body = extrude(body_plan, body_deep, down: true)
+  sketch terminal_plan on xy(-body_deep) { terminals = rect(7 mm, 24 mm) }
+  terminals = extrude(terminal_plan, 8 mm, down: true)
+  sketch pin_plan on xy { pin = circle(d: 3 mm, center: [0, 9.5 mm]) }
+  pin = extrude(pin_plan, 1.8 mm)
+  // Neck, nut and lever tilted up
+  sketch neck_plan on xy { neck = circle(d: 11.8 mm) }
+  neck = extrude(neck_plan, 9 mm)
+  sketch nut_plan on xy(web) { nut = ngon(6, across: 17 mm) }
+  nut = extrude(nut_plan, 2.2 mm)
+  lever = tube(along: [[0, 0, 6 mm], [0, 6.5 mm, 25 mm]], d: 5 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Ends of the legs that get a resistor or capacitor soldered on
+  frame leg_out = place(origin: [0 mm, -10 mm, -body_deep - 8.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

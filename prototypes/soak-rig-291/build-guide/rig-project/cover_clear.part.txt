@@ -1,0 +1,35 @@
+partdown 3
+part "Power board cover, clear light guides" {
+  material "PETG"
+  color "#e9f3f5"
+  made by print(walls: 3, infill: 100, multicolor: true, piece: "pdu_cover")
+
+  param slot_w = 3.4 mm in 2.4..4.2 mm "Clear slot height, along the row of lights"
+  param slot_l = 6 mm in 4..6.4 mm "Clear slot length, toward its label"
+  param dot_t = 1.2 mm in 0.6..2 mm "Straight part of the slot"
+  param top = 18 mm in 17..24 mm "Height of the cover's top"
+  param guide_low = 2.9 mm in 2..5 mm "Height of the guides' lower ends"
+  let light_y = -51.8 mm
+  // why: the slots sit further from the labels and from each other than the lights do
+  let dot_y = light_y - 2.8 mm
+  // One slot for each status light
+  sketch dot_plan on xy(top) { dots = repeat(rect(slot_w, slot_l), at: [[11 mm, dot_y], [16.8 mm, dot_y], [22.6 mm, dot_y], [28.4 mm, dot_y], [34.2 mm, dot_y]]) }
+  dots = extrude(dot_plan, dot_t, down: true)
+  // why: solid clear plastic from just above each light to its slot, in place of an air gap
+  sketch in_1 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [13.66 mm, light_y]) }
+  sketch out_1 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [11 mm, dot_y]) }
+  guide_1 = loft([in_1, out_1])
+  sketch in_2 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [16.7 mm, light_y]) }
+  sketch out_2 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [16.8 mm, dot_y]) }
+  guide_2 = loft([in_2, out_2])
+  sketch in_3 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [19.68 mm, light_y]) }
+  sketch out_3 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [22.6 mm, dot_y]) }
+  guide_3 = loft([in_3, out_3])
+  sketch in_4 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [24.4 mm, light_y]) }
+  sketch out_4 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [28.4 mm, dot_y]) }
+  guide_4 = loft([in_4, out_4])
+  sketch in_5 on xy(guide_low) { e = rect(1.4 mm, 2.6 mm, center: [26.65 mm, light_y]) }
+  sketch out_5 on xy(top - dot_t) { e = rect(slot_w - 0.8 mm, slot_l - 0.8 mm, center: [34.2 mm, dot_y]) }
+  guide_5 = loft([in_5, out_5])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

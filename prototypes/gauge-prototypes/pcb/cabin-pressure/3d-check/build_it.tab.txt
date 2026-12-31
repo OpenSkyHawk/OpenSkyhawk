@@ -1,0 +1,2142 @@
+{
+ "title": "Build it",
+ "about": "Print the first plate and test it, then make one gauge at a time",
+ "show": "build",
+ "format": "4.160",
+ "made": {
+  "cabin": "none"
+ },
+ "cut": {
+  "laser": {
+   "sheet": [
+    "495 mm",
+    "265 mm"
+   ],
+   "kerf": "0.15 mm"
+  }
+ },
+ "buy": [
+  {
+   "name": "{material} sheet, 1/8 in, black",
+   "parts": [
+    "backplate.part",
+    "test_back.part"
+   ],
+   "count": "{sheets}",
+   "note": "495 x 265 mm or larger, for: {parts}. Cast acrylic cuts cleanest.",
+   "inputs": [
+    "material = Black acrylic"
+   ]
+  },
+  {
+   "name": "{material} sheet, 1/8 in, translucent white",
+   "parts": [
+    "diffuser.part",
+    "test_diffuser.part"
+   ],
+   "count": "{sheets}",
+   "note": "495 x 265 mm or larger, for: {parts}. Translucent, as in the project's panels, so lights can come back later.",
+   "inputs": [
+    "material = White acrylic"
+   ]
+  },
+  {
+   "name": "{material} sheet, 1/8 in",
+   "parts": [
+    "edge_dial.part"
+   ],
+   "count": "{sheets}",
+   "note": "An offcut will do, for: {parts}. Cast acrylic engraves whitest. Cut the bench test's scrap from the same sheet.",
+   "inputs": [
+    "material = Clear acrylic"
+   ]
+  },
+  {
+   "name": "{material} sheet, 1/16 in, black over white",
+   "parts": [
+    "faceplate.part",
+    "alt_dial.part",
+    "turn_dial.part",
+    "cabin_dial.part",
+    "test_face.part",
+    "edge_backing.part"
+   ],
+   "count": "{sheets}",
+   "note": "Laser engraving stock, 495 x 265 mm or larger, for: {parts}.",
+   "inputs": [
+    "material = Two-ply acrylic"
+   ]
+  },
+  {
+   "name": "{material} sheet, 1/16 in",
+   "parts": [
+    "window.part"
+   ],
+   "count": "{sheets}",
+   "note": "An offcut will do, for: {parts}",
+   "inputs": [
+    "material = Clear acrylic"
+   ]
+  },
+  {
+   "name": "{material} filament, one color, for the first plate",
+   "parts": [
+    "test_board.part",
+    "test_oled_dial.part",
+    "test_drum_dial.part"
+   ],
+   "note": "About {parts.mass as mass} for the parts that only test: {parts}. The rest of that plate is real gauge parts, printed in the same PLA for now.",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "{material} filament, black",
+   "parts": [
+    "can.part",
+    "drum_can.part",
+    "stack_can.part",
+    "stack_ring.part",
+    "stack_long_ring.part",
+    "gauge_rear.part",
+    "plain_rear.part",
+    "drum_rear.part",
+    "bezel.part",
+    "cabin_bezel.part",
+    "front_ring.part",
+    "drum_motor_mount.part",
+    "drum_gear_cover.part",
+    "drum_motor_gear.part",
+    "motor_spacer.part",
+    "pin_spacer.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, white, for the lights",
+   "parts": [
+    "edge_rear.part",
+    "edge_reflector.part",
+    "deflector.part",
+    "lit_ring.part",
+    "screen_dial.part",
+    "drums_dial.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. A plain bright white throws back the most light. The two drift dials also need a little black for their front skin.",
+   "inputs": [
+    "material = White PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, white",
+   "parts": [
+    "index_sleeve.part",
+    "index_gear.part",
+    "drum_middle_gear.part",
+    "drum.part",
+    "carry_drum.part",
+    "hundreds_drum.part",
+    "ones_gear.part",
+    "carry_pinion.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Print the index motor gear in black.",
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} filament, white and black",
+   "parts": [
+    "turn_needle.part",
+    "drum_zero_disc.part",
+    "mark_disc.part",
+    "needle.part",
+    "alt_needle.part",
+    "alt_index.part",
+    "hub_cover.part",
+    "fit_strip.part",
+    "edge_shade.part"
+   ],
+   "note": "About {parts.mass as mass}, for: {parts}. Print the zero discs, the hub covers, the index's arm and the black shade in black.",
+   "inputs": [
+    "material = PLA"
+   ]
+  },
+  {
+   "name": "Thin stranded wire, about 28 AWG",
+   "note": "Four short wires for the side-lit gauge's screen, and the two cables inside the drum gauge, 120 mm each"
+  },
+  {
+   "name": "Circuit boards, 1.6 mm",
+   "parts": [
+    "gauge_board.part",
+    "stack_motor_board.part",
+    "stack_index_board.part",
+    "stack_main_board.part",
+    "screen_board.part",
+    "drum_board.part",
+    "drum_driver_board.part"
+   ],
+   "note": "These are fit models, with no circuit yet. Order none until the board has been drawn and a paper copy fits. Until then, print or cut one from 1.6 mm sheet to try the fit.\nThe cabin gauge's two boards are the exception: they are drawn in KiCad, and the model has their exports."
+  },
+  {
+   "name": "Everlight ITR20403 slotted sensor",
+   "parts": [
+    "slot_sensor.part"
+   ],
+   "note": "Through-hole. One each for the turning altimeter and the cabin gauge, and two for the radar altimeter. Get one spare, to test the tab with."
+  },
+  {
+   "name": "Pin header and socket rows, 2.54 mm, straight",
+   "note": "For the stacked boards. Cabin: two 6-pin sockets and two 6-pin headers. Radar altimeter: two plain 6-pin sockets, four 6-pin stacking sockets with long pins, two 6-pin headers, and a 5-pin socket and header.\nThe model has the usual 8.5 mm sockets and headers with a 2.5 mm base. Measure yours before you print the rings.",
+   "parts": [
+    "stack_socket.part",
+    "stack_header.part"
+   ]
+  },
+  {
+   "name": "Solder"
+  },
+  {
+   "name": "Super glue, gel"
+  },
+  {
+   "name": "Masking tape"
+  },
+  {
+   "name": "Thin card, 0.3 mm",
+   "note": "A small slip behind each motor, for pressing needles on"
+  },
+  {
+   "name": "Soft foam tape, about 1.5 mm thick",
+   "parts": [
+    "screen_foam.part"
+   ],
+   "note": "One strip behind each screen that goes in with its pins on"
+  }
+ ],
+ "tools": [
+  "Laser cutter",
+  "3D printer",
+  "Soldering iron",
+  "2 mm hex key",
+  "2.5 mm hex key",
+  "4 mm hex key",
+  "Small cross-head screwdriver",
+  "Calipers",
+  "Multimeter"
+ ],
+ "inputs": [
+  "drift.rear.stack_t = 7.9375 mm",
+  "altimeter.rear.stack_t = 7.9375 mm",
+  "drums.rear.stack_t = 7.9375 mm",
+  "turning.rear.stack_t = 7.9375 mm",
+  "cabin.rear.stack_t = 7.9375 mm",
+  "cabin.needle.lift = 1.2 mm",
+  "drift.needle.lift = 1.2 mm",
+  "altimeter.index_drive.gear_m = 0.8 mm",
+  "drift.board.board_t = 1.6 mm",
+  "drift_edge.dial.dial_t = 0.125 in",
+  "drift_edge.leds.high = 1.6 mm"
+ ],
+ "before": [
+  {
+   "title": "Choose where to start",
+   "note": "Make the first plate before anything else. It tests the drum drive and the screen's fit in one print.\nThe panel is cut once, and each gauge can be added later. Every gauge is closed by itself and comes out backward as one unit.\nDrift is a good first one: one motor and one board. Cabin tries the stacked boards.\nPrint only the parts that its steps name."
+  },
+  {
+   "title": "Try the board on paper",
+   "note": "The first plate's board stand-in checks the motor and the can. Paper checks a real layout once somebody has drawn one.\nPrint the board's outline and holes at full size and glue the paper to 1.6 mm card or plastic. Drill or punch the holes, and try the motor, the rear half and the can again.\nCheck that a real JST-XH plug goes in and out through the notch: 9-pin for the cabin gauge and the radar altimeter, 8-pin for the others.\nMeasure your real boards too. The can takes 1.45 to 1.75 mm."
+  },
+  {
+   "title": "Try side light on a scrap",
+   "note": "Do this before you print anything for the side-lit gauge. It needs one red 5050, some white card, and a scrap of the real clear 1/8 inch sheet.\nEngrave ten short marks and a few letters on a 41 mm disc of it, and lay it on black card, 5 mm above the table.\nLay the LED on the table facing up, just inside the disc's edge. Hold a strip of white card over the edge at 45 degrees, so it turns the light into the rim. Light the LED the way you do in your panels.\nLook in the dark, from where you would sit.\nGood: every mark is readable, the farthest is at least about a third as bright as the nearest, and the black between them stays black.\nAlso try it with white paper under the LED. If that helps clearly, cut a white paper disc for the front of the board.\nIf it stays too dim, don't build this version, and tell Claude what you saw."
+  },
+  {
+   "title": "Test your engraving sheet with a light",
+   "note": "The cabin and altimeter dials are cut from your 1/16 inch black and white sheet, and lit from behind. Nobody has tested yet how much light its white passes.\nEngrave a few marks on a scrap, and hold a red LED behind it in the dark: 8 mm away for the cabin dial, and 12 mm for the altimeter.\nGood: the marks glow evenly, and the black round them stays black.\nIf they stay too dim, tell Claude. The drift dials show the other way: printed white with a black skin."
+  },
+  {
+   "title": "Measure your clear sheet",
+   "note": "Cast sheet is often thinner than its name. The rear half's brackets follow Dial thickness, from 2.8 to 3.4 mm, so set it before you print."
+  },
+  {
+   "title": "Measure your screen",
+   "note": "The design follows the STEP file you found, with room for a board of {drift.screen.board_len as length:1} and 0.5 mm more at each end.\nMeasure your board's length and height, the header block's height, and how far the pins stick out behind it.\nThe glass sets the screen's place, so measure the glass too. If yours differs, change the screen part's sizes before you print. Never trim the module.\nThe holes in the panel don't depend on it."
+  },
+  {
+   "title": "Which way up each part prints",
+   "note": "No printed part needs supports with a 0.4 mm nozzle. The first plate uses 0.12 mm layers throughout. Use them for all drums, gears and needles later too.\nCans and the altimeter's long ring: closed side down, open side up. Short rings: either way. Pin spacers lie flat.\nRear halves: back face down. Front rings: window side down, tabs up.\nGear housing: each half lies on its big plain face.\nBezels and needles: front side down. The round cabin bezel lies on its back. The index motor gear prints with its long hub up.\nZero discs: all are the same part, a short arm with a tab. Flat front down, tab and hub up. Motor spacers lie flat, in two 0.2 mm layers.\nThe files lie the way each drum and pinion prints. The carry pinions lie on their 8 teeth, with the four long teeth on top. Turn on nothing that widens the first layer.\nPrint one pinion first. Its teeth should be clean, and the thin gap under the long teeth open.\nDrift dials: front face down, with black for the first three layers and white for the rest. One change of filament at 0.36 mm does it.\nWhite deflection rings: wide front face down. Lit front rings: window side down, like the black ones.\nSide-lit gauge: the rear half's back face goes down, the white light ring's flat front goes down, and the black shade's flat back goes down.\nTest parts: both dials go front face down, and the board stand-in front face down with its blocks up."
+  },
+  {
+   "title": "Test the tab on one sensor",
+   "note": "The altimeters and the cabin gauge find zero with a slotted sensor, the ITR20403. A tab on a black disc passes through its slot and breaks an infrared beam.\nSome black plastic lets infrared through. So before you print or build the rest, print one zero disc and hold its tab in the slot of one sensor.\nGood: the reading changes clearly and every time, and goes back when you take the tab out.\nIf it hardly changes, try another black filament, or paint the tab with a matte black paint and test again.\nAlso check the sensor against the board's holes. Two short posts under it go into the board. The model has them across the beam, as on the maker's drawing."
+  },
+  {
+   "title": "Test the small fits",
+   "note": "For the radar altimeter, slide the needle's slim hub through the index sleeve, and the sleeve through the hole in its dial. Both should spin freely with no rubbing.\nFor the drum gauge, the 2 mm pins should press into the housing, and the middle gear, the drums and the pinions should spin freely on them.\nChange each part's Pin hole or Bore if it doesn't."
+  },
+  {
+   "title": "Test the laser on scrap",
+   "note": "The engraving should just bare the white layer. Adjust the power until it does.\nCut a 20 mm square and measure it. The files already allow for a 0.15 mm cut, so set the kerf offset in your laser software to 0.\nRun the exhaust, and stay with the laser while it cuts acrylic."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "faceplate.part",
+    "alt_dial.part",
+    "turn_dial.part",
+    "cabin_dial.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Engrave the faceplate and dials",
+     "note": "Black side up, with the film off. Engrave the filled shapes until the white core shows.\nLeave the sheet where it is for the cutting.",
+     "do": {
+      "tool": "laser_engraver",
+      "on": "legend"
+     }
+    },
+    {
+     "title": "Cut them out",
+     "note": "Cut the blue holes first, then the red outline.",
+     "do": "laser_cutter"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "edge_dial.part"
+   ],
+   "inputs": [
+    "method = laser"
+   ],
+   "steps": [
+    {
+     "title": "Engrave the clear dial",
+     "note": "Engrave the filled shapes in the front, so they come out frosty white. Don't paint them.\nLeave the sheet where it is for the cutting.",
+     "do": {
+      "tool": "laser_engraver",
+      "on": "legend"
+     }
+    },
+    {
+     "title": "Cut it out",
+     "note": "Cut the blue hole first, then the red outline, in one clean pass if you can. The rim must come out clear and glossy, since the light goes in there. Don't touch or sand it.",
+     "do": "laser_cutter"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "First plate: print it and collect the rest",
+   "note": "Print the whole plate in one color of PLA, with 0.12 mm layers and your slicer's own settings. Nothing needs supports.\nFor the drums you need four M2.5 and two M3 inserts, one 28BYJ-48, three 2 mm steel pins, all 20 mm long. Chamfered or slightly rounded ends are fine.\nThe screws are two M2.5 x 8, two M2.5 x 12 and two M3 x 5. Two bits of 1.75 mm filament, 3.4 mm long, serve as pegs.\nFor the screen you need the module with its pins on, an X27.589, and a strip of soft foam.\nIf your first motor gear and middle gear turned out well, use them again. Nothing about them has changed.\nTry an insert in scrap first, with the iron at about 200 to 220 °C. PLA melts sooner than PETG, and goes soft at about 55 to 60 °C.",
+   "moves": [
+    {
+     "add": "plate.drive.rear",
+     "on": "back",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "First plate: drums",
+   "note": "Clear the digits and teeth with a needle. Look at the pair of teeth beside each notch, since they pass the turn on.\nRun a 2 mm drill through each drum by hand, and check that each spins freely on the pin.\nPress the two pegs into the ones gear, put a little super glue on its flat side, and press it on the flat side of the ones drum. The pegs set its angle.\nMelt two M2.5 inserts into the back of the shell, for the housing.\nSlide the hundreds, the tens and the ones on a 20 mm pin, gear at the right, and snap the pin into the shell from the front. If it won't go, file the slots' mouth. Don't force it.\nGood: the pin rests on both sides of the opening, hardly slides, and stays in when you turn the shell over.",
+   "moves": [
+    {
+     "add": "plate.drive.pegs",
+     "on": "plate.drive.ones_gear",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "plate.drive.ones_gear",
+     "on": "plate.drive.right_drum",
+     "from": "+x",
+     "glue": true
+    },
+    {
+     "add": "plate.drive.mount_inserts",
+     "on": "plate.drive.rear",
+     "from": "-z",
+     "up": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "plate.drive.left_drum",
+     "on": "plate.drive.pin",
+     "from": "+x"
+    },
+    {
+     "add": "plate.drive.middle_drum",
+     "on": "plate.drive.pin",
+     "from": "+x"
+    },
+    {
+     "add": "plate.drive.right_drum",
+     "on": "plate.drive.pin",
+     "from": "+x"
+    },
+    {
+     "add": "plate.drive.pin",
+     "on": "plate.drive.rear",
+     "from": "+z",
+     "up": "+z",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "First plate: pinions and gears",
+   "note": "Slide the two carry pinions into the cover, the long one at the left, and push another 20 mm pin through both from the right. Both should spin freely.\nMelt two M3 inserts into the motor's half from the motor side, and two M2.5 inserts into its posts.\nLay the middle gear in that half, small gear toward the motor, and then the motor gear, hub toward the motor. They can't go in later.\nClose the cover with two M2.5 x 8 screws. Push the last 20 mm pin through the middle gear from the right, until it sits just below the wall.",
+   "moves": [
+    {
+     "add": "plate.drive.pinion_2",
+     "on": "plate.drive.gear_cover",
+     "from": "+z"
+    },
+    {
+     "add": "plate.drive.pinion_1",
+     "on": "plate.drive.gear_cover",
+     "from": "+z"
+    },
+    {
+     "add": "plate.drive.carry_pin",
+     "on": "plate.drive.gear_cover",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "plate.drive.motor_inserts",
+     "on": "plate.drive.mount",
+     "from": "+x",
+     "up": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "plate.drive.cover_inserts",
+     "on": "plate.drive.mount",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "plate.drive.middle_gear",
+     "on": "plate.drive.mount",
+     "from": "-x"
+    },
+    {
+     "add": "plate.drive.motor_gear",
+     "on": "plate.drive.middle_gear",
+     "from": "-x"
+    },
+    {
+     "add": "plate.drive.gear_cover",
+     "on": "plate.drive.mount",
+     "from": "-x"
+    },
+    {
+     "add": "plate.drive.cover_screws",
+     "on": "plate.drive.gear_cover",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "plate.drive.gear_pin",
+     "on": "plate.drive.middle_gear",
+     "from": "+x",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "First plate: set the digits",
+   "note": "Turn the drums by hand until they show 0 5 5. Then no drum is about to carry.\nOn each pinion, turn two of the four long teeth toward the drums, so that they will lie against the smooth rim.\nPush the housing on from behind and wiggle the drums until all the teeth drop in. Drive in two M2.5 x 12 screws.\nGood: all three digits sit straight. If one sits half a digit off, its pinion is one tooth out, so pull the housing back and try again.\nBefore the motor goes in, turn the ones drum by its gear, slowly, for at least 25 turns forward and 25 back.\nGood: the tens moves one digit each time the ones passes from 9 to 0, and stays still in between. The hundreds does the same after ten turns.\nWhile the ones drum shows 5, try to turn the tens by hand. It should rock a few degrees and no more.",
+   "moves": [
+    {
+     "add": "plate.drive.mount",
+     "on": "plate.drive.rear",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "plate.drive.mount_screws",
+     "on": "plate.drive.gear_cover",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "First plate: read the digits",
+   "note": "Lay the drum dial in with its notch on the key.\nGood: the drums still turn freely, and the digits read straight in the opening at arm's length.\nThe digits are only recessed, so look with light from one side. For contrast, rub paint into them and wipe the face.",
+   "moves": [
+    {
+     "add": "plate.drive.dial_print",
+     "on": "plate.drive.rear",
+     "from": "+z",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "First plate: motor",
+   "note": "Line the motor gear up with the round window. Slide the 28BYJ-48 in from the right so its shaft enters the gear, and use the two M3 x 5 screws.\nRock the ones drum gently between the two points where it starts to push the motor. Never turn it further, or you can strip the motor's gears.\nGood: the ones digit moves less than half a digit in all. The design expects about 5° to 17°, but the motor's share is a guess.\nThis shows fit and play, but not wear.",
+   "moves": [
+    {
+     "add": "plate.drive.motor_shaft",
+     "on": "plate.drive.motor",
+     "from": "-x"
+    },
+    {
+     "add": "plate.drive.motor",
+     "on": "plate.drive.mount",
+     "from": "+x"
+    },
+    {
+     "add": "plate.drive.motor_screws",
+     "on": "plate.drive.motor",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "First plate: set the screen in",
+   "note": "Hold it with the glass forward, the pins at the right and the black header at the back. The word PINS on the shell marks that end.\nStick the foam on the bar across the shell. Lower the screen in from the front, so its four pins go down the channel at the right.\nLay the screen's dial in with its notch on the key. Its pocket fits round the glass and sets the screen's place.\nGood: the dial sits flat with no rocking, no corner of the screen's board touches plastic, and the whole opening shows glass.\nTurned the other way, the header has no room, so the dial can't sit flat.",
+   "moves": [
+    {
+     "add": "plate.oled.rear",
+     "on": "plate.drive.rear",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "plate.oled.foam",
+     "on": "plate.oled.rear",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "plate.oled.screen",
+     "on": "plate.oled.rear",
+     "from": "+z"
+    },
+    {
+     "add": "plate.oled.dial_print",
+     "on": "plate.oled.rear",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "First plate: pins and board",
+   "note": "Push the X27.589 into the printed board from the back, the side with the blocks. It should go in with light finger pressure and sit flat.\nLay the board on the back of the shell, with the screen's four pins through its four holes. Tape it on for now.\nGood: the pins go in without bending and come out about 0.8 mm behind the board, and the board lies flat all round.\nIf the motor or the pins won't go in, raise the board's Extra on the motor's holes by 0.1 mm.\nDon't solder anything to this board. It is only plastic.",
+   "moves": [
+    {
+     "add": "plate.oled.motor",
+     "on": "plate.oled.board",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "plate.oled.board",
+     "on": "plate.oled.rear",
+     "from": "-z"
+    }
+   ],
+   "inputs": [
+    "plate.oled.board.allow = 0.3 mm"
+   ]
+  },
+  {
+   "title": "Later test: shaft holes",
+   "note": "The notch marks the {tests.shaft_strip.first_d as length:1} hole, and each next one is {tests.shaft_strip.step as length:1} larger.\nPress each hole straight onto a motor's shaft, starting from the largest.\nPick the first that grips firmly. Set the needles' Shaft hole to it.",
+   "moves": [
+    {
+     "add": "tests.shaft_strip",
+     "on": "plate.drive.rear",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Later test: panel hole",
+   "note": "Cut one 58 mm square from each of the three panel sheets, and print one bezel. Each square has the real {drift.bezel.panel_hole as length:1} hole, plain and round.\nStack them and push the first plate's screen shell in from behind. Lay the bezel on the front, and drop its four M2 screws through.\nGood: the tube slides in by hand with no force and hardly moves sideways. All four screws pass inside the hole's edge, and the bezel covers the edge all round.\nIf it's tight or sloppy, change the bezel's Round hole through the panel by 0.1 mm. Every panel layer and every gauge follows.",
+   "moves": [
+    {
+     "add": "tests.back",
+     "on": "plate.drive.rear",
+     "from": "+z"
+    },
+    {
+     "add": "tests.diffuser",
+     "on": "tests.back",
+     "from": "+z"
+    },
+    {
+     "add": "tests.face",
+     "on": "tests.diffuser",
+     "from": "+z"
+    }
+   ],
+   "inputs": [
+    "drift.bezel.panel_hole = 53.2 mm"
+   ]
+  },
+  {
+   "title": "Stack the layers",
+   "note": "Set the test prints aside first.\nLay the white diffuser on the backplate, then the faceplate, engraving up.\nLine up the four round holes. All four are the same size, {drift.bezel.panel_hole as length:1}, in every layer. Tape the edges for now.",
+   "moves": [
+    {
+     "add": "diffuser",
+     "on": "back",
+     "from": "-y",
+     "up": "-y",
+     "past": [
+      "plate",
+      "tests"
+     ]
+    },
+    {
+     "add": "face",
+     "on": "diffuser",
+     "from": "-y",
+     "past": [
+      "plate",
+      "tests"
+     ]
+    }
+   ],
+   "inputs": [
+    "drift.bezel.panel_hole = 53.2 mm"
+   ]
+  },
+  {
+   "title": "Drift: fit the inserts",
+   "note": "Four M2 inserts go in the rear half from the front, for the bezel. Two M2.5 inserts go in from behind, for the can.\nHeat the iron to about 240 °C, and stop when each is flush.",
+   "moves": [
+    {
+     "add": "drift.bezel_inserts",
+     "on": "drift.rear",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drift.can_inserts",
+     "on": "drift.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Drift: set the screen in",
+   "note": "Stick the foam strip on the bar across the rear half.\nHold the screen with the glass forward, the pins at the right and the black header at the back. The word PINS on the rear half marks that end.\nLower it in from the front, so its four pins go down the channel at the right. It touches only the foam until the dial holds it by its glass.\nMask the glass with black tape round the digits. The module sits upside down, so its picture has to be turned half a turn.",
+   "moves": [
+    {
+     "add": "drift.foam",
+     "on": "drift.rear",
+     "from": "-y",
+     "up": "-y",
+     "glue": true
+    },
+    {
+     "add": "drift.screen",
+     "on": "drift.rear",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Drift: solder the board",
+   "note": "Push the X27.589 onto the back of the gauge board. Its shaft, three plastic pegs and four pins come through, and its small pads rest on the board.\nHold it flat against the board, and solder the four pins from the front.\nThe 8-pin connector goes on the back, in the row at the edge. Keep parts on the back out of the motor's outline, since the gap there is only 0.3 mm.\nThe 8 red LEDs go on the other side, the one that faces the dial, where the model shows them. Two sit below the screen. They are two strings of four, with about 240 ohm each on 12 V. That value is calculated, not tested. The strings of five with 120 ohm are bench-tested. Leave the six small holes just above the shaft empty. They are for the altimeters' zero sensor. The board is only a fit model for now. Once there is a real one, light them all before you close anything.",
+   "moves": [
+    {
+     "add": "drift.motor",
+     "on": "drift.board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "drift.plug",
+     "on": "drift.board",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drift.leds",
+     "on": "drift.board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Drift: board, dial and needle",
+   "note": "Lay the board on the back of the rear half, with the screen's four pins through its four holes.\nLay the white deflection ring in, slope toward you, round the LEDs. Run a drop of glue at three spots under its rim. It stays low, so light also passes over it, out to the panel. It covers only the upper part, since the screen needs the rest.\nBlacken the pocket at the dial's back and the edges of its opening with marker, so less light reaches the screen's glass.\nLay the dial in with its notch on the key. Its pocket fits round the glass and puts the screen in its place.\nHold the dial down, so the screen lies against it. Only then solder the four pins from behind.\nRun the motor counterclockwise to its stop, slowly. Point the needle 22.5° to the left of straight down.\nRest the motor's back flat on the bench while you press, with the can off. Pressing with nothing behind the motor would pull on its solder joints.\nPress it on over a {drift.needle.lift as length:1} spacer, then glue the hub cover on.",
+   "moves": [
+    {
+     "add": "drift.board",
+     "on": "drift.rear",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "drift.deflector",
+     "on": "drift.rear",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "drift.dial",
+     "on": "drift.rear",
+     "from": "-y"
+    },
+    {
+     "add": "drift.needle",
+     "on": "drift.motor",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "drift.cover",
+     "on": "drift.needle",
+     "from": "-y",
+     "glue": true
+    }
+   ],
+   "inputs": [
+    "drift.needle.lift = 1.2 mm"
+   ]
+  },
+  {
+   "title": "Drift: close the front",
+   "note": "Peel the film off the clear window, wipe it, and glue its edge into the front ring.\nPush the ring's four tabs into the rear half until three of them click. The gauge is now closed, with no bezel needed.\nThis ring is white, and its short feet pass through the dial's rim, so it takes up light and glows a little over the dial.",
+   "moves": [
+    {
+     "add": "drift.front_ring",
+     "on": "drift.dial",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "drift.window",
+     "on": "drift.front_ring",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Drift: close the back",
+   "note": "Put the can on, with its notch over the connector. Its rim holds the edge of the board, and nothing presses on the motor.\nTighten the two M2.5 x {drift.can_screws.length as length} screws gently. A small even gap is meant to stay between the can and the rear half.\nThe can comes off again without unplugging the cable.\nTo take the screen out later, take off the can, the needle and the dial, and unsolder its four pins. The board and the screen then come apart.",
+   "moves": [
+    {
+     "add": "drift.can",
+     "on": "drift.board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "drift.can_screws",
+     "on": "drift.can",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "drift.can_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Drift: mount it",
+   "note": "Push the gauge into the upper left hole from behind, with its connector at the bottom.\nLay the bezel on from the front and drive in four M2 x {drift.bezel_screws.length as length} screws. Tighten them evenly and gently, so the acrylic doesn't crack.\nThe screws pass between the gauge and the edge of the hole. The gauge is closed without the bezel, but the bezel holds it in the panel.\nPlug the cable in from behind.",
+   "moves": [
+    {
+     "add": "drift.rear",
+     "on": "back",
+     "from": "+y",
+     "up": "-y"
+    },
+    {
+     "add": "drift.bezel",
+     "on": "face",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "drift.bezel_screws",
+     "on": "drift.bezel",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "drift.bezel_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Cabin: fit the inserts",
+   "note": "Four M2 inserts go in the rear half from the front, for the bezel. Two M2.5 inserts go in from behind, for the can.\nHeat the iron to about 240 °C, and stop when each is flush.\nThe cabin gauge's sizes are still guesses.",
+   "moves": [
+    {
+     "add": "cabin.bezel_inserts",
+     "on": "cabin.rear",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "cabin.can_inserts",
+     "on": "cabin.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Cabin: solder both boards",
+   "note": "This gauge has two boards, and the model shows them as they come out of their KiCad files. The front one carries the motor, its driver chip, the LEDs and the zero sensor. The rear one has the power parts and the connector.\nSolder the small parts first, with the chips. The pin rows come next: the two 6-pin headers go on the back of the front board, and the two 6-pin sockets on the front of the rear board. Fit them together while you solder, so they line up. Slide a 0.8 mm spacer strip onto each header first.\nSolder the slotted sensor flat on the front of the front board, just above the center hole. Cut its four leads off close behind the board, so the joints stand no more than 0.5 mm. They end up under the motor.\nLay the 0.4 mm spacer on the back, with its window over those joints, and then the X27.589. Hold it flat and solder its four pins from the front. Leave this motor's stop in.\nThe 9-pin connector goes on the back of the rear board. Trim its pins to 0.8 mm, and the jumper's two pins beside it as short as you can.\nLight the LEDs and test the sensor before you close anything.",
+   "moves": [
+    {
+     "add": "cabin.driver",
+     "on": "cabin.board",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "cabin.zero_sensor",
+     "on": "cabin.board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "cabin.spacer",
+     "on": "cabin.board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "cabin.motor",
+     "on": "cabin.spacer",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "cabin.leds",
+     "on": "cabin.board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "cabin.pin_spacers",
+     "on": "cabin.board",
+     "from": "+y"
+    },
+    {
+     "add": "cabin.plug",
+     "on": "cabin.main_board",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ],
+   "inputs": [
+    "cabin.pin_spacers.t = 0.8 mm"
+   ]
+  },
+  {
+   "title": "Cabin: board, dial and needle",
+   "note": "Lay the front board on the back of the rear half, from behind. The joints of the side rows go into its two side pockets.\nPress the zero disc onto the shaft, with its tab toward the board. Turn it round gently: the tab must pass through the slot and touch nothing.\nLay the white deflection ring in, slope toward you, round the LEDs, with its gaps at the sides. Run a drop of glue at three spots under its rim. It stays low, so light also passes over it, out to the panel.\nLay the dial on the ten posts, with its notch on the key.\nPress the needle on so that its notch drops over the rib in the disc's well. It fits only one way, and the tab then lies behind the needle's blade. So the sensor sees it with the needle straight up.\nRest the motor's back flat on the bench while you press, with the can off. Pressing with nothing behind the motor would pull on its solder joints.\nUse a {cabin.needle.lift as length:1} spacer under the needle, then glue the hub cover on.",
+   "moves": [
+    {
+     "add": "cabin.board",
+     "on": "cabin.rear",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "cabin.zero_disc",
+     "on": "cabin.motor",
+     "from": "-y",
+     "up": "-y",
+     "by": "press"
+    },
+    {
+     "add": "cabin.deflector",
+     "on": "cabin.rear",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "cabin.dial",
+     "on": "cabin.rear",
+     "from": "-y"
+    },
+    {
+     "add": "cabin.needle",
+     "on": "cabin.zero_disc",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "cabin.cover",
+     "on": "cabin.needle",
+     "from": "-y",
+     "glue": true
+    }
+   ],
+   "inputs": [
+    "cabin.needle.lift = 1.2 mm"
+   ]
+  },
+  {
+   "title": "Cabin: close the front",
+   "note": "Peel the film off the clear window, wipe it, and glue its edge into the front ring.\nPush the ring's four tabs into the rear half until three of them click. The gauge is now closed, with no bezel needed.\nThis ring is white, and its short feet pass through the dial's rim, so it takes up light and glows a little over the dial.",
+   "moves": [
+    {
+     "add": "cabin.front_ring",
+     "on": "cabin.dial",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "cabin.window",
+     "on": "cabin.front_ring",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Cabin: close the back",
+   "note": "Lay the ring on the front board, with its two screw bosses over the inserts. Its two thin places go beside the rows of pins.\nPush the rear board on, so both headers go into their sockets. Look from the side: every pin must be in, and none may stick out past the end of its socket.\nPut the can on, with its notch over the connector. Nothing presses on the motor.\nTighten the two M2.5 x {cabin.can_screws.length as length} screws gently. A small even gap is meant to stay at each joint.\nThe can comes off again without unplugging the cable.",
+   "moves": [
+    {
+     "add": "cabin.ring",
+     "on": "cabin.board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "cabin.main_board",
+     "on": "cabin.ring",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "cabin.can",
+     "on": "cabin.main_board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "cabin.can_screws",
+     "on": "cabin.can",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "cabin.can_screws.length = 20 mm"
+   ]
+  },
+  {
+   "title": "Cabin: mount it",
+   "note": "Push the gauge into the lower right hole from behind, with its connector at the bottom.\nLay the bezel on from the front and drive in four M2 x {cabin.bezel_screws.length as length} screws. Tighten them evenly and gently, so the acrylic doesn't crack.\nThe screws pass between the gauge and the edge of the hole. The gauge is closed without the bezel, but the bezel holds it in the panel.\nPlug the cable in from behind.",
+   "moves": [
+    {
+     "add": "cabin.rear",
+     "on": "back",
+     "from": "+y",
+     "up": "-y"
+    },
+    {
+     "add": "cabin.bezel",
+     "on": "face",
+     "from": "-y",
+     "up": "-y",
+     "past": [
+      "plate"
+     ]
+    },
+    {
+     "add": "cabin.bezel_screws",
+     "on": "cabin.bezel",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "cabin.bezel_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Altimeter: free two spare motors",
+   "note": "Both pointers need an X27.589 with no end stop.\nWe haven't tested this, and we don't know where the stop is inside an X27. We found no maker's drawing or guide that shows how to take it out.\nOpenHornet's standby altimeter lists a modified motor of this kind, so it looks possible.\nStart with one spare motor that you can afford to lose. Photograph every layer as you open it, and look for a small bump on the output gear or in the case that ends its travel.\nRemove as little as you can, clear every crumb, and close it again.\nIt should then turn freely many times, both ways, with no click or tight spot. If it doesn't, stop here.",
+   "show": [
+    "altimeter.needle_motor",
+    "altimeter.index_motor"
+   ]
+  },
+  {
+   "title": "Altimeter: fit the inserts",
+   "note": "Four M2 inserts go in the rear half from the front, for the bezel. Two M2.5 inserts go in from behind, for the can.\nHeat the iron to about 240 °C, and stop when each is flush.",
+   "moves": [
+    {
+     "add": "altimeter.bezel_inserts",
+     "on": "altimeter.rear",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.can_inserts",
+     "on": "altimeter.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Altimeter: solder the three boards",
+   "note": "This gauge has three boards. The front one is the same as the cabin gauge's, with the needle's motor. The middle one is its own design, for the index's motor. The main one at the back is the same in every gauge.\nSolder one slotted sensor flat on the front of the front and middle boards, before the motors. Cut its four leads off close behind the board, so the joints stand no more than 0.5 mm. They end up under the motor.\nLay a 0.4 mm spacer on the back of each of these boards, with its window over those joints, and then the motor. Solder the motors' pins from the front.\nFront board to middle board, 18.4 mm: a plain 6-pin socket at each side of the front board, and a loose stacking socket plugged into it. The middle board has a stacking socket at each side, soldered from the front, with its long pins toward the front board.\nMiddle board to main board, 13 mm: the same stacking sockets take the 6-pin headers of the main board. The 5-pin row serves only the index's motor and its sensor. Slide a 2 mm spacer strip onto each of these headers.\nPress a zero disc on the middle board's shaft, with its tab toward the board. Turn it round once: the tab must pass through the slot and touch nothing.\nThe 9-pin connector goes on the back of the main board. Trim its pins to 0.8 mm, since the index's motor sits just in front of them.\nThe 8 red LEDs go on the front board, on the side that faces the dial. The boards are only fit models for now. Once there are real ones, light the LEDs and test both sensors before you close anything.",
+   "moves": [
+    {
+     "add": "altimeter.zero_sensors[0]",
+     "on": "altimeter.needle_board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.zero_sensors[1]",
+     "on": "altimeter.index_board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.spacers[0]",
+     "on": "altimeter.needle_board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "altimeter.needle_motor",
+     "on": "altimeter.spacers[0]",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "altimeter.spacers[1]",
+     "on": "altimeter.index_board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "altimeter.index_motor",
+     "on": "altimeter.spacers[1]",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "altimeter.sockets",
+     "on": "altimeter.needle_board",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.loose_sockets",
+     "on": "altimeter.sockets",
+     "from": "+y"
+    },
+    {
+     "add": "altimeter.long_sockets",
+     "on": "altimeter.index_board",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.mid_socket",
+     "on": "altimeter.index_board",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.headers",
+     "on": "altimeter.main_board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.mid_header",
+     "on": "altimeter.main_board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.pin_spacers",
+     "on": "altimeter.headers",
+     "from": "-y"
+    },
+    {
+     "add": "altimeter.mid_spacer",
+     "on": "altimeter.mid_header",
+     "from": "-y"
+    },
+    {
+     "add": "altimeter.plug",
+     "on": "altimeter.main_board",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.leds",
+     "on": "altimeter.needle_board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "altimeter.index_disc",
+     "on": "altimeter.index_motor",
+     "from": "-y",
+     "up": "-y",
+     "by": "press"
+    }
+   ],
+   "inputs": [
+    "altimeter.ring.length = 20 mm",
+    "altimeter.low_ring.length = 14.6 mm",
+    "altimeter.pin_spacers.t = 2 mm"
+   ]
+  },
+  {
+   "title": "Altimeter: stack the motor boards",
+   "note": "Lay the front board on the rear half, then the long ring with its open rim on the board and its plate at the back.\nPush the middle board on, so both side rows go in. Look from the side: every pin must be in.\nPut a slip of 0.3 mm card on the long ring's plate first, so the needle's motor is backed while you press parts on.\nLeave the main board off for now. The index's motor needs the bench behind it in the next step.",
+   "moves": [
+    {
+     "add": "altimeter.needle_board",
+     "on": "altimeter.rear",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "altimeter.ring",
+     "on": "altimeter.needle_board",
+     "from": "+y"
+    },
+    {
+     "add": "altimeter.index_board",
+     "on": "altimeter.ring",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Altimeter: zero disc and gears",
+   "note": "Hold the stack together and rest the back of the index's motor flat on the bench while you press.\nPress the second zero disc, the same part as the first, on the center shaft, with its tab toward the board. Turn it round once: the tab must pass through the slot and touch nothing.\nPut the black gear's long hub down through its hole in the front board, below the center. Turn it gently until its notch drops over the rib in the back disc's well, then press it home on the lower shaft. A drop of glue in the well keeps it there.\nThe gear turns above the front disc and must not touch it.\nLower the index sleeve over the center shaft until the two gears mesh.",
+   "moves": [
+    {
+     "add": "altimeter.zero_disc",
+     "on": "altimeter.needle_motor",
+     "from": "-y",
+     "up": "-y",
+     "by": "press"
+    },
+    {
+     "add": "altimeter.index_drive",
+     "on": "altimeter.index_motor",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "altimeter.sleeve",
+     "on": "altimeter.rear",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Altimeter: close the back",
+   "note": "Lay the short ring on the middle board, and push the main board on, so its three rows go in. Look from the side: every pin must be in.\nClose it with the can and two M2.5 x {altimeter.can_screws.length as length} screws, tightened gently. A small even gap is meant to stay at each joint.",
+   "moves": [
+    {
+     "add": "altimeter.low_ring",
+     "on": "altimeter.index_board",
+     "from": "+y"
+    },
+    {
+     "add": "altimeter.main_board",
+     "on": "altimeter.low_ring",
+     "from": "+y"
+    },
+    {
+     "add": "altimeter.can",
+     "on": "altimeter.main_board",
+     "from": "+y"
+    },
+    {
+     "add": "altimeter.can_screws",
+     "on": "altimeter.can",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "altimeter.can_screws.length = 40 mm"
+   ]
+  },
+  {
+   "title": "Altimeter: dial, index and needle",
+   "note": "Lay the white deflection ring in, slope toward you, round the LEDs. Run a drop of glue at three spots under its rim. It stays low, so light also passes over it, out to the panel.\nLay the dial on the ten posts, with its notch on the key. The hole in the dial guides the sleeve.\nTurn the index's motor until its tab sits in the middle of the back sensor's slot. Point the index straight down at 0, and press it on.\nSlide the needle's slim hub down through the sleeve, and turn it gently until its notch drops over the rib in the disc's well. Then press it onto the motor's shaft. It fits only one way.\nThe needle needs about 0.9 mm of air above the index. Run them past each other to check.",
+   "moves": [
+    {
+     "add": "altimeter.deflector",
+     "on": "altimeter.rear",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "altimeter.dial",
+     "on": "altimeter.rear",
+     "from": "-y"
+    },
+    {
+     "add": "altimeter.index",
+     "on": "altimeter.sleeve",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "altimeter.needle",
+     "on": "altimeter.needle_motor",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Altimeter: test both zeros",
+   "note": "Come up to each sensor from the same side every time, and note where the pointer stops. Do it ten times.\nThe index has a little gear play, so its last move should always go the same way.\nThe front sensor stands among the red LEDs, so do it once with them off and once at full brightness. The place should stay the same.\nNothing stops either pointer now. Both can turn past 5,000 ft and back round to 0.",
+   "show": [
+    "altimeter.zero_disc",
+    "altimeter.index_disc",
+    "altimeter.zero_sensors"
+   ]
+  },
+  {
+   "title": "Altimeter: close the front",
+   "note": "Peel the film off the clear window, wipe it, and glue its edge into the front ring.\nPush the ring's four tabs into the rear half until three of them click. The gauge is now closed, with no bezel needed.\nThis ring is white, and its short feet pass through the dial's rim, so it takes up light and glows a little over the dial.",
+   "moves": [
+    {
+     "add": "altimeter.front_ring",
+     "on": "altimeter.dial",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "altimeter.window",
+     "on": "altimeter.front_ring",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Altimeter: mount it",
+   "note": "Push the gauge into the upper right hole from behind, with its connector at the bottom.\nLay the bezel on from the front and drive in four M2 x {altimeter.bezel_screws.length as length} screws. Tighten them evenly and gently, so the acrylic doesn't crack.\nThe screws pass between the gauge and the edge of the hole. The gauge is closed without the bezel, but the bezel holds it in the panel.\nPlug the cable in from behind.",
+   "moves": [
+    {
+     "add": "altimeter.rear",
+     "on": "back",
+     "from": "+y",
+     "up": "-y"
+    },
+    {
+     "add": "altimeter.bezel",
+     "on": "face",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "altimeter.bezel_screws",
+     "on": "altimeter.bezel",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "altimeter.bezel_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Drift drums: digits and zero disc",
+   "note": "This is the drift gauge again, with real number drums. The digits are recessed in them for now.\nFor contrast, rub paint into the digits and wipe the face.\nGlue the thin black zero disc on the plain side of the hundreds drum. Its gap has to be opposite the 0.\nPress the two filament pegs into the ones gear, and glue its flat side to the flat side of the ones drum. The pegs set its angle.",
+   "moves": [
+    {
+     "add": "drums.zero_disc",
+     "on": "drums.left_drum",
+     "from": "-x",
+     "glue": true,
+     "up": "-y"
+    },
+    {
+     "add": "drums.pegs",
+     "on": "drums.ones_gear",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": "drums.ones_gear",
+     "on": "drums.right_drum",
+     "from": "+x",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Drift drums: load the pin",
+   "note": "Slide the hundreds drum, the tens and then the ones on a 20 mm pin, with the ones gear at the right.\nEach should spin freely and by itself. Nothing joins them yet.",
+   "moves": [
+    {
+     "add": "drums.left_drum",
+     "on": "drums.pin",
+     "from": "+x"
+    },
+    {
+     "add": "drums.middle_drum",
+     "on": "drums.pin",
+     "from": "+x"
+    },
+    {
+     "add": "drums.right_drum",
+     "on": "drums.pin",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Drift drums: set the drums in",
+   "note": "Melt in four M2 inserts beside the screw slots from the front, for the bezel. Eight M2.5 inserts go in from behind, for the housing, the board and the can.\nPress the pin's ends into the two slots until they click. The drums should still spin freely.",
+   "moves": [
+    {
+     "add": "drums.bezel_inserts",
+     "on": "drums.rear",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.mount_inserts",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.can_inserts",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.board_inserts[0]",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.board_inserts[1]",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.board_inserts[2]",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.pin",
+     "on": "drums.rear",
+     "from": "-y",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Drift drums: needle board, dial and needle",
+   "note": "Solder the X27.589 to the needle board from the front, the same way as on the other gauges. Four red 5050 LEDs go on that same front, and look through the openings in the rear half. Trim the joints and the connector's pins low.\nDrop the four 3 mm flat-top LEDs in from the front, beside the drums, with their legs bent flat into the grooves. Sleeve the legs so they can't touch. Wire them one after another as a string of their own, up to the needle board. About 240 ohm at 12 V, calculated only, so measure the current. Glue their rims once they light.\nThree M2.5 x {drums.board_screws.length as length} screws hold the board. Check that the drums still turn freely.\nLay the white deflection ring in, slope toward you, round the LEDs. Run a drop of glue at three spots under its rim. It stays low, so light also passes over it, out to the panel. It covers only the upper part.\nLay the dial in with its notch on the key. The digits should sit about 0.3 mm behind the dial and never touch it.\nRun the motor counterclockwise to its stop, and point the needle 22.5° to the left of straight down.\nDo this now, while the motor's back can rest on the bench. Press the needle on over a {drums.needle.lift as length:1} spacer, then glue the hub cover on.",
+   "moves": [
+    {
+     "add": "drums.needle_motor",
+     "on": "drums.board",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "drums.leds",
+     "on": "drums.board",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.board",
+     "on": "drums.rear",
+     "from": "+y"
+    },
+    {
+     "add": "drums.board_screws[0]",
+     "on": "drums.board",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drums.board_screws[1]",
+     "on": "drums.board",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drums.board_screws[2]",
+     "on": "drums.board",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drums.low_leds",
+     "on": "drums.rear",
+     "from": "-y",
+     "up": "-y",
+     "glue": true
+    },
+    {
+     "add": "drums.deflector",
+     "on": "drums.rear",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "drums.dial",
+     "on": "drums.rear",
+     "from": "-y"
+    },
+    {
+     "add": "drums.needle",
+     "on": "drums.needle_motor",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "drums.cover",
+     "on": "drums.needle",
+     "from": "-y",
+     "glue": true
+    }
+   ],
+   "inputs": [
+    "drums.needle.lift = 1.2 mm",
+    "drums.board_screws.length = 5 mm"
+   ]
+  },
+  {
+   "title": "Drift drums: close the front",
+   "note": "Peel the film off the clear window, wipe it, and glue its edge into the front ring.\nPush the ring's four tabs into the rear half until three of them click. The gauge is now closed, with no bezel needed.\nThis ring is white, and its short feet pass through the dial's rim, so it takes up light and glows a little over the dial.",
+   "moves": [
+    {
+     "add": "drums.front_ring",
+     "on": "drums.dial",
+     "from": "-y",
+     "up": "-y"
+    },
+    {
+     "add": "drums.window",
+     "on": "drums.front_ring",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Drift drums: join the gear housing",
+   "note": "Print both halves flat, with the big plain face down. Neither needs supports.\nSlide the two carry pinions into the cover, the long one at the left, and push another 20 mm pin through both from the right. Both should spin freely.\nMelt two M3 inserts into the motor's half from the motor side, and two M2.5 inserts into its posts.\nLay the middle gear in that half, small gear toward the motor, and then the motor gear, hub toward the motor. They can't go in later.\nClose the cover with two M2.5 x {drums.cover_screws.length as length} screws. Push the last 20 mm pin through the middle gear from the right, until it sits just below the wall.",
+   "moves": [
+    {
+     "add": "drums.pinion_2",
+     "on": "drums.gear_cover",
+     "from": "-y"
+    },
+    {
+     "add": "drums.pinion_1",
+     "on": "drums.gear_cover",
+     "from": "-y"
+    },
+    {
+     "add": "drums.carry_pin",
+     "on": "drums.gear_cover",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "drums.motor_inserts",
+     "on": "drums.mount",
+     "from": "+x",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.cover_inserts",
+     "on": "drums.mount",
+     "from": "-x",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.middle_gear",
+     "on": "drums.mount",
+     "from": "-x"
+    },
+    {
+     "add": "drums.motor_gear",
+     "on": "drums.middle_gear",
+     "from": "-x"
+    },
+    {
+     "add": "drums.gear_cover",
+     "on": "drums.mount",
+     "from": "-x"
+    },
+    {
+     "add": "drums.cover_screws",
+     "on": "drums.gear_cover",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drums.gear_pin",
+     "on": "drums.middle_gear",
+     "from": "+x",
+     "by": "press"
+    }
+   ],
+   "inputs": [
+    "drums.cover_screws.length = 8 mm"
+   ]
+  },
+  {
+   "title": "Drift drums: screw the housing on",
+   "note": "Turn the drums by hand until they show 0 5 5. Then no drum is about to carry.\nOn each pinion, turn two of the four long teeth toward the drums, so that they will lie against the smooth rim.\nPush the housing on from behind and wiggle the drums until all the teeth drop in. Drive in two M2.5 x {drums.mount_screws.length as length} screws.\nGood: all three digits sit straight. If one sits half a digit off, its pinion is one tooth out, so pull the housing back and try again.\nBefore the motor goes in, turn the ones drum by its gear, slowly, for at least 25 turns forward and 25 back.\nGood: the tens moves one digit each time the ones passes from 9 to 0, and stays still in between. The hundreds does the same after ten turns.\nWhile the ones drum shows 5, try to turn the tens by hand. It should rock a few degrees and no more.",
+   "moves": [
+    {
+     "add": "drums.mount",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "drums.mount_screws",
+     "on": "drums.gear_cover",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "drums.mount_screws.length = 12 mm"
+   ]
+  },
+  {
+   "title": "Drift drums: put the motor in",
+   "note": "Line the motor gear up with the round window in the housing.\nSlide the 28BYJ-48 in from the right, so its flat-sided shaft goes into the motor gear. Use two M3 x {drums.motor_screws.length as length} screws.\nFrom now on, don't turn the drums or gears by hand, or you can strip the motor's gears.",
+   "moves": [
+    {
+     "add": "drums.motor_shaft",
+     "on": "drums.motor",
+     "from": "-x"
+    },
+    {
+     "add": "drums.motor",
+     "on": "drums.mount",
+     "from": "+x"
+    },
+    {
+     "add": "drums.motor_screws",
+     "on": "drums.motor",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "drums.motor_screws.length = 5 mm"
+   ]
+  },
+  {
+   "title": "Drift drums: check the speed",
+   "note": "These times assume 15 turns a minute at the motor. That is a guess, and hasn't been measured.\nThe two 2:1 steps make 4:1, so the ones drum turns once a second. One knot takes 0.1 s, a new ten 1 s and a new hundred 10 s. The full sweep from 0 to 999 takes about 100 s.\nThe drums can only be counted through, so a big change always takes its full time.\nThe tens moves while the ones passes from 9 to 0, and finishes just after. Right on 0, it can sit a few degrees short.\nWith two steps, the motor turns the same way as the drums.",
+   "show": [
+    "drums.motor_gear",
+    "drums.middle_gear",
+    "drums.right_drum"
+   ]
+  },
+  {
+   "title": "Drift drums: close the back",
+   "note": "Melt two M2.5 inserts into the posts in the can, and screw the driver board to them.\nPlug two cables into the driver board: the needle board's, and the 28BYJ-48's own. Leave each long enough to lay the can beside the gauge.\nFold the cables in beside the motor, clear of the gears, and slide the can on.\nThree M2.5 x {drums.can_screws.length as length} screws go down the deep holes. They need a slim screwdriver at least 60 mm long.\nThis is the one can that has cables inside. To take it right off, unplug those two.",
+   "moves": [
+    {
+     "add": "drums.board_inserts[3]",
+     "on": "drums.can",
+     "from": "-y",
+     "up": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.board_inserts[4]",
+     "on": "drums.can",
+     "from": "-y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drums.driver_board",
+     "on": "drums.can",
+     "from": "-y"
+    },
+    {
+     "add": "drums.plug",
+     "on": "drums.driver_board",
+     "from": "+y"
+    },
+    {
+     "add": "drums.board_screws[3]",
+     "on": "drums.driver_board",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drums.board_screws[4]",
+     "on": "drums.driver_board",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drums.can",
+     "on": "drums.rear",
+     "from": "+y",
+     "up": "+y"
+    },
+    {
+     "add": "drums.can_screws",
+     "on": "drums.can",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "drums.can_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Drift drums: mount it",
+   "note": "Push the gauge into the lower left hole from behind, with its connector at the bottom.\nLay the bezel on from the front and drive in four M2 x {drums.bezel_screws.length as length} screws. Tighten them evenly and gently, so the acrylic doesn't crack.\nThe screws pass between the gauge and the edge of the hole. The gauge is closed without the bezel, but the bezel holds it in the panel.\nPlug the cable in from behind.",
+   "moves": [
+    {
+     "add": "drums.rear",
+     "on": "back",
+     "from": "+y",
+     "up": "-y"
+    },
+    {
+     "add": "drums.bezel",
+     "on": "face",
+     "from": "-y",
+     "up": "-y",
+     "past": [
+      "plate"
+     ]
+    },
+    {
+     "add": "drums.bezel_screws",
+     "on": "drums.bezel",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "drums.bezel_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Turning altimeter: free one spare motor",
+   "note": "This needs one more X27.589 without its stop.\nTaking the stop out is untested, so follow the notes in Altimeter: free two spare motors, and stop if the motor doesn't turn freely.",
+   "show": [
+    "turning.motor"
+   ]
+  },
+  {
+   "title": "Turning altimeter: fit the inserts",
+   "note": "Four M2 inserts go in the rear half from the front, for the bezel. Two M2.5 inserts go in from behind, for the can.\nHeat the iron to about 240 °C, and stop when each is flush.\nThis is a loose module that fits the drift, cabin or radar altimeter's hole.",
+   "moves": [
+    {
+     "add": "turning.rear",
+     "on": "tests.shaft_strip",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "turning.bezel_inserts",
+     "on": "turning.rear",
+     "from": "+z",
+     "up": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "turning.can_inserts",
+     "on": "turning.rear",
+     "from": "-z",
+     "up": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Turning altimeter: solder the board",
+   "note": "Solder the slotted sensor flat on the front of the gauge board, just above the center hole, before the motor. Cut its four leads off close behind the board, so the joints stand no more than 0.5 mm. They end up under the motor.\nLay the 0.4 mm spacer on the back of the board, with its window over those joints, and then the changed motor. Solder the motor's pins from the front, and the connector to the back.\nThe 8 red LEDs go on the front, where the model shows them, clear of the sensor and its arm. The board is only a fit model for now. Once there is a real one, light them all before you close anything.\nLay the board on the back of the rear half.",
+   "moves": [
+    {
+     "add": "turning.zero_sensor",
+     "on": "turning.board",
+     "from": "+z",
+     "up": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "turning.spacer",
+     "on": "turning.board",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "turning.motor",
+     "on": "turning.spacer",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "turning.plug",
+     "on": "turning.board",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "turning.leds",
+     "on": "turning.board",
+     "from": "+z",
+     "up": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "turning.board",
+     "on": "turning.rear",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Turning altimeter: disc, dial and needle",
+   "note": "Rest the motor's back flat on the bench while you press, with the can off. Pressing with nothing behind the motor would pull on its solder joints.\nPress the disc onto the shaft, with its tab toward the board. Its plate should clear the top of the sensor by about 0.6 mm.\nTurn it round once: the tab must pass through the slot and touch nothing.\nLay the white deflection ring in, slope toward you, round the LEDs. Run a drop of glue at three spots under its rim. It stays low, so light also passes over it, out to the panel.\nLay the dial on the ten posts, with its notch on the key.\nPress the needle on so that its notch drops over the rib in the disc's well. It fits only one way. Then glue the hub cover on.",
+   "moves": [
+    {
+     "add": "turning.zero_disc",
+     "on": "turning.motor",
+     "from": "+z",
+     "up": "+z",
+     "by": "press"
+    },
+    {
+     "add": "turning.deflector",
+     "on": "turning.rear",
+     "from": "+z"
+    },
+    {
+     "add": "turning.dial",
+     "on": "turning.rear",
+     "from": "+z"
+    },
+    {
+     "add": "turning.needle",
+     "on": "turning.zero_disc",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "turning.cover",
+     "on": "turning.needle",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Turning altimeter: close the front",
+   "note": "Peel the film off the clear window, wipe it, and glue its edge into the front ring.\nPush the ring's four tabs into the rear half until three of them click. The gauge is now closed, with no bezel needed.\nThis ring is white, and its short feet pass through the dial's rim, so it takes up light and glows a little over the dial.",
+   "moves": [
+    {
+     "add": "turning.front_ring",
+     "on": "turning.dial",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "turning.window",
+     "on": "turning.front_ring",
+     "from": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Turning altimeter: close the back",
+   "note": "Put the can on, with its notch over the connector. Its rim holds the edge of the board, and nothing presses on the motor.\nTighten the two M2.5 x {turning.can_screws.length as length} screws gently. A small even gap is meant to stay between the can and the rear half.\nThe can comes off again without unplugging the cable.",
+   "moves": [
+    {
+     "add": "turning.can",
+     "on": "turning.board",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "turning.can_screws",
+     "on": "turning.can",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "turning.can_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Turning altimeter: test zero",
+   "note": "Come up to the sensor from the same side every time, and note where the needle stops. Do it ten times.\nWithin about half a degree is a good result. That is about 1 foot on this dial.\nThe bezel and its screws are for when it goes in the panel.",
+   "moves": [
+    {
+     "add": "turning.bezel",
+     "on": "turning.window",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "turning.bezel_screws",
+     "on": "turning.bezel",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ],
+   "inputs": [
+    "turning.bezel_screws.length = 16 mm"
+   ]
+  },
+  {
+   "title": "Mount the panel",
+   "note": "Put four {panel_screws.length as length} M5 screws through the panel from the front.\nBehind the panel, the drum gauge needs about 55 mm plus its cable, the radar altimeter 56 mm, the cabin gauge 30 mm, the turning altimeter 20 mm, and the others 19 mm.",
+   "moves": [
+    {
+     "add": "panel_screws",
+     "on": "diffuser",
+     "from": "-y",
+     "up": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ],
+   "inputs": [
+    "panel_screws.length = 14 mm"
+   ]
+  },
+  {
+   "title": "Side-lit drift: fit the inserts",
+   "note": "This is a trial of its own that fits any of the round holes. Do the scrap test above first.\nFour M2 inserts go in the white rear half from the front, for the bezel. Two M2.5 inserts go in from behind, for the can.\nHeat the iron to about 240 °C, and stop when each is flush.\nLeave its tube white, inside and out. The openings let its glow into the panel.",
+   "moves": [
+    {
+     "add": "drift_edge.rear",
+     "on": "tests.shaft_strip",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.bezel_inserts",
+     "on": "drift_edge.rear",
+     "from": "+z",
+     "up": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drift_edge.can_inserts",
+     "on": "drift_edge.rear",
+     "from": "-z",
+     "up": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Side-lit drift: fill the board",
+   "note": "The motor and the connector go on as on the other gauges. The board is only a fit model for now, so use it to check the shapes.\nThe ten red 5050s sit flat on the front, 20.5 mm from the center. Nothing else may stand taller than {drift_edge.leds.high as length:1} in that ring, since the dial's brackets start 1 mm above them.\nOnce there is a real board, light all ten before you close anything.",
+   "moves": [
+    {
+     "add": "drift_edge.motor",
+     "on": "drift_edge.board",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "drift_edge.plug",
+     "on": "drift_edge.board",
+     "from": "-z",
+     "up": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "drift_edge.leds",
+     "on": "drift_edge.board",
+     "from": "+z",
+     "up": "+z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ],
+   "inputs": [
+    "drift_edge.leds.high = 1.6 mm"
+   ]
+  },
+  {
+   "title": "Side-lit drift: screen and board",
+   "note": "Set the screen in from the front, on its two upper pads and the flange below, as on the first drift gauge. Mask its glass with black tape round the digits, since the LEDs behind it would light it up.\nSolder its four wires to the front of the board. Lay the board on the back of the rear half, against its ledge.",
+   "moves": [
+    {
+     "add": "drift_edge.screen",
+     "on": "drift_edge.rear",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.board",
+     "on": "drift_edge.rear",
+     "from": "-z",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Side-lit drift: dial and needle",
+   "note": "Peel the film off the clear dial, and handle it by its rim as little as you can.\nLay in the black backing with its white side toward the LEDs, then the clear dial on it, dry. Glue, tape or paint on the dial would let the light out.\nRun the motor counterclockwise to its stop, slowly. Point the needle 22.5° to the left of straight down.\nRest the motor's back flat on the bench while you press, with the can off.\nPress the needle on over a {drift_edge.needle.lift as length:1} spacer, then glue the hub cover on.",
+   "moves": [
+    {
+     "add": "drift_edge.backing",
+     "on": "drift_edge.rear",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.dial",
+     "on": "drift_edge.backing",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.needle",
+     "on": "drift_edge.motor",
+     "from": "+z",
+     "up": "+z",
+     "by": "press"
+    },
+    {
+     "add": "drift_edge.cover",
+     "on": "drift_edge.needle",
+     "from": "+z",
+     "up": "+z",
+     "glue": true
+    }
+   ],
+   "inputs": [
+    "drift_edge.needle.lift = 1.2 mm"
+   ]
+  },
+  {
+   "title": "Side-lit drift: light ring and front",
+   "note": "Lay the white ring in, slope down, with its wide foot at the bottom. Its five feet rest on the dial over the brackets, and leave a small slot that lights the needle.\nLay the black shade on it, flat side down. Black marker on the white ring's inner edge helps if you can see it.\nGlue the window into the front ring, and push the ring's tabs in until three of them click. The window holds the whole stack down.",
+   "moves": [
+    {
+     "add": "drift_edge.light_ring",
+     "on": "drift_edge.dial",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.shade",
+     "on": "drift_edge.light_ring",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.front_ring",
+     "on": "drift_edge.rear",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.window",
+     "on": "drift_edge.front_ring",
+     "from": "+z",
+     "up": "+z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Side-lit drift: close the back",
+   "note": "Put the can on with its notch over the connector, and tighten its two screws gently.\nRun it at full brightness for half an hour, closed, then feel the can. Warm is expected. If it is too hot to hold, dim it and look for the cause.\nThe bezel and its screws are for when it goes into a panel hole.",
+   "moves": [
+    {
+     "add": "drift_edge.can",
+     "on": "drift_edge.board",
+     "from": "-z",
+     "up": "-z"
+    },
+    {
+     "add": "drift_edge.can_screws",
+     "on": "drift_edge.can",
+     "from": "-z",
+     "up": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "drift_edge.bezel",
+     "on": "drift_edge.window",
+     "from": "+z",
+     "up": "+z"
+    },
+    {
+     "add": "drift_edge.bezel_screws",
+     "on": "drift_edge.bezel",
+     "from": "+z",
+     "up": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Compare the two lights",
+   "note": "Put the side-lit gauge beside a first drift gauge in the dark, both held upright at arm's length.\nLook at the 40 marks, GND SPEED and KNOTS, the needle, and the dial from 45 degrees to each side.\nBoth have the light on the gauge board. The first one keeps the full dial and lights it from behind. The side-lit one has a smaller dial, lit through its rim.",
+   "show": [
+    "drift_edge.dial",
+    "drift.dial"
+   ]
+  },
+  {
+   "title": "Change a motor or a height",
+   "note": "Four front screws let any gauge out backward as one unit. Unplug its cable first.\nCabin: two back screws free the can, and the ring and the main board pull off behind it.\nDrift, cabin and the turning altimeter: two back screws free the can. Pull the needle, and the board comes out with the motor on it. On the drift gauge, unsolder the screen's four pins first.\nRadar altimeter: the same two screws free the can, the short ring and the main board, but both pointers and the gears have to come off before the boards do.\nDrift drums: three back screws free the can, and then two free the drum motor. Two more free the gear housing, with its gears inside. Note the digits first, and set them again when it goes back on.\nThe drift, cabin, radar and turning gauges can swap places. The drum gauge fits only the lower left spot.\nSide-lit drift: pull the front ring's tabs free, lift out the shade and the white ring, then pull the needle. The can and the board then come off the back.",
+   "show": [
+    "drift.can",
+    "altimeter.can",
+    "drums.can"
+   ]
+  }
+ ]
+}

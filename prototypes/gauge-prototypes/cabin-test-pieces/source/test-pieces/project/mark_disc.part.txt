@@ -1,0 +1,37 @@
+partdown 3
+part "Zero disc with a tab" {
+  // The same disc for the turning altimeter and for both pointers of the radar altimeter. Presses on a motor's 1 mm shaft. Its tab hangs down into the slotted sensor and breaks the beam once a turn
+  // why: only one arm, not a full disc, so it hides little of the LEDs' light
+  // One piece. Prints with its flat front on the bed, and the tab and hub standing up
+  // Height 0 is its back, which faces the board
+  material "PLA"
+  color "#1b1d20"
+  made by print(walls: 3, infill: 100, layer: 0.12 mm)
+  // rough: pick the hole from the fit strip that presses on firmly
+  param bore_d = 1.2 mm in 0.9..1.6 mm "Shaft hole"
+  param disc_t = 1 mm in 1..2 mm "Thickness"
+  param tab_out = 6.6 mm in 6..6.7 mm "Tab, outside radius"
+  param tab_t = 1 mm in 1..1.2 mm "Tab thickness"
+  // why: the sensor stands 5.4 mm tall with its beam at 4.2 mm. With the disc 6 mm above the board, the tab ends at 2.5 mm
+  param tab_l = 3.5 mm in 2.6..3.7 mm "Tab length"
+  param tab_w = 3.5 mm in 2..5 mm "Tab width"
+  param arm_w = 4 mm in 3.5..4.6 mm "Arm width"
+  param tab_turn = 90 deg in -180..180 deg "Tab, from the key"
+  // The needle's or gear's hub sits in this well, and a rib in it fits the hub's notch, so the two can't turn apart
+  param well_d = 3.3 mm in 3.2..3.4 mm "Well"
+  param well_h = 2.6 mm in 2..3 mm "Well depth"
+  // why: the sensor starts 2.8 mm from the shaft
+  param hub_d = 4.6 mm in 4.5..4.8 mm "Hub"
+  param hub_l = 5.2 mm in 4..5.3 mm "Hub, below the disc"
+  sketch plan on xy { disc_shape = circle(d: hub_d) + (circle(r: tab_out) & turn(rect(10 mm, arm_w, center: [5 mm, 0]), tab_turn)) }
+  plate = extrude(plan, disc_t)
+  sketch hub_plan on xy(-hub_l) { hub_shape = circle(d: hub_d) }
+  hub = extrude(hub_plan, hub_l + 0.5 mm)
+  sketch tab_plan on xy(-tab_l) { tab_shape = (circle(r: tab_out) - circle(r: tab_out - tab_t)) & turn(rect(20 mm, tab_w, center: [10 mm, 0]), tab_turn) }
+  tab = extrude(tab_plan, tab_l + 0.5 mm)
+  sketch well_plan on plate.end { well = circle(d: well_d) - rect(3 mm, 1.1 mm, center: [2.2 mm, 0]) }
+  well = cut(well_plan, depth: well_h)
+  bore = hole(hub.start, at: [0, 0], d: bore_d)
+  frame rear = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.end, at: [0, 0])
+}

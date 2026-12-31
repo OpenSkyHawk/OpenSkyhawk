@@ -1,0 +1,30 @@
+partdown 3
+part "1k ohm resistor" {
+  material "Steatite"
+  mass 0.3 g
+  color "#d9c08f"
+  bought
+  designation "1 kohm, 1/4 W, through-hole"
+
+  // Sits in line behind an LED's long leg. Origin is the LED's own, at the plate's front
+  sketch lead_plan on xy(-13.1 mm) { leads = circle(d: 0.6 mm, center: [1.27 mm, 0]) }
+  leads = extrude(lead_plan, 15 mm, down: true)
+  sketch body_plan on xy(-17.4 mm) { body = circle(d: 2.4 mm, center: [1.27 mm, 0]) }
+  body = extrude(body_plan, 6.4 mm, down: true)
+  // Color bands: brown, black, red, gold
+  sketch band_plan on xy(-18.2 mm) { band_1 = circle(d: 2.6 mm, center: [1.27 mm, 0]) }
+  band_1 = extrude(band_plan, 0.6 mm, down: true)
+  color band_1 "#6b3a1e"
+  sketch band_plan_2 on xy(-19.4 mm) { band_2 = circle(d: 2.6 mm, center: [1.27 mm, 0]) }
+  band_2 = extrude(band_plan_2, 0.6 mm, down: true)
+  color band_2 "#1a1a1a"
+  sketch band_plan_3 on xy(-20.6 mm) { band_3 = circle(d: 2.6 mm, center: [1.27 mm, 0]) }
+  band_3 = extrude(band_plan_3, 0.6 mm, down: true)
+  color band_3 "#c4201c"
+  sketch band_plan_4 on xy(-22.4 mm) { band_4 = circle(d: 2.6 mm, center: [1.27 mm, 0]) }
+  band_4 = extrude(band_plan_4, 0.6 mm, down: true)
+  color band_4 "#c9a227"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The near end of its lead, for legs of other parts
+  frame end = place(origin: [1.27 mm, 0, -13.05 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

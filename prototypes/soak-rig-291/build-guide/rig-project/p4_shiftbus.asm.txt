@@ -1,0 +1,44 @@
+partdown 3
+assembly "Panel 4: ShiftBus" {
+  // One panel, complete with everything that comes off the frame with it
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  // The plate with its labels and clear layer, which print as one object
+  use plate = assembly("p4_shiftbus_plate.asm", plate_t: plate_t)
+
+  // Controls and lights
+  use bus_encoder = part("encoder.part", plate_t: plate_t, web: plate.lights.web)
+  joint bus_encoder_on = fixed(plate.lights.encoder, bus_encoder.seat)
+  use bus_encoder_knob = assembly("knob.asm", knob_d: 16 mm)
+  joint bus_encoder_turn = revolute(bus_encoder.knob, bus_encoder_knob.cap.base, same_way: true, limit: -180..180 deg, at: 0 deg)
+  use bus_toggle = part("toggle.part", plate_t: plate_t, web: plate.lights.web_keyed)
+  joint bus_toggle_on = fixed(plate.lights.toggle, bus_toggle.seat)
+  use bus_clips = part("led_clip.part", copies: 4)
+  joint bus_clips_on = fixed(plate.lights.leds, bus_clips.seat, same_way: true)
+  use bus_leds = part("led.part", copies: 4)
+  joint bus_leds_on = fixed(plate.lights.leds, bus_leds.seat, same_way: true)
+  // In line with each LED's long leg
+  use bus_resistors = part("resistor_1k.part", copies: 4)
+  joint bus_resistors_on = fixed(plate.lights.leds, bus_resistors.seat, same_way: true)
+
+  // Carrier with its four shift register modules
+  use carrier = part("carrier.part")
+  joint carrier_on = fixed(plate.lights.carrier_seat, carrier.base, same_way: true)
+  use carrier_screws = part("screw3.part", copies: 4)
+  joint carrier_bolted = fixed(plate.lights.carrier_screws, carrier_screws.seat, same_way: true)
+  fit carrier_threads = threaded(carrier_screws, carrier)
+  use shift_in = part("mod_165.part", copies: 2)
+  joint shift_in_1_on = fixed(carrier.rear_1, shift_in[0].seat, same_way: true)
+  joint shift_in_2_on = fixed(carrier.rear_2, shift_in[1].seat, same_way: true)
+  // Pull-ups, standing in the inputs that the encoder and the toggle use
+  use pull_ups = part("resistor_10k.part", copies: 5)
+  joint pull_up_1_on = fixed(shift_in[0].input_a, pull_ups[0].seat, same_way: true)
+  joint pull_up_2_on = fixed(shift_in[0].input_b, pull_ups[1].seat, same_way: true)
+  joint pull_up_3_on = fixed(shift_in[0].input_c, pull_ups[2].seat, same_way: true)
+  joint pull_up_4_on = fixed(shift_in[1].input_a, pull_ups[3].seat, same_way: true)
+  joint pull_up_5_on = fixed(shift_in[1].input_b, pull_ups[4].seat, same_way: true)
+  use shift_out = part("mod_595.part", copies: 2)
+  joint shift_out_1_on = fixed(carrier.rear_3, shift_out[0].seat, same_way: true)
+  joint shift_out_2_on = fixed(carrier.front_1, shift_out[1].seat_turned, same_way: true)
+
+  check no_collisions(sweep: [])
+}

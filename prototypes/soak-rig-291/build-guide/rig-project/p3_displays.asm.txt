@@ -1,0 +1,26 @@
+partdown 3
+assembly "Panel 3: displays" {
+  // One panel, complete with everything that comes off the frame with it
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  // The plate with its labels and clear layer, which print as one object
+  use plate = assembly("p3_displays_plate.asm", plate_t: plate_t)
+
+  // Modules, and the frame that holds them
+  use display_a = part("oled.part")
+  joint display_a_on = fixed(plate.displays.module_a, display_a.seat)
+  use display_b = part("oled13.part")
+  joint display_b_on = fixed(plate.displays.module_b, display_b.seat)
+  use display_c = part("oled.part")
+  joint display_c_on = fixed(plate.displays.module_c, display_c.seat)
+  use retainer = part("retainer.part")
+  joint retainer_on = fixed(plate.displays.retainer_seat, retainer.base, same_way: true)
+  use retainer_screws = part("screw3.part", copies: 4)
+  joint retainer_bolted = fixed(plate.displays.retainer_screws, retainer_screws.seat, same_way: true)
+  fit retainer_threads = threaded(retainer_screws, retainer)
+
+  // The I2C switch for the left and middle displays, tied to the retainer's back
+  use i2c_switch = part("mod_mux.part")
+  joint i2c_switch_on = fixed(retainer.switch_at, i2c_switch.seat, same_way: true)
+
+  check no_collisions(sweep: [])
+}

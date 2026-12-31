@@ -1,0 +1,85 @@
+partdown 3
+part "Housing, right half" {
+  use s = part("module.part")
+  material "PETG"
+  made by print(walls: 4, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  color "#76857c"
+  sketch outline_plan on yz(s.split) { outline = polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm]) }
+  shell_body = extrude(outline_plan, s.right_w - s.split)
+  hollow = shell(open: shell_body.start, wall: s.wall)
+  // Solid front corners for the faceplate's inserts, hollowed out round the wheels
+  sketch corner_plan on yz(13.5 mm) { corners = (rect(13.4 mm, 10 mm, center: [-14.95 mm, 20 mm]) + rect(13.4 mm, 10 mm, center: [-14.95 mm, -20.5 mm])) & (polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm])) }
+  corners = extrude(corner_plan, 19.9 mm)
+  // Thicker roof at the front, so that it can dip below the squelch switch
+  sketch dip_fill_plan on yz(s.split) { dip_fill = polygon([[-21.65 mm, 15 mm], [-14 mm, 15 mm], [-3 mm, 22 mm], [-3 mm, 25 mm], [-21.65 mm, 25 mm]]) }
+  dip_fill = extrude(dip_fill_plan, s.right_w - 1 mm - s.split)
+  sketch wheels_plan on yz(31.3 mm) { wheels = circle(r: 23.2 mm) }
+  wheel_room = cut(wheels_plan, depth: 30 mm)
+  sketch socket_plan on yz(30.8 mm) { socket = circle(d: 17 mm) }
+  // Its end also keeps the last wheel in place
+  socket = extrude(socket_plan, 2.6 mm)
+  // Pin that the kHz idler turns on
+  sketch idler_pin_plan on yz(28.8 mm) { idler_pin = circle(d: 8 mm, center: [40 mm, 0]) }
+  idler_pin = extrude(idler_pin_plan, 5.2 mm)
+  sketch idler_hole_plan on yz(33.3 mm) { idler_hole = circle(d: s.insert_hole, center: [40 mm, 0]) }
+  idler_hole = cut(idler_hole_plan, depth: 6 mm)
+  sketch idler_lead_plan on yz(29.3 mm) { idler_lead = circle(d: s.insert_d + 0.1 mm, center: [40 mm, 0]) }
+  idler_lead = cut(idler_lead_plan, depth: 1 mm)
+  // Hollow in the wall for the idler's hub, round its pin
+  sketch hub_room_plan on yz(32.7 mm) { hub_room = circle(d: 15.4 mm, center: [40 mm, 0]) - circle(d: 8 mm, center: [40 mm, 0]) }
+  hub_room = cut(hub_room_plan, depth: 2 mm)
+  sketch bosses_plan on yz(s.split) { bosses = repeat(circle(d: 8.6 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) & (polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm])) }
+  bosses = extrude(bosses_plan, s.right_w - s.split - 1 mm)
+  // The back wall, and behind it the open rim that the circuit board sits in
+  sketch back_plan on yz(s.split) { back_wall = polygon([[s.back - s.wall, s.house_low + 1 mm], [s.back, s.house_low + 1 mm], [s.back, s.house_top - 1 mm], [s.back - s.wall, s.house_top - 1 mm]]) }
+  back_wall = extrude(back_plan, s.right_w - 1 mm - s.split)
+  sketch rim_plan on yz(s.right_w - s.rim_wall) { rim_room = polygon([[s.back, s.house_low + s.rim_wall], [s.rim + 1 mm, s.house_low + s.rim_wall], [s.rim + 1 mm, s.house_top - s.rim_wall], [s.back, s.house_top - s.rim_wall]]) }
+  rim_room = cut(rim_plan, depth: s.right_w - s.rim_wall - s.split + 1 mm)
+  // Posts for the board. Each grows from the side wall, so that it prints standing on the bed
+  sketch board_posts_plan on yz(s.board_x + s.board_w / 2 - s.board_hole_in - 3.5 mm) { board_posts = polygon([[s.back - 1 mm, s.board_z + s.board_h / 2 - s.board_hole_in - 3.5 mm], [s.board_y, s.board_z + s.board_h / 2 - s.board_hole_in - 3.5 mm], [s.board_y, s.house_top - 1 mm], [s.back - 1 mm, s.house_top - 1 mm]]) + polygon([[s.back - 1 mm, s.house_low + 1 mm], [s.board_y, s.house_low + 1 mm], [s.board_y, s.board_z + s.board_hole_in - s.board_h / 2 + 3.5 mm], [s.back - 1 mm, s.board_z + s.board_hole_in - s.board_h / 2 + 3.5 mm]]) }
+  board_posts = extrude(board_posts_plan, s.right_w - 1 mm - (s.board_x + s.board_w / 2 - s.board_hole_in - 3.5 mm))
+  sketch board_holes_plan on xz(s.small_insert_l + 2 mm - s.board_y) { board_holes = repeat(circle(d: s.small_insert_hole), at: [[s.board_x + s.board_w / 2 - s.board_hole_in, s.board_z + s.board_h / 2 - s.board_hole_in], [s.board_x + s.board_w / 2 - s.board_hole_in, s.board_z + s.board_hole_in - s.board_h / 2]]) }
+  board_holes = cut(board_holes_plan, depth: s.small_insert_l + 3 mm)
+  // Screw heads go deep into these holes, so that short screws reach the other half
+  sketch case_plan on yz { case_holes = repeat(circle(d: 3.4 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) }
+  case_holes = cut(case_plan)
+  sketch heads_plan on yz(s.right_w + 1 mm) { head_holes = repeat(circle(d: 6.6 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) }
+  head_holes = cut(heads_plan, depth: s.right_w - s.split - 5.2 mm)
+  // why: two shallow steps, so that the screw seats print as short bridges, not in the air
+  sketch bridge_a_plan on yz(s.split + 6.2 mm) { bridge_a = repeat(rect(7 mm, 3.4 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) & repeat(circle(d: 6.6 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) }
+  bridge_a = cut(bridge_a_plan, depth: 0.2 mm)
+  sketch bridge_b_plan on yz(s.split + 6 mm) { bridge_b = repeat(rect(3.4 mm, 3.4 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) }
+  bridge_b = cut(bridge_b_plan, depth: 0.2 mm)
+  sketch axle_plan on yz(33.2 mm) { axle_hole = circle(d: s.axle_d + s.slip_play) }
+  axle_hole = cut(axle_plan, depth: 20 mm)
+  // Socket for the sensor bar's other end
+  sketch bar_socket_plan on yz(31.3 mm) { bar_socket = polygon([[18.738 mm, 11.526 mm], [24.324 mm, 17.112 mm], [17.112 mm, 24.324 mm], [11.526 mm, 18.738 mm]]) & rect(40 mm, 48 mm, center: [20 mm, 0]) }
+  bar_socket = extrude(bar_socket_plan, 2.1 mm)
+  sketch bar_hole_plan on yz(33 mm) { bar_hole = polygon([[18.809 mm, 13.930 mm], [22.062 mm, 17.183 mm], [17.183 mm, 22.062 mm], [13.930 mm, 18.809 mm]]) }
+  bar_hole = cut(bar_hole_plan, depth: 3 mm)
+  sketch window_plan on xz(-s.front) { window = rect(61.8 mm, 30 mm) }
+  window = cut(window_plan, depth: 4 mm)
+  // Slots just behind the front wall, above and below the window. The light holder's two rails slide in here, and closing the halves traps them
+  sketch rail_plan on yz(s.rail_x + 0.3 mm) { rail_slots = polygon([[s.front + s.wall, 14 mm], [s.front + s.wall, s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, 14 mm]]) + polygon([[s.front + s.wall, -14 mm], [s.front + s.wall, -s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, -s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, -14 mm]]) }
+  rail_slots = cut(rail_plan, depth: 30 mm)
+  // Dip in the roof for the squelch switch's body, and a slope under its pins
+  sketch dip_plan on yz(10 mm) { dip = polygon([[s.front - 1 mm, 18.6 mm], [-20.8 mm, 18.6 mm], [-18.8 mm, 21.7 mm], [-12.1 mm, 21.7 mm], [-3.965 mm, 27 mm], [s.front - 1 mm, 27 mm]]) }
+  dip = cut(dip_plan, depth: 10 mm)
+  // why: these holes lie flat in the print, so each has a small flat relief where its top would sag
+  sketch face_plan on xz(-s.front) { face_holes = repeat(circle(d: s.insert_hole), at: [[24 mm, 22.2 mm], [30 mm, -22 mm]]) + polygon([[22.586 mm, 20.786 mm], [21.650 mm, 21.722 mm], [21.650 mm, 22.678 mm], [22.586 mm, 23.614 mm]]) + polygon([[28.586 mm, -23.414 mm], [27.650 mm, -22.478 mm], [27.650 mm, -21.522 mm], [28.586 mm, -20.586 mm]]) }
+  face_holes = cut(face_plan, depth: 7.5 mm)
+  sketch face_leads_plan on xz(-s.front) { face_leads = repeat(circle(d: s.insert_d + 0.1 mm), at: [[24 mm, 22.2 mm], [30 mm, -22 mm]]) }
+  face_leads = cut(face_leads_plan, depth: 0.5 mm)
+  // Air holes beside the last motor
+  sketch vents_plan on yz(s.right_w) { vents = repeat(slot(from: [86 mm, 0], to: [98 mm, 0], width: 3 mm), at: [[0, -10 mm], [0, -4 mm], [0, 2 mm], [0, 8 mm]]) }
+  vents = cut(vents_plan, depth: 5 mm)
+  // Room for the body and pins of the middle encoder
+  sketch encoder_plan on xy(-22 mm) { rooms = rect(12.8 mm, 8.4 mm, center: [0, s.front + 3.45 mm]) }
+  encoder_rooms = cut(encoder_plan, depth: 20 mm)
+  // Step round the edge that the left half's lip goes into
+  sketch lip_plan on yz(s.split + s.lip_deep) { lip_step = polygon([[-2.2 mm - 0.4 mm, s.house_top - (s.lip_skin)], [20.2 mm + 0.4 mm, s.house_top - (s.lip_skin)], [20.2 mm + 0.4 mm, s.house_top - (s.wall + s.lip_play)], [-2.2 mm - 0.4 mm, s.house_top - (s.wall + s.lip_play)]]) + polygon([[29.4 mm - 0.4 mm, s.house_top - (s.lip_skin)], [89.4 mm + 0.4 mm, s.house_top - (s.lip_skin)], [89.4 mm + 0.4 mm, s.house_top - (s.wall + s.lip_play)], [29.4 mm - 0.4 mm, s.house_top - (s.wall + s.lip_play)]]) + polygon([[98.6 mm - 0.4 mm, s.house_top - (s.lip_skin)], [s.back - (s.lip_skin), s.house_top - (s.lip_skin)], [s.back - (s.lip_skin), s.house_top - (s.wall + s.lip_play)], [98.6 mm - 0.4 mm, s.house_top - (s.wall + s.lip_play)]]) + polygon([[s.back - s.wall, s.house_top - (s.lip_skin)], [119.4 mm + 0.4 mm, s.house_top - (s.lip_skin)], [119.4 mm + 0.4 mm, s.house_top - (s.rim_wall + s.lip_play)], [s.back - s.wall, s.house_top - (s.rim_wall + s.lip_play)]]) + polygon([[-13.4 mm - 0.4 mm, s.house_low + (s.lip_skin)], [14.4 mm + 0.4 mm, s.house_low + (s.lip_skin)], [14.4 mm + 0.4 mm, s.house_low + (s.wall + s.lip_play)], [-13.4 mm - 0.4 mm, s.house_low + (s.wall + s.lip_play)]]) + polygon([[23.6 mm - 0.4 mm, s.house_low + (s.lip_skin)], [68.4 mm + 0.4 mm, s.house_low + (s.lip_skin)], [68.4 mm + 0.4 mm, s.house_low + (s.wall + s.lip_play)], [23.6 mm - 0.4 mm, s.house_low + (s.wall + s.lip_play)]]) + polygon([[77.6 mm - 0.4 mm, s.house_low + (s.lip_skin)], [89.4 mm + 0.4 mm, s.house_low + (s.lip_skin)], [89.4 mm + 0.4 mm, s.house_low + (s.wall + s.lip_play)], [77.6 mm - 0.4 mm, s.house_low + (s.wall + s.lip_play)]]) + polygon([[98.6 mm - 0.4 mm, s.house_low + (s.lip_skin)], [s.back - (s.lip_skin), s.house_low + (s.lip_skin)], [s.back - (s.lip_skin), s.house_low + (s.wall + s.lip_play)], [98.6 mm - 0.4 mm, s.house_low + (s.wall + s.lip_play)]]) + polygon([[s.back - s.wall, s.house_low + (s.lip_skin)], [119.4 mm + 0.4 mm, s.house_low + (s.lip_skin)], [119.4 mm + 0.4 mm, s.house_low + (s.rim_wall + s.lip_play)], [s.back - s.wall, s.house_low + (s.rim_wall + s.lip_play)]]) + polygon([[s.back - s.wall - s.lip_play, s.house_low + s.wall - 0.5 mm], [s.back - (s.lip_skin), s.house_low + s.wall - 0.5 mm], [s.back - (s.lip_skin), s.house_top - s.wall + 0.5 mm], [s.back - s.wall - s.lip_play, s.house_top - s.wall + 0.5 mm]]) + polygon([[s.front + s.lip_skin, -23 mm], [s.front + s.wall + s.lip_play, -23 mm], [s.front + s.wall + s.lip_play, -14 mm], [s.front + s.lip_skin, -14 mm]]) }
+  lip_step = cut(lip_plan, depth: s.lip_deep + 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shell_body.end, at: [0, 0])
+}

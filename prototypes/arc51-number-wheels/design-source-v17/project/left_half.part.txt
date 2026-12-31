@@ -1,0 +1,190 @@
+partdown 3
+// why: all three motors, the axle and every wire sit in this half, so that everything can be put in before the other half closes
+part "Housing, left half" {
+  use s = part("module.part")
+  let ear = s.motor_ears / 2
+  // why: a little outside the ear's middle, for more plastic beside the turning gear
+  let ear_b = s.motor_ears / 2 + 0.4 mm
+  let off = s.motor_off
+  let ear_t = s.motor_ear_t
+  // why: PETG, since these motors run warm and PLA would soften
+  material "PETG"
+  made by print(walls: 4, infill: 25, layer: 0.2 mm)
+  or made by print(process: "SLS"), material "PA12"
+  color "#76857c"
+  sketch outline_plan on yz(-s.half_w) { outline = polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm]) }
+  shell_body = extrude(outline_plan, s.half_w + s.split)
+  hollow = shell(open: shell_body.end, wall: s.wall)
+  // Solid front corners for the faceplate's inserts, hollowed out round the wheels
+  sketch corner_plan on yz(-s.half_w + 1 mm) { corners = (rect(13.4 mm, 10 mm, center: [-14.95 mm, 20 mm]) + rect(13.4 mm, 10 mm, center: [-14.95 mm, -20.5 mm])) & (polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm])) }
+  corners = extrude(corner_plan, 28.0 mm)
+  // The front's upper corner leans back here, to leave room for a knob of the radio beside it
+  sketch lean_fill_plan on xz(-s.front - 0.5 mm) { lean_fill = polygon([[-s.half_w + 1 mm, 15 mm], [-34 mm, 15 mm], [-25.5 mm, 23.5 mm], [-25.5 mm, 25 mm], [-s.half_w + 1 mm, 25 mm]]) }
+  lean_fill = extrude(lean_fill_plan, 32.6 mm, down: true)
+  // Thicker roof at the front, so that it can dip below the squelch switch
+  sketch dip_fill_plan on yz(-s.half_w + 1 mm) { dip_fill = polygon([[-21.65 mm, 15 mm], [-14 mm, 15 mm], [-3 mm, 22 mm], [-3 mm, 25 mm], [-21.65 mm, 25 mm]]) }
+  dip_fill = extrude(dip_fill_plan, s.half_w - 1 mm + s.split)
+  sketch wheels_plan on yz(s.split) { wheels = circle(r: 23.2 mm) }
+  wheel_room = cut(wheels_plan, depth: 35.4 mm)
+  // Round seat for the first motor's body, open where its cable comes out
+  sketch seat_a_plan on yz(-s.half_w + 1 mm) { seat_a = move(circle(r: s.motor_can / 2 + s.seat_play + 1.8 mm) - circle(r: s.motor_can / 2 + s.seat_play) - rect(20 mm, max(s.motor_lip_w, s.motor_cap_w) + 2 * s.cap_play, center: [18 mm, 0]) - rect(11.2 mm, 20 mm, center: [11.5 mm, 10 mm]), by: [55 mm + s.motor_off, 0]) }
+  seat_a = extrude(seat_a_plan, 23 mm - s.motor_ear_t)
+  // Posts for the motors' screws. Each is one with the housing's wall beside it, so that it can't bend
+  sketch posts_a_plan on yz(-s.half_w + 1 mm) { posts_a = repeat(circle(d: 9.6 mm), at: [[55 mm + s.motor_off, s.motor_ears / 2], [55 mm + s.motor_off, -(s.motor_ears / 2)]]) - circle(r: s.motor_can / 2 + s.seat_play, center: [55 mm + s.motor_off, 0]) }
+  posts_a = extrude(posts_a_plan, 23.00 mm - s.motor_ear_t)
+  sketch ties_a_plan on yz(-s.half_w + 1 mm) { ties_a = rect(10.0 mm, 7 mm, center: [55 mm + s.motor_off, 21.2 mm]) + rect(10.0 mm, 7 mm, center: [55 mm + s.motor_off, -21.5 mm]) }
+  ties_a = extrude(ties_a_plan, 23.00 mm - s.motor_ear_t)
+  sketch posts_b_plan on yz(-s.half_w + 1 mm) { posts_b = repeat(circle(d: 9.6 mm), at: [[35 mm + s.motor_off, s.motor_ears / 2 + 0.4 mm], [35 mm + s.motor_off, -(s.motor_ears / 2 + 0.4 mm)]]) }
+  posts_b = extrude(posts_b_plan, 41.50 mm)
+  sketch ties_b_plan on yz(-s.half_w + 1 mm) { ties_b = rect(10.0 mm, 7 mm, center: [35 mm + s.motor_off, 21.2 mm]) + rect(10.0 mm, 7 mm, center: [35 mm + s.motor_off, -21.5 mm]) }
+  ties_b = extrude(ties_b_plan, 41.50 mm)
+  sketch posts_c_plan on yz(-s.half_w + 1 mm) { posts_c = repeat(circle(d: 9.6 mm), at: [[75 mm + s.motor_off, s.motor_ears / 2], [75 mm + s.motor_off, -(s.motor_ears / 2)]]) - circle(r: s.motor_can / 2 + s.seat_play, center: [75 mm + s.motor_off, 0]) }
+  posts_c = extrude(posts_c_plan, 54.90 mm - s.motor_ear_t)
+  sketch ties_c_plan on yz(-s.half_w + 1 mm) { ties_c = rect(10.0 mm, 7 mm, center: [75 mm + s.motor_off, 21.2 mm]) + rect(10.0 mm, 7 mm, center: [75 mm + s.motor_off, -21.5 mm]) }
+  ties_c = extrude(ties_c_plan, 41.50 mm)
+  // Room for the ones motor's gear, which turns past its own posts. Open upward, so that the motor drops in with its gear on
+  sketch gear_room_plan on xy { gear_room = rect(4.6 mm, 16.4 mm, center: [3.7 mm, 43.2 mm]) }
+  gear_room = cut(gear_room_plan, axis: x, at: 35 mm)
+  // Pin that the tens idler turns on
+  sketch idler_post_plan on yz(-s.half_w + 1 mm) { idler_post = circle(d: 12.6 mm, center: [30 mm, 0]) }
+  idler_post = extrude(idler_post_plan, 19.4 mm)
+  sketch idler_pin_plan on yz(-17 mm) { idler_pin = circle(d: 7.8 mm, center: [30 mm, 0]) }
+  idler_pin = extrude(idler_pin_plan, 7 mm)
+  sketch idler_hole_plan on yz(-10 mm) { idler_hole = circle(d: s.insert_hole, center: [30 mm, 0]) }
+  idler_hole = cut(idler_hole_plan, depth: 8.5 mm)
+  // Socket for the end of the axle
+  sketch socket_plan on yz(-s.half_w + 1 mm) { socket = circle(d: 17 mm) }
+  // Reaches into the first wheel, and stops it sliding this way
+  socket = extrude(socket_plan, 14.95 mm)
+  // Bosses for the screws that close the housing
+  sketch bosses_plan on yz(-s.half_w + 1 mm) { bosses = repeat(circle(d: 8.6 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) & (polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm])) }
+  bosses = extrude(bosses_plan, s.half_w - 1 mm + s.split)
+  // Thick blocks round the back two inserts of the wire cover
+  sketch anchor_plan on yz(-s.half_w + 1 mm) { anchors = (rect(9.5 mm, 10.5 mm, center: [105.25 mm, 19.75 mm]) + rect(9.5 mm, 12.5 mm, center: [105.25 mm, -20.25 mm])) & (polygon([[s.front, -26.5 mm], [s.rim, -26.5 mm], [s.rim, 26 mm], [s.front, 26 mm]], corner: 4 mm) + rect(8 mm, 52.5 mm, center: [s.front + 4 mm, -0.25 mm])) }
+  anchors = extrude(anchor_plan, 10 mm)
+  // The back wall, and behind it the open rim that the circuit board sits in
+  sketch back_plan on yz(-s.half_w + 1 mm) { back_wall = polygon([[s.back - s.wall, s.house_low + 1 mm], [s.back, s.house_low + 1 mm], [s.back, s.house_top - 1 mm], [s.back - s.wall, s.house_top - 1 mm]]) }
+  back_wall = extrude(back_plan, s.half_w - 1 mm + s.split)
+  sketch rim_plan on yz(s.split) { rim_room = polygon([[s.back, s.house_low + s.rim_wall], [s.rim + 1 mm, s.house_low + s.rim_wall], [s.rim + 1 mm, s.house_top - s.rim_wall], [s.back, s.house_top - s.rim_wall]]) }
+  rim_room = cut(rim_plan, depth: s.split + s.half_w - s.rim_wall)
+  // Posts for the board. Each grows from the side wall, so that it prints standing on the bed
+  sketch board_posts_plan on yz(-s.half_w + 1 mm) { board_posts = polygon([[s.back - 1 mm, s.board_z + s.board_h / 2 - s.board_hole_in - 3.5 mm], [s.board_y, s.board_z + s.board_h / 2 - s.board_hole_in - 3.5 mm], [s.board_y, s.house_top - 1 mm], [s.back - 1 mm, s.house_top - 1 mm]]) + polygon([[s.back - 1 mm, s.house_low + 1 mm], [s.board_y, s.house_low + 1 mm], [s.board_y, s.board_z + s.board_hole_in - s.board_h / 2 + 3.5 mm], [s.back - 1 mm, s.board_z + s.board_hole_in - s.board_h / 2 + 3.5 mm]]) }
+  board_posts = extrude(board_posts_plan, s.board_x + s.board_hole_in - s.board_w / 2 + 3.5 mm + s.half_w - 1 mm)
+  sketch board_holes_plan on xz(s.small_insert_l + 2 mm - s.board_y) { board_holes = repeat(circle(d: s.small_insert_hole), at: [[s.board_x + s.board_hole_in - s.board_w / 2, s.board_z + s.board_h / 2 - s.board_hole_in], [s.board_x + s.board_hole_in - s.board_w / 2, s.board_z + s.board_hole_in - s.board_h / 2]]) }
+  board_holes = cut(board_holes_plan, depth: s.small_insert_l + 3 mm)
+  sketch pilots_a_plan on yz(-12.9 mm - s.motor_ear_t) { pilots_a = repeat(circle(d: s.insert_hole), at: [[55 mm + s.motor_off, s.motor_ears / 2], [55 mm + s.motor_off, -(s.motor_ears / 2)]]) }
+  pilots_a = cut(pilots_a_plan, depth: 8.5 mm)
+  sketch leads_a_plan on yz(-12.9 mm - s.motor_ear_t) { leads_a = repeat(circle(d: s.insert_d + 0.1 mm), at: [[55 mm + s.motor_off, s.motor_ears / 2], [55 mm + s.motor_off, -(s.motor_ears / 2)]]) }
+  leads_a = cut(leads_a_plan, depth: 0.5 mm)
+  sketch pilots_b_plan on yz(5.6 mm) { pilots_b = repeat(circle(d: s.insert_hole), at: [[35 mm + s.motor_off, s.motor_ears / 2 + 0.4 mm], [35 mm + s.motor_off, -(s.motor_ears / 2 + 0.4 mm)]]) }
+  pilots_b = cut(pilots_b_plan, depth: 5.6 mm)
+  sketch leads_b_plan on yz(5.6 mm) { leads_b = repeat(circle(d: s.insert_d + 0.1 mm), at: [[35 mm + s.motor_off, s.motor_ears / 2 + 0.4 mm], [35 mm + s.motor_off, -(s.motor_ears / 2 + 0.4 mm)]]) }
+  leads_b = cut(leads_b_plan, depth: 0.5 mm)
+  sketch pilots_c_plan on yz(19.0 mm - s.motor_ear_t) { pilots_c = repeat(circle(d: s.insert_hole), at: [[75 mm + s.motor_off, s.motor_ears / 2], [75 mm + s.motor_off, -(s.motor_ears / 2)]]) }
+  pilots_c = cut(pilots_c_plan, depth: 8.5 mm)
+  sketch leads_c_plan on yz(19.0 mm - s.motor_ear_t) { leads_c = repeat(circle(d: s.insert_d + 0.1 mm), at: [[75 mm + s.motor_off, s.motor_ears / 2], [75 mm + s.motor_off, -(s.motor_ears / 2)]]) }
+  leads_c = cut(leads_c_plan, depth: 0.5 mm)
+  sketch case_plan on yz(s.split) { case_holes = repeat(circle(d: s.insert_hole), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) }
+  // Holes go deeper than the inserts, so that no screw touches the bottom
+  case_holes = cut(case_plan, depth: 7.5 mm)
+  sketch case_leads_plan on yz(s.split) { case_leads = repeat(circle(d: s.insert_d + 0.1 mm), at: [[24.800 mm, 21.000 mm], [94.000 mm, 21.100 mm], [19.000 mm, -21.400 mm], [73.000 mm, -21.400 mm], [94.000 mm, -21.400 mm]]) }
+  case_leads = cut(case_leads_plan, depth: 0.5 mm)
+  // Flat on one side, like the axle, so that the axle can't turn
+  sketch axle_plan on yz(-15.5 mm) { axle_hole = circle(d: s.axle_d + s.slip_play) - rect(12 mm, 2 mm, center: [0, -s.axle_d / 2 - 0.55 mm]) }
+  axle_hole = cut(axle_plan, depth: 20 mm)
+  // Socket for the sensor bar's end, with room for its wires beside it
+  sketch bar_socket_plan on yz(-s.half_w + 1 mm) { bar_socket = polygon([[18.738 mm, 11.526 mm], [25.032 mm, 17.819 mm], [17.819 mm, 25.032 mm], [11.526 mm, 18.738 mm]]) & rect(40 mm, 48 mm, center: [20 mm, 0]) }
+  bar_socket = extrude(bar_socket_plan, 6.1 mm)
+  sketch bar_hole_plan on yz(-28 mm) { bar_hole = polygon([[18.809 mm, 13.930 mm], [22.062 mm, 17.183 mm], [17.183 mm, 22.062 mm], [13.930 mm, 18.809 mm]]) + polygon([[19.304 mm, 16.051 mm], [22.203 mm, 18.950 mm], [18.950 mm, 22.203 mm], [16.051 mm, 19.304 mm]]) }
+  bar_hole = cut(bar_hole_plan, depth: 6.5 mm)
+  // Closed tunnel that leads the lights' wires from the front, past the first wheel, to the opening in the wall
+  sketch tunnel_plan on yz(-s.half_w + 1 mm) { tunnel = rect(41.5 mm, 1.2 mm, center: [-0.25 mm, -9.6 mm]) + rect(41.5 mm, 1.2 mm, center: [-0.25 mm, -14.8 mm]) }
+  tunnel = extrude(tunnel_plan, 4.8 mm)
+  sketch tunnel_roof_plan on yz(-32 mm) { tunnel_roof = rect(41.5 mm, 6.4 mm, center: [-0.25 mm, -12.2 mm]) }
+  tunnel_roof = extrude(tunnel_roof_plan, 1.2 mm)
+  sketch light_way_plan on xz(-s.front) { light_way = rect(2.2 mm, 4 mm, center: [-33.3 mm, -12.2 mm]) }
+  light_way = cut(light_way_plan, depth: 5 mm)
+  // Wall between the ones motor's cable and the turning gear beside it. The cable drops in from the open side
+  sketch guard_plan on yz(-s.half_w + 1 mm) { guard = stroke([[67.9 mm, 25 mm], [67.9 mm, 15 mm], [75 mm, 10.6 mm], [79 mm, 10.6 mm], [81 mm, 14 mm]], width: 1.6 mm) - circle(r: s.motor_can / 2 + s.seat_play, center: [55 mm + s.motor_off, 0]) }
+  guard = extrude(guard_plan, 34.6 mm)
+  // Window for the numbers
+  sketch window_plan on xz(-s.front) { window = rect(61.8 mm, 30 mm) }
+  window = cut(window_plan, depth: 4 mm)
+  // Slots just behind the front wall, above and below the window. The light holder's two rails slide in here, and closing the halves traps them
+  sketch rail_plan on yz(s.split) { rail_slots = polygon([[s.front + s.wall, 14 mm], [s.front + s.wall, s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, 14 mm]]) + polygon([[s.front + s.wall, -14 mm], [s.front + s.wall, -s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, -s.rail_slot_top], [s.front + s.wall + s.rail_slot_deep, -14 mm]]) }
+  rail_slots = cut(rail_plan, depth: s.split + s.rail_x + 0.3 mm)
+  // Dip in the roof for the squelch switch's body, and a slope under its pins
+  sketch dip_plan on yz(s.split) { dip = polygon([[s.front - 1 mm, 18.6 mm], [-20.8 mm, 18.6 mm], [-18.8 mm, 21.7 mm], [-12.1 mm, 21.7 mm], [-3.965 mm, 27 mm], [s.front - 1 mm, 27 mm]]) }
+  dip = cut(dip_plan, depth: s.split + 10 mm)
+  // why: these holes lie flat in the print, so each has a small flat relief where its top would sag
+  sketch face_plan on xz(-s.front) { face_holes = repeat(circle(d: s.insert_hole), at: [[-24 mm, 22.2 mm], [-32.6 mm, -22 mm]]) + polygon([[-22.586 mm, 20.786 mm], [-21.650 mm, 21.722 mm], [-21.650 mm, 22.678 mm], [-22.586 mm, 23.614 mm]]) + polygon([[-31.186 mm, -23.414 mm], [-30.250 mm, -22.478 mm], [-30.250 mm, -21.522 mm], [-31.186 mm, -20.586 mm]]) }
+  face_holes = cut(face_plan, depth: 7.5 mm)
+  sketch face_leads_plan on xz(-s.front) { face_leads = repeat(circle(d: s.insert_d + 0.1 mm), at: [[-24 mm, 22.2 mm], [-32.6 mm, -22 mm]]) }
+  face_leads = cut(face_leads_plan, depth: 0.5 mm)
+  // Openings in the side for the wires: the sensors', the lights', the ones motor's, and the two other motors'. Plugs fit through the last two
+  sketch side_ways_plan on yz(-s.half_w) { side_ways = rect(5.6 mm, 5.6 mm, center: [19.1 mm, 19.1 mm], corner: 1.5 mm) + rect(6 mm, 5 mm, center: [26.5 mm, -12.2 mm], corner: 1.5 mm) + rect(8.6 mm, 10 mm, center: [73.3 mm, 17.6 mm], corner: 1.5 mm) + rect(17 mm, 13 mm, center: [89.5 mm, 0], corner: 2 mm) }
+  side_ways = cut(side_ways_plan, both: true, depth: 7 mm)
+  // Rounded, so that they can't cut the wires
+  soft_ways = fillet(edges(side_ways, shell_body.start), 0.8 mm)
+  sketch flare_plan on yz(s.wall - s.half_w) { flare = rect(7.4 mm, 6.4 mm, center: [26.5 mm, -12.2 mm], corner: 2.2 mm) + rect(10 mm, 11.4 mm, center: [73.3 mm, 17.6 mm], corner: 2.2 mm) + rect(18.4 mm, 14.4 mm, center: [89.5 mm, 0], corner: 2.7 mm) }
+  flare = cut(flare_plan, depth: 0.7 mm, draft: 45 deg)
+  // Anchors for cable ties. A tie goes in at one mouth, follows the round slot under a bridge, and comes out at the other. All are closed toward the inside, so no tie can reach a gear.
+  // The roof's sit in the solid blocks beside the motors' posts, the side's in thicker spots of the wall
+  sketch pad_s1_plan on yz(-s.half_w + 1 mm) { pad_s1 = rect(7.2 mm, 12.4 mm, center: [37.4 mm, -10 mm], corner: 1 mm) }
+  pad_s1 = extrude(pad_s1_plan, 3.80 mm)
+  sketch pad_s2_plan on yz(-s.half_w + 1 mm) { pad_s2 = rect(7.2 mm, 12.4 mm, center: [56 mm, 2.5 mm], corner: 1 mm) }
+  pad_s2 = extrude(pad_s2_plan, 3.40 mm)
+  sketch pad_s3_plan on yz(-s.half_w + 1 mm) { pad_s3 = rect(7.2 mm, 12.4 mm, center: [76.8 mm, -10 mm], corner: 1 mm) }
+  pad_s3 = extrude(pad_s3_plan, 3.80 mm)
+  sketch pad_s4_plan on yz(-s.half_w + 1 mm) { pad_s4 = rect(7.2 mm, 12.4 mm, center: [106 mm, 9.2 mm], corner: 1 mm) }
+  pad_s4 = extrude(pad_s4_plan, 3.80 mm)
+  sketch tie_s1_plan on xz(s.tie_w / 2 - 37.4 mm) { tie_s1 = circle(r: 7.6 mm, center: [-40.900 mm, -10.000 mm]) & polygon([[-37.500 mm, -18.600 mm], [-29.300 mm, -18.600 mm], [-29.300 mm, -1.400 mm], [-37.500 mm, -1.400 mm]]) - round(circle(r: 5.6 mm, center: [-40.900 mm, -10.000 mm]) & polygon([[-36.900 mm, -18.600 mm], [-29.300 mm, -18.600 mm], [-29.300 mm, -1.400 mm], [-36.900 mm, -1.400 mm]]), 0.5 mm) }
+  tie_s1 = cut(tie_s1_plan, depth: s.tie_w)
+  sketch mouth_s1_plan on yz(0.5 mm - s.half_w) { mouth_s1 = rect(4.0 mm, 2.443 mm, center: [37.4 mm, -4.959 mm]) + rect(4.0 mm, 2.443 mm, center: [37.4 mm, -15.041 mm]) }
+  mouth_s1 = cut(mouth_s1_plan, depth: 0.5 mm, draft: -45 deg)
+  sketch tie_s2_plan on xz(s.tie_w / 2 - 56 mm) { tie_s2 = circle(r: 7.5 mm, center: [-40.900 mm, 2.500 mm]) & polygon([[-37.500 mm, -6.000 mm], [-29.400 mm, -6.000 mm], [-29.400 mm, 11.000 mm], [-37.500 mm, 11.000 mm]]) - round(circle(r: 5.5 mm, center: [-40.900 mm, 2.500 mm]) & polygon([[-36.900 mm, -6.000 mm], [-29.400 mm, -6.000 mm], [-29.400 mm, 11.000 mm], [-36.900 mm, 11.000 mm]]), 0.5 mm) }
+  tie_s2 = cut(tie_s2_plan, depth: s.tie_w)
+  sketch mouth_s2_plan on yz(0.5 mm - s.half_w) { mouth_s2 = rect(4.0 mm, 2.469 mm, center: [56 mm, 7.410 mm]) + rect(4.0 mm, 2.469 mm, center: [56 mm, -2.410 mm]) }
+  mouth_s2 = cut(mouth_s2_plan, depth: 0.5 mm, draft: -45 deg)
+  sketch tie_s3_plan on xz(s.tie_w / 2 - 76.8 mm) { tie_s3 = circle(r: 7.6 mm, center: [-40.900 mm, -10.000 mm]) & polygon([[-37.500 mm, -18.600 mm], [-29.300 mm, -18.600 mm], [-29.300 mm, -1.400 mm], [-37.500 mm, -1.400 mm]]) - round(circle(r: 5.6 mm, center: [-40.900 mm, -10.000 mm]) & polygon([[-36.900 mm, -18.600 mm], [-29.300 mm, -18.600 mm], [-29.300 mm, -1.400 mm], [-36.900 mm, -1.400 mm]]), 0.5 mm) }
+  tie_s3 = cut(tie_s3_plan, depth: s.tie_w)
+  sketch mouth_s3_plan on yz(0.5 mm - s.half_w) { mouth_s3 = rect(4.0 mm, 2.443 mm, center: [76.8 mm, -4.959 mm]) + rect(4.0 mm, 2.443 mm, center: [76.8 mm, -15.041 mm]) }
+  mouth_s3 = cut(mouth_s3_plan, depth: 0.5 mm, draft: -45 deg)
+  sketch tie_s4_plan on xz(s.tie_w / 2 - 106 mm) { tie_s4 = circle(r: 7.6 mm, center: [-40.900 mm, 9.200 mm]) & polygon([[-37.500 mm, 0.600 mm], [-29.300 mm, 0.600 mm], [-29.300 mm, 17.800 mm], [-37.500 mm, 17.800 mm]]) - round(circle(r: 5.6 mm, center: [-40.900 mm, 9.200 mm]) & polygon([[-36.900 mm, 0.600 mm], [-29.300 mm, 0.600 mm], [-29.300 mm, 17.800 mm], [-36.900 mm, 17.800 mm]]), 0.5 mm) }
+  tie_s4 = cut(tie_s4_plan, depth: s.tie_w)
+  sketch mouth_s4_plan on yz(0.5 mm - s.half_w) { mouth_s4 = rect(4.0 mm, 2.443 mm, center: [106 mm, 14.241 mm]) + rect(4.0 mm, 2.443 mm, center: [106 mm, 4.159 mm]) }
+  mouth_s4 = cut(mouth_s4_plan, depth: 0.5 mm, draft: -45 deg)
+  sketch tie_r1_plan on xz(s.tie_w / 2 - 43 mm) { tie_r1 = circle(r: 8.6 mm, center: [-4.000 mm, 31.000 mm]) & polygon([[-13.600 mm, 26.600 mm], [-13.600 mm, 17.400 mm], [5.600 mm, 17.400 mm], [5.600 mm, 26.600 mm]]) - round(circle(r: 6.6 mm, center: [-4.000 mm, 31.000 mm]) & polygon([[-13.600 mm, 26.000 mm], [-13.600 mm, 17.400 mm], [5.600 mm, 17.400 mm], [5.600 mm, 26.000 mm]]), 0.5 mm) }
+  tie_r1 = cut(tie_r1_plan, depth: s.tie_w)
+  sketch mouth_r1_plan on xy(s.house_top) { mouth_r1 = rect(3.589 mm, 5.0 mm, center: [1.503 mm, 43 mm]) + rect(3.589 mm, 5.0 mm, center: [-9.503 mm, 43 mm]) }
+  mouth_r1 = cut(mouth_r1_plan, depth: 0.5 mm, draft: 45 deg)
+  sketch tie_r2_plan on xz(s.tie_w / 2 - 83 mm) { tie_r2 = circle(r: 8.6 mm, center: [-4.000 mm, 31.000 mm]) & polygon([[-13.600 mm, 26.600 mm], [-13.600 mm, 17.400 mm], [5.600 mm, 17.400 mm], [5.600 mm, 26.600 mm]]) - round(circle(r: 6.6 mm, center: [-4.000 mm, 31.000 mm]) & polygon([[-13.600 mm, 26.000 mm], [-13.600 mm, 17.400 mm], [5.600 mm, 17.400 mm], [5.600 mm, 26.000 mm]]), 0.5 mm) }
+  tie_r2 = cut(tie_r2_plan, depth: s.tie_w)
+  sketch mouth_r2_plan on xy(s.house_top) { mouth_r2 = rect(3.589 mm, 5.0 mm, center: [1.503 mm, 83 mm]) + rect(3.589 mm, 5.0 mm, center: [-9.503 mm, 83 mm]) }
+  mouth_r2 = cut(mouth_r2_plan, depth: 0.5 mm, draft: 45 deg)
+  // Way into the rim for all the cables.
+  // why: open to the back, so that finished cables are laid in with their plugs on. The circuit board and the wire cover close them
+  sketch side_in_plan on yz(-s.half_w) { side_in = rect(s.rim - s.back + 4 mm, s.side_top - s.side_low, center: [(s.back + s.rim) / 2 + 2 mm, (s.side_top + s.side_low) / 2], corner: 1.5 mm) }
+  side_in = cut(side_in_plan, both: true, depth: 7 mm)
+  soft_side_in = fillet(edges(side_in, shell_body.start), 0.6 mm)
+  // Inserts for the wire cover, melted in from outside
+  sketch cover_plan on yz(-s.half_w + 8 mm) { cover_holes = repeat(circle(d: s.insert_hole), at: [[43.000 mm, 18.500 mm], [43.000 mm, -18.500 mm], [105.000 mm, 19.500 mm], [105.000 mm, -18.500 mm]]) }
+  cover_holes = cut(cover_plan, depth: 9 mm)
+  // why: one narrower layer, so that the holes' ends print as short bridges
+  sketch cover_ends_plan on yz(-s.half_w + 8.2 mm) { cover_ends = (circle(d: s.insert_hole, center: [43.000 mm, 18.500 mm]) & rect(5 mm, 2.2 mm, center: [43.000 mm, 18.500 mm])) + (circle(d: s.insert_hole, center: [43.000 mm, -18.500 mm]) & rect(5 mm, 2.2 mm, center: [43.000 mm, -18.500 mm])) + (circle(d: s.insert_hole, center: [105.000 mm, 19.500 mm]) & rect(5 mm, 2.2 mm, center: [105.000 mm, 19.500 mm])) + (circle(d: s.insert_hole, center: [105.000 mm, -18.500 mm]) & rect(5 mm, 2.2 mm, center: [105.000 mm, -18.500 mm])) }
+  cover_ends = cut(cover_ends_plan, depth: 0.3 mm)
+  // Room for a knob beside the front's upper corner
+  sketch lean_plan on xz(-s.front + 1 mm) { lean = polygon([[-s.half_w - 1 mm, 19.4 mm], [-34.6 mm, 19.4 mm], [-26.5 mm, 27.5 mm], [-s.half_w - 1 mm, 27.5 mm]]) }
+  lean = cut(lean_plan, depth: 31.5 mm)
+  // Room for the body and pins of the middle encoder
+  sketch encoder_plan on xy(-22 mm) { rooms = rect(12.8 mm, 8.4 mm, center: [0, s.front + 3.45 mm]) }
+  encoder_rooms = cut(encoder_plan, depth: 20 mm)
+  // Lip that lines up the two halves as they close. It takes the inner part of the wall, so the outside stays flush
+  sketch lip_plan on yz(s.split - 0.5 mm) { lip = polygon([[-2.2 mm, s.house_top - (s.lip_skin + s.lip_play)], [20.2 mm, s.house_top - (s.lip_skin + s.lip_play)], [20.2 mm, s.house_top - (s.wall)], [-2.2 mm, s.house_top - (s.wall)]]) + polygon([[29.4 mm, s.house_top - (s.lip_skin + s.lip_play)], [89.4 mm, s.house_top - (s.lip_skin + s.lip_play)], [89.4 mm, s.house_top - (s.wall)], [29.4 mm, s.house_top - (s.wall)]]) + polygon([[98.6 mm, s.house_top - (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_top - (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_top - (s.wall)], [98.6 mm, s.house_top - (s.wall)]]) + polygon([[s.back - s.wall, s.house_top - (s.lip_skin + s.lip_play)], [119.4 mm, s.house_top - (s.lip_skin + s.lip_play)], [119.4 mm, s.house_top - (s.rim_wall)], [s.back - s.wall, s.house_top - (s.rim_wall)]]) + polygon([[-13.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [14.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [14.4 mm, s.house_low + (s.wall)], [-13.4 mm, s.house_low + (s.wall)]]) + polygon([[23.6 mm, s.house_low + (s.lip_skin + s.lip_play)], [68.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [68.4 mm, s.house_low + (s.wall)], [23.6 mm, s.house_low + (s.wall)]]) + polygon([[77.6 mm, s.house_low + (s.lip_skin + s.lip_play)], [89.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [89.4 mm, s.house_low + (s.wall)], [77.6 mm, s.house_low + (s.wall)]]) + polygon([[98.6 mm, s.house_low + (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_low + (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_low + (s.wall)], [98.6 mm, s.house_low + (s.wall)]]) + polygon([[s.back - s.wall, s.house_low + (s.lip_skin + s.lip_play)], [119.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [119.4 mm, s.house_low + (s.rim_wall)], [s.back - s.wall, s.house_low + (s.rim_wall)]]) + polygon([[s.back - s.wall, s.house_low + s.wall - 0.5 mm], [s.back - (s.lip_skin + s.lip_play), s.house_low + s.wall - 0.5 mm], [s.back - (s.lip_skin + s.lip_play), s.house_top - s.wall + 0.5 mm], [s.back - s.wall, s.house_top - s.wall + 0.5 mm]]) + polygon([[s.front + s.lip_skin + s.lip_play, -21.5 mm], [s.front + s.wall, -21.5 mm], [s.front + s.wall, -15.2 mm], [s.front + s.lip_skin + s.lip_play, -15.2 mm]]) }
+  lip = extrude(lip_plan, s.lip_h + 0.1 mm)
+  // Its tip is narrower, to find its way in
+  sketch lip_tip_plan on yz(s.split + s.lip_h - 0.4 mm) { lip_tip = polygon([[-2.2 mm, s.house_top - (s.lip_skin + s.lip_play)], [20.2 mm, s.house_top - (s.lip_skin + s.lip_play)], [20.2 mm, s.house_top - (s.wall)], [-2.2 mm, s.house_top - (s.wall)]]) + polygon([[29.4 mm, s.house_top - (s.lip_skin + s.lip_play)], [89.4 mm, s.house_top - (s.lip_skin + s.lip_play)], [89.4 mm, s.house_top - (s.wall)], [29.4 mm, s.house_top - (s.wall)]]) + polygon([[98.6 mm, s.house_top - (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_top - (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_top - (s.wall)], [98.6 mm, s.house_top - (s.wall)]]) + polygon([[s.back - s.wall, s.house_top - (s.lip_skin + s.lip_play)], [119.4 mm, s.house_top - (s.lip_skin + s.lip_play)], [119.4 mm, s.house_top - (s.rim_wall)], [s.back - s.wall, s.house_top - (s.rim_wall)]]) + polygon([[-13.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [14.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [14.4 mm, s.house_low + (s.wall)], [-13.4 mm, s.house_low + (s.wall)]]) + polygon([[23.6 mm, s.house_low + (s.lip_skin + s.lip_play)], [68.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [68.4 mm, s.house_low + (s.wall)], [23.6 mm, s.house_low + (s.wall)]]) + polygon([[77.6 mm, s.house_low + (s.lip_skin + s.lip_play)], [89.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [89.4 mm, s.house_low + (s.wall)], [77.6 mm, s.house_low + (s.wall)]]) + polygon([[98.6 mm, s.house_low + (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_low + (s.lip_skin + s.lip_play)], [s.back - (s.lip_skin + s.lip_play), s.house_low + (s.wall)], [98.6 mm, s.house_low + (s.wall)]]) + polygon([[s.back - s.wall, s.house_low + (s.lip_skin + s.lip_play)], [119.4 mm, s.house_low + (s.lip_skin + s.lip_play)], [119.4 mm, s.house_low + (s.rim_wall)], [s.back - s.wall, s.house_low + (s.rim_wall)]]) + polygon([[s.back - s.wall, s.house_low + s.wall - 0.5 mm], [s.back - (s.lip_skin + s.lip_play), s.house_low + s.wall - 0.5 mm], [s.back - (s.lip_skin + s.lip_play), s.house_top - s.wall + 0.5 mm], [s.back - s.wall, s.house_top - s.wall + 0.5 mm]]) + polygon([[s.front + s.lip_skin + s.lip_play, -21.5 mm], [s.front + s.wall, -21.5 mm], [s.front + s.wall, -15.2 mm], [s.front + s.lip_skin + s.lip_play, -15.2 mm]]) }
+  lip_tip = extrude(lip_tip_plan, 0.4 mm, draft: 30 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shell_body.start, at: [0, 0])
+}

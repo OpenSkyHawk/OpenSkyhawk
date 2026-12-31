@@ -1,0 +1,22 @@
+partdown 3
+// A small front for the display alone. Set to 13 units, it is as tall as the real radio
+part "Faceplate" {
+  use s = part("module.part")
+  material "Acrylic"
+  made by laser
+  color "#1b1c1e"
+  param nut_room = 12.6 mm in 12..15 mm "Hole that clears an encoder's nut"
+  let knobs = [[-s.knob_gap, -s.knob_drop], [0, -s.knob_drop], [s.knob_gap, -s.knob_drop]]
+  // why: centered on the numbers, so they sit even in the opening from straight ahead. From above, whole numbers show up to about 20 degrees. The black light holder behind it hides everything else
+  sketch plan on xz(-s.face_back) {
+    plate = rect(s.panel_w, s.panel_h, center: [0, s.panel_mid])
+    windows = rect(62.8 mm, 12.5 mm, center: [0, 0], corner: 0.8 mm)
+    nuts = repeat(circle(d: nut_room), at: knobs)
+    screws = repeat(circle(d: 3.4 mm), at: [[-24 mm, 22.2 mm], [24 mm, 22.2 mm], [-32.6 mm, -22 mm], [30 mm, -22 mm]])
+    // The M5 heads pass through this layer, and bear on the white one
+    mounts = repeat(circle(d: s.mount_recess), at: [[-s.mount_x, s.mount_up], [s.mount_x, s.mount_up], [-s.mount_x, s.mount_low], [s.mount_x, s.mount_low]])
+    outline = plate - windows - nuts - screws - mounts
+  }
+  plate = extrude(plan, s.face_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

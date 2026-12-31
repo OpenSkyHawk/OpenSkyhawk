@@ -1,0 +1,11 @@
+partdown 3
+assembly "APN-153 selector knob" {
+  use knob = part("knob.part")
+  use light = part("light.part")
+  use fit_gauge = part("fit_gauge.part")
+  // Six switch positions, 30 deg apart
+  joint turn = revolute(world, knob.axis_seat, limit: -60..90 deg, same_way: true)
+  joint light_seat = fixed(knob.axis_seat, light.seat, same_way: true)
+  frame gauge_place = place(origin: [0, -32 mm, 0], z: [0, 0, 1])
+  joint gauge_seat = fixed(gauge_place, fit_gauge.seat, same_way: true)
+}

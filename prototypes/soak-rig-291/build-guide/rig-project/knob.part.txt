@@ -1,0 +1,26 @@
+partdown 3
+part "Knob" {
+  material "PETG"
+  color "#1d1f21"
+  made by print(walls: 2, infill: 15, multicolor: true, piece: "knob")
+
+  param knob_d = 16 mm in 12..23 mm "Knob diameter"
+  param knob_h = 16 mm in 12..20 mm "Knob height"
+  param shaft_d = 6.1 mm in 5.9..6.4 mm "Shaft hole"
+
+  // Round grip with a soft front edge
+  sketch grip_plan on xy { grip = circle(d: knob_d) - spin(circle(d: 1.6 mm, center: [knob_d / 2 + 0.3 mm, 0]), count: 18) }
+  grip = extrude(grip_plan, knob_h)
+  // Shaft hole, wider at the back to clear the switch neck
+  shaft_hole = hole(grip.bottom, at: [0, 0], d: shaft_d, depth: 14.4 mm, counterbore_d: 10.5 mm, counterbore_depth: 3.5 mm)
+  // Set screw through the pointer side
+  frame screw_side = place(origin: [0, 0, 8 mm], z: [0, 1, 0])
+  set_screw = hole(screw_side, at: [0, 0], thread: "M3", depth: 0.5 mm)
+  // Pointer line, filled with white. The knob prints face down, so the white is only in the first layer
+  param line_t = 0.2 mm in 0.2..0.8 mm "White pointer thickness, one printed layer"
+  sketch line_plan on grip.top { line = rect(1.2 mm, knob_d * 0.36, center: [0, knob_d * 0.29]) }
+  line = cut(line_plan, depth: line_t)
+  frame seat = place(grip.bottom, at: [0, 0], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(grip.top, at: [0, 0])
+}

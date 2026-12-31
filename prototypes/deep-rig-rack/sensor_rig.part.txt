@@ -1,0 +1,26 @@
+partdown 3
+part "Sensor rig stand-in" {
+  // rough: plain blocks at the outer sizes of the AS5600 / MT6701 test rig, not the real rig
+  // rough: weight and balance point were estimated by that design's session, with four M5 screws. Not weighed
+  material "PLA"
+  color "#d9dde1"
+  bought
+  designation "Existing design: AS5600 / MT6701 test rig, 6 units"
+  param rig_mass = 131 g in 100..400 g "Weight of the sensor rig"
+  mass rig_mass
+  com [0, 13 mm, 23.5 mm]
+
+  let panel_t = 7.9375 mm
+  let mid = 28.575 mm
+  sketch panel_plan on xz { panel = rect(146.05 mm, 57.15 mm, center: [0, mid]) - repeat(circle(d: 5.6 mm), at: [[-68.2625 mm, 14.2875 mm], [68.2625 mm, 14.2875 mm], [-68.2625 mm, 42.8625 mm], [68.2625 mm, 42.8625 mm]]) }
+  panel = extrude(panel_plan, panel_t)
+  sketch shelf_plan on xz { shelf = rect(64 mm, 6 mm, center: [0, mid - 25.3 mm]) }
+  shelf = extrude(shelf_plan, 75 mm - panel_t, down: true)
+  sketch cradle_plan on xz(-20 mm) { cradle = rect(61 mm, 53 mm, center: [0, mid - 1.5 mm]) }
+  cradle = extrude(cradle_plan, 28 mm, down: true)
+  sketch shaft_plan on xz { shaft = circle(d: 8 mm, center: [0, mid]) }
+  shaft = extrude(shaft_plan, 22 mm, down: true)
+  sketch knob_plan on panel.front { knob = circle(d: 30 mm, center: [0, mid]) }
+  knob = extrude(knob_plan, 18 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

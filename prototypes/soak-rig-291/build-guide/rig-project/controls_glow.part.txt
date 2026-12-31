@@ -1,0 +1,18 @@
+partdown 3
+part "Controls panel, backlight on (picture only)" {
+  // why: shows where the hidden labels light up. It is no real part: don't print or buy it
+  material "PETG"
+  color "#ff4a32"
+  mass 0.001 g
+  bought
+  designation ""
+
+  sketch lit_plan on xz(0) {
+    k2 = text("ENC MCP", height: 2.7 mm, stroke: 0.54 mm, at: [-48.685 mm, 1.65 mm], align: center)
+    k0 = text("5-POS MCP", height: 2.4 mm, stroke: 0.48 mm, at: [0.005 mm, 1.65 mm], align: center)
+    k1 = text("LED", height: 2.4 mm, stroke: 0.48 mm, at: [24.345 mm, 5.05 mm], align: center)
+    k3 = text("MCP", height: 2.4 mm, stroke: 0.48 mm, at: [24.345 mm, 1.65 mm], align: center)
+  }
+  glow = extrude(lit_plan, 0.05 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

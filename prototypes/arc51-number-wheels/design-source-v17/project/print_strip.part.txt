@@ -1,0 +1,17 @@
+partdown 3
+// why: a printed stand-in for a light strip. Thin where the light passes, and as thick as the sheet at the ends that sit in the slots
+part "Light strip, printed" {
+  use s = part("module.part")
+  material "PLA"
+  made by print(walls: 2, infill: 100, layer: 0.2 mm, supports: false)
+  color "#f3f3ee"
+  param long = 62.4 mm in 61..63 mm "Strip length"
+  param wide = 4 mm in 3.5..4.3 mm "Strip width"
+  param thin = 0.6 mm in 0.4..1.6 mm "Thickness where light passes"
+  sketch plan on xy { strip = rect(long, wide) }
+  strip = extrude(plan, thin)
+  sketch ends_plan on xy { ends = repeat(rect(1.1 mm, wide), at: [[0.55 mm - long / 2, 0], [long / 2 - 0.55 mm, 0]]) }
+  ends = extrude(ends_plan, s.strip_t)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(strip.start, at: [0, 0])
+}

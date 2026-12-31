@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 357.4" width="1240" font-family="Helvetica,Arial,sans-serif">
+<style>.pl{fill:#f7f5f0;stroke:#2b2b2b;stroke-width:0.6}.stud{fill:#fff;stroke:#2b2b2b;stroke-width:0.45}.cut{fill:#dfe9f3;stroke:#1d4e74;stroke-width:0.45}.cutx{fill:none;stroke:#1d4e74;stroke-width:0.25}.grid{stroke:#c9c2b4;stroke-width:0.18;stroke-dasharray:1.2 1.2}.t{font-size:3px;fill:#2b2b2b}.ti{font-size:4.2px;fill:#111;font-weight:bold}.s{font-size:2.5px;fill:#5a5a5a}.d{font-size:2.3px;fill:#1d4e74}.bind{font-size:2.5px;fill:#7a4b16;font-weight:bold}.bh{font-size:2.4px;fill:#6b6b6b;font-style:italic}.h{font-size:6px;fill:#111;font-weight:bold}.dim{stroke:#9a7b2f;stroke-width:0.3}.dimt{font-size:2.6px;fill:#9a7b2f}</style>
+<rect width="420" height="357.4" fill="#fff"/>
+<text x="20" y="13" class="h">#291 soak rig — rough faceplate breakout</text>
+<text x="20" y="21" class="s">24 classes, 24 stations. Dzus grid to scale and settled: 146.05 mm wide, stud centres 136.5 mm apart, 9.525 mm pitch, 1.59 mm plate.</text>
+<text x="20" y="27" class="s">Cutout Ø all TBD — mechanical-standards.md does not set them yet. Positions are a starting arrangement, not a spec. Toggles 12 mm is the one documented size.</text>
+<text x="20" y="33" class="bind">Brown = DCS binding, picked for reach: lighting works cold and parked, confirmed in cockpit or F2. Only the two radio/doppler encoders need the set powered.</text>
+<text x="20" y="44" class="ti">Board A — 0.1.0  (assembled)</text>
+<text x="240" y="44" class="ti">Board B — 0.2.0  (on order)</text>
+<rect x="20.00" y="50.00" width="146.05" height="57.15" rx="1.2" class="pl"/>
+<line x1="20.00" y1="59.52" x2="166.05" y2="59.52" class="grid"/>
+<line x1="20.00" y1="69.05" x2="166.05" y2="69.05" class="grid"/>
+<line x1="20.00" y1="78.58" x2="166.05" y2="78.58" class="grid"/>
+<line x1="20.00" y1="88.10" x2="166.05" y2="88.10" class="grid"/>
+<line x1="20.00" y1="97.62" x2="166.05" y2="97.62" class="grid"/>
+<circle cx="24.76" cy="59.52" r="3.30" class="stud"/>
+<circle cx="161.29" cy="59.52" r="3.30" class="stud"/>
+<circle cx="24.76" cy="97.62" r="3.30" class="stud"/>
+<circle cx="161.29" cy="97.62" r="3.30" class="stud"/>
+<text x="20.00" y="45.60" class="t">GPIO  → J11  (board A)</text>
+<text x="20.00" y="48.90" class="s">6 units · 146.05 × 57.15 mm</text>
+<text x="20.00" y="110.75" class="bh">behind: J_BL1 12 V LED string — Dimmer → LIGHT_INT_INSTR   [sync pair A]</text>
+<circle cx="44.34" cy="70.00" r="7.5" class="cut"/>
+<circle cx="44.34" cy="70.00" r="3.5" class="cutx"/>
+<line x1="41.34" y1="70.00" x2="47.34" y2="70.00" class="cutx"/>
+<line x1="44.34" y1="67.00" x2="44.34" y2="73.00" class="cutx"/>
+<text x="44.34" y="81.50" class="t" text-anchor="middle">pot</text>
+<text x="44.34" y="84.60" class="d" text-anchor="middle">Ø TBD</text>
+<text x="44.34" y="87.80" class="bind" text-anchor="middle">LIGHT_INT_INSTR</text>
+<circle cx="68.68" cy="70.00" r="7.5" class="cut"/>
+<circle cx="68.68" cy="70.00" r="3.5" class="cutx"/>
+<line x1="65.68" y1="70.00" x2="71.68" y2="70.00" class="cutx"/>
+<line x1="68.68" y1="67.00" x2="68.68" y2="73.00" class="cutx"/>
+<text x="68.68" y="81.50" class="t" text-anchor="middle">rotary + ladder</text>
+<text x="68.68" y="84.60" class="d" text-anchor="middle">Ø TBD</text>
+<text x="68.68" y="87.80" class="bind" text-anchor="middle">TACAN_CHAN_MAJ  16-pos</text>
+<circle cx="93.03" cy="70.00" r="7.5" class="cut"/>
+<circle cx="93.03" cy="70.00" r="3.5" class="cutx"/>
+<line x1="90.03" y1="70.00" x2="96.03" y2="70.00" class="cutx"/>
+<line x1="93.03" y1="67.00" x2="93.03" y2="73.00" class="cutx"/>
+<text x="93.03" y="81.50" class="t" text-anchor="middle">encoder</text>
+<text x="93.03" y="84.60" class="d" text-anchor="middle">Ø TBD</text>
+<text x="93.03" y="87.80" class="bind" text-anchor="middle">LIGHT_INT_BRIGHT  DIR</text>
+<circle cx="117.37" cy="70.00" r="6" class="cut"/>
+<line x1="114.37" y1="70.00" x2="120.37" y2="70.00" class="cutx"/>
+<line x1="117.37" y1="67.00" x2="117.37" y2="73.00" class="cutx"/>
+<text x="117.37" y="80.00" class="t" text-anchor="middle">momentary</text>
+<text x="117.37" y="83.10" class="d" text-anchor="middle">Ø TBD</text>
+<text x="117.37" y="86.30" class="bind" text-anchor="middle">MASTER_TEST</text>
+<circle cx="141.71" cy="70.00" r="2.5" class="cut"/>
+<line x1="138.71" y1="70.00" x2="144.71" y2="70.00" class="cutx"/>
+<line x1="141.71" y1="67.00" x2="141.71" y2="73.00" class="cutx"/>
+<text x="141.71" y="77.00" class="t" text-anchor="middle">LED</text>
+<text x="141.71" y="80.10" class="d" text-anchor="middle">Ø TBD</text>
+<text x="141.71" y="83.30" class="bind" text-anchor="middle">caution bit</text>
+<rect x="20.00" y="129.15" width="146.05" height="57.15" rx="1.2" class="pl"/>
+<line x1="20.00" y1="138.68" x2="166.05" y2="138.68" class="grid"/>
+<line x1="20.00" y1="148.20" x2="166.05" y2="148.20" class="grid"/>
+<line x1="20.00" y1="157.73" x2="166.05" y2="157.73" class="grid"/>
+<line x1="20.00" y1="167.25" x2="166.05" y2="167.25" class="grid"/>
+<line x1="20.00" y1="176.78" x2="166.05" y2="176.78" class="grid"/>
+<circle cx="24.76" cy="138.68" r="3.30" class="stud"/>
+<circle cx="161.29" cy="138.68" r="3.30" class="stud"/>
+<circle cx="24.76" cy="176.78" r="3.30" class="stud"/>
+<circle cx="161.29" cy="176.78" r="3.30" class="stud"/>
+<text x="20.00" y="124.75" class="t">MCP23017  → J_I2C1  (board A)</text>
+<text x="20.00" y="128.05" class="s">6 units · 146.05 × 57.15 mm</text>
+<text x="20.00" y="189.90" class="bh">behind: MCP23017 module on standoffs</text>
+<circle cx="49.21" cy="149.15" r="7.5" class="cut"/>
+<circle cx="49.21" cy="149.15" r="3.5" class="cutx"/>
+<line x1="46.21" y1="149.15" x2="52.21" y2="149.15" class="cutx"/>
+<line x1="49.21" y1="146.15" x2="49.21" y2="152.15" class="cutx"/>
+<text x="49.21" y="160.65" class="t" text-anchor="middle">encoder</text>
+<text x="49.21" y="163.75" class="d" text-anchor="middle">Ø TBD</text>
+<text x="49.21" y="166.95" class="bind" text-anchor="middle">ARC51_FREQ_1MHZ</text>
+<circle cx="78.42" cy="149.15" r="6.00" class="cut"/>
+<line x1="75.42" y1="149.15" x2="81.42" y2="149.15" class="cutx"/>
+<line x1="78.42" y1="146.15" x2="78.42" y2="152.15" class="cutx"/>
+<text x="78.42" y="159.15" class="t" text-anchor="middle">2-pos toggle  (also #293)</text>
+<text x="78.42" y="162.25" class="d" text-anchor="middle">Ø12.0</text>
+<text x="78.42" y="165.45" class="bind" text-anchor="middle">LIGHT_EXT_ANTICOLL  / ARM_STATION1+2</text>
+<circle cx="107.63" cy="149.15" r="7.5" class="cut"/>
+<circle cx="107.63" cy="149.15" r="3.5" class="cutx"/>
+<line x1="104.63" y1="149.15" x2="110.63" y2="149.15" class="cutx"/>
+<line x1="107.63" y1="146.15" x2="107.63" y2="152.15" class="cutx"/>
+<text x="107.63" y="160.65" class="t" text-anchor="middle">5-pos rotary</text>
+<text x="107.63" y="163.75" class="d" text-anchor="middle">Ø TBD</text>
+<text x="107.63" y="166.95" class="bind" text-anchor="middle">NAV_SEL  8-state</text>
+<circle cx="136.84" cy="149.15" r="2.5" class="cut"/>
+<line x1="133.84" y1="149.15" x2="139.84" y2="149.15" class="cutx"/>
+<line x1="136.84" y1="146.15" x2="136.84" y2="152.15" class="cutx"/>
+<text x="136.84" y="156.15" class="t" text-anchor="middle">LED</text>
+<text x="136.84" y="159.25" class="d" text-anchor="middle">Ø TBD</text>
+<text x="136.84" y="162.45" class="bind" text-anchor="middle">caution bit</text>
+<rect x="20.00" y="208.30" width="146.05" height="38.10" rx="1.2" class="pl"/>
+<line x1="20.00" y1="217.83" x2="166.05" y2="217.83" class="grid"/>
+<line x1="20.00" y1="227.35" x2="166.05" y2="227.35" class="grid"/>
+<line x1="20.00" y1="236.88" x2="166.05" y2="236.88" class="grid"/>
+<circle cx="24.76" cy="217.83" r="3.30" class="stud"/>
+<circle cx="161.29" cy="217.83" r="3.30" class="stud"/>
+<circle cx="24.76" cy="236.88" r="3.30" class="stud"/>
+<circle cx="161.29" cy="236.88" r="3.30" class="stud"/>
+<text x="20.00" y="203.90" class="t">ADS1115  → J_I2C2  (board A)</text>
+<text x="20.00" y="207.20" class="s">4 units · 146.05 × 38.10 mm</text>
+<text x="20.00" y="250.00" class="bh">behind: ADS1115 module on standoffs</text>
+<circle cx="68.68" cy="224.30" r="7.5" class="cut"/>
+<circle cx="68.68" cy="224.30" r="3.5" class="cutx"/>
+<line x1="65.68" y1="224.30" x2="71.68" y2="224.30" class="cutx"/>
+<line x1="68.68" y1="221.30" x2="68.68" y2="227.30" class="cutx"/>
+<text x="68.68" y="235.80" class="t" text-anchor="middle">pot</text>
+<text x="68.68" y="238.90" class="d" text-anchor="middle">Ø TBD</text>
+<text x="68.68" y="242.10" class="bind" text-anchor="middle">LIGHT_INT_FLOOD_WHT</text>
+<circle cx="117.37" cy="224.30" r="7.5" class="cut"/>
+<circle cx="117.37" cy="224.30" r="3.5" class="cutx"/>
+<line x1="114.37" y1="224.30" x2="120.37" y2="224.30" class="cutx"/>
+<line x1="117.37" y1="221.30" x2="117.37" y2="227.30" class="cutx"/>
+<text x="117.37" y="235.80" class="t" text-anchor="middle">AS5600 knob</text>
+<text x="117.37" y="238.90" class="d" text-anchor="middle">Ø TBD</text>
+<text x="117.37" y="242.10" class="bind" text-anchor="middle">GUNSIGHT_KNB  #294</text>
+<rect x="240.00" y="50.00" width="146.05" height="76.20" rx="1.2" class="pl"/>
+<line x1="240.00" y1="59.52" x2="386.05" y2="59.52" class="grid"/>
+<line x1="240.00" y1="69.05" x2="386.05" y2="69.05" class="grid"/>
+<line x1="240.00" y1="78.58" x2="386.05" y2="78.58" class="grid"/>
+<line x1="240.00" y1="88.10" x2="386.05" y2="88.10" class="grid"/>
+<line x1="240.00" y1="97.62" x2="386.05" y2="97.62" class="grid"/>
+<line x1="240.00" y1="107.15" x2="386.05" y2="107.15" class="grid"/>
+<line x1="240.00" y1="116.67" x2="386.05" y2="116.67" class="grid"/>
+<circle cx="244.76" cy="59.52" r="3.30" class="stud"/>
+<circle cx="381.29" cy="59.52" r="3.30" class="stud"/>
+<circle cx="244.76" cy="88.10" r="3.30" class="stud"/>
+<circle cx="381.29" cy="88.10" r="3.30" class="stud"/>
+<circle cx="244.76" cy="116.67" r="3.30" class="stud"/>
+<circle cx="381.29" cy="116.67" r="3.30" class="stud"/>
+<text x="240.00" y="45.60" class="t">Gauges + direct OLED  → J11 + J_I2C1  (board B)</text>
+<text x="240.00" y="48.90" class="s">8 units · 146.05 × 76.20 mm</text>
+<text x="240.00" y="129.80" class="bh">behind: home microswitch (HomeMode::SENSOR, wired to the '165)  ·  J_BL1 12 V LED string — Dimmer → LIGHT_INT_INSTR   [sync pair B]  ·  MCP23017 @0x20</text>
+<circle cx="288.68" cy="72.00" r="14" class="cut"/>
+<circle cx="288.68" cy="72.00" r="1.2" class="cutx"/>
+<line x1="285.68" y1="72.00" x2="291.68" y2="72.00" class="cutx"/>
+<line x1="288.68" y1="69.00" x2="288.68" y2="75.00" class="cutx"/>
+<text x="288.68" y="91.00" class="t" text-anchor="middle">X27.589  GPIO</text>
+<text x="288.68" y="94.10" class="d" text-anchor="middle">Ø TBD</text>
+<text x="288.68" y="97.30" class="bind" text-anchor="middle">CANOPY_POS</text>
+<circle cx="337.37" cy="72.00" r="14" class="cut"/>
+<circle cx="337.37" cy="72.00" r="1.2" class="cutx"/>
+<line x1="334.37" y1="72.00" x2="340.37" y2="72.00" class="cutx"/>
+<line x1="337.37" y1="69.00" x2="337.37" y2="75.00" class="cutx"/>
+<text x="337.37" y="91.00" class="t" text-anchor="middle">X27.589  MCP port</text>
+<text x="337.37" y="94.10" class="d" text-anchor="middle">Ø TBD</text>
+<text x="337.37" y="97.30" class="bind" text-anchor="middle">EXT_HOOK</text>
+<rect x="300.03" y="102.00" width="26" height="8" rx="0.8" class="cut"/>
+<line x1="310.03" y1="106.00" x2="316.03" y2="106.00" class="cutx"/>
+<line x1="313.03" y1="103.00" x2="313.03" y2="109.00" class="cutx"/>
+<text x="313.03" y="116.00" class="t" text-anchor="middle">SSD1306  direct @0x3C</text>
+<text x="313.03" y="119.10" class="d" text-anchor="middle">Ø TBD</text>
+<text x="313.03" y="122.30" class="bind" text-anchor="middle">LIGHT_INT_INSTR = sync target</text>
+<rect x="240.00" y="148.20" width="146.05" height="57.15" rx="1.2" class="pl"/>
+<line x1="240.00" y1="157.72" x2="386.05" y2="157.72" class="grid"/>
+<line x1="240.00" y1="167.25" x2="386.05" y2="167.25" class="grid"/>
+<line x1="240.00" y1="176.77" x2="386.05" y2="176.77" class="grid"/>
+<line x1="240.00" y1="186.30" x2="386.05" y2="186.30" class="grid"/>
+<line x1="240.00" y1="195.82" x2="386.05" y2="195.82" class="grid"/>
+<circle cx="244.76" cy="157.72" r="3.30" class="stud"/>
+<circle cx="381.29" cy="157.72" r="3.30" class="stud"/>
+<circle cx="244.76" cy="195.82" r="3.30" class="stud"/>
+<circle cx="381.29" cy="195.82" r="3.30" class="stud"/>
+<text x="240.00" y="143.80" class="t">ShiftBus  → J_SR  (board B)</text>
+<text x="240.00" y="147.10" class="s">6 units · 146.05 × 57.15 mm</text>
+<text x="240.00" y="208.95" class="bh">behind: '165 / '595 perfboard</text>
+<circle cx="270.00" cy="172.20" r="14" class="cut"/>
+<circle cx="270.00" cy="172.20" r="1.2" class="cutx"/>
+<line x1="267.00" y1="172.20" x2="273.00" y2="172.20" class="cutx"/>
+<line x1="270.00" y1="169.20" x2="270.00" y2="175.20" class="cutx"/>
+<text x="270.00" y="191.20" class="t" text-anchor="middle">X27.589  '595</text>
+<text x="270.00" y="194.30" class="d" text-anchor="middle">Ø TBD</text>
+<text x="270.00" y="197.50" class="bind" text-anchor="middle">D_FLAPS_IND</text>
+<circle cx="318.00" cy="164.20" r="7.5" class="cut"/>
+<circle cx="318.00" cy="164.20" r="3.5" class="cutx"/>
+<line x1="315.00" y1="164.20" x2="321.00" y2="164.20" class="cutx"/>
+<line x1="318.00" y1="161.20" x2="318.00" y2="167.20" class="cutx"/>
+<text x="318.00" y="175.70" class="t" text-anchor="middle">encoder</text>
+<text x="318.00" y="178.80" class="d" text-anchor="middle">Ø TBD</text>
+<text x="318.00" y="182.00" class="bind" text-anchor="middle">DEST_LAT_KNB</text>
+<circle cx="352.00" cy="164.20" r="6.00" class="cut"/>
+<line x1="349.00" y1="164.20" x2="355.00" y2="164.20" class="cutx"/>
+<line x1="352.00" y1="161.20" x2="352.00" y2="167.20" class="cutx"/>
+<text x="352.00" y="174.20" class="t" text-anchor="middle">ON-OFF-ON</text>
+<text x="352.00" y="177.30" class="d" text-anchor="middle">Ø12.0</text>
+<text x="352.00" y="180.50" class="bind" text-anchor="middle">LIGHT_EXT_NAV  3-state</text>
+<circle cx="312.00" cy="190.20" r="2.5" class="cut"/>
+<line x1="309.00" y1="190.20" x2="315.00" y2="190.20" class="cutx"/>
+<line x1="312.00" y1="187.20" x2="312.00" y2="193.20" class="cutx"/>
+<circle cx="326.00" cy="190.20" r="2.5" class="cut"/>
+<line x1="323.00" y1="190.20" x2="329.00" y2="190.20" class="cutx"/>
+<line x1="326.00" y1="187.20" x2="326.00" y2="193.20" class="cutx"/>
+<circle cx="340.00" cy="190.20" r="2.5" class="cut"/>
+<line x1="337.00" y1="190.20" x2="343.00" y2="190.20" class="cutx"/>
+<line x1="340.00" y1="187.20" x2="340.00" y2="193.20" class="cutx"/>
+<circle cx="354.00" cy="190.20" r="2.5" class="cut"/>
+<line x1="351.00" y1="190.20" x2="357.00" y2="190.20" class="cutx"/>
+<line x1="354.00" y1="187.20" x2="354.00" y2="193.20" class="cutx"/>
+<text x="354.00" y="197.20" class="t" text-anchor="middle">'595 LEDs</text>
+<text x="354.00" y="200.30" class="d" text-anchor="middle">Ø TBD</text>
+<text x="354.00" y="203.50" class="bind" text-anchor="middle">caution bits</text>
+<rect x="240.00" y="227.35" width="146.05" height="38.10" rx="1.2" class="pl"/>
+<line x1="240.00" y1="236.88" x2="386.05" y2="236.88" class="grid"/>
+<line x1="240.00" y1="246.40" x2="386.05" y2="246.40" class="grid"/>
+<line x1="240.00" y1="255.93" x2="386.05" y2="255.93" class="grid"/>
+<circle cx="244.76" cy="236.88" r="3.30" class="stud"/>
+<circle cx="381.29" cy="236.88" r="3.30" class="stud"/>
+<circle cx="244.76" cy="255.93" r="3.30" class="stud"/>
+<circle cx="381.29" cy="255.93" r="3.30" class="stud"/>
+<text x="240.00" y="222.95" class="t">Muxed displays  → J_I2C2  (board B)</text>
+<text x="240.00" y="226.25" class="s">4 units · 146.05 × 38.10 mm</text>
+<text x="240.00" y="269.05" class="bh">behind: TCA9548A mux @0x70 — both OLEDs on its channels</text>
+<rect x="275.68" y="239.35" width="26" height="8" rx="0.8" class="cut"/>
+<line x1="285.68" y1="243.35" x2="291.68" y2="243.35" class="cutx"/>
+<line x1="288.68" y1="240.35" x2="288.68" y2="246.35" class="cutx"/>
+<text x="288.68" y="253.35" class="t" text-anchor="middle">SSD1306  behind mux</text>
+<text x="288.68" y="256.45" class="d" text-anchor="middle">Ø TBD</text>
+<text x="288.68" y="259.65" class="bind" text-anchor="middle">CANOPY_POS</text>
+<rect x="324.37" y="239.35" width="26" height="8" rx="0.8" class="cut"/>
+<line x1="334.37" y1="243.35" x2="340.37" y2="243.35" class="cutx"/>
+<line x1="337.37" y1="240.35" x2="337.37" y2="246.35" class="cutx"/>
+<text x="337.37" y="253.35" class="t" text-anchor="middle">SSD1306  behind mux</text>
+<text x="337.37" y="256.45" class="d" text-anchor="middle">Ø TBD</text>
+<text x="337.37" y="259.65" class="bind" text-anchor="middle">EXT_HOOK</text>
+<line x1="20.00" y1="40.50" x2="166.05" y2="40.50" class="dim"/>
+<text x="93.03" y="39.20" class="dimt" text-anchor="middle">146.05 mm — studs 136.5 ctr, Ø6.6</text>
+<text x="20" y="289.4" class="ti">Notes</text>
+<text x="20" y="295.9" class="s">• One panel per harness leg, so each carries a single connector tail. Wires route to whichever board owns the connector — panel grouping and board split are independent.</text>
+<text x="20" y="300.9" class="s">• MASTER_TEST lights the caution ladder (one word at 0x845c, a mask per lamp), so one press drives the GPIO, MCP and '595 LEDs together. Verify the mod does this on the first run.</text>
+<text x="20" y="305.9" class="s">• Home microswitch is not a faceplate feature — it mounts behind the X27 it homes on P4, wired to board B's '165.</text>
+<text x="20" y="310.9" class="s">• Every panel is buildable now. Pending is the hookup: board B has nothing to plug into until the Rev 2 boards are assembled, and the guarded toggle and angle knob have no firmware until #293 / #294 land.</text>
+<text x="20" y="315.9" class="s">• No guarded switch is fitted: SwitchWithCover2Pos (#293) takes a single pin and fakes the cover in firmware, so it is the same input as Switch2Pos. The MCP 2-pos toggle carries both classes, one reflash apart.</text>
+<text x="20" y="320.9" class="s">• Three X27.589 — one per backend. MCP is the only config that ships (APN-153 DRIFT, slow needle). '595 proves the fast path (1,137 steps/s, #197 g2) that no board uses yet. Direct GPIO has no consumer — kept as a baseline that isolates StepperMotor from expander faults, and first to cut if board B needs those J11 pins.</text>
+<text x="20" y="325.9" class="s">• Direct OLED is on J_I2C1, not J_I2C2: hardware-standards.md forbids a bare 0x3C device on a trunk that also carries 0x3C behind a mux (shadowed while a channel is open). J_I2C1 holds only the MCP23017 @0x20.</text>
+<text x="20" y="330.9" class="s">• Sync pair: one 12 V string per board on J_BL1, both bound to LIGHT_INT_INSTR, which board A's pot drives. Both nodes receive the same broadcast and must track — divergence is a decode or timing fault. J_BL2 unused on both boards.</text>
+<text x="20" y="335.9" class="s">• Reserved for later: a servo (#132) and a 28BYJ-48 bolt on as another Dzus-width panel when those tickets land. Keep one timer-capable J11 pin and some '595 outputs free.</text>
+</svg>

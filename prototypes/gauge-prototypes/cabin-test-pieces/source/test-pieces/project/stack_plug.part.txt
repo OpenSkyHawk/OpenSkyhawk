@@ -1,0 +1,14 @@
+partdown 3
+part "9-pin connector" {
+  // The project's 9-pin JST-XH, soldered to the back of the board. Height 0 is the board's back
+  material "PA66" (density: 1140 kg/m3)
+  color "#e8e2d0"
+  bought
+  designation "JST-XH 9-pin header, straight, for the board"
+  sketch plan on xy { header = rect(24.9 mm, 5.75 mm, center: [0, 0.525 mm]) }
+  header = extrude(plan, 7 mm, down: true)
+  // The plug goes in here
+  sketch room_plan on xy(-3 mm) { plug_room = rect(22.3 mm, 4.4 mm, center: [0, 0.525 mm]) }
+  plug_room = cut(room_plan, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
