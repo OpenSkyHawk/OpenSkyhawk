@@ -5,60 +5,307 @@ ball (roll / pitch / yaw-azimuth), same mechanism family as the F-4 attitude
 indicator reverse-engineered by Ken Shirriff
 (<https://www.righto.com/2024/09/f4-attitude-indicator.html>).
 
-Technique notes (common practice across hobby printed-instrument builds):
+**State at 2026-12-31:** the whole mechanism exists as a 3D model with simulated
+movement. **Nothing has been printed, wired or measured.** The model is linked
+from the "All Attitude (ADI)" draft on Project #1, which also holds the task list.
 
-- **Micro capsule slip ring in the hollow shaft bore** — ring on the axis
-  centerline, wires exit through the bore; no twisting harness.
-- **Zero shaft play rule** — shim the bearing seat (tape works) until the
-  shaft has no perceptible play; one generous, tightly-seated bearing beats
-  two sloppy ones.
-- Hall magnets (5×5×5 neodym, actual ~4.5 mm) glued in printed pockets,
-  **south pole facing the A3144**; sensor glued into a printed sinking.
-- Brass rod rails (Ø4–6) between the bezel stack and rear body as the case
-  chassis; M2.5/M3 heat inserts throughout.
-- Motors offset from the axes via printed gear pairs.
-- Bezel markings: engraved black material with paint-fill, or laser-engraved
-  acrylic; 3 mm warm-white LEDs ring the dial for lighting.
+## How to read the values
 
-### A-4E target dimensions
+Every design value here carries one of three labels:
 
-Derived from real-unit data (ID-1329/A / ARU-11/A family + Apollo-FDAI
-proportions) and hardware fit. Hardware (motors, bearings, capsules) is
-chosen by fit, never scaled.
-
-| Element | **A-4 target** | Basis |
-|---|---|---|
-| Face W × H | **127 × 133.4** | real unit 5.00 × 5.25"; extra height = flag/legend zone |
-| Ball | **Ø100** | family ball:face ratio ≈ 0.8 (FDAI spec min 3.75", replica estimates ~4.25") |
-| Viewing aperture | **Ø90** | ball − 2 × 5 mm swing clearance |
-| Glass (clear acrylic) | **Ø96** | aperture + seat margin; laser-cut disc |
-| Ball–aperture clearance | **~5 /side** | swing clearance for caps |
-| Shell caps | **2 × ~47 deep symmetric + 4–6 gap** | split ⊥ yaw shaft, fixed equator ring in the gap |
-| Case depth behind bezel | **~170** | stack-up below; real 247 was servo-amp electronics we don't have |
-| Roll shaft | **Ø16–20 hollow, bore ≥ Ø9** | SR1 micro capsule lives in the bore |
-| Roll bearing | **6804ZZ 20 × 32 × 7** (pair) | rides the Ø20 hollow shaft |
-| Drive gears | **~Ø32 gear / ~Ø23 pinion**, module ≈ 1.25–1.5 | ~1.4:1 working assumption pending tooth-count decision (finding #3); FDM-friendly module |
-| Chassis rails | **Ø6 × ~200** | brass rod or 6 mm alu standoffs |
-| Shell wall | **2.5–3** | print stiffness vs cap mass (balance) |
-| Motors / Halls | 28BYJ-48 12 V, A3144 | fixed hardware |
-
-Depth sanity: ball 100 + yoke 15 + shaft/gear 45 + bulkhead 15 + capsule
-tail ≈ 165 → fits the 170 budget with the bezel stack.
-
-## Decisions locked
-
-| Topic | Decision |
+| Label | Meaning |
 |---|---|
-| Motors | 28BYJ-48 **12 V** variant, ULN2003 driver, one per axis |
-| Step mode | **Full-step** (2-coil-on): 2037.9 steps/rev → 0.177°/step, plenty for 1–2° display accuracy |
-| Position | Open loop + **Hall homing every boot** (A3144 + magnet per axis); gearbox ratio is 63.684:1 (non-integer) so cumulative position never survives a power cycle |
-| Deadband | Software deadband (~3 steps ≈ 0.5°) so DCS jitter doesn't buzz the motors |
-| Step rate | Start 400 full-steps/s (~70°/s ball). Reported hobby bench data for the 5 V variant: stable ≤ ~410 steps/s, stalls ≥ ~444 steps/s. 12 V variant expected higher — bench-tune. Fast rolls lag + catch up via shortest path; cosmetic |
-| Steps/rev constant | Use true 2037.886 (63.684:1 × 32), not nominal 2048 — 0.5 % ≈ 1.8°/rev drift on continuous axes otherwise. Opportunistic re-zero on Hall pass = optional drift kill for long sessions |
-| Gimbal nesting | Roll = outermost (motor on frame) → Pitch = middle → Yaw = innermost vertical shaft (motor rides the internal mechanism; only the two hemisphere shells rotate) |
-| Motor placement | **Faithful to the real unit (re-baselined 2026-07-14): pitch + yaw motors both on the ball chassis**, flanking the yaw shaft as a **self-balancing pair** (each cancels the other's static moment — near-zero counterweight). Pitch motor's pinion walks a gear **grounded to the gimbal trunnion**. Gimbal = bare printed ring, no motor, no counterweight, no electronics. Fallback if ball packaging fails its CAD gate: pitch motor on gimbal (adds ~70 g at ring radius) |
-| Joint wiring | **ShiftBus micro-board ('595→ULN2803 8 ch + '165, no regulator) on the ball chassis.** Bus daisy-chains through both rings; **SR1 and SR2 carry the identical 8-of-8 set** (+12 V, GND, 3.3 V, MOSI, MISO, SCK, LOAD, LATCH) — coil wires never cross any ring. 3.3 V comes from the node rail (single logic domain; supply-through-ring needs 10 µF + 100 nF decoupling on the board to ride µs ring dropouts — mandatory). No 5 V rail (HC@5 V has V_IH 3.15 V, marginal from 3.3 V STM32); Halls powered from +12 V (A3144 4.5–24 V, OC out → 3.3 V). Both rings = **8-wire Ø6.5–8.5 mm micro capsules** (~$5, 1 A/ring — worst load ≈ 0.24 A across the doubled +12 V pair). The ADI node runs ShiftBus anyway (slip/turn/OFF/lighting I/O) — this is one more segment. PinRef backend → zero firmware change |
-| Axis drive | 3 independent axes straight from DCS-BIOS args — no Euler chaining. **Not singularity-free:** see *Singularity behavior* below |
+| **Decided** | Chosen for the build. Stays until deliberately changed. |
+| **Modeled** | Comes from the 3D model, a calculation, a datasheet or listing, or an assumption. Can still change. |
+| **Measured** | Read from real hardware on our bench. **No ADI value has this label yet.** |
+
+Facts about the real instrument and the DCS module are not design values; those
+sections name their source instead. Designs that were replaced are only in
+[Superseded options](#superseded-options).
+
+## Open review findings
+
+From the 2026-07 design review. The design was revised for #1 (singularity) and
+#2 (joint geometry), but each still has a gate to pass: the DCS trace under
+[Singularity behavior](#singularity-behavior-pitch-90), and dimensioned
+cross-sections of both slip-ring joints before the first structural print. These
+five are **still open**:
+
+| # | Finding | Where it stands | What closes it |
+|---|---|---|---|
+| **#3** | Gear ratio is a torque decision | Modeled at 3:1 for roll and pitch. Margin is only about 1.5× at 0.06 N·m of ring drag and about 1.3× at 0.07 N·m; the goal is 2× | Measure the drag of a real 12-wire ring, then confirm or change the gears |
+| **#4** | Worst-case simultaneous coil current | Calculated only: about 0.26–0.37 A for the two motors in the ball, 0.4–0.55 A for all three | Measure with every motor slewing |
+| **#5** | DCS value contract | Ranges read from the module source; endpoints, scale and behavior through vertical unverified | Capture an `ADI_*` trace through a loop and an Immelmann |
+| **#6** | Homing order | One constraint known: pitch must be level before heading homes. No full sequence specified or tested | Write the sequence for all three axes and prove it on the bench |
+| **#7** | Wording pass | This revision replaces the outdated wiring, ring and gear text | Review of this document |
+
+## Design summary
+
+| Topic | Value | Label |
+|---|---|---|
+| Motors | 3× 28BYJ-48, **12 V** version, one per axis | Decided |
+| Nesting | Roll outermost (motor on the case) → pitch → yaw innermost (only the two shells turn) | Decided |
+| Motors in the ball | Pitch and yaw motors both on the inner frame, balancing each other | Decided |
+| Electronics in the ball | **None: no PCB.** Two motors, one slip ring, two magnets and wire | Decided |
+| Drivers | All on one board in the case | Decided |
+| Slip rings | **Two, 12-wire, 6.5 mm body**: one for roll, one for pitch, none for yaw | Decided |
+| Homing sensors | Pitch and yaw Halls on the yoke, their magnets in the ball; roll Hall on the case | Decided |
+| Gear ratios | Roll 3:1, pitch 3:1, yaw 2:1 | Modeled (finding #3) |
+| Flag, bars, needle, slip ball | Five 2 g servos on the bezel, one per DCS value | Decided |
+| Trim knob | EC11 encoder; firmware use only, DCS-BIOS has no control for it | Decided |
+| Mounting | From the front, bezel over the panel opening | Decided |
+| Structure | Printed parts, cut rod and tube, laser-cut acrylic; no machined aluminum | Decided |
+| Ball | Ø100 mm, with a window smaller than the ball | Decided |
+
+## Dimensions
+
+| Element | Value | Label |
+|---|---|---|
+| Ball | Ø100 mm | Decided |
+| Window | Ø90 mm | Modeled |
+| Bezel face, W × H | 127 × 133.4 mm (real unit: 5.00 × 5.25") | Modeled |
+| Window glass | Ø96 × 3 mm clear acrylic | Modeled |
+| Shells | Two, 2.5 mm wall, 6 mm seam gap | Modeled |
+| Seam ring | Ø99.2 × 5 mm, part of the inner frame | Modeled |
+| Depth behind the panel face | 166.5 mm to the rear cover, 169.5 mm to the hatch | Modeled |
+| Rails | 4× Ø6 × 135 mm | Modeled |
+
+Check the 127 mm face and the window against the DCS Model Viewer before
+printing the bezel (ticket sub-task).
+
+## Mechanism
+
+![Gimbal sections — front + side](gimbal-sections.svg)
+
+- **Case:** bezel and rear frame, joined by four rails and two printed side
+  walls. The rear frame holds the roll bearings, the roll motor and the driver
+  board.
+- **Roll:** a U-shaped printed yoke goes round the back of the ball and bolts to
+  a printed roll shaft. An acrylic ring ties its two arms together at the front.
+- **Pitch:** the inner frame turns on two brass pivots fixed in the yoke. The
+  right pivot is solid rod and carries the fixed pitch gear; the pitch motor,
+  on the inner frame, walks round it. The left pivot is tube and carries the
+  wires.
+- **Yaw:** a vertical shaft through the inner frame carries both shells, four
+  screws per pole. The seam ring between the shells belongs to the inner frame
+  and does not turn in yaw.
+
+### Gears
+
+Printed spur gears, 16-tooth pinions throughout. All **Modeled**.
+
+| Axis | Gear : pinion | Module | Ratio | Motor steps per axis turn | Step size | Speed at 400 steps/s |
+|---|---|---|---|---|---|---|
+| Roll | 48 : 16 | 1 mm | 3:1 | 6113.7 | 0.059° | 23.6°/s |
+| Pitch | 48 : 16 | 0.75 mm | 3:1 | 6113.7 | 0.059° | 23.6°/s |
+| Yaw | 32 : 16 | 1 mm | 2:1 | 4075.8 | 0.088° | 35.3°/s |
+
+Speed is the price of the torque: a fast roll will visibly lag. The pitch gear
+uses 0.75 mm teeth to keep the 24 mm shaft spacing, so print one early to check
+that the printer makes teeth that small cleanly. Keep backlash under 1° at the
+ball.
+
+**Torque margin (finding #3).** The estimate assumes 0.034 N·m of motor torque,
+92 % gear efficiency, and 10 g of wire and glue 25 mm off the axis.
+
+| Assumed ring drag | Basis | Margin, roll and pitch |
+|---|---|---|
+| 0.06 N·m | Spec figure for an 8-wire ring, used in the model | about 1.5× |
+| 0.07 N·m | The same maker's rule for 12 wires: 0.05 + 0.01 per 6 | about 1.3× |
+
+**Do not print the final gears before a real ring's drag is measured.** Yaw has
+no ring, so its ratio can stay low.
+
+### Bearings and shafts
+
+| Item | Qty | Size | Label |
+|---|---|---|---|
+| Roll bearings | 2 | 6804ZZ, 20 × 32 × 7 mm | Modeled |
+| Pitch bearings | 4, two per side | MR85ZZ, 5 × 8 × 2.5 mm | Modeled |
+| Yaw bearings | 2 | MR85ZZ, 5 × 8 × 2.5 mm | Modeled |
+| Roll shaft | 1 | Printed, Ø19.95 mm; bore Ø5.5 mm, ring seat Ø6.65 × 15.8 mm | Modeled |
+| Left pitch pivot | 1 | Brass tube, 5 mm outside, 4 mm inside, 23.5 mm long | Material decided, size modeled |
+| Right pitch pivot | 1 | Solid brass rod, Ø5 × 42.5 mm | Material decided, size modeled |
+| Yaw shaft | 1 | Solid brass rod, Ø5 × 86 mm | Material decided, size modeled |
+| Balance rods in the yoke | 3 | Solid brass rod, Ø5 × 16.7 mm | Modeled |
+| Rails | 4 | Ø6 × 135 mm rod; the model still shows brass, and strength in aluminum is not checked | Aluminum decided, size modeled |
+
+Solid rod is used wherever a set screw bites, because it would crush a thin
+tube. Shim any loose bearing seat until the shaft has no play you can feel; thin
+tape works.
+
+### Balance
+
+A balanced ball lets the motors work against friction alone, so each stage's
+weight must sit on its own axis. The model puts all three within about 0.3 mm
+(Modeled, without wires and glue). Trim screws go in the lower plate and the
+three brass rods balance the pitch gear. On the real unit, the ball should stay
+at any angle with the power off, tested before the yoke's set screw is tightened.
+
+### Known weak points
+
+All from simulation (Modeled):
+
+- **Roll shaft:** safety factor 0.73 at a deliberately high test load of about
+  120 N, against a goal of 2.
+- **Yoke:** strong enough at its raised test load, but bends 1.5 mm against a
+  0.5 mm limit.
+- **ILS bars:** 1 mm brass wire, which could bend if a bar jams while its servo
+  keeps pushing.
+- **Slip slider:** may stick, because its link pushes off-center. Print and test
+  it first.
+- **Overlap checks:** each axis alone and a few mixed poses showed no overlap.
+  That is a sample, not proof for every pose.
+
+## Wiring through the joints
+
+![Slip-ring wire plan](slip-ring-wire-plan.svg)
+
+A unipolar 28BYJ-48 needs four coil wires plus a 12 V common. The roll motor sits
+on the case, so only the pitch and yaw motors are wired through the rings.
+
+| Wires | Roll ring (case → yoke) | Pitch ring (yoke → ball) |
+|---|---|---|
+| Pitch motor coils | 4 | 4 |
+| Yaw motor coils | 4 | 4 |
+| +12 V | 1 | 4, sharing the load |
+| GND | 1 | 0 |
+| Pitch Hall signal | 1 | 0 |
+| Yaw Hall signal | 1 | 0 |
+| **Total** | **12 of 12** | **12 of 12** |
+
+The allocation is **Decided**. The ball needs no ground, because the drivers
+switch the coils to ground in the case. The two Halls on the yoke take 12 V and
+ground from the roll ring. Neither ring has a spare circuit, so one bad contact
+stops a motor or a sensor.
+
+### Slip ring
+
+| Property | Value | Label |
+|---|---|---|
+| Type | 12-wire capsule, WX6.5-12PS class, both joints the same | Decided |
+| Body | Ø6.5 × 15.6 mm, plus a thin end Ø2.4 × 2 mm | Modeled, from a supplier drawing |
+| Rating | 1 A per circuit | Modeled, from the listing |
+| Leads | AWG32 | Modeled, from the listing |
+| Turning drag | 0.06–0.07 N·m | Modeled; not stated for this ring |
+
+No ring had been bought as of 2026-12-29. **Measure one ring's drag, body and thin end before** cutting its leads or
+printing the roll shaft, the inner frames or the end sleeve.
+
+Mounting (Modeled):
+
+- **Roll:** the body sits in the back of the roll shaft and turns with it. The
+  thin end is held by an anchor on the rear cover.
+- **Pitch:** the body sits in the inner frame and turns with the ball. The thin
+  end is glued through a small printed sleeve into the brass tube, and its wires
+  run through the tube to the yoke.
+- Hold each body with a drop of soft silicone. A tight press fit can bind it.
+  Keep side load off the thin end.
+- Run all 12 pitch wires right through the tube before splicing. Splice to
+  thicker wire soon after, stagger the joints, and tie the bundle down.
+
+### Current (finding #4)
+
+All **Modeled**, with both coils of each motor energized and 12 V motors:
+
+| Path | Estimate |
+|---|---|
+| One coil wire | under 0.1 A |
+| Roll ring, single 12 V wire | 0.26 A with about 185 Ω coils, 0.37 A with 130 Ω |
+| Pitch ring, each of four 12 V wires | about 0.07–0.09 A |
+| 12 V feed to the driver board, three motors | 0.4 A with about 185 Ω coils, 0.55 A with 130 Ω |
+
+A 5 V motor draws more, so check the marking on every motor.
+
+**Heat in the ball:** two motors holding with their coils on turn that current
+into roughly 3–4.5 W inside a closed sphere (Modeled). The plan is to switch the
+coils off after a few seconds at the target and let the gearbox friction hold
+the ball. `StepperMotor` has no such timeout today. Measure the temperature
+first, and skip it if it is not needed.
+
+## Homing
+
+One A3144 and one magnet per axis. All positions and sizes are **Modeled**.
+
+| Axis | Magnet | Sensor | Ring circuits used |
+|---|---|---|---|
+| Roll | Roll gear, south pole to the rear | Rear cover's anchor | 0 |
+| Pitch | Inner frame's seam ring, at the rear, south pole outward | Yoke, at the rear | 1, roll ring |
+| Yaw | Inside the sky shell, north pole outward | Yoke, right arm | 1, roll ring |
+
+- Magnets are Ø4 × 3 mm discs. **A sensor's marked face must see a south pole.**
+  Marked faces point forward for roll, toward the ball for pitch, and **away from
+  the ball for yaw**, which is why the yaw magnet is the other way round. The two
+  magnets in the ball face opposite ways, so that one should not trip the other's
+  sensor.
+- **Pitch homes before yaw** (finding #6). The yaw sensor lines up with its
+  magnet only near level pitch. Roll can home at any time.
+- Halls run from +12 V, with their open-collector outputs pulled up to 3.3 V
+  through 10 kΩ on the driver board. Filter their signals in firmware; cheap rings drop out for
+  microseconds.
+- **Booting on a sensor is the normal case** (finding #6): roll and pitch sit on
+  theirs when level. The firmware then backs off a fixed 40 steps, only 2.4° at
+  3:1. If that does not clear the sensor, zero lands wherever the ball stopped.
+  Measure how wide each sensor's zone is; homing may need to back off until the
+  sensor releases.
+- Home at every boot. The gearbox is 63.684:1, so position never survives a
+  power cycle.
+
+## Driver board
+
+One board in the case, behind a hatch in the rear cover. The model has only an
+88 × 31 mm outline (Modeled). **There is no schematic yet.**
+
+- Coil drive for three motors: '595 → ULN2803 on ShiftBus, the standing choice
+  for 28BYJ-48 motors (Decided).
+- Three Hall inputs with their pull-ups.
+- A 7-pin plug for the servos: 5 V, ground and five signals.
+- A 5-pin plug for the EC11.
+
+## Flag, bars, needle and slip ball
+
+Five 2 g servos on the back of the bezel, each moving its part through a 1 mm
+brass wire link. None of these wires crosses a slip ring.
+
+| Movement | ID / Addr | How it moves (Modeled) |
+|---|---|---|
+| OFF flag | `ADI_OFF` 0x8450 | Swings 90° into the window |
+| ILS glideslope bar | `BDHI_ILS_GS` 0x846C | Swings on a pivot at the right of the window |
+| ILS localizer bar | `BDHI_ILS_LOC` 0x846E | Swings on a pivot below the window |
+| Turn needle | `ADI_TURN` 0x8454 | Swings ±25° on the localizer bar's pivot; its tip shows through a slot |
+| Slip ball | `ADI_SLIP` 0x8452 | Slides along a curved slot |
+
+- **ILS bars park out of sight at −1.** The module sends −1 to both when nothing
+  drives them (source: its `adi_needles_api.lua` and `adi_ajb3a.lua`). Each bar
+  swings 25° one way for the display and 61° the other way to park.
+- **Known gap:** the OFF flag has no spring, so it does not fall to OFF when
+  power is lost.
+- **Servo size is not settled** (Modeled). Two seller drawings give 14.4 and
+  16.5 mm bodies. The mounts take either, but measure one servo before printing.
+- **Wiring (Decided):** shared 5 V and ground plus five signals, seven wires in
+  all.
+- **Supply:** its own fused 5 V branch, never the logic rail (Decided). A
+  470–1000 µF capacitor sits where the servo wires join. The 1 A continuous and
+  1.5–2 A PTC figures were sized for larger 9 g servos, so recheck them against a
+  measured 2 g servo (Modeled).
+- **Firmware:** `ServoMotor`, a MotorDriver backend that does not exist yet
+  (issue #132). It should start the servos one after another, to limit the
+  current peak, and release the signal at the target, to stop buzz and idle
+  current. `NeedleGauge` then drives all five.
+
+## Mounting
+
+The indicator goes in from the front, like the real one, and the bezel covers
+the edge of the opening (Decided). Details are **Modeled**:
+
+- **Panel opening:** 123 × 129.4 mm with 15 mm corner cuts, estimated from
+  photos. Cut it in scrap first.
+- **Fixing:** four M4 × 20 mm screws at 115 × 121.4 mm centers go through the
+  bezel and the three-layer panel into M4 heat-set inserts. The inserts sit in a
+  printed ring, 147 × 153.4 × 8 mm, glued behind the panel, so the acrylic
+  carries no thread.
+- **Rear support:** two M4 inserts under the rear frame take a strap or shelf.
+  The panel should not carry the whole weight.
 
 ## DCS-BIOS addresses (already in repo ledger — do not re-derive)
 
@@ -80,246 +327,137 @@ All 16-bit, mask 0xFFFF, 0..65535 normalized.
 
 Float ranges (from `A-4E-C.lua`): ball axes + slip/turn are `{-1, 1}` →
 **32768 = exact center/level**, endpoints empirical; `ADI_OFF` is `{0, 1}`.
+The trim knob is animation argument 386 and has no DCS-BIOS control.
 
 ### Singularity behavior (pitch ±90°)
 
-The mechanism never *locks* — each motor drives its own gimbal at any
-attitude. But at pitch ±90° the roll and yaw axes align, so this is a
-classic Euler **rate singularity**: displaying a smooth flight path through
-vertical requires fast, large roll/heading swings. DCS's own `ADI_ROLL`/
-`ADI_HDG` outputs (Euler animation args) swing exactly that way through a
-loop — the real AJB-3A ball did too, its servos slewing hard through
-vertical.
+The three axes run independently, straight from the DCS-BIOS values, with no
+Euler chaining. The mechanism never *locks*: each motor drives its own gimbal at
+any attitude. But at pitch ±90° the roll and yaw axes align, so this is a classic
+Euler **rate singularity**: a smooth flight path through vertical needs fast,
+large roll/heading swings. The real AJB-3A ball did the same, its servos slewing
+hard through vertical.
 
-Consequence at our ~50–70°/s axis slew: **transient display lag near
-vertical, self-recovering via shortest-path** once pitch leaves the
-singular zone. No hardware jam, no lost zero (Hall autoRecal). Accepted as
-a display artifact, same class as fast-roll lag.
+The effect is **display lag near vertical that recovers by itself** once pitch
+leaves the singular zone, with no jam and no lost zero. It was accepted when the
+axes were expected to turn at 50–70°/s. **The gears now modeled give only 24–35°/s, so
+the lag can be up to three times longer.** The check below decides whether that
+is still acceptable.
 
-**Validation gate (bench, before gimbal CAD freeze):** capture an `ADI_*`
-trace (SkyHawkClient or DiagSerial log) while flying a loop + an
-Immelmann through vertical; record worst-case commanded °/s per axis and
-confirm the lag-then-catch-up behavior is acceptable on the roll rig.
-If DCS produces step discontinuities (±180° flips) at vertical rather than
-fast sweeps, revisit: wrap shortest-path already absorbs single flips, but
-oscillating flips would buzz the motors — a rate limiter in the sketch
-would then be the fix.
+**Validation gate (bench, before the gears are final; also finding #5):** capture
+an `ADI_*` trace (SkyHawkClient or DiagSerial log) while flying a loop and an
+Immelmann through vertical. Record the worst commanded °/s per axis and confirm
+that the lag-then-catch-up behavior is acceptable. If DCS produces step
+discontinuities (±180° flips) rather than fast sweeps, revisit: shortest-path
+wrap absorbs single flips, but oscillating flips would buzz the motors, and a
+rate limiter in the sketch would then be the fix.
 
-Float→step scale per axis is **empirical** — calibrate on the planned
-bench-rig scenario (a `Firmware/Tests/NeedleGauge` env, to be created when
-hardware work starts), record the mapping here per axis. Working assumption: 0..65535 = one full ball revolution on the
-continuous axes; verify against DCS before trusting.
+Working assumption (Modeled): 0..65535 is one full turn on each ball axis.
+Calibrate every axis on the bench and record the mapping here.
 
-## Firmware architecture — no new classes needed
+## Firmware
 
-Each ball axis is the **existing production stack**: `StepperMotor`
-(`StepPattern::FULL_4STATE`, `HomeMode::SENSOR`, `wrap`, `deadband`,
-`autoRecal`) composed under a `NeedleGauge` mapping the 16-bit `ADI_*` value
-to 0..2038 steps. Three instances = the whole ball; `ADI_SLIP`/`ADI_TURN`
-are two more ordinary NeedleGauges. The `autoRecal`-on-Hall-pass feature
-absorbs the 2038-vs-2037.886 steps/rev residue on continuous axes.
+No new class is needed for the ball, but `StepperMotor` needs changes first (see
+`autoRecal` and homing below). Each axis is a `StepperMotor`
+(`StepPattern::FULL_4STATE`, `HomeMode::SENSOR`, `wrap`) under a `NeedleGauge`. Full step is **Decided**. The gears change these settings, all
+**Modeled** until the bench run:
 
-Wiring note: `FULL_4STATE` pairs non-adjacent coils, so a 28BYJ-48 through
-ULN2003 wires the constructor as **IN1, IN3, IN2, IN4** (the classic
-Stepper.h order). Motor +12 V on ULN2003 COM; A3144 needs an external 10 kΩ
-pull-up.
-
-Production node: coil PinRefs move from GPIO to the '595→ULN2803 ShiftBus
-backend per the standing unipolar-stepper decision — zero class changes.
-
-## Reference diagrams
-
-![Gimbal sections — front + side](gimbal-sections.svg)
-
-![Slip-ring wire plan](slip-ring-wire-plan.svg)
-
-## Slip-ring wire budget
-
-Unipolar 28BYJ-48 = 4 coil lines + 1 common (+12 V). Commons and sensor
-supplies are shareable across everything on the far side of a joint.
-
-**Joint 1 — roll (frame → roll gimbal).** ShiftBus only — the micro-board on
-the gimbal turns 13 raw motor/sensor wires into a bus:
-
-| Load | Wires |
-|---|---|
-| +12 V (motors + Halls) | 1 (~0.24 A on a 1 A ring) |
-| GND | 1 |
-| 3.3 V (logic, from node rail) | 1 |
-| MOSI ('595 SER) | 1 |
-| SCK (shared '595/'165 clock) | 1 |
-| RCLK ('595 output latch) | 1 |
-| SH/LD ('165 parallel load) | 1 |
-| MISO ('165 QH return) | 1 |
-| **Total** | **8 of 8** |
-
-3.3 V crosses the rings (no LDO on the ball board) — **10 µF + 100 nF
-decoupling at the logic is mandatory** to ride µs ring micro-dropouts.
-
-→ **8-wire Ø6.5–8.5 mm micro capsule** (bore ≥ Ø9) in the hollow roll-shaft bore —
-ring-in-shaft mounting (the WX micro-cap family spans 4/8/12-wire at these
-diameters). Worst +12 V current: both motors
-slewing, 2 coils each ≈ **0.5 A** (finding #4: measure simultaneous worst
-case on the rig) — split across the doubled ring pair; micro-ring rating
-~1 A/ring.
-
-**Fallback if 8-wire unavailable small:** 12-way 12.5 mm capsule (longer
-body, bore ≥ Ø13). **6-wire ring option:** merge RCLK+SH/LD into one
-shared strobe (idle-high, double low-pulse per frame; first rising edge
-re-latches the '595 with data it already holds — harmless). Needs a small
-ShiftBus shared-strobe option + spec sync; keep only if sourcing forces it.
-
-Bus-through-ring caution: cheap capsules micro-dropout — keep SCK slow
-(~100 kHz), series R both ends; a glitched RCLK = one wrong coil pattern
-for one step, absorbed by autoRecal.
-
-**Joint 2 — pitch (roll gimbal → ball interior).** Identical to joint 1 —
-the bus passes straight through (gimbal carries only pass-through wires):
-
-| Load | Wires |
-|---|---|
-| +12 V | 1 |
-| GND | 1 |
-| 3.3 V | 1 |
-| MOSI / MISO / SCK / LOAD / LATCH | 5 |
-| **Total** | **8 of 8** |
-
-→ second **8-wire Ø6.5–8.5 mm micro capsule** in the hollow pitch trunnion
-(~12 mm body fits a short trunnion). Buy **3 identical rings** (SR1 + SR2 +
-spare). Bus crosses two rings in series — double the dropout exposure on
-SCK/LATCH; keep the clock slow, series-R both ends (autoRecal absorbs any
-glitched step).
-
-**Joint 3 — yaw: no slip ring.** Motor and sensor ride the ball chassis;
-only the hemisphere shells rotate.
-
-**Thermal note (board-in-ball):** ~3 W of coil holding dissipation inside a
-closed sphere if coils stay energised at rest. The 28BYJ gearbox barely
-backdrives, so the plan is an **idle coil-off timeout** (de-energise after
-N s at target; gearbox friction holds attitude) — small StepperMotor
-addition, or bench-measure temperature first and skip if a non-issue.
-
-### Homing sensor / magnet placement (no Hall wire crosses any ring)
-
-Sensors live where the wires are (frame, or ball chassis with the '165);
-magnets go on the other side of each joint. South pole faces the A3144.
-
-| Axis | Magnet | Sensor (wired side) | Ring cost |
+| Setting | Roll, pitch | Yaw | Why |
 |---|---|---|---|
-| Roll | gimbal yoke | **case/frame** → node directly | 0 |
-| Pitch | gimbal arm | **ball chassis** (equator ring) → in-ball '165 | 0 |
-| Yaw | inside shell cap | **ball chassis** → in-ball '165 | 0 |
+| `stepsPerRev` | 6114 | 4076 | One axis turn is 2037.886 motor steps × the gear ratio, not 2048 |
+| `GaugeCal` travel | 0..6114 | 0..4076 | Must match one axis turn |
+| `homePosition` | about 3057 | calibrate | DCS value 32768 is level, the middle of the travel. The default of 0 would put level half a turn out. The yaw magnet also sits 15° off a cardinal heading |
+| `parkPosition` | the level step, about 3057 | calibrate | Pitch has to rest level for yaw to home |
+| `sensor.maxSeekSteps` | above 6114 | above 4076 | The default of 2000 gives up before a full turn |
+| `deadband` | 8 | 6 | About 0.5° at the ball, so DCS jitter does not buzz the motors |
+| `homeStepUs` | 2500 | 2500 | 400 steps/s; the default is 500, above the reported safe rate |
+| `accel` table | custom, final delay 2500 µs | same | The default tops out near 1667 steps/s, far too fast for this motor |
 
-### Interconnect alternatives considered (record)
+- **Step rate:** start at 400 steps/s. Reported figures for the 5 V motor are
+  stable to about 410 and stalling at about 444. Find the 12 V motor's limit on
+  the bench.
+- **Homing order (finding #6):** `PanelGroup::setup()` homes the gauges one after
+  another, **last constructed first**. As the code stands, pitch must therefore
+  be constructed *after* yaw, and must park level. Homing blocks: a full turn at
+  400 steps/s takes about 15 s for roll or pitch and 10 s for yaw.
+- **Keep `autoRecal` off on these axes for now.** It was meant to absorb the
+  rounding in `stepsPerRev`, but it resets the position without correcting a
+  target that has gone past one turn, so a wrapped axis can keep spinning. It
+  also resets repeatedly while the ball rests on a sensor, which is level flight.
+  Found by reading the code, not on hardware. Until `StepperMotor` handles both,
+  drift is corrected only at boot. For yaw, a re-zero can work only near level
+  pitch.
+- **Coil order:** wire the constructor as **IN1, IN3, IN2, IN4**, because
+  `FULL_4STATE` pairs non-adjacent coils.
 
-| Option | SR1 wires | Verdict |
+## Manufacturing
+
+FDM covers every structural part, and resin is not required anywhere.
+
+| Part | Process | Label |
 |---|---|---|
-| Raw coil wires, no board (v1) | 13 | rejected — 18-way 22 mm capsule forced Ø30 shaft + 6806 bearings (review finding #2) |
-| ShiftBus board on gimbal + local LDO (v2) | 7 | superseded — put board + pitch motor mass on the gimbal ring (~70 g + counterweight at radius); SR2 carried raw coils |
-| **ShiftBus board on ball chassis (v3, faithful)** | **7 (both rings identical)** | **adopted** — motors self-balance flanking the yaw shaft, gimbal stays bare, coils never cross a ring; zero firmware change, SPI glitch-tolerant |
-| I2C MCP23017 board on gimbal | 4 | rejected — measured stepper-over-MCP throughput ~490 steps/s @ 400 kHz total; two motors need up to ~800, and ring derating (~100 kHz) makes it ~4× worse; glitch = bus hang |
-| Step/dir (2× A3967 EasyDriver on gimbal) | 9 | rejected — more wires, needs bipolar motor conversion + new MotorDriver subclass; glitched STEP = silently lost step |
-| Both motors on gimbal (bevel differential through trunnion) | 7, **SR2 = 0** | rejected — pitch↔yaw kinematic coupling needs a coupled-axis output class + concentric-trunnion mechanics + backlash stack |
-| Pitch motor on gimbal (v2 layout) | 7 | fallback if ball packaging fails CAD gate |
+| Bezel, rear frame, side walls, yoke, roll shaft, inner frames, plates, hubs | FDM, PETG | Modeled |
+| Shells and gears | FDM, PLA | Modeled |
+| Shafts, pivots, balance rods, rails | Cut rod and tube | Decided |
+| Window glass, rear cover, hatch, front roll ring | Laser-cut 3 mm acrylic | Modeled |
 
-**Expansion path:** two micro capsules stack in series inside the same
-hollow-shaft bore (wire exits both ends) — 16 channels through one joint
-for ~$10 if shell lighting / OFF-flag ever need conductors. Cheaper than
-any single large or through-bore ring (those run $20–40).
+**Ball markings are open.** The model engraves the lines 0.4 mm deep for white
+paint. A test piece comparing two-color printing with recessed decals has been
+drawn but not printed. Compare them before printing the shells.
 
-History: the first-pass design passed raw coil wires across joint 1
-(13 wires → 18-way 22 mm capsule → Ø30+ hollow shaft + 6806 bearings).
-Review finding #2 exposed the joint bulk; the ShiftBus board — already the
-production plan ('595→ULN2803 + '165 on ShiftBus, PinRef backend) — shrinks
-both joints to identical micro capsules. Adopted 2026-07-14.
+**Lighting is open.** The first idea was 3 mm warm-white LEDs around the dial. The
+model has none.
 
-### Sourcing candidates
+## Build order (recommendation)
 
-_(researched 2026-07-14 — see table below; per project rule these are
-options to review, nothing ordered)_
+1. **Get and measure one of each:** slip ring (drag and size), servo, EC11.
+2. **Roll bench rig** (planned: a `Firmware/Tests/NeedleGauge` scenario in the
+   drift_sim style): one motor, a ULN2003 module and a Hall, driven through the
+   real `NeedleGauge` + `StepperMotor` path with synthetic `ADI_ROLL` values.
+   Covers float→step calibration, homing repeatability, deadband, 12 V motor
+   speed, wrap and simultaneous current.
+3. **Small test prints:** slip slider, one servo mount, encoder mount, one pitch
+   gear and pinion, the marking test piece.
+4. **Ball and gimbal,** then the case and bezel.
+5. **Production integration:** PanelGroup STM32 node, driver board, `ADI_*`
+   outputs over CAN.
 
-| # | Vendor / listing | Model | Cond. | A/ring | OD × L | Mount | ~Price |
-|---|---|---|---|---|---|---|---|
-| 1 | SenRing (Amazon "Arionyx"/Roda) | M220-18 / SNM022A-18 | **18** | 2 A | 22 × 33 mm | flangeless (A-flange option) | $20–35 |
-| 2 | AliExpress generic | SRC022A 18-wire | 18 | 2 A | 22 × ~33 mm | stator flange + rotor tab | $8–21 |
-| 3 | SenRing / AliExpress | M220-24 | 24 | 2 A | 22 × 40 mm | flangeless | ~$25 |
-| 4 | Adafruit #1196 | M220-12 type | 12 | 2 A | 22 × 26 mm | 44 mm ABS flange | $19.95 |
-| 5 | Adafruit #1195 | M120 type | 12 | 2 A | **12 × 20 mm** | plain tube | $24.95 |
-| 6 | SenRing (Evelta) | M125A-12 | 12 | 1.5 A | 12.5 × 23 mm | flangeless | $25–30 |
+The 2-axis standby ADI is a separate, simpler panel and not a step toward this
+one.
 
-Fit (final): **both joints → Guren WX7.9-8PS** (ordered 6× 2026-07-15,
-~$12/pc landed via Alibaba; seller: Shenzhen Guren Technology, catalog PDF
-in hand). Datasheet:
+## Superseded options
 
-| Param | Value |
-|---|---|
-| Body | Ø7.9 × 11.8 mm (13.8 mm incl. Ø2.4 rotor-outlet boss) |
-| Circuits | 8-way, 1 A, 0–48 V |
-| Leads | AWG30 PTFE; rotor 150 mm, stator 200 mm; colors black/brown/red/orange/yellow/green/blue/purple |
-| Rated speed / life | 100 RPM / 500k rev |
-| **Rotational torque (spec)** | **0.05 N·m + 0.01 N·m per 6-way ≈ 0.06 N·m** |
-| Shell | engineering plastics, IP51, −20…+80 °C |
+**None of these is current.** They are kept so that they are not proposed again.
 
-Mounting: shell is plastic — **slip-fit bore (Ø8.0–8.1) + retention (CA dot
-or printed clamp), NOT a heavy press-fit** (shell crush can bind brushes).
-Rotor boss Ø2.4 with leads exits the rotating end.
+### Replaced by the 3D-model decisions (2026-12)
 
-**⚠ Torque-margin flag (feeds finding #3):** spec drag ≈ 0.06 N·m vs
-28BYJ-48 running torque ≈ 0.034 N·m — on paper one ring's breakaway drag
-exceeds the motor through a 1.4:1 mesh (0.06/1.4 ≈ 0.043 N·m at the
-motor). Datasheet drag is a conservative max — hobby builds drive this ring
-class with this motor successfully — but this makes the gear
-ratio a **torque decision, not just resolution/speed**: bench-measure real
-ring drag on the rig, and if it is anywhere near spec, roll/pitch external
-ratio moves from 1.4:1 toward **2:1–3:1**. Yaw axis carries no ring — its
-ratio can stay low.
+| Was | Now | Why |
+|---|---|---|
+| ShiftBus board in the ball ('595, ULN2803, '165), 3.3 V fed through the rings | No PCB in the ball, drivers in the case | No custom board to fit and service inside the ball. A brief contact dropout only weakens one motor step, where it could corrupt shift-register data. The space goes to pivots, balance and wire joints |
+| STM32 and CAN node in the ball, 4 wires (proposed only) | Same | Too much circuitry for the ball |
+| Two 8-wire rings (WX7.9-8PS, Ø7.9 × 11.8 mm) | Two 12-wire rings, 6.5 mm body | Raw coil wires and two Hall signals need 12 circuits |
+| Pitch and yaw Halls in the ball | Halls on the yoke, magnets in the ball | Sensor wires stay out of the pitch ring |
+| 5 mm cube magnets | Ø4 × 3 mm discs | Small enough to hide in the shell and the seam ring |
+| ~1.4:1 gears, module 1.25–1.5, herringbone | 3:1, 3:1 and 2:1 spur gears, module 1 and 0.75 | Ring drag could exceed what the motor gives through 1.4:1 |
+| Hollow Ø13 mm pitch trunnions on two 6802ZZ bearings | 5 mm brass pivots on four MR85ZZ bearings | The ring now sits in the inner frame, so the pivot only has to pass wires |
+| Roll shaft bore of at least Ø9 mm | Ø5.5 mm bore with a Ø6.65 mm ring seat | The chosen ring is thinner |
+| Full roll gimbal ring | U-shaped yoke with an acrylic front ring | Current model layout |
+| Steel shafts | Brass | Steel is harder to cut by hand |
+| Four 9 g servos | Five 2 g servos | 2 g servos are in hand and the parts are very light |
+| Curved-tube fluid slip ball, no actuator | Servo-driven slip ball | DCS sends a slip value, so it gets an actuator |
+| ILS needle parallel to its servo shaft, moving sideways without tilting ([old drawing](ils-needle-drive.svg)) | Bars that swing on a pivot | The bars must also leave the window to park at −1 |
 
-12-way fallback if 8 conductors ever run short: WX6.5-12PS (Ø6.5 × 15.6,
-1 A) — same bore class. Flanged WX12-8PS (Ø12.4 × 15.4, 2 A) = the fatter
-alternative rejected for bore size.
+### Rejected earlier (2026-07)
 
-Reliability notes (from vendor/failure-mode research):
-- Gold-on-gold contacts, rated 300 rpm — gimbal speeds are negligible; main
-  cheap-unit failure mode is µs-scale micro-dropouts under vibration.
-  Harmless for coils; **filter/debounce the Hall home signals in firmware**,
-  never raw edge-trigger through a ring.
-- Contact resistance tens of mΩ, varies with angle — irrelevant at 0.26 A.
-  Real current limit is the 26–30 AWG pigtails, not the rings; double-up a
-  spare ring on +12 V common for margin.
-- Route Hall outputs as pulled-up digital next to a dedicated GND ring; no
-  high-impedance analog through cheap rings.
-- Flangeless capsules: clamp the gold body on the stator side; the small
-  rotor tab must be captured in a slot with zero side-load or brushes bind.
-- Body length stacks up inside a nested gimbal: 18-ch = 33 mm plus wire
-  exits both ends — model it early in CAD.
-
-## Bearing / gimbal BOM skeleton
-
-Printed gimbal rings, standard metric ball bearings at every axis, motor
-offset from each axis via printed gear pair (~1:1 — resolution is already
-0.177°/step; extra reduction just slows the display), capsule slip ring ON
-the axis centerline (capsule body = stationary side, capsule shaft = rotating
-side, so the wire bundle never twists).
-
-| Item | Qty | Spec (prototype) | Notes |
-|---|---|---|---|
-| Roll shaft | 1 | Ø16–20 hollow, **bore ≥ Ø9** | Ø6.5–8 SR1 micro capsule lives in the bore; leads exit both ends |
-| Roll axis bearings | 2 | **6804ZZ 20×32×7** | pair on the hollow shaft, zero-play shim rule |
-| Pitch trunnions | 2 | one hollow ~Ø13, **bore ≥ Ø9** | SR2 micro capsule (~12 mm body) in the hollow one; drive gear on the other |
-| Pitch trunnion bearings | 2 | **6802ZZ 15×24×5** | one per side of roll gimbal |
-| Yaw shaft bearings | 2 | MR85ZZ 5×8×2.5 | vertical shaft inside ball |
-| Slip rings | 2 (+1 spare) | **8-wire Ø6.5–8.5 mm micro capsule, 1 A/ring** | Guren WX7.9-8PS; both joints identical |
-| ShiftBus micro-board | 1 | '595 + ULN2803 + '165 + 10 µF/100 nF decoupling | rides **ball chassis**; drives pitch+yaw coils, reads both Halls; 3.3 V fed from node via rings |
-| 28BYJ-48 12 V | 3 | ULN2003 module for bench only | production coils all from the gimbal ULN2803 + node ShiftBus |
-| A3144 Hall + magnet 5×5×5 | 3 | one per axis, **powered from +12 V** | OC out pulled to 3.3 V; south pole faces sensor |
-| Gears | 3 pr | printed, herringbone | tooth counts = open decision (finding #3); balances axial gear thrust — does NOT remove bearing endplay/backlash; keep backlash < 1 display degree |
-
-**CAD gate (finding #2):** dimensioned cross-section of BOTH joints —
-capsule body + lead exit + bend radius, rotor-tab restraint slot, bearing
-seats, hollow-bore IDs — before the first structural print.
-
-Shaft stock: 8 mm + 6 mm + 5 mm silver steel offcuts, or printed shafts with
-steel only at bearing seats for the prototype.
+| Option | Roll-ring wires | Why not |
+|---|---|---|
+| Raw coils and in-ball sensors on an 18-way, 22 mm ring | 13 | The ring forced a Ø30 mm shaft and 6806 bearings. The current plan also passes raw coils, but fits 12 wires in a 6.5 mm ring |
+| ShiftBus board on the gimbal with its own regulator | 7 | Put about 70 g of board and motor on the gimbal ring |
+| I2C MCP23017 board on the gimbal | 4 | Measured stepper throughput over I2C was about 490 steps/s in total, where two motors need about 800. A glitch can also hang the bus |
+| Step/dir drivers on the gimbal | 9 | Needs converted motors and a new driver class. A glitched step is silently lost |
+| Both motors on the gimbal, bevel differential through the pivot | 7 | Couples pitch and yaw, needs concentric pivots, stacks backlash |
+| Pitch motor on the gimbal | 7 | Adds about 70 g at the gimbal ring. Was the fallback if two motors did not fit in the ball; in the model they do |
+| 12-wire ring with a 12.5 mm body | 12 | Fits roll only with changes, and does not fit the pitch joint |
 
 ## Real-unit proportions (research)
 
@@ -342,118 +480,9 @@ NSN 6610-00-134-1322.
 | Real servo loops | 3 identical: synchro in → control transformer → transistor amp → 2-phase AC induction motor + eddy-current tach on one rotor | righto.com/2024/09 |
 | Lineage | X-15 (Lear 1959) → ARU-11/A (F-4) → Apollo FDAI → Shuttle ADI | righto.com/2025/06 |
 
-**Replica design targets:** 5" (127 mm) bezel face per real case; ball
-**Ø100 mm** (prints in halves, sits in the 0.8 ratio); case depth free —
-~150 mm should swallow gimbals + 22 mm slip ring (real 247 mm depth was
-amplifier electronics we don't have). 28BYJ-48 body is Ø28 × 19 mm —
-one motor inside a Ø100 ball is comfortable, two would be cramped
-(supports the pitch-motor-on-gimbal deviation). Cross-check bezel size
-against DCS Model Viewer measurement before CAD (panel-mapping skill).
-
-## Mechanism design sequence
-
-Structure recap (matches the real ARU-11/A family): roll shaft through the
-rear case on the 6804ZZ pair, full roll gimbal ring, pitch trunnions
-(6802ZZ), ball chassis carrying both steppers + board, shell caps on the
-yaw-shaft poles around the fixed equator ring.
-
-Design sequence (CAD):
-1. **Axis skeleton first** — three datum axes crossing at ball center in
-   FreeCAD, envelope sketch: Ø100 ball, 127 mm face, ~170 mm depth budget.
-2. **Ball chassis** (innermost, hardest, no dependencies): yaw stepper +
-   1.4:1 gear + vertical shaft + shell mounting poles inside Ø96 (leave
-   2 mm shell wall clearance). If this doesn't close, nothing else matters
-   — do it before any outer part.
-3. **Pitch trunnions** outward from chassis: bearing seats, slip ring 2
-   bore, driven gear on one trunnion, Hall magnet ring.
-4. **Roll gimbal ring** sized around the swung ball envelope (ball + chassis
-   swings through it in pitch — check the swept volume, not the static one).
-5. **Case + roll drive** last — conventional rear-body + hollow-shaft
-   construction, lowest-risk part of the build.
-6. Shells: **two caps bolted to the yaw-shaft poles (4 screws each), split
-   plane perpendicular to the yaw shaft** (a 2-axis ball could split on any
-   meridian — a yawing ball cannot). Between the cap lips sits a **fixed
-   equatorial ring** belonging to the ball chassis (on the real unit the
-   pitch-trim pot terminals protrude through it); it stays hidden in the
-   seam. Horizon artwork spans both caps with a hairline seam at the yaw
-   equator — the real instrument has the same seam.
-
-Rule of thumb throughout: every rotating joint = bearing pair + gear mesh +
-(maybe) slip ring + Hall pair. Design each joint as that 4-item checklist
-and the mechanism can't surprise you.
-
-## Manufacturing feasibility (FDM / resin / laser acrylic)
-
-Whole mechanism is FDM-feasible — hobby printed-ADI builds prove the
-technique class at smaller sizes, and our accuracy need (0.177°/step) is
-far coarser than print tolerance. Process per part:
-
-| Part | Process | Notes |
-|---|---|---|
-| Case, rear body, motor mounts | FDM (PETG) | nothing special |
-| Roll gimbal ring | FDM, printed flat | strongest in-plane; heat inserts for trunnion bearings |
-| Ball chassis | FDM (PETG) | bearing seats print −0.1 mm and ream; shim-to-zero-play rule |
-| Equator ring | **laser acrylic (3 mm)** or FDM | flat annulus = ideal laser part; stiff, precise |
-| Hemisphere caps ×2 | FDM dome-up + sand/prime/paint; **resin optional** for surface | Ø100 thin shell; layer banding disappears under filler primer; resin only buys skipping the sanding |
-| Gears (~module 1–1.5) | FDM 0.4 nozzle, herringbone | resin only if module drops below ~0.8 — don't let it |
-| Shafts | steel/brass rod at bearing seats | print only non-bearing spacers; yaw shaft = 5–6 mm steel |
-| Bezel stack + "glass" | **laser acrylic**: matte black engraved + paint-filled faces, clear disc for glass | matches the faceplate legend pipeline (laser laminate); print+paint-fill = fallback |
-| Rear bulkhead(s) | **laser acrylic 3 mm** + brass rod rails | flat, precise bearing/slip-ring bores |
-| Ball artwork | paint + waterslide decal (or engrave-and-fill on resin caps) | flat stickers only work near the equator on a sphere |
-
-Resin verdict: **not required anywhere**; optional for cap surface finish.
-Resin is wrong for every structural part (brittle at screw bosses, creeps
-under bearing preload).
-
-**Balance beats strength.** Real instrument logic: steppers only need to
-overcome friction if each stage's CG sits ON its rotation axis. Yaw motor
-inside the ball is off-axis mass — counterweight the chassis opposite it;
-trim-balance each stage with small screws before closing (spin test: any
-attitude should hold when de-energized). An unbalanced ball is the main
-functional risk of the whole build — a balanced one lets 28BYJ-48 torque
-(~30 mN·m through 1.4:1) loaf.
-
-## Build order (recommendation)
-
-1. **Roll bench rig first** (planned: a `Firmware/Tests/NeedleGauge`
-   scenario in the drift_sim style): one motor + ULN2003 + Hall on a
-   bracket, driven through the real `NeedleGauge`+`StepperMotor` path with
-   synthetic `ADI_ROLL` values. Retires: float→step calibration, homing
-   repeatability, deadband tuning, 12 V motor speed check, wrap
-   shortest-path, ring drag measurement. Days of work, no mechanical risk
-   taken.
-2. **Straight to the 3-axis ball.** Skip the 2-axis standby ADI as a
-   toolchain gate — it shares only the parts the roll rig already proves
-   (motor, homing, DCS-BIOS mapping) and none of the actual risk (nested
-   gimbals, two slip rings, hemisphere shells, proportions). Build the
-   standby later as its own quick panel (standard two-motor 2-axis layout,
-   no slip ring if the horizon-card layout allows; addresses already in
-   the ledger).
-3. Production integration after mechanics work: PanelGroup STM32 node,
-   ULN2803 + '595 on ShiftBus (decision already made for 28BYJ-48 unipolar
-   drive), `ADI_*` outputs over CAN — the bench scenario will exercise the
-   production classes; only the coil PinRef backend and the calibrated
-   constants move afterwards.
-
-## Auxiliary movements (case-mounted, rear — no slip-ring impact)
-
-| Movement | ID / Addr | Actuator |
-|---|---|---|
-| OFF flag | `ADI_OFF` 0x8450 | **9g servo** (rear, replicating the real solenoid-pulled center rod) + light return spring — detached servo + spring fails to "OFF showing", same semantics as the original |
-| ILS GS bar | `BDHI_ILS_GS` 0x846C | 9g servo (2g micro = fallback if space forces it; bench 2g jitter first) |
-| ILS LOC bar | `BDHI_ILS_LOC` 0x846E | 9g servo |
-| Turn needle | `ADI_TURN` 0x8454 | 9g servo or spare 28BYJ |
-| Slip ball | `ADI_SLIP` 0x8452 | **candidate: none** — a real curved-tube fluid ball reads "level", correct for a non-accelerating cockpit; tilt-servo only if DCS-commanded slip is wanted |
-
-Servo power: **own fused 5 V branch** (never the logic rail) — SG90 ≈
-10 mA idle / 150–250 mA moving / 650–900 mA stall. Budget 1 A continuous,
-~2.5 A peak, PTC 1.5–2 A, 470–1000 µF bulk at the header. Firmware staggers
-servo attach/home (joins the sequential axis-homing queue) and **detaches
-PWM at target** (kills buzz + idle draw). Firmware backend: `ServoMotor`
-(MotorDriver subclass, issue #132) — NeedleGauge then drives all of these
-through the existing decode/calibration path.
-
-Remaining open item: backlight.
+The 0.8 ball-to-face ratio and the 5" face are where the Ø100 mm ball and
+127 mm bezel come from. The real 247 mm depth held servo amplifiers that this
+design does not need.
 
 ## Variant strategy (design constraint from day one)
 
@@ -462,7 +491,7 @@ The mechanism is the ARU-11/A family ball — the **F-4E's instrument**
 design split so the F-4 SKU is an artwork job, not a redesign:
 
 - **Variant-neutral core**: gimbals, ball chassis, shells, slip rings,
-  motors, ShiftBus board, homing — no aircraft identity anywhere.
+  motors, driver board, homing — no aircraft identity anywhere.
 - **Variant layer**: bezel/faceplate, ball artwork, flag set (A-4 ID-1329/A
   = white flags), knob, case depth trim.
 - **Firmware**: identical classes; per-SKU address table only (Heatblur
