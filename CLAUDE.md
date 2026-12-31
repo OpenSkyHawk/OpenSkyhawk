@@ -24,7 +24,10 @@ which load automatically when you work on that aspect (don't paste their content
 | CAD panel & bezel modeling, STL/STEP export, mechanical fit | `cad` |
 | Researching a new panel — DCS Model Viewer, control inventory & types, panel sizing | `panel-mapping` |
 | Driving a panel/controller through the full build pipeline (research → schematic → CAD → PCB → firmware → order → test), grouping panels into controllers, or resuming a partly-built one | `panel-pipeline` |
-| InvenTree parts — assigning IPNs, importing LCSC/Alibaba parts (inventree-part-import), supplier/cost data, backorder alternates, per-panel cost | `inventree-parts` |
+
+**Optional personal skill:** `inventree-parts` (InvenTree parts, IPNs, LCSC/Alibaba imports, orders, cost) is not in
+this repo. The maintainer keeps it in `~/.claude/skills/`. If it is in your skills list, use it for any
+inventory, order or cost work; if not, skip those steps.
 
 Contributor-facing version: [AI-Assisted Development](docs/contributing/ai-assisted-development.md).
 

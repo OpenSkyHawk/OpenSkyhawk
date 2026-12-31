@@ -64,9 +64,8 @@ two I²C buses. The *firmware* side of these parts (driver classes) belongs to t
 skill — this skill owns the wiring and verification.
 
 Symbols carry **IPN + LCSC co-equal** (IPN = stable descriptive identity, LCSC = the buyable
-that can churn). To sync a part's IPN + supplier/cost data into InvenTree (the
-`inventree-part-import` tool, the placeholder workflow, alternates, non-LCSC Alibaba parts),
-use the **`inventree-parts`** skill.
+that can churn). Stock, supplier and cost data live in the maintainer's private inventory, not in
+this repo: to sync a part there, use the personal **`inventree-parts`** skill if it is installed.
 
 ## Verify
 
