@@ -10,6 +10,7 @@ not copied here automatically.
 | `gauge-prototypes/pcb/` | Scripts that drew, placed, routed and panelled the gauge boards, and the ordered panel |
 | `gauge-prototypes/light-sim/` | Dial lighting simulation |
 | `gauge-prototypes/cabin-test-pieces/` | Cabin gauge test print and panel test cut |
+| `gauge-prototypes/BRIEFING.md` | **Start here to build and test the first cabin gauge** |
 | `arc51-number-wheels/` | ARC-51 number wheels: v17 design and check scripts, and the v18 generator |
 | `deep-rig-rack/` | Upright bench rack design |
 | `sim-frame-1to4/` | 1:4 cockpit frame model |
