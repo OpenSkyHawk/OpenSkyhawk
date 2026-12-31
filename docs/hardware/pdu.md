@@ -12,7 +12,7 @@ out over CAN to the host app about once a second, and at once when something goe
 | **Microcontroller** | STM32F103 — same core, CAN transceiver and status LED as the [base boards](base-boards.md) |
 | **Measures** | 12 V and 5 V rail voltage and current, board temperature |
 | **Fuses** | 12 V **5 A**, 5 V **2 A** — standard MINI blade |
-| **Revision** | 0.2.0 |
+| **Revision** | 0.3.0 |
 
 ## What it does
 
@@ -53,6 +53,17 @@ Ground and CAN run continuously through every PDU; only 12 V and 5 V are split p
     The 4-pin Mini-Fit Jr power input is **pin 1 = +12 V · pin 2 = +5 V · pin 3 = GND ·
     pin 4 = GND**. +12 V and +5 V sit side by side — check the harness against this before
     first power-up.
+
+!!! warning "CAN-in uses the same plug as power-in"
+    The CAN input next to it is **pin 1 = CANH · pin 2 = CANL · pin 3 = GND · pin 4 = GND**. A power
+    plug pushed into it by mistake doesn't short the supply, but it puts 12 V and 5 V on the CAN
+    lines and can overheat the termination resistor. Unplug it at once.
+
+!!! note "Revision 0.2.0 boards"
+    - **CAN-in pinout is different:** CANH / GND / GND / CANL. Use a harness adapter with a cable
+      made for 0.3.0. On this revision a power plug in the CAN input shorts 5 V to ground.
+    - **A wire is needed for the crystal:** join the shared ends of C21 and C22 to ground. Without it
+      the board runs on its internal clock and CAN doesn't work at the normal 500 kbps.
 
 A blown **5 V** fuse powers the PDU itself down, so the host app shows that node going offline
 rather than a fuse alert. The Gateway/Bridge head node also takes its power from one of the PDUs —

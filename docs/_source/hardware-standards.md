@@ -253,6 +253,10 @@ fabricated), or the adopted proposal (dual-BL).
 | I²C leg (`J_I2C1/2`) | 8 | 1=SDA · 2=SCL · 3,4=GND · 5=+3V3 · 6=INT_A · 7=INT_B · **8=flex** (+5V / analog / spare) — **1–5 fixed, 6–8 repurposable per panel** (swap-in-place) | JST-XH |
 | SPI leg (`J_SR`, end-of-chain, one per host chain) | 7 | 1=SCK · 2=MOSI · 3=MISO · 4=GND · 5=+3V3 · 6=LOAD · 7=LATCH | JST-XH |
 
+- **PDU inputs (4-pin 2×2 Mini-Fit Jr, PDU only):** `PSU IN` (J1) 1=+12V · 2=+5V · 3,4=GND; `CAN IN` (J3, from
+  PDU 0.3.0) 1=CANH · 2=CANL · 3,4=GND. Both mate with each other and with the dual-zone backlight cable, so
+  pin count does not protect them: check the silkscreen label before plugging in. PDU 0.2.0 has CAN IN as
+  1=CANH · 2,3=GND · 4=CANL and needs a harness adapter.
 - **Backlight pin-1 convention differs by connector type** (matches the fabbed boards): single-zone `J_BL` = **+12V on pin 1** (per PanelGroup_Base `J_BL1/2`); the 2×2 dual-zone = **RET on pin 1**. Not interchangeable — keep the two keyed/labeled distinct so a cable can't cross-plug.
 - **Layer scope:** trunk terminates at host boards only; a sub-panel's full interface =
   one signal leg + a backlight cable. Hosts may carry multiple parallel connectors of a
