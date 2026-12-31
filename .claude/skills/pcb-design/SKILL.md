@@ -65,7 +65,7 @@ skill — this skill owns the wiring and verification.
 
 Symbols carry **IPN + LCSC co-equal** (IPN = stable descriptive identity, LCSC = the buyable
 that can churn). Stock, supplier and cost data live in the maintainer's private inventory, not in
-this repo.
+this repo: to sync a part there, use the personal **`inventree-parts`** skill if it is installed.
 
 ## Verify
 
