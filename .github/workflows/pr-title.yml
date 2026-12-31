@@ -3,10 +3,11 @@ name: PR Title
 # The repo squash-merges, so the PR title becomes the commit on main that
 # release-please reads for the version bump and the changelog. A title that
 # isn't a Conventional Commit is silently left out of both — fail it here.
-# pull_request_target is safe: this job never checks out the PR's code.
+# Uses pull_request: GitHub blocks pull_request_target on public repos by
+# default, and reading the title needs only a read token.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, edited, synchronize]
 
 permissions:
