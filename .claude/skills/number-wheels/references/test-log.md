@@ -7,7 +7,7 @@ nobody has seen it in plastic. Results are from the ARC-51 radio wheels unless a
 
 | What | Result | Source |
 |---|---|---|
-| Motor gear on the 28BYJ-48 shaft | Bore 5.15 mm round, 3.15 mm across the flats. **Mixed.** First test gear: good fit, stable, pushes on until the shaft's shoulder. Gears from the five-gear plate: far too tight, would not go on. Both files have the same hole. Owner printed the test gear with the slicer's plain 0.12 mm profile, and suspects the plate's built-in settings (4 walls, 60% infill). Not confirmed; next try is `motor-gears-plain/1-motor-gear-try-first.3mf`, which has no built-in settings. 2026-12-31: the fit on the shaft in the latest prints was still a little tight, and may need more work | Owner, PLA |
+| Motor gear on the 28BYJ-48 shaft | Bore 5.15 mm round, 3.15 mm across the flats. **Mixed.** First test gear: good fit, stable, pushes on until the shaft's shoulder. Gears from the five-gear plate: far too tight, would not go on. Both files have the same hole. Owner printed the test gear with the slicer's plain 0.12 mm profile, and suspects the plate's built-in settings (4 walls, 60% infill). Not confirmed; next try is `motor-gears-plain/1-motor-gear-try-first.3mf`, which has no built-in settings. 2026-12-31: the latest gears do go on, but take more force than they should. T11 picks a better hole | Owner, PLA |
 | Motor seat v2 | Fits. v1 didn't: the blue cable box has side lips about 16.6 mm wide against the can | Owner |
 | M3 inserts | 4.0 mm hole, 4.7 × 0.5 mm lead-in. "Perfect". Kit is M3 × 3, 4 and 5 long, all sold as 4 wide; true outside diameter not measured | Owner |
 | Drums on the axle | Spin fine, slight wobble. 0.3 mm play | Owner, v8 white drums |

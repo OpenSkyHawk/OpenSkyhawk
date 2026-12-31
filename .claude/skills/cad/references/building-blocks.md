@@ -147,7 +147,7 @@ Straight slots with sharp corners catch the tie's tip.
 |---|---|---|
 | Wheel turning on a 10 mm printed axle | 0.3 | Proven, slight wobble |
 | Parts that slide on by hand | 0.2 | Drawn |
-| Gear pressed on a 28BYJ-48 shaft (5 mm, flats 3 mm) | 0.15 round, 0.15 across flats | **Not reliable**: one PLA print fit well, a later print of the same hole was far too tight, and the latest were still a little tight (2026-12-31). Print a size ladder on the printer and filament you will use |
+| Gear pressed on a 28BYJ-48 shaft (5 mm, flats 3 mm) | 0.15 round, 0.15 across flats | **Not reliable**: one PLA print fit well, a later print of the same hole was far too tight, and the latest went on but took more force than they should (2026-12-31). Print a size ladder on the printer and filament you will use |
 | Knob on a splined 6 mm shaft | Plain round **6.0** hole, no teeth modelled | Proven: grips, doesn't slip |
 
 - **Printed gears:** module 1, 0.15 backlash. Meshed freely by hand. Face width 1.6 to 2.2.

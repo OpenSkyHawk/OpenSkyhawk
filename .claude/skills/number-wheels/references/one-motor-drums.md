@@ -47,12 +47,16 @@ before the sim, so a slow zero search is fine.
 
 ## Firmware limits today
 
-Read from `StepperMotor.h` on `main`; nothing has been run with these drums.
+Read from the code on `main`; nothing has been run with these drums.
 
-- `maxPos` is a 16-bit signed number, so it stops at 32,767 steps, or about 643 counts. A readout to
-  999 needs a wider type. `wrap` mode does fit 50,947 full steps, but it may roll through 999 to 000.
+- **Counts stop at about 643.** `StepperConfig::maxPos` and `GaugeCal::maxTravel` are 16-bit signed
+  numbers, sized for needle gauges that move under about 1,100 steps. They end at 32,767 steps, and one count is
+  50.95. The motor's own position is already 32-bit, so the fix is to widen the travel settings to 32-bit.
+- `wrap` mode does fit 50,947 full steps, but it may roll through 999 to 000, so it isn't a substitute.
 - `sensor.maxSeekSteps` defaults to 2,000, about 39 counts. Set it above one full search.
-- `home()` blocks until it finishes. Check what a two-minute search does to the node's CAN status and inputs.
+- **Homing holds up the whole node.** `PanelGroup` homes its motors before it joins the CAN bus, so
+  every control on that node waits until the search ends. That is fine at power-up. If the node
+  restarts in flight, it stays missing for up to about two minutes.
 - Half steps double every step count, which no longer fits any of these fields.
 
 ## Open
