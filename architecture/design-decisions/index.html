@@ -5452,8 +5452,8 @@ can be merged by accident.</p>
 <ul>
 <li><strong>A hardware release means the boards in it are ready</strong> — built, brought up, and verified. Which
   boards, at which version, is the <strong>manifest</strong> <code>PCB/manifest.yaml</code>: a board is listed only once
-  it passes bring-up, with the commit it was made from, its fab order ID, and any rework it needed
-  (errata). A revision that fails bring-up is never listed.</li>
+  it passes bring-up, with the commit it was made from and any rework it needed (errata).
+  A revision that fails bring-up is never listed.</li>
 <li>Each board keeps the semver in its KiCad title block and back-silk <code>REVISION x.y.z</code> text
   (<a href="../../hardware/standards/">Hardware Standards</a>); it must match the manifest at the commit the
   board was made from. Commits never bump a board — a revision is a human decision.</li>

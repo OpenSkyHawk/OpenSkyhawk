@@ -6100,8 +6100,8 @@ design decision D10 (<a href="../../architecture/design-decisions/">Design Decis
   bump. Before 1.0 a break bumps the minor version, anything else the patch.</li>
 <li>Merging the release PR tags <strong><code>hardware-vX.Y.Z</code></strong> and publishes the GitHub Release. A follow-up job
   adds the <strong>boards</strong>: minimum firmware, a table of every board (new / unchanged / moved since the
-  previous release), and per board its order ID, errata, the commit it was made from, and what
-  changed in it.</li>
+  previous release), and per board its errata, the commit it was made from, and what changed
+  in it.</li>
 <li>In-progress boards' commits appear in the changelog too; the board table says what is released.</li>
 </ul>
 <h3 id="the-manifest-pcbmanifestyaml">The manifest — <code>PCB/manifest.yaml</code></h3>
@@ -6113,7 +6113,6 @@ A board is listed <strong>only once bring-up passes</strong>:</p>
 <span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PCB/Base/PanelGroup_Base</span>
 <span class="w">    </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.2.0</span><span class="w">                    </span><span class="c1"># matches its title block at `fabricated`</span>
 <span class="w">    </span><span class="nt">fabricated</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">a4e75ff9</span><span class="w">              </span><span class="c1"># commit the boards were made from</span>
-<span class="w">    </span><span class="nt">order</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">JLC W2026093021050394</span>
 <span class="w">    </span><span class="nt">errata</span><span class="p">:</span><span class="w"> </span><span class="s">""</span><span class="w">                        </span><span class="c1"># rework needed to pass bring-up, if any</span>
 </code></pre></div>
 <ul>
