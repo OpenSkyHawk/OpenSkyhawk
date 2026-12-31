@@ -48,7 +48,7 @@ Each row is meant to be its own session.
 | T9 | **All three drums** | T3, T4 and T7 together, run from the shift registers | All three find zero, then show any frequency from 225.00 to 399.95 without drifting | Go or no-go for the board |
 | T10 | **DCS** | T9 plus the frequency outputs in [electronics.md](electronics.md) | Drums follow the sim both ways, including at 0/9 and 00/95 | Wheels or OLED: owner decides |
 
-| T11 | **Motor shaft fit** | Short gears or hubs with the shaft hole 0.15, 0.20, 0.25, 0.30 and 0.35 mm oversize, plain slicer profile | One pushes on by hand, all the way, and doesn't slip or wobble | One hole size for every 28BYJ-48 gear, both wheel types |
+| T11 | **Motor shaft fit** | `work/motor-shaft-fit-test/motor-shaft-fit-test.3mf`: five hubs, 1 to 5 dots = hole 0.15, 0.20, 0.25, 0.30 and 0.35 mm oversize. Use the gears' filament, printer and 0.12 mm profile. Start with 5 dots, the loosest | One pushes on by hand, all the way, and doesn't slip or wobble | One hole size for every 28BYJ-48 gear, both wheel types |
 | T12 | **One-motor carry** | `drum-carry-and-oled-test-v2-x1c-pla.3mf`, turned by hand first, then by the motor | Counts 000 to 999 and back without a skipped or half digit | Drums or OLED in the drift gauge: owner decides |
 
 Do T3, T4 and T7 before the board layout. They can change its parts.
