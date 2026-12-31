@@ -62,6 +62,8 @@ No new 3rd-party dependency (own PinRef stepping) — so it stays inside PanelGr
 | `cal_steps_per_rev` | bench | empirical steps/rev via a zero sensor (AHN method) |
 | `motor_compat`   | bench | X27 / VID-29 / BKA-30 all on the one profile |
 | `accuracy_sweep` | bench | step-rate envelope + missed-step / re-home drift |
+| `bench_28byj_gpio`, `bench_28byj_sr` | bench | 28BYJ-48 measurements for #436, driving the coils directly; steps in `tests/bench_28byj/README.md` |
+| `bench_28byj_recal` | bench | the driver on a real 28BYJ-48: whole turns with `autoRecal` (#436) |
 
 CI scenarios are deterministic via `-DSTEPPERMOTOR_TEST` accessors (`debugAdvance()`,
 `debugCurrentStep()`, `debugVel()`, `debugMicroDelay()`, `debugStopped()`, `debugSensorAsserted()`,
