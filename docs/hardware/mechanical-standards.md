@@ -8,8 +8,8 @@ panel-level dimensions are still being worked out and are marked TBD — don't i
 | Screw | Use | Clearance |
 |-------|-----|-----------|
 | M2 | PCB mounts, small standoffs | — |
-| M3 | Placards, light rings, small brackets | — |
-| M4 | Instrument bezels, gauge mounts | Ø4.3–4.5 mm |
+| M3 | Instrument bezels, gauge mounts, placards, light rings, small brackets | Ø3.4 mm |
+| M4 | ADI bezel (the largest gauge) | Ø4.3–4.5 mm |
 | M5 | Panel mounting (the default, see [Dzus rail mounting](#dzus-rail-mounting-mil-f-25173a)), panel-to-subpanel, corner mounts | Ø5.6 mm for panel mounts, Ø5.3–5.5 mm otherwise |
 
 ## Gauges
