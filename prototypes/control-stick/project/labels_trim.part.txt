@@ -1,0 +1,10 @@
+partdown 3
+part "Labels on the trim base" {
+  material "PLA"
+  color "#e9ebe8"
+  made by print
+  // White inlay in a second color, or printed on with a flatbed UV printer. The letters are only 2 mm tall
+  sketch letters_plan on xy(58.700 mm) { outline = turn(text("N", height: 2.000 mm, at: [0, 20.100 mm], align: center), 26.4 deg) + turn(text("O", height: 2.000 mm, at: [0, 20.100 mm], align: center), 19.8 deg) + turn(text("S", height: 2.000 mm, at: [0, 20.100 mm], align: center), 13.2 deg) + turn(text("E", height: 2.000 mm, at: [0, 20.100 mm], align: center), 6.6 deg) + turn(text("D", height: 2.000 mm, at: [0, 20.100 mm], align: center), -6.6 deg) + turn(text("O", height: 2.000 mm, at: [0, 20.100 mm], align: center), -13.2 deg) + turn(text("W", height: 2.000 mm, at: [0, 20.100 mm], align: center), -19.8 deg) + turn(text("N", height: 2.000 mm, at: [0, 20.100 mm], align: center), -26.4 deg) + turn(text("N", height: 2.000 mm, at: [0, -22.100 mm], align: center), -19.8 deg) + turn(text("O", height: 2.000 mm, at: [0, -22.100 mm], align: center), -13.2 deg) + turn(text("S", height: 2.000 mm, at: [0, -22.100 mm], align: center), -6.6 deg) + text("E", height: 2.000 mm, at: [0, -22.100 mm], align: center) + turn(text("U", height: 2.000 mm, at: [0, -22.100 mm], align: center), 13.2 deg) + turn(text("P", height: 2.000 mm, at: [0, -22.100 mm], align: center), 19.8 deg) + text("L", height: 2.000 mm, at: [-21.000 mm, 1.600 mm], align: center) + text("W", height: 2.000 mm, at: [-21.000 mm, -1.000 mm], align: center) + text("D", height: 2.000 mm, at: [-21.000 mm, -3.600 mm], align: center) + text("R", height: 2.000 mm, at: [21.000 mm, 1.600 mm], align: center) + text("W", height: 2.000 mm, at: [21.000 mm, -1.000 mm], align: center) + text("D", height: 2.000 mm, at: [21.000 mm, -3.600 mm], align: center) }
+  letters = extrude(letters_plan, 0.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

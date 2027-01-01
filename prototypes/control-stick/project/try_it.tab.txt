@@ -1,0 +1,10 @@
+{"title":"Try it","show":"world","format":"4.163","physics":8,"result":"simulated","place":"warehouse","about":"Dampers and balance spring set",
+"design":{"fixed":true,"flexible":["p_spring_1a","p_spring_1b","r_spring_1a","r_spring_1b","bal_a","bal_b"]},
+"joints":{"pitch":{"sound":"plain"},"roll":{"sound":"plain"}},
+"grips":{"grip_r":{"kind":"wrap","at":[0,0,"305 mm"],"from":[0.3,-1,0],"thumb":[0,0,1]}},
+"camera":{"from":["215 deg","16 deg"],"at":[0,"80 mm","370 mm"],"span":"1500 mm"},
+"scenes":[{"title":"Swing and let go","duration":"15 s","expect":["joint of pitch under 2 deg","joint of roll under 2 deg"],"inputs":[],
+"steps":[{"t":"0.6 s","for":"1 s","drive":"pitch","to":"7.5 deg","grip":"grip_r","hold":"0.3 s","button":"Push"},
+{"t":"4 s","for":"1.2 s","drive":"pitch","to":"-16 deg","grip":"grip_r","hold":"0.3 s","button":"Pull"},
+{"t":"8 s","for":"1 s","drive":"roll","to":"14 deg","grip":"grip_r","hold":"0.3 s","button":"Right"},
+{"t":"11.5 s","for":"1 s","drive":"roll","to":"-14 deg","grip":"grip_r","hold":"0.3 s","button":"Left"}]}]}

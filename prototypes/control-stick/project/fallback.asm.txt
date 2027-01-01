@@ -1,0 +1,11 @@
+partdown 3
+assembly "Metal fallback plates" {
+  // Only if a printed part fails its load test. For price quotes, not final
+  use base_plate = part("alt_base_plate.part")
+  use foot_side_plate = part("alt_foot_side_plate.part")
+  use roll_plate_front = part("alt_roll_plate_front.part")
+  use roll_plate_rear = part("alt_roll_plate_rear.part")
+  joint foot_side_plate_place = fixed(base_plate.o, foot_side_plate.o, same_way: true, offset_a: place(origin: [190.000 mm, -60.000 mm, 0], z: [0.000000, 0.000000, 1.000000], x: [1, 0, 0]))
+  joint roll_plate_front_place = fixed(base_plate.o, roll_plate_front.o, same_way: true, offset_a: place(origin: [330.000 mm, -20.000 mm, 0], z: [0.000000, 0.000000, 1.000000], x: [1, 0, 0]))
+  joint roll_plate_rear_place = fixed(base_plate.o, roll_plate_rear.o, same_way: true, offset_a: place(origin: [400.000 mm, -20.000 mm, 0], z: [0.000000, 0.000000, 1.000000], x: [1, 0, 0]))
+}

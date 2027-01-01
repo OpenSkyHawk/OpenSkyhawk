@@ -1,0 +1,14 @@
+partdown 3
+part "Thumb button B" {
+  material "PLA"
+  color "#1b1f21"
+  made by print
+  sketch flange_plan on xy(-4.150 mm) { outline = circle(d: 12.400 mm, center: [0, 0]) }
+  flange = extrude(flange_plan, 2.750 mm)
+  sketch stem_plan on xy(-2.000 mm) { outline = circle(d: 10.600 mm, center: [0, 0]) }
+  stem = extrude(stem_plan, 11.100 mm)
+  soft = fillet(edges(stem.end, stem.sides), 1.5 mm)
+  sketch letter_room_plan on xy(10.000 mm) { outline = turn(text("B", height: 5.000 mm, at: [0, -2.500 mm], align: center), -20 deg) }
+  letter_room = cut(letter_room_plan, depth: 1.200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

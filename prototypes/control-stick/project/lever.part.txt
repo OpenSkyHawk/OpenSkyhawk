@@ -1,0 +1,13 @@
+partdown 3
+part "Finger lever" {
+  material "PLA"
+  color "#1b1f21"
+  made by print
+  // A solid curved fin that presses one small switch
+  sketch fin_plan on yz(-4.750 mm) { outline = polygon([[32.000 mm, 351.400 mm], [33.900 mm, 349.600 mm], [35.800 mm, 346.200 mm], [38.200 mm, 342.200 mm], [41.000 mm, 338.200 mm], [44.800 mm, 334.200 mm], [47.000 mm, 332.200 mm], [48.200 mm, 330.300 mm], [48.500 mm, 328.400 mm], [47.900 mm, 326.400 mm], [46.000 mm, 324.500 mm], [43.600 mm, 323.100 mm], [40.000 mm, 322.300 mm], [25.600 mm, 322.300 mm], [25.600 mm, 341.700 mm], [21.000 mm, 343.200 mm], [21.000 mm, 347.400 mm], [23.200 mm, 349.600 mm], [28.000 mm, 350.600 mm]]) }
+  fin = extrude(fin_plan, 9.500 mm)
+  soft = chamfer(edges(fin.end, fin.sides) + edges(fin.start, fin.sides), 0.6 mm)
+  sketch pivot_plan on yz(7.000 mm) { outline = circle(d: 3.150 mm, center: [24.200 mm, 345.500 mm]) }
+  pivot = cut(pivot_plan, depth: 14.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

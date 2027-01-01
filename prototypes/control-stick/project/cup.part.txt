@@ -1,0 +1,11 @@
+partdown 3
+part "Pitch damper cup, silicone fluid" {
+  material "PLA"
+  color "#8d969d"
+  made by print
+  sketch cup_plan on yz(-95.200 mm) { outline = circle(d: 69.600 mm, center: [0, 0]) + rect(55.000 mm, 34.950 mm, center: [0, -17.475 mm]) }
+  cup = extrude(cup_plan, 13.700 mm)
+  sketch well_plan on yz(-81.000 mm) { outline = circle(d: 64.200 mm, center: [0, 0]) }
+  well = cut(well_plan, depth: 12.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

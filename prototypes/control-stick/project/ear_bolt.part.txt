@@ -1,0 +1,13 @@
+partdown 3
+part "Balance spring bolt" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4 in bolt, 58 mm long, with nut"
+  sketch shank_plan on yz(-37.500 mm) { outline = circle(d: 6.350 mm, center: [-2.000 mm, 48.000 mm]) }
+  shank = extrude(shank_plan, 58.100 mm)
+  sketch nut_plan on yz(16.400 mm) { outline = circle(d: 12.400 mm, center: [-2.000 mm, 48.000 mm]) }
+  nut = extrude(nut_plan, 4.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook = place(origin: [-32 mm, -2 mm, 48 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

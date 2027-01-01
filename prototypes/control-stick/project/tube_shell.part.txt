@@ -1,0 +1,26 @@
+partdown 3
+part "Tube shell with ribbed ring and collar" {
+  param half: count = 0 in 0..1 "Which half"
+  material "PLA"
+  color "#a3abb1"
+  made by print
+  // Two halves, flat on the seam. Ribbed ring and collar as on the reference. The top is a socket for the grip
+  sketch skin_plan on xz { outline = polygon([[14.950 mm, 98.300 mm], [25.000 mm, 98.300 mm], [25.000 mm, 172.000 mm], [33.000 mm, 173.500 mm], [33.000 mm, 196.000 mm], [31.500 mm, 197.500 mm], [19.000 mm, 199.000 mm], [19.000 mm, 205.000 mm], [21.400 mm, 206.000 mm], [21.400 mm, 208.000 mm], [19.800 mm, 208.000 mm], [19.800 mm, 233.000 mm], [21.400 mm, 233.000 mm], [21.400 mm, 236.000 mm], [17.200 mm, 236.000 mm], [17.200 mm, 228.400 mm], [14.950 mm, 228.400 mm], [14.950 mm, 192.000 mm], [22.500 mm, 184.000 mm], [22.500 mm, 116.000 mm], [14.950 mm, 108.000 mm]]) }
+  skin = revolve(skin_plan, axis: y)
+  sketch ribs_plan on xy(208.000 mm) { outline = gear(60, module: 0.69 mm) - circle(d: 36 mm) }
+  ribs = extrude(ribs_plan, 25.000 mm)
+  sketch low_insert_plan on yz(0.010 mm) { outline = circle(d: 4.000 mm, center: [-20.200 mm, 103.200 mm]) + circle(d: 4.000 mm, center: [20.200 mm, 103.200 mm]) }
+  low_insert = cut(low_insert_plan, depth: 6.210 mm)
+  sketch low_hole_plan on yz(12.500 mm) { outline = circle(d: 3.400 mm, center: [-20.200 mm, 103.200 mm]) + circle(d: 3.400 mm, center: [20.200 mm, 103.200 mm]) }
+  low_hole = cut(low_hole_plan, depth: 12.500 mm)
+  sketch low_head_plan on yz(60.000 mm) { outline = circle(d: 6.400 mm, center: [-20.200 mm, 103.200 mm]) + circle(d: 6.400 mm, center: [20.200 mm, 103.200 mm]) }
+  low_head = cut(low_head_plan, depth: 51.000 mm)
+  sketch top_insert_plan on yz(0.010 mm) { outline = circle(d: 4.000 mm, center: [-25.000 mm, 187.000 mm]) + circle(d: 4.000 mm, center: [25.000 mm, 187.000 mm]) }
+  top_insert = cut(top_insert_plan, depth: 6.210 mm)
+  sketch top_hole_plan on yz(12.500 mm) { outline = circle(d: 3.400 mm, center: [-25.000 mm, 187.000 mm]) + circle(d: 3.400 mm, center: [25.000 mm, 187.000 mm]) }
+  top_hole = cut(top_hole_plan, depth: 12.500 mm)
+  sketch top_head_plan on yz(60.000 mm) { outline = circle(d: 6.400 mm, center: [-25.000 mm, 187.000 mm]) + circle(d: 6.400 mm, center: [25.000 mm, 187.000 mm]) }
+  top_head = cut(top_head_plan, depth: 48.000 mm)
+  seam = split(by: yz, half: half)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Pitch damper drum" {
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  sketch drum_plan on yz(-92.400 mm) { outline = circle(d: 63.000 mm, center: [0, 0]) }
+  drum = extrude(drum_plan, 10.400 mm)
+  sketch inside_plan on yz(-85.000 mm) { outline = circle(d: 54.000 mm, center: [0, 0]) - circle(d: 24.000 mm, center: [0, 0]) }
+  inside = cut(inside_plan, depth: 8.000 mm)
+  sketch bore_plan on yz(-81.000 mm) { outline = circle(d: 15.900 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 13.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

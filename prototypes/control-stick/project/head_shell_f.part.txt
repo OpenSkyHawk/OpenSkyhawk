@@ -1,0 +1,15 @@
+partdown 3
+part "Arm head shell, front half" {
+  material "PLA"
+  color "#a3abb1"
+  made by print
+  sketch drum_plan on xy(-24.000 mm) { outline = circle(d: 117.400 mm, center: [0, 0]) }
+  drum = extrude(drum_plan, 24.000 mm)
+  sketch inside_plan on xy(1.000 mm) { outline = circle(d: 113.000 mm, center: [0, 0]) }
+  inside = cut(inside_plan, depth: 22.600 mm)
+  sketch arm_opening_plan on xy(1.000 mm) { outline = rect(58.800 mm, 31.500 mm, center: [0, -64.250 mm]) }
+  arm_opening = cut(arm_opening_plan, depth: 26.000 mm)
+  sketch shaft_hole_plan on xy(-20.000 mm) { outline = circle(d: 33.500 mm, center: [0, 0]) }
+  shaft_hole = cut(shaft_hole_plan, depth: 5.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Front guard" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  sketch front_plan on xy(6.350 mm) { outline = rect(43.800 mm, 3.000 mm, center: [0, 70.500 mm]) }
+  front = extrude(front_plan, 36.650 mm)
+  sketch front_foot_plan on xy(6.350 mm) { outline = rect(43.800 mm, 13.000 mm, center: [0, 77.500 mm]) }
+  front_foot = extrude(front_foot_plan, 3.650 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

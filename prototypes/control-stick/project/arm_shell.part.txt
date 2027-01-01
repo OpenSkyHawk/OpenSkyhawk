@@ -1,0 +1,18 @@
+partdown 3
+part "Lower arm shell" {
+  param half: count = 0 in 0..1 "Which half"
+  material "PLA"
+  color "#a3abb1"
+  made by print
+  sketch section on xy(92 mm) { outline = rect(58.000 mm, 48.000 mm, center: [0, 0], corner: 8.000 mm) - rect(53.400 mm, 43.400 mm, center: [0, 0], corner: 1.000 mm) }
+  skin = sweep(section, along: [[0, 0, 92.000 mm], [0, 0, 106.800 mm], [0, -25.696 mm, 201.709 mm]], bend: 34 mm)
+  sketch screws_plan on yz(40.000 mm) { outline = circle(d: 3.400 mm, center: [-31.822 mm, 186.060 mm]) + circle(d: 3.400 mm, center: [-13.000 mm, 96.300 mm]) }
+  screws = cut(screws_plan, depth: 80.000 mm)
+  sketch heads_r_plan on yz(40.000 mm) { outline = circle(d: 6.400 mm, center: [-31.822 mm, 186.060 mm]) + circle(d: 6.400 mm, center: [-13.000 mm, 96.300 mm]) }
+  heads_r = cut(heads_r_plan, depth: 12.800 mm)
+  sketch heads_l_plan on yz(-27.200 mm) { outline = circle(d: 6.400 mm, center: [-31.822 mm, 186.060 mm]) + circle(d: 6.400 mm, center: [-13.000 mm, 96.300 mm]) }
+  heads_l = cut(heads_l_plan, depth: 12.800 mm)
+  // Two halves, flat on the seam
+  seam = split(by: yz, half: half)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

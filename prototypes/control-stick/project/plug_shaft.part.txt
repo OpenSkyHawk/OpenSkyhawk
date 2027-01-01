@@ -1,0 +1,11 @@
+partdown 3
+part "Plug, shaft bolt" {
+  material "PLA"
+  color "#8f989e"
+  made by print
+  // Push in and paint. Leave it removable, the bolt needs retightening
+  sketch plug_plan on yz(25.700 mm) { outline = circle(d: 13.800 mm, center: [0, 0]) }
+  plug = extrude(plug_plan, 2.500 mm)
+  soft = chamfer(edges(plug.end, plug.sides), 0.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

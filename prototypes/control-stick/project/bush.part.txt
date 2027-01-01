@@ -1,0 +1,15 @@
+partdown 3
+part "Bronze flange bushing" {
+  material "Bronze"
+  color "#b08a4a"
+  bought
+  designation "Oil-filled bronze flange bushing, 5/8 in bore, 3/4 in OD"
+  sketch sleeve_plan on xy(14.800 mm) { outline = circle(d: 19.050 mm, center: [0, 0]) }
+  sleeve = extrude(sleeve_plan, 6.350 mm)
+  sketch flange_plan on xy(21.150 mm) { outline = circle(d: 25.000 mm, center: [0, 0]) }
+  flange = extrude(flange_plan, 1.600 mm)
+  sketch bore_plan on xy(23.000 mm) { outline = circle(d: 15.950 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+}

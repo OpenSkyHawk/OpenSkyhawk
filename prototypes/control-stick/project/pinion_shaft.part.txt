@@ -1,0 +1,10 @@
+partdown 3
+part "Pinion shaft, 3 mm brass" {
+  material "Brass"
+  color "#c8a24a"
+  bought
+  designation "3 mm brass rod, 18.5 mm long"
+  sketch rod_plan on xy(0.800 mm) { outline = circle(d: 3.000 mm, center: [0, 0]) }
+  rod = extrude(rod_plan, 18.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

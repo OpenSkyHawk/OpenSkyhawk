@@ -1,0 +1,10 @@
+partdown 3
+part "Rear pitch stop" {
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  // One on each side, the wires run between them
+  sketch body_plan on xy(6.350 mm) { outline = rect(16.800 mm, 20.000 mm, center: [0, 0], corner: 2.000 mm) }
+  body = extrude(body_plan, 3.850 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

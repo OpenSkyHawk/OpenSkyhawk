@@ -1,0 +1,16 @@
+partdown 3
+part "Bolt that pushes the spring arms, 1/4 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4-20 x 2 in button-head bolt, nut, washer"
+  sketch shank_plan on yz(-19.500 mm) { outline = circle(d: 6.350 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 52.500 mm)
+  sketch head_plan on yz(-20.900 mm) { outline = circle(d: 11.100 mm, center: [0, 0]) }
+  head = extrude(head_plan, 3.300 mm)
+  sketch nut_plan on yz(15.200 mm) { outline = circle(d: 12.400 mm, center: [0, 0]) }
+  nut = extrude(nut_plan, 5.700 mm)
+  sketch washer_plan on yz(-17.700 mm) { outline = circle(d: 13.400 mm, center: [0, 0]) - circle(d: 6.000 mm, center: [0, 0]) }
+  washer = extrude(washer_plan, 1.450 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

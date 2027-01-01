@@ -1,0 +1,12 @@
+partdown 3
+part "Toe apron" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Keeps the gap behind the front guard closed when the stick is pulled back. Two screws into the toe filler
+  sketch apron_plan on yz(-21.000 mm) { outline = polygon([[54.500 mm, -8.300 mm], [65.876 mm, -8.322 mm], [65.180 mm, -12.670 mm], [64.428 mm, -16.064 mm], [63.499 mm, -19.413 mm], [62.195 mm, -23.254 mm], [59.198 mm, -22.133 mm], [60.438 mm, -18.478 mm], [61.454 mm, -14.754 mm], [60.500 mm, -11.300 mm], [54.500 mm, -11.300 mm]]) }
+  apron = extrude(apron_plan, 42.000 mm)
+  sketch screws_plan on xy(-8.000 mm) { outline = circle(d: 3.400 mm, center: [-9.000 mm, 57.500 mm]) + circle(d: 3.400 mm, center: [9.000 mm, 57.500 mm]) }
+  screws = cut(screws_plan, depth: 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

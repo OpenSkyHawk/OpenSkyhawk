@@ -1,0 +1,10 @@
+partdown 3
+part "Steel spring pin, 4 mm" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "4 mm steel pin, 27 mm long"
+  sketch pin_plan on xy(-13.300 mm) { outline = circle(d: 4.000 mm, center: [0, 0]) }
+  pin = extrude(pin_plan, 26.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

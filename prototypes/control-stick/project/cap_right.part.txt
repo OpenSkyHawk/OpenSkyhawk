@@ -1,0 +1,14 @@
+partdown 3
+part "Right head button AP" {
+  material "PLA"
+  color "#1b1f21"
+  made by print
+  sketch flange_plan on xy(45.500 mm) { outline = circle(d: 20.800 mm, center: [0, 0]) }
+  flange = extrude(flange_plan, 1.800 mm)
+  sketch button_plan on xy(47.000 mm) { outline = circle(d: 18.900 mm, center: [0, 0]) }
+  button = extrude(button_plan, 16.000 mm)
+  soft = fillet(edges(button.end, button.sides), 2 mm)
+  sketch letter_room_plan on xy(70.000 mm) { outline = text("AP", height: 4.600 mm, at: [0, -2.300 mm], align: center) }
+  letter_room = cut(letter_room_plan, depth: 7.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

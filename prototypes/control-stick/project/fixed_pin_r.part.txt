@@ -1,0 +1,10 @@
+partdown 3
+part "Roll fixed pin" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "8 mm steel pin"
+  sketch pin_plan on xy(-21.000 mm) { outline = circle(d: 8.000 mm, center: [0, 24.000 mm]) }
+  pin = extrude(pin_plan, 20.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Swing arm screw, M4" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M4 x 12 shoulder or plain-shank screw"
+  sketch shank_plan on xy(7.300 mm) { outline = circle(d: 4.000 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 10.300 mm)
+  sketch head_plan on xy(17.600 mm) { outline = circle(d: 7.000 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2.800 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

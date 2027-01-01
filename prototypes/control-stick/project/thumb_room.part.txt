@@ -1,0 +1,11 @@
+partdown 3
+part "Space for the thumb switch and its holder" {
+  material "ABS"
+  color "#7fa3b8"
+  bought
+  designation "One 6 x 6 mm push switch"
+  // Space check only. The inside is not designed yet
+  sketch block_plan on xy(-24.000 mm) { outline = circle(d: 12.400 mm, center: [0, 0]) }
+  block = extrude(block_plan, 19.700 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

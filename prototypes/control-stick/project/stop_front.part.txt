@@ -1,0 +1,9 @@
+partdown 3
+part "Front pitch stop" {
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  sketch body_plan on xy(6.350 mm) { outline = rect(43.600 mm, 18.000 mm, center: [0, 42.000 mm], corner: 2.000 mm) }
+  body = extrude(body_plan, 15.900 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,6 @@
+partdown 3
+assembly "Shape test print" {
+  use test_r = part("grip_test.part", half: 1)
+  use test_l = part("grip_test.part", half: 0)
+  joint test_fit = fixed(test_r.o, test_l.o, same_way: true)
+}

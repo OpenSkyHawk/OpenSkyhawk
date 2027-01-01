@@ -1,0 +1,12 @@
+partdown 3
+part "Fallback: base plate, 1/4 in aluminum" {
+  material "Aluminum 6061"
+  color "#c9cdd0"
+  made by saw
+  // Metal fallback for price quotes. Not part of the printed build
+  sketch plate_plan on xy(0) { outline = polygon([[-101.600 mm, -111.600 mm], [101.600 mm, -111.600 mm], [101.600 mm, 91.600 mm], [-101.600 mm, 91.600 mm]], corner: [8.000 mm, 8.000 mm, 8.000 mm, 8.000 mm]) }
+  plate = extrude(plate_plan, 6.350 mm)
+  sketch holes_plan on xy(8.000 mm) { outline = circle(d: 7.100 mm, center: [-88.000 mm, -98.000 mm]) + circle(d: 7.100 mm, center: [-88.000 mm, 77.000 mm]) + circle(d: 7.100 mm, center: [88.000 mm, -98.000 mm]) + circle(d: 7.100 mm, center: [88.000 mm, 77.000 mm]) + circle(d: 6.800 mm, center: [-66.500 mm, -34.000 mm]) + circle(d: 6.800 mm, center: [-66.500 mm, 34.000 mm]) + circle(d: 6.800 mm, center: [66.500 mm, -34.000 mm]) + circle(d: 6.800 mm, center: [66.500 mm, 34.000 mm]) + circle(d: 6.600 mm, center: [-32.500 mm, -96.000 mm]) + circle(d: 6.600 mm, center: [-32.500 mm, -69.000 mm]) + circle(d: 10.000 mm, center: [0, -100.000 mm]) }
+  holes = cut(holes_plan, depth: 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

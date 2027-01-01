@@ -1,0 +1,15 @@
+partdown 3
+part "Balance spring bracket" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Structural. Printed on its side, so the steady spring pull runs along the layers. The eye bolt and its nuts set the pull
+  sketch web_plan on yz(-39.500 mm) { outline = polygon([[-105.000 mm, -34.950 mm], [-105.000 mm, -4.000 mm], [-101.000 mm, 16.000 mm], [-101.000 mm, 55.000 mm], [-92.000 mm, 55.000 mm], [-92.000 mm, 41.000 mm], [-58.000 mm, -25.950 mm], [-58.000 mm, -34.950 mm]], corner: [2.000 mm, 4.000 mm, 8.000 mm, 2.000 mm, 2.000 mm, 2.000 mm, 3.000 mm, 1.000 mm]) }
+  web = extrude(web_plan, 13.900 mm)
+  sketch eye_plan on xz(86.000 mm) { outline = circle(d: 6.500 mm, center: [-32.000 mm, 48.000 mm]) }
+  eye_way = cut(along: [[-32.000 mm, -106.000 mm, 48.000 mm], [-32.000 mm, -88.000 mm, 48.000 mm]], d: 6.6 mm)
+  sketch foot_inserts_plan on xy(-25.950 mm) { outline = circle(d: 5.600 mm, center: [-32.500 mm, -96.000 mm]) + circle(d: 5.600 mm, center: [-32.500 mm, -69.000 mm]) }
+  foot_inserts = cut(foot_inserts_plan, depth: 10.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hook = place(origin: [-32.000 mm, -83.000 mm, 48.000 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Inner panel of the right cover" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Closes the spring arms off. The pin moves in the curved slot
+  sketch panel_plan on yz(22.100 mm) { outline = ((circle(d: 175.000 mm, center: [0, 0]) & rect(149.500 mm, 89.000 mm, center: [13.750 mm, 44.000 mm])) + rect(148.500 mm, 34.950 mm, center: [13.250 mm, -17.475 mm]) + rect(30.000 mm, 71.450 mm, center: [-75.000 mm, 0.775 mm])) - circle(d: 20.000 mm, center: [0, 0]) - ((circle(d: 89.000 mm, center: [0, 0]) - circle(d: 75.000 mm, center: [0, 0])) & polygon([[0, 0], [80.191 mm, 40.859 mm], [64.741 mm, 62.519 mm], [40.859 mm, 80.191 mm]])) }
+  panel = extrude(panel_plan, 1.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

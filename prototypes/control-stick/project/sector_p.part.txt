@@ -1,0 +1,12 @@
+partdown 3
+part "Pitch sensor gear, inside teeth" {
+  material "PLA"
+  color "#e0b23c"
+  made by print
+  // 120-tooth ring, only the arc it needs. Screws to the left foot side plate
+  sketch plate_plan on xy(-3.000 mm) { outline = ((circle(d: 104.000 mm, center: [0, 0]) & polygon([[0, 0], [72.095 mm, -20.673 mm], [74.769 mm, 5.884 mm], [67.973 mm, 31.696 mm]])) + circle(d: 11.000 mm, center: [19.938 mm, 1.569 mm])) - circle(d: 22.000 mm, center: [0, 0]) - circle(d: 4.300 mm, center: [33.627 mm, -5.026 mm]) - circle(d: 4.300 mm, center: [32.426 mm, 10.224 mm]) - circle(d: 4.300 mm, center: [19.938 mm, 1.569 mm]) }
+  plate = extrude(plate_plan, 3.000 mm)
+  sketch teeth_plan on xy(-0.100 mm) { outline = (circle(d: 104.000 mm, center: [0, 0]) - gear(120, module: 0.8 mm, inside: true, shift: 0.3, backlash: 0.1 mm) - circle(d: 94.900 mm, center: [0, 0])) & polygon([[0, 0], [72.095 mm, -20.673 mm], [74.769 mm, 5.884 mm], [67.973 mm, 31.696 mm]]) }
+  teeth = extrude(teeth_plan, 6.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

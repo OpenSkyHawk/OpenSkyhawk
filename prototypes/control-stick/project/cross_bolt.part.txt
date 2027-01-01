@@ -1,0 +1,12 @@
+partdown 3
+part "Shaft cross bolt, M5" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M5 x 35 button-head bolt and nut"
+  // Keeps the shaft from turning or sliding in the foot block
+  shank = tube(along: [[0, -18 mm, 0], [0, 17 mm, 0]], d: 5 mm)
+  head = tube(along: [[0, -21 mm, 0], [0, -18 mm, 0]], d: 9.5 mm)
+  nut = tube(along: [[0, 12.9 mm, 0], [0, 17 mm, 0]], d: 9 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

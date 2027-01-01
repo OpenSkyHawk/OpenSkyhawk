@@ -1,0 +1,43 @@
+partdown 3
+part "Base, printed in one piece" {
+  material "PLA"
+  color "#8f989e"
+  made by print
+  sketch slab_plan on xy(0) { outline = rect(203.200 mm, 203.200 mm, center: [0, -10.000 mm], corner: 8.000 mm) }
+  slab = extrude(slab_plan, 6.350 mm)
+  sketch riser_r_plan on yz(54.000 mm) { outline = polygon([[-54.200 mm, 6.000 mm], [-54.200 mm, 7.000 mm], [-45.000 mm, 19.050 mm], [45.000 mm, 19.050 mm], [54.200 mm, 7.000 mm], [54.200 mm, 6.000 mm]]) }
+  riser_r = extrude(riser_r_plan, 25.000 mm)
+  sketch riser_l_plan on yz(-79.000 mm) { outline = polygon([[-54.200 mm, 6.000 mm], [-54.200 mm, 7.000 mm], [-45.000 mm, 19.050 mm], [45.000 mm, 19.050 mm], [54.200 mm, 7.000 mm], [54.200 mm, 6.000 mm]]) }
+  riser_l = extrude(riser_l_plan, 25.000 mm)
+  sketch root_r_plan on yz(53.600 mm) { outline = polygon([[-54.200 mm, 6.000 mm], [-54.200 mm, 6.600 mm], [-50.000 mm, 9.500 mm], [50.000 mm, 9.500 mm], [54.200 mm, 6.600 mm], [54.200 mm, 6.000 mm]]) }
+  root_r = extrude(root_r_plan, 27.400 mm)
+  sketch root_l_plan on yz(-81.300 mm) { outline = polygon([[-54.200 mm, 6.000 mm], [-54.200 mm, 6.600 mm], [-50.000 mm, 9.500 mm], [50.000 mm, 9.500 mm], [54.200 mm, 6.600 mm], [54.200 mm, 6.000 mm]]) }
+  root_l = extrude(root_l_plan, 28.700 mm)
+  sketch edge_plan on xy(6.300 mm) { outline = rect(203.200 mm, 203.200 mm, center: [0, -10.000 mm], corner: 8.000 mm) - rect(183.200 mm, 119.200 mm, center: [-7.000 mm, -2.000 mm]) - rect(100.300 mm, 218.700 mm, center: [6.550 mm, -20.650 mm]) + (rect(32.400 mm, 50.000 mm, center: [40.800 mm, -86.600 mm])) }
+  edge = extrude(edge_plan, 9.200 mm)
+  sketch mounts_plan on xy(17.000 mm) { outline = circle(d: 7.000 mm, center: [-88.000 mm, -98.000 mm]) + circle(d: 7.000 mm, center: [-88.000 mm, 77.000 mm]) + circle(d: 7.000 mm, center: [88.000 mm, -98.000 mm]) + circle(d: 7.000 mm, center: [88.000 mm, 77.000 mm]) }
+  mounts = cut(mounts_plan, depth: 18.000 mm)
+  sketch mount_heads_plan on xy(17.000 mm) { outline = circle(d: 20.000 mm, center: [-88.000 mm, -98.000 mm]) + circle(d: 20.000 mm, center: [-88.000 mm, 77.000 mm]) + circle(d: 20.000 mm, center: [88.000 mm, -98.000 mm]) + circle(d: 20.000 mm, center: [88.000 mm, 77.000 mm]) }
+  mount_heads = cut(mount_heads_plan, depth: 9.000 mm)
+  sketch sleeves_plan on xy(20.000 mm) { outline = circle(d: 12.900 mm, center: [-66.500 mm, -34.000 mm]) + circle(d: 12.900 mm, center: [-66.500 mm, 34.000 mm]) + circle(d: 12.900 mm, center: [66.500 mm, -34.000 mm]) + circle(d: 12.900 mm, center: [66.500 mm, 34.000 mm]) }
+  sleeves = cut(sleeves_plan, depth: 21.000 mm)
+  sketch bolt_heads_plan on xy(6.350 mm) { outline = circle(d: 26.000 mm, center: [-66.500 mm, -34.000 mm]) + circle(d: 26.000 mm, center: [-66.500 mm, 34.000 mm]) + circle(d: 26.000 mm, center: [66.500 mm, -34.000 mm]) + circle(d: 26.000 mm, center: [66.500 mm, 34.000 mm]) }
+  bolt_heads = cut(bolt_heads_plan, depth: 7.350 mm)
+  sketch bracket_screws_plan on xy(8.000 mm) { outline = circle(d: 5.300 mm, center: [-32.500 mm, -96.000 mm]) + circle(d: 5.300 mm, center: [-32.500 mm, -69.000 mm]) }
+  bracket_screws = cut(bracket_screws_plan, depth: 9.000 mm)
+  sketch bracket_heads_plan on xy(3.200 mm) { outline = circle(d: 10.000 mm, center: [-32.500 mm, -96.000 mm]) + circle(d: 10.000 mm, center: [-32.500 mm, -69.000 mm]) }
+  bracket_heads = cut(bracket_heads_plan, depth: 4.200 mm)
+  sketch bearing_step1_plan on xy(6.750 mm) { outline = (circle(d: 26.000 mm, center: [-66.500 mm, -34.000 mm]) & rect(12.900 mm, 52.000 mm, center: [-66.500 mm, -34.000 mm])) + (circle(d: 26.000 mm, center: [-66.500 mm, 34.000 mm]) & rect(12.900 mm, 52.000 mm, center: [-66.500 mm, 34.000 mm])) + (circle(d: 26.000 mm, center: [66.500 mm, -34.000 mm]) & rect(12.900 mm, 52.000 mm, center: [66.500 mm, -34.000 mm])) + (circle(d: 26.000 mm, center: [66.500 mm, 34.000 mm]) & rect(12.900 mm, 52.000 mm, center: [66.500 mm, 34.000 mm])) }
+  bearing_step1 = cut(bearing_step1_plan, depth: 0.500 mm)
+  sketch bearing_step2_plan on xy(7.150 mm) { outline = rect(12.900 mm, 12.900 mm, center: [-66.500 mm, -34.000 mm]) + rect(12.900 mm, 12.900 mm, center: [-66.500 mm, 34.000 mm]) + rect(12.900 mm, 12.900 mm, center: [66.500 mm, -34.000 mm]) + rect(12.900 mm, 12.900 mm, center: [66.500 mm, 34.000 mm]) }
+  bearing_step2 = cut(bearing_step2_plan, depth: 0.500 mm)
+  sketch bracket_step1_plan on xy(3.600 mm) { outline = (circle(d: 10.000 mm, center: [-32.500 mm, -96.000 mm]) & rect(5.300 mm, 20.000 mm, center: [-32.500 mm, -96.000 mm])) + (circle(d: 10.000 mm, center: [-32.500 mm, -69.000 mm]) & rect(5.300 mm, 20.000 mm, center: [-32.500 mm, -69.000 mm])) }
+  bracket_step1 = cut(bracket_step1_plan, depth: 0.500 mm)
+  sketch bracket_step2_plan on xy(4.000 mm) { outline = rect(5.300 mm, 5.300 mm, center: [-32.500 mm, -96.000 mm]) + rect(5.300 mm, 5.300 mm, center: [-32.500 mm, -69.000 mm]) }
+  bracket_step2 = cut(bracket_step2_plan, depth: 0.500 mm)
+  sketch wire_way_plan on xy(8.000 mm) { outline = circle(d: 10.000 mm, center: [0, -100.000 mm]) }
+  wire_way = cut(wire_way_plan, depth: 9.000 mm)
+  soft = chamfer(edges(edge.end, edge.sides), 1 mm)
+  // Structural and visible. Plate, bearing risers and edge frame in one print, flat side down. The pillow bolts clamp steel sleeves, not plastic
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

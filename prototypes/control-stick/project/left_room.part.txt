@@ -1,0 +1,13 @@
+partdown 3
+part "Space for the left switch" {
+  material "ABS"
+  color "#7fa3b8"
+  bought
+  designation "One 6 x 6 mm push switch on its own small board"
+  // Space check only. The inside is not designed yet
+  sketch board_plan on xy(27.800 mm) { outline = rect(19.000 mm, 18.000 mm, center: [-42.500 mm, 0], corner: 2.000 mm) }
+  board = extrude(board_plan, 2.000 mm)
+  sketch switch_plan on xy(29.700 mm) { outline = rect(7.000 mm, 7.000 mm, center: [-42.500 mm, 0]) }
+  switch = extrude(switch_plan, 5.700 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

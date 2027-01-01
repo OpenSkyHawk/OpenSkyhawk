@@ -1,0 +1,11 @@
+partdown 3
+part "Test lever bolt, 1/4 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4-20 x 1-1/2 in button-head bolt and nut"
+  shank = tube(along: [[-14.142 mm, 14.142 mm, 36.200 mm], [14.849 mm, -14.849 mm, 36.200 mm]], d: 6.3 mm)
+  head = tube(along: [[-14.425 mm, 14.425 mm, 36.200 mm], [-12.092 mm, 12.092 mm, 36.200 mm]], d: 11.1 mm)
+  nut = tube(along: [[12.092 mm, -12.092 mm, 36.200 mm], [14.849 mm, -14.849 mm, 36.200 mm]], d: 12.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

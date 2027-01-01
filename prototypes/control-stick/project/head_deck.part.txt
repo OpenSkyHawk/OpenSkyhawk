@@ -1,0 +1,16 @@
+partdown 3
+part "Switch head, left face" {
+  material "PLA"
+  color "#2a3135"
+  made by print
+  // The lower, left part of the face. Prints face down
+  sketch face_plan on xy(34.900 mm) { outline = (path([10.200 mm, 26.400 mm], spline([[14.000 mm, 26.000 mm], [18.000 mm, 25.400 mm], [22.000 mm, 24.700 mm], [26.000 mm, 24.000 mm], [30.000 mm, 23.100 mm], [34.000 mm, 22.100 mm], [38.000 mm, 21.000 mm], [42.000 mm, 19.800 mm], [46.000 mm, 18.300 mm], [50.000 mm, 16.600 mm], [54.000 mm, 14.800 mm], [57.000 mm, 13.100 mm], [59.500 mm, 11.000 mm], [61.500 mm, 8.500 mm], [63.000 mm, 5.500 mm], [63.800 mm, 2.600 mm], [64.000 mm, 0], [63.800 mm, -2.600 mm], [63.000 mm, -5.500 mm], [61.500 mm, -8.500 mm], [59.500 mm, -11.000 mm], [57.000 mm, -13.100 mm], [54.000 mm, -14.800 mm], [50.000 mm, -16.600 mm], [46.000 mm, -18.300 mm], [42.000 mm, -19.800 mm], [38.000 mm, -21.000 mm], [34.000 mm, -22.100 mm], [30.000 mm, -23.100 mm], [26.000 mm, -24.000 mm], [22.000 mm, -24.700 mm], [18.000 mm, -25.400 mm], [14.000 mm, -26.000 mm], [10.200 mm, -26.400 mm]]), line([-42.500 mm, -26.400 mm]), arc([-42.500 mm, 26.400 mm], through: [-68.900 mm, 0]), line([10.200 mm, 26.400 mm]))) - (path([10.200 mm, 23.800 mm], spline([[13.669 mm, 23.421 mm], [17.583 mm, 22.834 mm], [21.552 mm, 22.139 mm], [25.490 mm, 21.450 mm], [29.399 mm, 20.570 mm], [33.340 mm, 19.585 mm], [37.282 mm, 18.501 mm], [41.169 mm, 17.337 mm], [45.034 mm, 15.886 mm], [48.958 mm, 14.218 mm], [52.837 mm, 12.474 mm], [55.522 mm, 10.961 mm], [57.641 mm, 9.182 mm], [59.306 mm, 7.104 mm], [60.578 mm, 4.556 mm], [61.242 mm, 2.135 mm], [61.400 mm, 0], [61.242 mm, -2.135 mm], [60.578 mm, -4.556 mm], [59.306 mm, -7.104 mm], [57.641 mm, -9.182 mm], [55.522 mm, -10.961 mm], [52.837 mm, -12.474 mm], [48.958 mm, -14.218 mm], [45.034 mm, -15.886 mm], [41.169 mm, -17.337 mm], [37.282 mm, -18.501 mm], [33.340 mm, -19.585 mm], [29.399 mm, -20.570 mm], [25.490 mm, -21.450 mm], [21.552 mm, -22.139 mm], [17.583 mm, -22.834 mm], [13.669 mm, -23.421 mm], [10.200 mm, -23.800 mm]]), arc([10.200 mm, 23.800 mm], through: [-13.600 mm, 0]))) }
+  face = extrude(face_plan, 2.500 mm)
+  sketch bosses_plan on xy(28.000 mm) { outline = circle(d: 8.000 mm, center: [-55.700 mm, 13.100 mm]) + circle(d: 8.000 mm, center: [-55.700 mm, -13.100 mm]) + circle(d: 8.000 mm, center: [-21.000 mm, 17.000 mm]) + circle(d: 8.000 mm, center: [-21.000 mm, -17.000 mm]) }
+  bosses = extrude(bosses_plan, 7.000 mm)
+  sketch inserts_plan on xy(33.500 mm) { outline = circle(d: 4.000 mm, center: [-55.700 mm, 13.100 mm]) + circle(d: 4.000 mm, center: [-55.700 mm, -13.100 mm]) + circle(d: 4.000 mm, center: [-21.000 mm, 17.000 mm]) + circle(d: 4.000 mm, center: [-21.000 mm, -17.000 mm]) }
+  inserts = cut(inserts_plan, depth: 6.500 mm)
+  sketch button_hole_plan on xy(38.400 mm) { outline = circle(d: 21.200 mm, center: [-42.500 mm, 0]) }
+  button_hole = cut(button_hole_plan, depth: 4.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Rubber stop pad" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#3f4448"
+  bought
+  designation "Rubber pad, 10 mm round, 4 mm thick"
+  sketch pad_plan on xy(0) { outline = circle(d: 10.600 mm, center: [0, 0]) }
+  pad = extrude(pad_plan, 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

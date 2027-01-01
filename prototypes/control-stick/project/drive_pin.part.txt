@@ -1,0 +1,10 @@
+partdown 3
+part "Roll moving pin, 5/16 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "5/16 in steel pin, 45 mm long"
+  sketch pin_plan on xy(0.500 mm) { outline = circle(d: 7.940 mm, center: [0, 24.000 mm]) }
+  pin = extrude(pin_plan, 45.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

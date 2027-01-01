@@ -1,0 +1,15 @@
+partdown 3
+part "Ring, right button AP" {
+  material "PLA"
+  color "#b9bec2"
+  made by print
+  // The narrow end presses into the face, with glue
+  sketch ring_plan on xy(50.000 mm) { outline = circle(d: 23.600 mm, center: [0, 0]) }
+  ring = extrude(ring_plan, 3.800 mm)
+  sketch neck_plan on xy(47.500 mm) { outline = circle(d: 21.400 mm, center: [0, 0]) }
+  neck = extrude(neck_plan, 2.600 mm)
+  sketch hole_plan on xy(55.000 mm) { outline = circle(d: 19.300 mm, center: [0, 0]) }
+  hole = cut(hole_plan, depth: 8.500 mm)
+  soft = chamfer(edges(ring.end, ring.sides), 0.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

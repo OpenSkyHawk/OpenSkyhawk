@@ -1,0 +1,42 @@
+partdown 3
+part "Roll yoke, rear half" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  sketch plate_plan on xy(14.800 mm) { outline = rect(50.800 mm, 134.000 mm, center: [0, -23.000 mm], corner: 10.000 mm) + rect(56.000 mm, 71.000 mm, center: [8.000 mm, -11.500 mm], corner: 12.000 mm) }
+  plate = extrude(plate_plan, 6.350 mm)
+  sketch box_plan on xy(0) { outline = rect(50.800 mm, 65.000 mm, center: [0, -57.500 mm], corner: 3.000 mm) }
+  box = extrude(box_plan, 21.000 mm)
+  sketch web_plan on yz(-14.000 mm) { outline = polygon([[-36.000 mm, 0], [-17.400 mm, 0], [-17.400 mm, 11.600 mm], [-14.000 mm, 15.000 mm], [-36.000 mm, 15.000 mm]]) }
+  web = extrude(web_plan, 46.000 mm)
+  sketch gear_room_plan on xy(14.750 mm) { outline = rect(26.000 mm, 50.000 mm, center: [-27.000 mm, -25.000 mm]) }
+  gear_room = cut(gear_room_plan, depth: 29.450 mm)
+  tube_socket = cut(along: [[0, -118.730 mm, -0.941 mm], [0, -23.394 mm, 0.587 mm]], d: 29.7 mm)
+  wire_way = cut(along: [[0, -19.000 mm, 26.000 mm], [0, -19.000 mm, 8.000 mm], [9.600 mm, -34.000 mm, 0], [9.600 mm, -45.000 mm, 0]], d: 8.000 mm, bend: 4.800 mm)
+  sketch bushing_hole_plan on xy(22.150 mm) { outline = circle(d: 19.100 mm, center: [0, 0]) }
+  bushing_hole = cut(bushing_hole_plan, depth: 8.350 mm)
+  sketch openings_plan on xy(22.150 mm) { outline = circle(d: 9.530 mm, center: [-5.420 mm, 23.350 mm]) + circle(d: 9.530 mm, center: [5.420 mm, 23.350 mm]) + rect(10.840 mm, 9.520 mm, center: [0, 23.350 mm]) }
+  openings = cut(openings_plan, depth: 8.350 mm)
+  sketch tube_bolts_plan on xy(30.000 mm) { outline = circle(d: 14.000 mm, center: [0, -42.000 mm]) + circle(d: 14.000 mm, center: [0, -78.000 mm]) }
+  tube_bolts = cut(tube_bolts_plan, depth: 60.000 mm)
+  sketch tube_bolts_step1_plan on xy(15.300 mm) { outline = (circle(d: 26.000 mm, center: [0, -42.000 mm]) & rect(14.000 mm, 52.000 mm, center: [0, -42.000 mm])) + (circle(d: 26.000 mm, center: [0, -78.000 mm]) & rect(14.000 mm, 52.000 mm, center: [0, -78.000 mm])) }
+  tube_bolts_step1 = cut(tube_bolts_step1_plan, depth: 0.500 mm)
+  sketch tube_bolts_step2_plan on xy(14.900 mm) { outline = rect(14.000 mm, 14.000 mm, center: [0, -42.000 mm]) + rect(14.000 mm, 14.000 mm, center: [0, -78.000 mm]) }
+  tube_bolts_step2 = cut(tube_bolts_step2_plan, depth: 0.500 mm)
+  sketch tube_bolts_heads_plan on xy(40.000 mm) { outline = circle(d: 26.000 mm, center: [0, -42.000 mm]) + circle(d: 26.000 mm, center: [0, -78.000 mm]) }
+  tube_bolts_heads = cut(tube_bolts_heads_plan, depth: 24.800 mm)
+  sketch clamp_bolts_plan on xy(30.000 mm) { outline = circle(d: 4.400 mm, center: [20.000 mm, -82.000 mm]) + circle(d: 4.400 mm, center: [-20.000 mm, -82.000 mm]) + circle(d: 4.400 mm, center: [20.000 mm, -34.000 mm]) }
+  clamp_bolts = cut(clamp_bolts_plan, depth: 60.000 mm)
+  sketch clamp_bolts_step1_plan on xy(16.300 mm) { outline = (circle(d: 9.000 mm, center: [20.000 mm, -82.000 mm]) & rect(4.400 mm, 18.000 mm, center: [20.000 mm, -82.000 mm])) + (circle(d: 9.000 mm, center: [-20.000 mm, -82.000 mm]) & rect(4.400 mm, 18.000 mm, center: [-20.000 mm, -82.000 mm])) + (circle(d: 9.000 mm, center: [20.000 mm, -34.000 mm]) & rect(4.400 mm, 18.000 mm, center: [20.000 mm, -34.000 mm])) }
+  clamp_bolts_step1 = cut(clamp_bolts_step1_plan, depth: 0.500 mm)
+  sketch clamp_bolts_step2_plan on xy(15.900 mm) { outline = rect(4.400 mm, 4.400 mm, center: [20.000 mm, -82.000 mm]) + rect(4.400 mm, 4.400 mm, center: [-20.000 mm, -82.000 mm]) + rect(4.400 mm, 4.400 mm, center: [20.000 mm, -34.000 mm]) }
+  clamp_bolts_step2 = cut(clamp_bolts_step2_plan, depth: 0.500 mm)
+  sketch clamp_bolts_heads_plan on xy(40.000 mm) { outline = circle(d: 9.000 mm, center: [20.000 mm, -82.000 mm]) + circle(d: 9.000 mm, center: [-20.000 mm, -82.000 mm]) + circle(d: 9.000 mm, center: [20.000 mm, -34.000 mm]) }
+  clamp_bolts_heads = cut(clamp_bolts_heads_plan, depth: 23.800 mm)
+  sketch shell_inserts_plan on yz(26.000 mm) { outline = circle(d: 4.000 mm, center: [-68.000 mm, 10.000 mm]) }
+  shell_inserts = cut(shell_inserts_plan, depth: 8.000 mm)
+  sketch shell_inserts_l_plan on yz(-18.000 mm) { outline = circle(d: 4.000 mm, center: [-68.000 mm, 10.000 mm]) }
+  shell_inserts_l = cut(shell_inserts_l_plan, depth: 8.000 mm)
+  // Structural. Clamps 64 mm of the straight tube and holds one shaft bushing. Prints on its flat outer face, so the hand load runs along the layers
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

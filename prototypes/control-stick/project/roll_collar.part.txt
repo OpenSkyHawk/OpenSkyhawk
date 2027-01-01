@@ -1,0 +1,14 @@
+partdown 3
+part "Flange shaft collar, 5/8 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "Clamp-on shaft collar with a flange and screw holes, 5/8 in bore"
+  sketch hub_plan on xy(-27.650 mm) { outline = circle(d: 32.000 mm, center: [0, 0]) }
+  hub = extrude(hub_plan, 4.750 mm)
+  sketch flange_plan on xy(-32.650 mm) { outline = circle(d: 42.000 mm, center: [0, 0]) }
+  flange = extrude(flange_plan, 5.000 mm)
+  sketch bore_plan on xy(-22.000 mm) { outline = circle(d: 15.900 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 11.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

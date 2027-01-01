@@ -1,0 +1,14 @@
+partdown 3
+part "Trim knob base" {
+  material "PLA"
+  color "#2a3135"
+  made by print
+  sketch disc_plan on xy(50.000 mm) { outline = circle(d: 45.200 mm, center: [0, 0]) }
+  disc = extrude(disc_plan, 9.000 mm)
+  sketch hole_plan on xy(60.000 mm) { outline = circle(d: 30.000 mm, center: [0, 0]) }
+  hole = cut(hole_plan, depth: 11.000 mm)
+  soft = chamfer(edges(disc.end, disc.sides), 0.4 mm)
+  sketch letter_room_plan on xy(60.000 mm) { outline = turn(text("N", height: 2.000 mm, at: [0, 20.100 mm], align: center), 26.4 deg) + turn(text("O", height: 2.000 mm, at: [0, 20.100 mm], align: center), 19.8 deg) + turn(text("S", height: 2.000 mm, at: [0, 20.100 mm], align: center), 13.2 deg) + turn(text("E", height: 2.000 mm, at: [0, 20.100 mm], align: center), 6.6 deg) + turn(text("D", height: 2.000 mm, at: [0, 20.100 mm], align: center), -6.6 deg) + turn(text("O", height: 2.000 mm, at: [0, 20.100 mm], align: center), -13.2 deg) + turn(text("W", height: 2.000 mm, at: [0, 20.100 mm], align: center), -19.8 deg) + turn(text("N", height: 2.000 mm, at: [0, 20.100 mm], align: center), -26.4 deg) + turn(text("N", height: 2.000 mm, at: [0, -22.100 mm], align: center), -19.8 deg) + turn(text("O", height: 2.000 mm, at: [0, -22.100 mm], align: center), -13.2 deg) + turn(text("S", height: 2.000 mm, at: [0, -22.100 mm], align: center), -6.6 deg) + text("E", height: 2.000 mm, at: [0, -22.100 mm], align: center) + turn(text("U", height: 2.000 mm, at: [0, -22.100 mm], align: center), 13.2 deg) + turn(text("P", height: 2.000 mm, at: [0, -22.100 mm], align: center), 19.8 deg) + text("L", height: 2.000 mm, at: [-21.000 mm, 1.600 mm], align: center) + text("W", height: 2.000 mm, at: [-21.000 mm, -1.000 mm], align: center) + text("D", height: 2.000 mm, at: [-21.000 mm, -3.600 mm], align: center) + text("R", height: 2.000 mm, at: [21.000 mm, 1.600 mm], align: center) + text("W", height: 2.000 mm, at: [21.000 mm, -1.000 mm], align: center) + text("D", height: 2.000 mm, at: [21.000 mm, -3.600 mm], align: center) }
+  letter_room = cut(letter_room_plan, depth: 1.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

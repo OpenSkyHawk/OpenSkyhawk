@@ -1,0 +1,17 @@
+partdown 3
+part "Ring, thumb button" {
+  material "PLA"
+  color "#b9bec2"
+  made by print
+  // The narrow end presses into the housing, with glue
+  sketch base_plan on xy(0) { outline = circle(d: 16.100 mm, center: [0, 0]) }
+  base = extrude(base_plan, 1.300 mm)
+  sketch ring_plan on xy(1.200 mm) { outline = circle(d: 14.500 mm, center: [0, 0]) }
+  ring = extrude(ring_plan, 2.500 mm)
+  sketch neck_plan on xy(-1.200 mm) { outline = circle(d: 12.700 mm, center: [0, 0]) }
+  neck = extrude(neck_plan, 1.300 mm)
+  sketch hole_plan on xy(5.000 mm) { outline = circle(d: 11.000 mm, center: [0, 0]) }
+  hole = cut(hole_plan, depth: 7.000 mm)
+  soft = chamfer(edges(ring.end, ring.sides), 0.7 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

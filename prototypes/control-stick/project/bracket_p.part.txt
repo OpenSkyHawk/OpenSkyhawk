@@ -1,0 +1,16 @@
+partdown 3
+part "Pitch sensor bracket" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Stands on the base plate
+  sketch plate_plan on yz(-38.100 mm) { outline = circle(d: 12.000 mm, center: [-45.297 mm, -10.639 mm]) + polygon([[-51.297 mm, -10.639 mm], [-39.297 mm, -10.639 mm], [-31.000 mm, -34.950 mm], [-53.500 mm, -34.950 mm]]) }
+  plate = extrude(plate_plan, 3.550 mm)
+  sketch foot_plan on yz(-52.400 mm) { outline = rect(22.500 mm, 5.000 mm, center: [-42.250 mm, -32.450 mm]) }
+  foot = extrude(foot_plan, 17.850 mm)
+  sketch foot_holes_plan on xy(-28.950 mm) { outline = circle(d: 3.400 mm, center: [-45.400 mm, -48.000 mm]) + circle(d: 3.400 mm, center: [-45.400 mm, -37.000 mm]) }
+  foot_holes = cut(foot_holes_plan, depth: 7.000 mm)
+  sketch pivot_plan on yz(-34.400 mm) { outline = circle(d: 4.100 mm, center: [-45.297 mm, -10.639 mm]) }
+  pivot = cut(pivot_plan, depth: 5.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

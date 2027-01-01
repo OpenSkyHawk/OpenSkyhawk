@@ -1,0 +1,11 @@
+partdown 3
+part "Steel sleeve in the riser" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "Steel spacer, 1/2 in OD, 1/4 in bore, 1/2 in long"
+  // The bearing bolt clamps on this, so the print cannot creep under it
+  sketch tube_plan on xy(6.350 mm) { outline = circle(d: 12.700 mm, center: [0, 0]) - circle(d: 6.600 mm, center: [0, 0]) }
+  tube = extrude(tube_plan, 12.700 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Round plug, back of the grip" {
+  material "PLA"
+  color "#33393c"
+  made by print
+  // Bridges the seam and lines the halves up. Press fit, a drop of glue
+  sketch plug_plan on xz(20.200 mm) { outline = circle(d: 7.000 mm, center: [0, 0]) }
+  plug = extrude(plug_plan, 6.900 mm)
+  soft = chamfer(edges(plug.end, plug.sides), 0.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

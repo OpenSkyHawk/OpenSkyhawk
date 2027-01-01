@@ -1,0 +1,14 @@
+partdown 3
+part "Lower arm core, 1 in EMT, straight" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb4b9"
+  bought
+  designation "1 in EMT conduit, 1.163 in (29.5 mm) OD, straight, 202 mm long"
+  // Straight. Cut to length, deburr, drill four 1/4 in cross holes
+  conduit = tube(along: [[0, 21.652 mm, 37.000 mm], [0, -34.224 mm, 231.000 mm]], d: 29.54 mm, wall: 1.45 mm)
+  sketch foot_bolts_plan on yz(20.000 mm) { outline = circle(d: 6.600 mm, center: [17.620 mm, 51.000 mm]) + circle(d: 6.600 mm, center: [9.843 mm, 78.000 mm]) }
+  foot_bolts = cut(foot_bolts_plan, depth: 40.000 mm)
+  top_bolts_0 = cut(along: [[0, 0.002 mm, 221.619 mm], [0, -57.928 mm, 205.935 mm]], d: 6.6 mm)
+  top_bolts_1 = cut(along: [[0, 9.412 mm, 186.861 mm], [0, -48.518 mm, 171.177 mm]], d: 6.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

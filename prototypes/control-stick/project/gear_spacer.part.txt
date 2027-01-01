@@ -1,0 +1,10 @@
+partdown 3
+part "Spacer tube" {
+  material "Aluminum 6061"
+  color "#aeb4b9"
+  bought
+  designation "Spacer, 4.3 mm bore, 7 mm OD, 3.2 mm long"
+  sketch tube_plan on xy(-6.200 mm) { outline = circle(d: 7.000 mm, center: [0, 0]) - circle(d: 4.300 mm, center: [0, 0]) }
+  tube = extrude(tube_plan, 3.200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

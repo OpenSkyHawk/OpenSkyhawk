@@ -1,0 +1,14 @@
+partdown 3
+part "Pillow block, 5/8 in shaft" {
+  material "Steel"
+  color "#aeb4b9"
+  bought
+  designation "Pressed steel pillow block, 5/8 in bore, 7/8 in center height (SBPP202-10 size)"
+  sketch foot_plan on yz(-12.500 mm) { outline = rect(86.000 mm, 3.350 mm, center: [0, 20.725 mm]) + circle(d: 43.600 mm, center: [0, 41.300 mm]) + rect(43.600 mm, 22.250 mm, center: [0, 30.175 mm]) }
+  foot = extrude(foot_plan, 25.000 mm)
+  sketch bore_plan on yz(13.000 mm) { outline = circle(d: 15.900 mm, center: [0, 41.300 mm]) }
+  bore = cut(bore_plan, depth: 26.000 mm)
+  sketch bolt_holes_plan on xy(23.000 mm) { outline = circle(d: 8.700 mm, center: [0, -34.000 mm]) + circle(d: 8.700 mm, center: [0, 34.000 mm]) }
+  bolt_holes = cut(bolt_holes_plan, depth: 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

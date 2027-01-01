@@ -1,0 +1,15 @@
+partdown 3
+part "Stick foot disc" {
+  param half: count = 0 in 0..1 "Which half"
+  material "PLA"
+  color "#a3abb1"
+  made by print
+  sketch rim_plan on xz { outline = polygon([[58.700 mm, 25.900 mm], [58.700 mm, 30.600 mm], [46.000 mm, 42.000 mm], [29.200 mm, 42.000 mm], [29.200 mm, 39.600 mm], [45.000 mm, 39.600 mm], [56.500 mm, 29.800 mm], [56.500 mm, 25.900 mm]]) }
+  rim = revolve(rim_plan, axis: y)
+  collar_gap = cut(along: [[0, 0, 40.500 mm], [0, 104.669 mm, 99.155 mm]], d: 55.8 mm)
+  sketch flange_screws_plan on xy(43.000 mm) { outline = circle(d: 3.400 mm, center: [-32.500 mm, -3.000 mm]) + circle(d: 3.400 mm, center: [32.500 mm, -3.000 mm]) }
+  flange_screws = cut(flange_screws_plan, depth: 5.000 mm)
+  // Two halves, flat on the seam
+  seam = split(by: yz, half: half)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
