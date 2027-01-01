@@ -8,8 +8,13 @@ x to the right, y toward the rear, along the panel face. Needs only Python 3.
 
 recess_type uses the Cockpit Panels "Plate Stack" names: Clearance (drawn without a recess), Recess,
 Slot, Slot (open ends). All but Clearance need recess_dia_mm.
+
+A rect can bow out to a shallow point in the middle of each side, like gauge bezels do: width_mm and
+height_mm are then the sizes at the middle, corner_mm is how much both shrink to at the corners
+(before rounding), and radius_mm rounds the corners. radius_mm alone gives a plain rounded rect.
 """
 import csv
+import math
 import sys
 from html import escape
 from pathlib import Path
@@ -53,6 +58,30 @@ def recess_path(r, pw, ph):
     sys.exit(f"Row {r['id']}: unknown recess_type '{kind}'.")
 
 
+def rect_path(w, h, corner=None, radius=None):
+    """Outline of a rect centred on 0,0, optionally bowed and with rounded corners."""
+    half_w, half_h = w / 2, h / 2
+    cx, cy = (corner / 2, corner / 2) if corner else (half_w, half_h)
+    path = []
+    for sx, sy in ((1, -1), (1, 1), (-1, 1), (-1, -1)):  # clockwise from the right front corner
+        side_mid, end_mid = (sx * half_w, 0), (0, sy * half_h)
+        before, after = (end_mid, side_mid) if sx * sy < 0 else (side_mid, end_mid)
+        at = (sx * cx, sy * cy)
+        if not path:
+            path.append(f"M{before[0]:.3f} {before[1]:.3f}")
+        if radius:
+            to = [((p[0] - at[0]) / math.dist(p, at), (p[1] - at[1]) / math.dist(p, at))
+                  for p in (before, after)]
+            angle = math.acos(to[0][0] * to[1][0] + to[0][1] * to[1][1])
+            cut = radius / math.tan(angle / 2)
+            a, b = ((at[0] + t[0] * cut, at[1] + t[1] * cut) for t in to)
+            path.append(f"L{a[0]:.3f} {a[1]:.3f} A{radius} {radius} 0 0 1 {b[0]:.3f} {b[1]:.3f}")
+        else:
+            path.append(f"L{at[0]:.3f} {at[1]:.3f}")
+        path.append(f"L{after[0]:.3f} {after[1]:.3f}")
+    return " ".join(path) + " Z"
+
+
 def draw(rows, title):
     panel = next((r for r in rows if r["shape"] == "panel"), None)
     if panel is None:
@@ -89,7 +118,8 @@ def draw(rows, title):
         if r["shape"] == "circle":
             out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{w / 2:.2f}" {style}/>')
         elif r["shape"] == "rect":
-            out.append(f'<rect x="{cx - w / 2:.2f}" y="{cy - h / 2:.2f}" width="{w}" height="{h}" {style}/>')
+            out.append(f'<path transform="translate({cx:.2f} {cy:.2f})" '
+                       f'd="{rect_path(w, h, r["corner_mm"], r["radius_mm"])}" {style}/>')
         else:
             sys.exit(f"Row {r['id']}: unknown shape '{r['shape']}'.")
     for r in items:
@@ -154,7 +184,7 @@ def main():
     with source.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
-        for key in ("x_mm", "y_mm", "width_mm", "height_mm", "standoff_mm",
+        for key in ("x_mm", "y_mm", "width_mm", "height_mm", "corner_mm", "radius_mm", "standoff_mm",
                     "recess_dia_mm", "recess_depth_mm"):
             r[key] = num(r.get(key) or "")
         r["recess_type"] = (r.get("recess_type") or "").strip()

@@ -122,6 +122,10 @@ python .claude/skills/panel-mapping/scripts/panel_drawing.py docs/_source/contro
 Anything raised above a sloped panel looks shifted toward the rear in Top view, by height × sin(slope).
 Correct for it, or take the centre from a side view.
 
+**Shared parts.** Look up each knob, bezel, button and light in the
+[component catalog](../../../../docs/_source/components/README.md) and put its ID in the `component`
+column. If the type has no entry yet, measure it in detail and add one.
+
 ## Finish
 
 Put the viewer back: Object Mover 0 / 10000 / 0, F1 shading, Default camera. Then release screen
