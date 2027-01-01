@@ -18,38 +18,146 @@ To add one, measure it with the
 `<ID>.md` with a drawing. Record the outline, height, side profile, markings, screws and where it is used.
 The IDs are short and stable so they can become InvenTree parts later.
 
-## Survey
+## How the types were found
 
-Types seen in the Model Viewer on 2027-01-01, from top views of both consoles and straight-on views of
-the instrument panel. **Sizes are rough, about ±1 mm, for sorting only.** Measure a type before building
-it. Parts are grouped by look, so two in one group may still differ in height or side profile.
+Every part the sim lets you move was read from the cockpit model and the mod's control list on 2027-01-01
+with [`edm_controls.py`](../../../.claude/skills/panel-mapping/scripts/edm_controls.py): 145 controls.
+Parts with the same shape were grouped by the numbers, then checked by eye with the mod's textures on.
+
+- [`controls.csv`](controls.csv) has one row per control: type, size, movement, markings and switch size.
+- [`panels.md`](panels.md) lists the types needed for each panel.
+
+Sizes are real-world mm, width × height, good to about ±0.5 mm. They were checked against only two parts
+measured in the Model Viewer. Heights include the part of a knob that sits inside the panel. Several sizes
+in one row are one shape at different scales, unless the shape column says otherwise.
+
+**Painted on** marks are flat in the mod: engrave, print or paint them. **Needs relief** is texture that the
+mod only draws, so it has to be modeled to be felt.
+
+**CAD** goes Not started → 3D Builds model → Test printed → FreeCAD. Convert to FreeCAD only after a test
+print fits.
+
+**Models differ from this table** where a knob had to print on a filament printer without supports: overhangs
+became slopes, fine ribs got wider and small marks got larger. The sim is a guide, not an exact target. The
+print rules are in the [CAD building blocks](../../../.claude/skills/cad/references/building-blocks.md#knobs).
+
+**Shaft holes** are not part of a type. Model the outside shape first, then cut the hole to fit the encoder,
+pot or rotary switch the control uses. One knob can need two or more hole variants, so check the part before
+printing.
 
 IDs are proposed until the type has an entry above.
 
 ### Knobs
 
-| ID | Look | Size | Where |
+| ID | Shape | Size (mm) | Painted on | Needs relief | Controls | CAD |
+|---|---|---|---|---|---|---|
+| KNOB-01 | Grey disc with a raised wedge. Notch at the tip on the large one only | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | 3D Builds model |
+| KNOB-02 | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6, 41.4 × 21 | White arrow over the top and down the front | None | 3 | 3D Builds model |
+| KNOB-03 | Grey disc with a thin upright tab, notch as pointer | 26.1 × 18.5 | None | None | 1 | 3D Builds model |
+| KNOB-04 | Black skirt, curved grip | 34.4 × 15.2 | White line on the skirt | None | 1 | 3D Builds model |
+| KNOB-07 | Black cylinder | 19.4 × 17.5 | White arrow | None | 1 | 3D Builds model |
+| KNOB-08 | Small black cylinder | 11 × 14.7 | White arrow | None | 1 | 3D Builds model |
+| KNOB-09 | Silver cylinder on a narrower neck | 14.1 × 13.7, 16.7 × 15.5, 20.1 × 15.7, 20.1 × 18.6 | None | PUSH cut into the top, straight ribs on the side | 9 | 3D Builds model |
+| KNOB-10 | Black disc with 12 rounded notches | 19.3 × 9.9 | None | None | 4 | 3D Builds model |
+| KNOB-11 | Black disc and dome with a long thin lever | 31.5 × 11.6 | White triangle on the skirt | None | 3 | 3D Builds model |
+| KNOB-12 | Black disc with a teardrop pointer, notch in the skirt | 29 × 12.6 | None | None | 1 | 3D Builds model |
+| KNOB-13 | Black, 7 lobes | 16.5 × 8.9, 17.6 × 11.9, 25.2 × 14.8 | STOR, DETAIL, BRIL, GAIN or RET. Arrow on the last three | None | 5 | 3D Builds model |
+| KNOB-14 | Tapered cylinder on a thin flange, black or grey | 16.4 × 15.2, 23.3 × 19.7 | White arrow | None | 2 | 3D Builds model |
+| KNOB-16 | Small black gauge knob, some on a narrower neck | 9 × 10.6, 13.2 × 15, 13.3 × 14.3, 13.6 × 16.5, 13.6 × 18.7, 15.5 × 13.7 | White arrow on two, PULL TO CAGE on one | Straight ribs on the accelerometer knob | 6 | 3D Builds model, except the two push-only ones |
+| KNOB-17 | Flat dial with a ribbed knob in the middle | 46 × 20.5 | Latitude scale, NORTH, SOUTH | None | 1 | 3D Builds model |
+| KNOB-18 | Grey cone on a disc with a thin blade across it | 16.2 × 8.2, 32.2 × 17.4 | Dark tip on the small one | None | 2 | 3D Builds model |
+| KNOB-19 | Black disc with an oval post, notch in the skirt | 25.5 × 21.6 | None | None | 1 | 3D Builds model |
+| KNOB-20 | Black disc with a tapered bar | 26.2 × 14 | White triangle on the skirt | None | 1 | 3D Builds model |
+| KNOB-21 | Grey teardrop lever, no disc | 29.9 × 12.7 | None | None | 1 | 3D Builds model |
+| KNOB-22 | Grey ribbed knob over a low dished ring | 10.1 × 5, 17.9 × 2.6 | White arrow on each | Straight ribs on the inner knob | 2 | 3D Builds model |
+| KNOB-23 | Wide, low grey disc with a raised rim | 31.1 × 13 | Long white arrow | None | 1 | 3D Builds model |
+| KNOB-24 | Low black cylinder | 15.3 × 8.6 | PULL TO SET | None | 1 | 3D Builds model |
+| KNOB-25 | Grey ring, notch as pointer, around a black cylinder | 15.1 × 20.2, 29.8 × 11 | VOL on the cylinder | Straight ribs on the ring | 2 | 3D Builds model |
+| KNOB-26 | Black disc, grey cylinder with a raised pointer | 32.4 × 20.3 | None | None | 3 | 3D Builds model |
+| KNOB-27 | Black dial with a half-round grip | 28.7 × 15.6 | Numbers 1 to 20 and ticks | None | 1 | 3D Builds model |
+| KNOB-28 | Wide ring around a dome with a lever | 38.3 × 12.6, 54.2 × 16.6 | Numbers on both | Fine ribs on the ring | 2 | 3D Builds model |
+| KNOB-29 | Thin black shaft | 5.8 × 16.9 | None | None | 2 | 3D Builds model |
+| KNOB-30 | Tall grey cylinder | 22.5 × 27.8 | White arrow | None | 1 | 3D Builds model |
+| WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | 3D Builds model |
+| WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | 3D Builds model |
+
+**Seen by eye only**, on panels the sim does not let you click. Sizes are about ±1 mm:
+
+| ID | Shape | Size (mm) | Where |
 |---|---|---|---|
-| KNOB-01 | Grey disc, raised bar, white arrow | Ø30 to 34 | Radar antenna tilt and mode; GCBS code and channel; instrument and console lights; cabin temperature |
-| KNOB-02 | KNOB-01, larger | Ø40 | Weapon function selector |
-| KNOB-03 | Grey disc, raised bar, no arrow | Ø26 to 31 | ASN-41 mode; emergency bomb select |
-| KNOB-04 | Black skirt, curved grip, white pointer line | Ø33.9 | APN-153 mode |
 | KNOB-05 | Black disc, raised block, white arrow | Ø31 | IFF code and master |
 | KNOB-06 | KNOB-05, larger | Ø38 | UHF auxiliary receiver, main and channel |
-| KNOB-07 | Fluted cylinder, white pointer line | Ø16.3 and Ø19 | APN-153 DA and GS; TACAN volume |
-| KNOB-08 | Small fluted cylinder, pointer line | Ø10 | ARC-51 volume |
-| KNOB-09 | Fluted cylinder marked PUSH or PULL | Ø14 and Ø20 | ASN-41: large ×4, small ×3; AFCS heading set |
-| KNOB-10 | Disc with square teeth | Ø18 | ARC-51 preset channel and three frequency knobs |
-| KNOB-11 | Round base with a long thin lever | Ø24 base | ARC-51 frequency mode and function; TACAN mode |
-| KNOB-12 | Teardrop pointer | 15 to 28 long | Compass set heading and free/slaved; AFCS aileron trim and test selector; GCBS pulse |
-| KNOB-13 | Wavy edge, lettered top, some stacked in pairs | Ø18 to 24 | Radar scope: storage/brilliance, detail/gain, reticle |
-| KNOB-14 | Plain cylinder, white pointer | Ø15 to 21 | Radar obstacle volume; ECM volume; rudder trim is a larger relative (Ø35) |
 | KNOB-15 | Six-sided skirted knob | Ø22 | UHF auxiliary receiver volume |
-| KNOB-16 | Small black gauge knob | Ø12 to 13 | Altimeter, airspeed, accelerometer, clock, radar altimeter |
-| KNOB-17 | Large serrated dial | Ø20 | Compass latitude |
 
-One-offs: TACAN channel selector, Walleye/Shrike selector with its VOL cap, gun sight light, nosewheel
-and throttle friction wheels, oxygen and anti-G fittings, manual fuel and canopy handles.
+The APN-153 drift gauge's two knobs (Ø16.3 and Ø19) were also seen by eye and filed under KNOB-07.
+
+### Two knobs on one shaft
+
+Each needs a dual-shaft part, or two parts stacked.
+
+| Panel | Outer or lower | Inner or upper | Type |
+|---|---|---|---|
+| Radar indicator | Storage | Brilliance | KNOB-13 |
+| Radar indicator | Detail | Gain | KNOB-13 |
+| ASN-41 | Destination latitude slew | Destination latitude set | KNOB-09 |
+| ASN-41 | Destination longitude slew | Destination longitude set | KNOB-09 |
+| TACAN | Channel tens | Channel ones | KNOB-28 |
+| Misc switch | Shrike selector | Missile volume | KNOB-25 |
+| ECM | Missile alert volume | PRF volume | KNOB-22 |
+
+### Push, pull and lift
+
+- **Push and turn:** seven ASN-41 set knobs, airspeed index, radar altimeter.
+- **Marked PULL:** AFCS heading set (PULL TO SET) and standby attitude (PULL TO CAGE). The sim only turns
+  the AFCS one, so the pull has to come from the real aircraft.
+- **Lift-to-unlock:** the sim never lifts a toggle. SW-02 and SW-08 have the cap and thin stem of a locking
+  toggle, which is the only evidence. **Confirm each one before ordering locking switches.**
+
+### Toggles
+
+Lengths run from the hinge to the tip.
+
+| ID | Shape | Cap width × length (mm) | Switch | Controls | CAD |
+|---|---|---|---|---|---|
+| SW-01 | Plain tapered bat | 4.4 × 14, 5.3 × 16.6, 5.5 × 17.3, 5.7 × 18, 6.4 × 20.1 | 12 mm | 28 | Not started |
+| SW-02 | Wide cap on a thin stem. **Looks like lift-to-unlock** | 8.2 × 24.2, 9.5 × 25.9, 10.9 × 30.5 | 12 mm | 9 | Not started |
+| SW-03 | Flat wedge cap | 9.9 × 31.6, 15.3 × 28.8 | 12 mm | 2 | Not started |
+| SW-04 | Large round cap, white bar on top | 15.9 × 35.4 | 12 mm | 5 | Not started |
+| SW-05 | Small tapered bat | 3.3 × 11 | 6 mm | 3 | Not started |
+| SW-06 | Long tapered bat | 8.3 × 26.7, 8.9 × 33.8 | 12 mm | 7 | Not started |
+| SW-07 | Flared paddle on a ball | 10.5 × 23 | 12 mm | 1 | Not started |
+| SW-08 | Three-sided cap on a thin stem. **Looks like lift-to-unlock** | 10.8 × 34.6 | 12 mm | 1 | Not started |
+
+The model agrees with the 12 mm standard and 6 mm on the ECM panel in
+[Mechanical Standards](../../hardware/mechanical-standards.md). Two cases are open:
+
+- **Chaff panel** (select and power): 14 mm bats, halfway between the two sizes. Listed as 12 mm.
+- **Navigation and tail lights**: hinges only 17.6 mm apart. Check the switch body and nut before using 12 mm.
+
+### Buttons, handles and guards
+
+| ID | Shape | Size (mm) | Painted on | Needs relief | Controls | CAD |
+|---|---|---|---|---|---|---|
+| BTN-01 | Lit button in a raised ring | 16.2 × 11.3 | Amber cap | None | 1 | Not started |
+| BTN-02 | Domed button | 12.2 × 7.4 | None | None | 2 | Not started |
+| BTN-03 | Large mushroom button | 31.5 × 27.9 | None | Brushed rings on the face, optional | 1 | Not started |
+| BTN-04 | Small domed button | 8.3 × 5.1, 9.7 × 4.4 | None | Straight ribs on the compass one | 2 | Not started |
+| BTN-05 | Square lit button, split into panes | 13.4 × 4.7 | TEST, GO, NO GO on one. Four plain colored panes on the other | None | 2 | Not started |
+| HANDLE-01 | Curved T-handle on a rod | 74 × 66.1, 97.1 × 48.7, 97.1 × 66.1 | Yellow and black stripes, name in white | None | 4 | Not started |
+| HANDLE-02 | Round pull knob on a rod | 45.6 × 64.7 | Yellow and black stripes, EMER SPEED BRAKE | None | 1 | Not started |
+| GUARD-02 | Hinged flat cover | 56.2 × 36.3 | None | None | 1 | Not started |
+
+One-offs: landing gear, hook, flap, canopy, harness, ejection and manual fuel handles, fuel catch, throttle,
+speedbrake slide, radar filter plate and control stick.
+
+**Seen by eye only:**
+
+| ID | Look | Where |
+|---|---|---|
+| GUARD-01 | Bent wire guard | AFCS engage (pair); angle of attack compensation (single) |
+| LIGHT-01 | Post light: round hood with four slots | Most lit panels, usually two or more each |
+| LIGHT-02 | Rectangular warning light | Ladder lights, glareshield row, fire |
+| LIGHT-03 | Domed lamp in a square plate | Next to the radar altimeter |
 
 ### Gauge bezels
 
@@ -69,23 +177,6 @@ and throttle friction wheels, oxygen and anti-G fittings, manual fuel and canopy
 One-offs: main attitude indicator, radar scope, LABS timer. The nose trim and flap gauges are set into
 their panels with no separate bezel.
 
-### Buttons, switches and lights
-
-| ID | Look | Where |
-|---|---|---|
-| BTN-01 | Lit button in a ring, Ø15.7 | APN-153 MEMORY |
-| BTN-02 | Round button in a raised ring | IFF replay and test; ECM test row; JATO; master test |
-| BTN-03 | Large mushroom button, about Ø30 | Engine start |
-| SW-01 | Small bat-handle toggle with round nut | Most toggles, on nearly every panel |
-| SW-02 | Larger bat-handle toggle | IFF mode 4; oxygen; suit blower |
-| SW-03 | Toggle with a flat tab cap | AFCS standby and heading select |
-| SW-04 | Cylinder cap with a white line | Armament stations 1 to 5 |
-| GUARD-01 | Bent wire guard | AFCS engage (pair); angle of attack compensation (single) |
-| LIGHT-01 | Post light: round hood with four slots | Most lit panels, usually two or more each |
-| LIGHT-02 | Rectangular warning light | Ladder lights, glareshield row, fire |
-| LIGHT-03 | Domed lamp in a square plate | Next to the radar altimeter |
-| HANDLE-01 | Yellow and black striped T-handle | Emergency gear, emergency bomb, manual flight control, emergency generator |
-
 ### Screws
 
 | ID | Look | Where |
@@ -96,13 +187,14 @@ their panels with no separate bezel.
 
 ### Not covered
 
-- Part of the outer right console is hidden behind the cockpit wall in the top view: the right half of
-  the exterior lights, air conditioning and the rear strip.
-- The misc switch panel's left end, the far rear of both consoles, the stick grip and the throttle grip.
-- Heights and side profiles, for everything except the APN-153.
+- IFF, GCBS and the UHF auxiliary receiver, beyond the by-eye notes: the sim does not let you click them.
+- Trigger, trim and other buttons on the stick grip, and the throttle grip.
+- Side profiles, except for BEZEL-01.
 
-### What to measure first
+### What to model first
 
-1. **SW-01, LIGHT-01 and SCREW-01**: by far the most common.
-2. **KNOB-01**: covers about seven controls.
-3. **BEZEL-02**: covers seven gauges.
+Every turning knob is modeled. Still to do:
+
+1. **KNOB-16**, the clock and accelerometer push knobs.
+2. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
+3. **Buttons, handles and guards.**

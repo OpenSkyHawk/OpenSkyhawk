@@ -51,6 +51,8 @@ Total: 7.9375.
 - Width, Dzus grid and mount positions are in `docs/hardware/mechanical-standards.md`. Start from
   the CockpitPanels workbench instead of redrawing them.
 - Legends use the MS33558 font. Letter heights and spacing are under *Panel lettering* in the same file.
+- Knob, switch and button shapes are in `docs/_source/components/`: `panels.md` for what a panel needs,
+  `README.md` for sizes, markings and CAD status.
 - Panel height must be a whole number of 9.525 units. Leave clear space round controls: the owner
   found 8 units crowded on the number wheel panel and chose 9.
 - Put a 7 mm washer under each M3 head on acrylic, and tighten only until snug, or it cracks.
@@ -203,6 +205,26 @@ Straight slots with sharp corners catch the tie's tip.
 - Supports inside slots are hard to remove, and blocked one of the tie slots.
 - **A test piece must load in the slicer the same way up as the real feature prints.** Otherwise it
   proves nothing.
+
+## Knobs
+
+**Drawn.** From the 44 cockpit knob models. None is printed yet.
+
+- The sim is inspiration. Keep a knob's overall size and recognizable shape, then choose what looks and
+  feels best.
+- Model the outside first. Cut the shaft hole afterwards, to fit the part behind the panel. One knob may need
+  several hole variants.
+- Print plain and ribbed knobs face down, so the hole opens upward. Print pointer knobs on their skirt.
+
+| Detail | Size |
+|---|---|
+| Bevel on exposed and bottom edges | 0.4, or 0.3 on a skirt about 1 thick |
+| Ribs | 1.4 from one to the next, 0.4 deep |
+| Underside past a skirt | Slope up at least 40° from the bed |
+| White arrows, letters and numbers | Flush inlay in a second color, 0.4 deep. Strokes 0.5 or wider |
+| White mark on an upright face | 0.8 deep |
+| Letters cut in, such as PUSH | 0.6 deep, strokes 0.58 or wider |
+| Skirt | At least 1.0 thick |
 
 ## Avoiding wrong assembly
 

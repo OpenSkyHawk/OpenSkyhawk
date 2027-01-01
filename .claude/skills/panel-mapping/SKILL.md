@@ -29,6 +29,8 @@ Record findings in the item/issue body, then mirror the condensed version into t
      with no pointer — `RotarySwitch` was dropped, D16), …
    - PCB I/O (`pcb-design`): GPIO count (3-pos = 2 GPIO, n-pos rotary = n GPIO), or an ADC
      channel for a pot.
+   The knob, switch or button type for each control is already listed in
+   `docs/_source/components/controls.csv`, with its size, movement, markings and 6 or 12 mm switch size.
 3. **Confirm the DCS-BIOS ID** and positions/range and device from `A-4E-C.lua` / the system
    Lua. Flag DCS **stubs / unimplemented handlers** and check the community-a4e-c GitHub repo
    for related issues. Note the two ID schemes — Model-Viewer/Lua native IDs vs DCS-BIOS
