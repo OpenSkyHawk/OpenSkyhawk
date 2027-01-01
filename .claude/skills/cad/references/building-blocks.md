@@ -50,6 +50,7 @@ Total: 7.9375.
 
 - Width, Dzus grid and mount positions are in `docs/hardware/mechanical-standards.md`. Start from
   the CockpitPanels workbench instead of redrawing them.
+- Legends use the MS33558 font. Letter heights are under *Panel lettering* in the same file.
 - Panel height must be a whole number of 9.525 units. Leave clear space round controls: the owner
   found 8 units crowded on the number wheel panel and chose 9.
 - Put a 7 mm washer under each M3 head on acrylic, and tighten only until snug, or it cracks.

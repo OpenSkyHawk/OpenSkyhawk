@@ -129,6 +129,35 @@ Correct for it, or take the centre from a side view.
 [component catalog](../../../../docs/_source/components/README.md) and put its ID in the `component`
 column. If the type has no entry yet, measure it in detail and add one.
 
+## Label text from the mod's textures
+
+The mod's texture sheets hold the printed labels flat and sharp, so read the wording, line art and label
+positions there instead of from the viewer. They are in the mod folder, in `Cockpit/Textures/`:
+
+| Zip | Sheet | Has |
+|---|---|---|
+| `a4e_cockpit_boards.zip` | `a4e_cockpit_inst_boards.dds` | Labels for the side consoles, armament panel and small panels |
+| `a4e_cockpit_instruments.zip` | `a4e_cockpit_inst_1.dds` to `_6.dds` | Instruments (not checked yet) |
+
+Extract to a folder outside the repo, and never change the mod's files. The textures are the mod authors'
+work, so keep them out of GitHub like the screenshots. Commit only text and measurements. Python with
+Pillow opens the DDS files directly.
+
+1. **Crop the panel** and raise the contrast. Parts of some panels are stored rotated or in another spot.
+2. **Find the scale** from two scanned controls that are also drawn on the sheet, such as knob rings. The
+   APN-153 is 3.63 px per mm in both directions. Work it out again for each panel.
+3. **Overlay the scan** and check that the controls land on their marks. If they don't, the texture is
+   stretched there, so use it for the wording only.
+4. **Save the labels** in `docs/_source/controllers/scans/<Panel>_labels.csv`, in mm from the same corner as
+   the scan. Example:
+   [`APN-153_Doppler_labels.csv`](../../../../docs/_source/controllers/scans/APN-153_Doppler_labels.csv).
+
+One pixel is about 0.28 mm at that scale, so sizes are good to about ±0.3 mm.
+
+Set the labels in MS33558, as in *Panel lettering* in
+[Mechanical Standards](../../../../docs/hardware/mechanical-standards.md). The texture gives the wording,
+position and size, not the font.
+
 ## Finish
 
 Put the viewer back: Object Mover 0 / 10000 / 0, F1 shading, Default camera. Then release screen

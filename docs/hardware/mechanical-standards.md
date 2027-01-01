@@ -88,6 +88,22 @@ any panel not on the standard Dzus rail.
     Fusion/FreeCAD panel models, which are early-stage. These are documented per panel as they
     are modelled. CAD tooling is still under evaluation — see [CAD Workflow](cad-workflow.md).
 
+## Panel lettering
+
+Panel labels use the **MS33558** letter style, the US military standard for numerals and letters on
+aircraft instrument dials. Use it for everything printed or engraved on a panel face, in capitals.
+
+Letter heights measured so far, from the A-4E mod's APN-153 Doppler panel:
+
+| Label | Letter height |
+|---|---|
+| Control and position labels (`STBY`, `MEMORY`) | 3.6–4.1 mm |
+| Panel name down the side (`NAV`) | 5.0 mm each |
+
+!!! note "Sizes are a starting point"
+    One panel has been measured, to about ±0.3 mm. Measure each panel's own labels until there are
+    enough to set standard sizes.
+
 ## Board-level placement
 
 Mechanical placement on the PCB itself — LEDs on the front face, everything else on the back,
