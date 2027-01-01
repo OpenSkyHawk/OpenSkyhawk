@@ -92,8 +92,15 @@ any panel not on the standard Dzus rail.
 
 Panel labels use the **MS33558** letter style, the US military standard for numerals and letters on
 aircraft instrument dials. Use it for everything printed or engraved on a panel face, in capitals.
+The font file in use is *MS33558* by Flanker, version 1.100. It isn't in this repository: it is marked
+"All rights reserved", so get your own copy and check its terms.
 
-Proposed letter heights, rounded to the nearest 1⁄64″:
+- **Letter spacing:** add 10% of the letter height between letters (0.36 mm at 3.57 mm). With the font's
+  own spacing, words come out narrower than on the A-4E mod's panels.
+- **Font size:** capitals are 70% of the font size, so 3.57 mm letters need a 5.1 mm font size. Measure a
+  flat letter such as `H` to confirm.
+
+Letter heights, chosen to match the mod and rounded to the nearest 1⁄64″:
 
 | Use | Letter height |
 |---|---|
@@ -102,9 +109,10 @@ Proposed letter heights, rounded to the nearest 1⁄64″:
 | Panel name down the side (`NAV`, `ECM`) | **4.76 mm** (3⁄16″) |
 | Labels where space is tight | **2.78 mm** (7⁄64″) |
 
-!!! note "Proposed, not final"
+!!! note "Not engraved yet"
     These come from measuring 344 labels on 20 areas of the A-4E mod's panels, to about ±0.3 mm.
-    They haven't been checked on a real panel or an engraved test piece yet.
+    A test file imports into LightBurn at the right size, but nothing has been engraved, so check that
+    the 2.78 mm size reads well with the backlight on.
 
 ## Board-level placement
 

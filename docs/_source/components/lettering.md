@@ -1,7 +1,7 @@
 # Panel lettering survey
 
 Letter heights on the A-4E mod's panels, measured from its texture sheet on 2027-01-01. They are the
-basis for the proposed sizes under *Panel lettering* in
+basis for the sizes under *Panel lettering* in
 [Mechanical Standards](../../hardware/mechanical-standards.md).
 
 Heights are in mm, good to about ±0.3 mm. The range leaves out the smallest and largest 10%.
@@ -38,6 +38,19 @@ Heights are in mm, good to about ±0.3 mm. The range leaves out the smallest and
 | NAV, ECM, COMP, INT LTS, UHF (auxiliary), AFCS TEST | 4.6–4.9 |
 | TACAN | 5.7 |
 | UHF (main radio), IFF | 6.3 |
+
+## Font and letter spacing
+
+Compared with 12 of the mod's words, the MS33558 font by Flanker (version 1.100) has the same letter
+shapes, but its words are up to 12% narrower. The mod's extra space between letters, as a share of the
+letter height:
+
+| Word | Extra space |
+|---|---|
+| REPLAY | 2% |
+| MEMORY, STBY, LAND, LATITUDE, LONGITUDE | 7–9% |
+| HARNESS, MASTER, DIRECTION, DESTINATION, ROCKETS, PRESENT POSITION | 10–12% |
+| **Median** | **10%** |
 
 ## Not covered
 
