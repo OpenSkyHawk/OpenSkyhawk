@@ -298,9 +298,9 @@ prices out of this repo.
 - **Panel item / issue body structure** (in this order, all sections present):
   1. **Header line** — auto-generated control count summary (`**N controls** — X inputs · Y gauges · Z LEDs`)
   2. **Notes** — human-authored observations: physical layout, construction decisions, open questions. Never overwrite.
-  3. **Screenshot** — embedded image tag(s). Manual scans or ModelViewer shots. Never overwrite. Screenshots are attached directly to GitHub issues/drafts — do NOT commit images to the repo.
+  3. **Screenshot** — human-owned images. Never overwrite or remove what is there. Do NOT add DCS or ModelViewer screenshots to the ticket or the repo; they stay outside GitHub, and the maintainer decides where. Link the scan drawing (SVG) from `docs/_source/controllers/scans/` under Analysis notes instead.
   4. **Prerequisites** — AI-generated checklist of missing `OpenSkyhawk::` firmware classes / KiCad symbols, each linked to its GitHub issue. One line per blocker.
-  5. **Research checklist** — three standard items (A-phase only): `- [x] Control list identified (Lua + DCS-BIOS)` / `- [ ] Reference screenshot attached to ticket` / `- [ ] Assigned to a controller`. Coords + dimensions are B3 (CAD), not tracked here.
+  5. **Research checklist** — three standard items (A-phase only): `- [x] Control list identified (Lua + DCS-BIOS)` / `- [ ] Reference screenshots captured (kept outside GitHub)` / `- [ ] Assigned to a controller`. Coords + dimensions are B3 (CAD), not tracked here.
   6. **Analysis notes** — AI-generated prose: confirmed control types, physical layout findings, design decisions, open questions.
   7. **Inputs** — table: `Control | Identifier | DCS-BIOS addr | FW class | Notes`
   8. **Outputs** — table: `Display group | Identifiers | Digits | Flag | FW class`
