@@ -33,11 +33,15 @@ Record findings in the item/issue body, then mirror the condensed version into t
    addresses — and don't conflate them (`docs/_source/controllers/a4e-c-dcsbios-addresses.md`).
 4. **Build the I/O Summary:** type → count → implementation → total GPIO/ADC budget → does it
    fit one MCP23017 (14 inputs) or need more / an ADS1115.
-5. **Dimensions:** record the panel corner coordinates (X, Y, Z) from the Model Viewer.
-   **1 model unit = 1000 mm**, then **× 1.107 scale**:
+5. **Dimensions:** read the panel corner and stud coordinates (X, Y, Z) from the Model Viewer. Take
+   the readings yourself when you have computer control on a PC with DCS, following
+   [`references/model-viewer-measuring.md`](references/model-viewer-measuring.md); otherwise ask the
+   user for them. **1 model unit = 1000 mm**, then **× 1.107 scale**:
    `real-world mm = √(ΔX² + ΔY² + ΔZ²) × 1.107 × 1000`
-   (width = bottom-left → bottom-right, height = bottom-left → top-left). Switch
-   centre-to-centre spacings are measured later in the CAD model.
+   (width = bottom-left → bottom-right, height = bottom-left → top-left). For a **Dzus rail panel**,
+   use this only to count the height in 9.525 mm units, then take the exact sizes from
+   `docs/hardware/mechanical-standards.md`. Switch centre-to-centre spacings are measured later in
+   the CAD model.
 6. **Record** to the panel's GitHub Project item/issue (Controls Inventory / I/O Summary /
    Dimensions) and the condensed `docs/_source/controllers/<Panel>.md`. Claim a NODE_ID in `Firmware/NODE_IDS.md`
    when the panel becomes a PanelGroup node.

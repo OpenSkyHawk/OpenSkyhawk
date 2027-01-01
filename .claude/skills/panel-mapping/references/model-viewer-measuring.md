@@ -1,0 +1,109 @@
+# Measuring a panel in the DCS Model Viewer
+
+How to read panel coordinates from the Model Viewer and turn them into panel sizes. Written for
+an agent using computer control; a person can follow the same steps by hand.
+
+**Windows only.** It needs a PC with DCS, the A-4E-C mod and the Model Viewer.
+
+**Never save, export or convert a model.** Stay out of the *Edm Tools* menu and don't press
+Ctrl+Shift+S, Ctrl+Shift+W, Ctrl+Shift+Backspace or Ctrl+Alt+C. If the window can't be
+controlled, stop and tell the user.
+
+## Set up
+
+1. Ask the user to open `DCSWorld\bin\ModelViewer2.exe` with
+   `mods/aircraft/a-4e-c/cockpit/shapes/cockpit_a-4e.edm` and the Object Mover plugin.
+2. In the Camera menu: **Ortho on**, **Rotate model off**.
+3. Use **Shift+F11** (Diffuse light). It shows panel edges and studs best. F1 is the default shading.
+
+Model axes: **X** forward, **Y** up, **Z** to the pilot's right.
+
+## Pick a view and a cut
+
+Zooming in, or moving the model toward the camera, cuts away whatever is in front. That is how to
+get past the canopy, seat and side walls.
+
+1. Choose the view in the Camera menu **first**.
+2. Then retype **all three** Object Mover fields and check the picture changed. After a view change,
+   a field that wasn't retyped still shows its value but isn't applied.
+3. Move the mouse before trusting a reading. The readout is stale until it moves.
+
+The centre of the view is model point (−moverX, 10000 − moverY, −moverZ). With D = *Camera distance*
+in the status bar (it changes with zoom), the cut is at:
+
+| View | Cut plane | On screen |
+|---|---|---|
+| Top | Y = D − (moverY − 10000) | up = forward, right = +Z |
+| Back | X = −D − moverX | right = +Z |
+| Front | X = D − moverX | left = +Z |
+| Left | Z = −D − moverZ | left = forward |
+| Right | Z = D − moverZ | right = forward |
+
+Side-console panels face up and aft, so use **Top** and **Back**. They can't be seen from Front.
+
+## Take the readings
+
+The red numbers beside the pointer are model X, Y, Z. **The axis you are looking along is only the
+cut plane, not the surface.** Take the other two from this view, and the third from another view.
+They only appear in the fixed views (Top, Back and so on), not with the Default camera.
+
+The digits are too small to read from a screenshot. Use
+[`../scripts/modelviewer-readout.ps1`](../scripts/modelviewer-readout.ps1), which saves an enlarged
+picture of each reading beside what the pointer was on:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/panel-mapping/scripts/modelviewer-readout.ps1 -Out "$env:TEMP\panel.png" -Seconds 30
+```
+
+Start it in the background and wait about 4 seconds. Then move the pointer to each point and rest
+2 seconds. The viewer must be the front window, or nothing is captured; click its title bar first. Check in the picture that the pointer was on the
+edge or stud you meant.
+
+For a side-console panel, read:
+
+- **Top view:** left and right edges at the same height, front and rear edges, and every stud centre.
+- **Back view:** Y of the console surface at two X positions, for the slope. Also compare Y at the left
+  and right of the panel. If they match, it doesn't tilt sideways and the width needs no correction.
+
+## Work out the size
+
+`real-world mm = √(ΔX² + ΔY² + ΔZ²) × 1.107 × 1000`
+
+The side console slopes fore and aft (10.0° where measured on the right console), so Top view
+shortens fore-aft distances. Use the slope from the Back view:
+`true distance = ΔX / cos(slope)`.
+
+For a **Dzus rail panel**, the model only tells you how many units (N) tall it is. Take the final
+sizes from [Mechanical Standards](../../../../docs/hardware/mechanical-standards.md):
+
+1. **Count from the studs.** `N = outer stud span / 9.525 + 3`, with the span in scaled mm. Studs have
+   fitted the grid better than panel edges.
+2. Check N against the measured height. Report a difference over 2 mm, but don't bend the scale to fit.
+3. Use 146.05 mm width, N × 9.525 mm height and the standard stud positions.
+
+Panels not on the rail have no standard to snap to, so use the scaled size and mark it as measured.
+
+## Where 1.107 comes from
+
+Fitted on 2027-01-01 so the COMP panel width lands on the 146.05 mm Dzus width. Don't round it back
+to 1.10. Right console, in mm:
+
+| Measurement | Standard | At 1.107 |
+|---|---|---|
+| COMP width | 146.05 | 146.0 |
+| ECM width | 146.05 | 146.4 |
+| COMP studs, left to right | 136.525 | 135.6 |
+| COMP studs, fore and aft (4 units) | 38.1 | 38.2 |
+| Aux UHF studs, fore and aft (3 units) | 28.575 | 28.9 |
+| Aux UHF height (N = 6) | 57.15 | 56.8 |
+| COMP height (N = 7) | 66.675 | **64.1** |
+
+COMP's studs give N = 7, but the mod draws the panel about 2.6 mm short. That is why studs come first.
+
+**Not checked yet:** the left console, the centre console and the control stick, which may be modelled
+at a different scale. When you measure one against a known real size, add it here.
+
+## Finish
+
+Put the viewer back: Object Mover 0 / 10000 / 0, F1 shading, Default camera. Then release screen
+control and record the sizes as the skill's **Record** step says.
