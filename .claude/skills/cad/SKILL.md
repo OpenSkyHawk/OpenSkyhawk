@@ -22,8 +22,8 @@ and `docs/hardware/cad-workflow.md`. Update this skill once D8 is resolved.
 
 ## Inputs from panel-mapping
 
-- panel outline dimensions: real-world mm = `√(ΔX²+ΔY²+ΔZ²) × 1.10 × 1000` from Model Viewer
-  corner coordinates (1 model unit = 1000 mm, × 1.10 scale).
+- panel outline dimensions: real-world mm = `√(ΔX²+ΔY²+ΔZ²) × 1.107 × 1000` from Model Viewer
+  corner coordinates (1 model unit = 1000 mm, × 1.107 scale).
 - switch centre-to-centre spacings (measured in CAD once the panel body exists).
 - the control inventory (what cutouts/mounts the panel needs).
 
