@@ -110,6 +110,9 @@ at a different scale. When you measure one against a known real size, add it her
 
 ## Save the scan
 
+Commit the readings and the drawing only. Keep the Model Viewer screenshots out of GitHub, including PRs
+and tickets, and ask the maintainer where to save them.
+
 Put the readings in `docs/_source/controllers/scans/<Panel>.csv`, one row per feature, in mm from the
 panel's front-left corner. Copy the columns from
 [`APN-153_Doppler.csv`](../../../../docs/_source/controllers/scans/APN-153_Doppler.csv). Then generate

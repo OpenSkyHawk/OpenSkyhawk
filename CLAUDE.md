@@ -50,7 +50,7 @@ Keep them in sync as work lands.
 
 - **#1 Panel Research & Assignment** — every panel as a **draft** through research/assignment (fields: Console, #Controls, Breakdown, Panel Type, Priority, + independent flag columns `Controls?` / `Screenshot?` / `Analysis?`).
 - **#2 Controller Build** — each controller as an **issue** through the build pipeline (B1–B9), with its panels as **sub-issues**; per-stage work tracked as task-list checklists.
-- Build-stage state = the Project `Status` field cross-checked against **repo signals** (KiCad ERC/DRC, exported gerbers, firmware compiles). ModelViewer reference screenshots live as **committed repo files** — issue/Notion image attachments aren't reliably fetchable.
+- Build-stage state = the Project `Status` field cross-checked against **repo signals** (KiCad ERC/DRC, exported gerbers, firmware compiles). **Keep DCS and Model Viewer screenshots out of GitHub** (repo, PRs, issues and project drafts): the repo is public, and GitHub keeps images from closed PRs. Commit the measurements and a drawing generated from them instead (`docs/_source/controllers/scans/`), and ask the maintainer where the screenshots should go. Leave images the maintainer added to a ticket in place.
 
 ### Notion — "A-4E Home Cockpit" workspace (Notion ID: `301575ac53b180b6a1b7cce9ba40ac79`)
 
