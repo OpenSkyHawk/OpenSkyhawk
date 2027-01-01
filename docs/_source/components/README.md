@@ -37,6 +37,10 @@ mod only draws, so it has to be modeled to be felt.
 **CAD** goes Not started → 3D Builds model → Test printed → FreeCAD. Convert to FreeCAD only after a test
 print fits.
 
+**Models differ from this table** where a knob had to print on a filament printer without supports: overhangs
+became slopes, fine ribs got wider and small marks got larger. The sim is a guide, not an exact target. The
+print rules are in the [CAD building blocks](../../../.claude/skills/cad/references/building-blocks.md#knobs).
+
 **Shaft holes** are not part of a type. Model the outside shape first, then cut the hole to fit the encoder,
 pot or rotary switch the control uses. One knob can need two or more hole variants, so check the part before
 printing.
@@ -47,35 +51,35 @@ IDs are proposed until the type has an entry above.
 
 | ID | Shape | Size (mm) | Painted on | Needs relief | Controls | CAD |
 |---|---|---|---|---|---|---|
-| KNOB-01 | Grey disc with a raised wedge. Notch at the tip on the large one only | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | Not started |
-| KNOB-02 | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6, 41.4 × 21 | White arrow over the top and down the front | None | 3 | Not started |
+| KNOB-01 | Grey disc with a raised wedge. Notch at the tip on the large one only | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | 3D Builds model |
+| KNOB-02 | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6, 41.4 × 21 | White arrow over the top and down the front | None | 3 | 3D Builds model |
 | KNOB-03 | Grey disc with a thin upright tab, notch as pointer | 26.1 × 18.5 | None | None | 1 | 3D Builds model |
-| KNOB-04 | Black skirt, curved grip | 34.4 × 15.2 | White line on the skirt | None | 1 | Not started |
-| KNOB-07 | Black cylinder | 20.4 × 17.5 | White arrow | Fine ribs | 1 | Not started |
+| KNOB-04 | Black skirt, curved grip | 34.4 × 15.2 | White line on the skirt | None | 1 | 3D Builds model |
+| KNOB-07 | Black cylinder | 19.4 × 17.5 | White arrow | None | 1 | 3D Builds model |
 | KNOB-08 | Small black cylinder | 11 × 14.7 | White arrow | None | 1 | 3D Builds model |
 | KNOB-09 | Silver cylinder on a narrower neck | 14.1 × 13.7, 16.7 × 15.5, 20.1 × 15.7, 20.1 × 18.6 | None | PUSH cut into the top, straight ribs on the side | 9 | 3D Builds model |
 | KNOB-10 | Black disc with 12 rounded notches | 19.3 × 9.9 | None | None | 4 | 3D Builds model |
 | KNOB-11 | Black disc and dome with a long thin lever | 31.5 × 11.6 | White triangle on the skirt | None | 3 | 3D Builds model |
-| KNOB-12 | Black disc with a teardrop pointer, notch in the skirt | 29 × 12.6 | None | None | 1 | Not started |
-| KNOB-13 | Black, 7 lobes | 16.5 × 8.9, 17.6 × 11.9, 25.2 × 14.8 | STOR, DETAIL, BRIL, GAIN or RET. Arrow on the last three | None | 5 | Not started |
-| KNOB-14 | Tapered cylinder on a thin flange, black or grey | 16.4 × 15.2, 23.3 × 19.7 | White arrow | None | 2 | Not started |
-| KNOB-16 | Small black gauge knob, some on a narrower neck | 9 × 10.6, 13.2 × 15, 13.3 × 14.3, 13.6 × 16.5, 13.6 × 18.7, 15.5 × 13.7 | White arrow on two, PULL TO CAGE on one | Straight ribs on the accelerometer knob | 6 | Not started |
-| KNOB-17 | Flat dial with a ribbed knob in the middle | 46 × 20.5 | Latitude scale, NORTH, SOUTH | None | 1 | Not started |
-| KNOB-18 | Grey cone on a disc with a thin blade across it | 16.2 × 8.2, 32.2 × 17.4 | Dark tip on the small one | None | 2 | Not started |
-| KNOB-19 | Black disc with an oval post, notch in the skirt | 25.5 × 21.6 | None | None | 1 | Not started |
-| KNOB-20 | Black disc with a tapered bar | 26.7 × 14 | White triangle on the skirt | None | 1 | Not started |
-| KNOB-21 | Grey teardrop lever, no disc | 29.9 × 12.7 | None | None | 1 | Not started |
-| KNOB-22 | Grey ribbed knob over a low dished ring | 10.1 × 5, 17.9 × 2.6 | White arrow on each | Straight ribs on the inner knob | 2 | Not started |
-| KNOB-23 | Wide, low grey disc with a raised rim | 31.1 × 13 | Long white arrow | None | 1 | Not started |
-| KNOB-24 | Low black cylinder | 15.3 × 8.6 | PULL TO SET | None | 1 | Not started |
-| KNOB-25 | Grey ring, notch as pointer, around a black cylinder | 15.1 × 20.2, 29.8 × 11 | VOL on the cylinder | Straight ribs on the ring | 2 | Not started |
-| KNOB-26 | Black disc, grey cylinder with a raised pointer | 32.4 × 20.3 | None | None | 3 | Not started |
-| KNOB-27 | Black dial with a half-round grip | 28.7 × 15.6 | Numbers 1 to 20 and ticks | None | 1 | Not started |
-| KNOB-28 | Wide ring around a dome with a lever | 38.3 × 12.6, 54.2 × 16.6 | Numbers on both | Fine ribs on the ring | 2 | Not started |
-| KNOB-29 | Thin black shaft | 5.8 × 16.9 | None | None | 2 | Not started |
-| KNOB-30 | Tall grey cylinder | 22.5 × 27.8 | White arrow | None | 1 | Not started |
-| WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | Not started |
-| WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | Not started |
+| KNOB-12 | Black disc with a teardrop pointer, notch in the skirt | 29 × 12.6 | None | None | 1 | 3D Builds model |
+| KNOB-13 | Black, 7 lobes | 16.5 × 8.9, 17.6 × 11.9, 25.2 × 14.8 | STOR, DETAIL, BRIL, GAIN or RET. Arrow on the last three | None | 5 | 3D Builds model |
+| KNOB-14 | Tapered cylinder on a thin flange, black or grey | 16.4 × 15.2, 23.3 × 19.7 | White arrow | None | 2 | 3D Builds model |
+| KNOB-16 | Small black gauge knob, some on a narrower neck | 9 × 10.6, 13.2 × 15, 13.3 × 14.3, 13.6 × 16.5, 13.6 × 18.7, 15.5 × 13.7 | White arrow on two, PULL TO CAGE on one | Straight ribs on the accelerometer knob | 6 | 3D Builds model, except the two push-only ones |
+| KNOB-17 | Flat dial with a ribbed knob in the middle | 46 × 20.5 | Latitude scale, NORTH, SOUTH | None | 1 | 3D Builds model |
+| KNOB-18 | Grey cone on a disc with a thin blade across it | 16.2 × 8.2, 32.2 × 17.4 | Dark tip on the small one | None | 2 | 3D Builds model |
+| KNOB-19 | Black disc with an oval post, notch in the skirt | 25.5 × 21.6 | None | None | 1 | 3D Builds model |
+| KNOB-20 | Black disc with a tapered bar | 26.2 × 14 | White triangle on the skirt | None | 1 | 3D Builds model |
+| KNOB-21 | Grey teardrop lever, no disc | 29.9 × 12.7 | None | None | 1 | 3D Builds model |
+| KNOB-22 | Grey ribbed knob over a low dished ring | 10.1 × 5, 17.9 × 2.6 | White arrow on each | Straight ribs on the inner knob | 2 | 3D Builds model |
+| KNOB-23 | Wide, low grey disc with a raised rim | 31.1 × 13 | Long white arrow | None | 1 | 3D Builds model |
+| KNOB-24 | Low black cylinder | 15.3 × 8.6 | PULL TO SET | None | 1 | 3D Builds model |
+| KNOB-25 | Grey ring, notch as pointer, around a black cylinder | 15.1 × 20.2, 29.8 × 11 | VOL on the cylinder | Straight ribs on the ring | 2 | 3D Builds model |
+| KNOB-26 | Black disc, grey cylinder with a raised pointer | 32.4 × 20.3 | None | None | 3 | 3D Builds model |
+| KNOB-27 | Black dial with a half-round grip | 28.7 × 15.6 | Numbers 1 to 20 and ticks | None | 1 | 3D Builds model |
+| KNOB-28 | Wide ring around a dome with a lever | 38.3 × 12.6, 54.2 × 16.6 | Numbers on both | Fine ribs on the ring | 2 | 3D Builds model |
+| KNOB-29 | Thin black shaft | 5.8 × 16.9 | None | None | 2 | 3D Builds model |
+| KNOB-30 | Tall grey cylinder | 22.5 × 27.8 | White arrow | None | 1 | 3D Builds model |
+| WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | 3D Builds model |
+| WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | 3D Builds model |
 
 **Seen by eye only**, on panels the sim does not let you click. Sizes are about ±1 mm:
 
@@ -189,7 +193,8 @@ their panels with no separate bezel.
 
 ### What to model first
 
-1. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
-2. **KNOB-09** (9 controls), then **KNOB-10** and **KNOB-11**: they finish the ASN-41 and ARC-51 panels,
-   which are already in the build project.
-3. **KNOB-16** (6 controls) and **KNOB-13** (5).
+Every turning knob is modeled. Still to do:
+
+1. **KNOB-16**, the clock and accelerometer push knobs.
+2. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
+3. **Buttons, handles and guards.**
