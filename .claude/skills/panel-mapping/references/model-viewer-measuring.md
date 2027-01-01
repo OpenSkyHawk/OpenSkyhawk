@@ -129,6 +129,37 @@ Correct for it, or take the centre from a side view.
 [component catalog](../../../../docs/_source/components/README.md) and put its ID in the `component`
 column. If the type has no entry yet, measure it in detail and add one.
 
+## Label text from the mod's textures
+
+The mod's texture sheets hold the printed labels flat and sharp, so read the wording, line art and label
+positions there instead of from the viewer. They are in the mod folder, in `Cockpit/Textures/`:
+
+| Zip | Sheet | Has |
+|---|---|---|
+| `a4e_cockpit_boards.zip` | `a4e_cockpit_inst_boards.dds` | Labels for the side consoles, armament panel and small panels |
+| `a4e_cockpit_instruments.zip` | `a4e_cockpit_inst_1.dds` to `_6.dds` | Instruments (not checked yet) |
+
+Extract to a folder outside the repo, and never change the mod's files. The textures are the mod authors'
+work, so keep them out of GitHub like the screenshots. Commit only text and measurements. Python with
+Pillow opens the DDS files directly.
+
+1. **Crop the panel** and raise the contrast. Parts of some panels are stored rotated or in another spot.
+2. **Use the scale** of 3.67 to 3.70 px per mm, at the 1.107 viewer scale. It was read from the model's own
+   texture mapping and holds for the consoles, armament, AWRS, misc switch and gunsight panels. The chaff
+   panel is stretched (3.8 to 4.1), so use it for the wording only. The ECM tray was not checked.
+3. **Overlay the scan** and compare the controls with their marks. The artwork can sit about 1 mm off the
+   modelled control, as on the APN-153 selector. In CAD, centre marks on the control, not on the artwork.
+4. **Save the labels** in `docs/_source/controllers/scans/<Panel>_labels.csv`, in mm from the same corner as
+   the scan. Example:
+   [`APN-153_Doppler_labels.csv`](../../../../docs/_source/controllers/scans/APN-153_Doppler_labels.csv).
+
+One pixel is about 0.27 mm, so sizes are good to about ±0.3 mm. Measured letter heights for every panel are
+in [`lettering.md`](../../../../docs/_source/components/lettering.md).
+
+Set the labels in MS33558, as in *Panel lettering* in
+[Mechanical Standards](../../../../docs/hardware/mechanical-standards.md). The texture gives the wording,
+position and size, not the font.
+
 ## Finish
 
 Put the viewer back: Object Mover 0 / 10000 / 0, F1 shading, Default camera. Then release screen

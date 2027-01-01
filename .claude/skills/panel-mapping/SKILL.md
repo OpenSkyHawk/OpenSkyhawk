@@ -20,6 +20,8 @@ Record findings in the item/issue body, then mirror the condensed version into t
 1. **Identify controls.** In the DCS **Model Viewer** plus the mod Lua sources — `clickabledata.lua`
    (clickable points), `command_defs.lua`, `A-4E-C.lua` (DCS-BIOS), and system files (e.g.
    `nav.lua`, `shrike.lua`). Record each control's DCS point number and panel label.
+   Take label wording from the mod's texture sheets (see *Label text from the mod's textures* in
+   [`references/model-viewer-measuring.md`](references/model-viewer-measuring.md)).
 2. **Classify the control type** — momentary pushbutton / 2-pos toggle / 3-pos toggle /
    multi-pos rotary / continuous pot / not-in-sim (spare GPIO). The type drives **both**:
    - firmware class (`firmware`): `Switch2Pos`, `Switch3Pos`, `SwitchMultiPos` / `AnalogMultiPos`,
