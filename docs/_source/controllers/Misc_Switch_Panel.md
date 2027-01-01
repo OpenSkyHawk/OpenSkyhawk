@@ -64,7 +64,7 @@ JST-XH (2.54 mm pitch). Grouping TBD during PCB layout — group by physical pro
 
 ## Dimensions
 
-Model viewer corner coordinates (manually recorded; 1 model unit = 1000 mm, × 1.10 scale factor):
+Model viewer corner coordinates (manually recorded; 1 model unit = 1000 mm, × 1.107 scale factor):
 
 | Corner | X | Y | Z |
 |---|---|---|---|
@@ -74,7 +74,7 @@ Model viewer corner coordinates (manually recorded; 1 model unit = 1000 mm, × 1
 
 | Measurement | Model units | Real-world (mm) |
 |---|---|---|
-| Width (BL → BR) | 0.1672 | ~184 mm (to be confirmed in Fusion 360) |
+| Width (BL → BR) | 0.1672 | ~185 mm (to be confirmed in Fusion 360) |
 | Height (BL → TL) | 0.0644 | 71 mm |
 
 Switch centre-to-centre spacings TBD from Fusion 360 model.

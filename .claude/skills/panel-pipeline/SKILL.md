@@ -82,7 +82,7 @@ readiness check** — map each control's estimated type → required OpenSkyhawk
 
 Partition all panels into controllers with the **3 hard gates**, then claim NODE_IDs:
 
-1. **REACH** (hard) — every breakout ≤ **12–18"** I²C harness (mod-file positions × 1.10 → mm).
+1. **REACH** (hard) — every breakout ≤ **12–18"** I²C harness (mod-file positions × 1.107 → mm).
    Beyond → its own CAN node.
 2. **FIT** (hard, expandable) — ≤ 2 I²C buses; ≤ 8 MCP23017/bus (224 inputs); ≤ 4 ADS1115/bus
    (32 analog ch).
@@ -173,7 +173,7 @@ real sim.** Deliverables:
   **positions + labels**, detent feel, special behaviours (push-to-set, spring-loaded slew,
   lift-lock). Drives part selection + confirms the FW class. Record as an **`Interaction`** column in
   the Inputs table (the *how*, beside FW class = the *what*).
-- Confirm control **types in the real sim**; capture reference photos (human). **Dimensions** (×1.10)
+- Confirm control **types in the real sim**; capture reference photos (human). **Dimensions** (×1.107)
   + switch **centre-to-centre spacing** → CAD. **Part selection** per control.
 - **Engineering pass (controller-wide):**
   - **Pin budget** — tally against the base (13 breakout GPIO / 8 ADC-capable · 2 I²C buses, ≤8

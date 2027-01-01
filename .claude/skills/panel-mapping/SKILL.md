@@ -34,8 +34,8 @@ Record findings in the item/issue body, then mirror the condensed version into t
 4. **Build the I/O Summary:** type → count → implementation → total GPIO/ADC budget → does it
    fit one MCP23017 (14 inputs) or need more / an ADS1115.
 5. **Dimensions:** record the panel corner coordinates (X, Y, Z) from the Model Viewer.
-   **1 model unit = 1000 mm**, then **× 1.10 scale**:
-   `real-world mm = √(ΔX² + ΔY² + ΔZ²) × 1.10 × 1000`
+   **1 model unit = 1000 mm**, then **× 1.107 scale**:
+   `real-world mm = √(ΔX² + ΔY² + ΔZ²) × 1.107 × 1000`
    (width = bottom-left → bottom-right, height = bottom-left → top-left). Switch
    centre-to-centre spacings are measured later in the CAD model.
 6. **Record** to the panel's GitHub Project item/issue (Controls Inventory / I/O Summary /
