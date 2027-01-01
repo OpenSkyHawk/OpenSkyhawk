@@ -65,6 +65,11 @@ For a side-console panel, read:
 - **Back view:** Y of the console surface at two X positions, for the slope. Also compare Y at the left
   and right of the panel. If they match, it doesn't tilt sideways and the width needs no correction.
 
+**Fastener recess.** Also record how the faceplate is cut around each fastener, using the Plate
+Stack names: *Clearance*, *Recess*, *Slot* or *Slot (open ends)*. Top view shows where the raised
+faceplate's side, front and rear edges stop. For the depth, use Left view with the cut through a
+fastener column and **F4** (normals), which colours the recess wall by direction.
+
 ## Work out the size
 
 `real-world mm = √(ΔX² + ΔY² + ΔZ²) × 1.107 × 1000`
@@ -102,6 +107,24 @@ COMP's studs give N = 7, but the mod draws the panel about 2.6 mm short. That is
 
 **Not checked yet:** the left console, the centre console and the control stick, which may be modelled
 at a different scale. When you measure one against a known real size, add it here.
+
+## Save the scan
+
+Put the readings in `docs/_source/controllers/scans/<Panel>.csv`, one row per feature, in mm from the
+panel's front-left corner. Copy the columns from
+[`APN-153_Doppler.csv`](../../../../docs/_source/controllers/scans/APN-153_Doppler.csv). Then generate
+the dimensioned drawing, and never edit the SVG by hand:
+
+```powershell
+python .claude/skills/panel-mapping/scripts/panel_drawing.py docs/_source/controllers/scans/<Panel>.csv
+```
+
+Anything raised above a sloped panel looks shifted toward the rear in Top view, by height × sin(slope).
+Correct for it, or take the centre from a side view.
+
+**Shared parts.** Look up each knob, bezel, button and light in the
+[component catalog](../../../../docs/_source/components/README.md) and put its ID in the `component`
+column. If the type has no entry yet, measure it in detail and add one.
 
 ## Finish
 
