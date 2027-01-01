@@ -14,6 +14,7 @@ import csv
 import re
 import struct
 import sys
+from pathlib import Path
 
 import numpy as np
 
@@ -23,7 +24,7 @@ TOGGLE_TRAVEL = (25, 30, 43, 45)  # degrees
 
 class Edm:
     def __init__(self, path):
-        self.b = open(path, "rb").read()
+        self.b = Path(path).read_bytes()
         if self.b[:3] != b"EDM" or struct.unpack_from("<H", self.b, 3)[0] != 10:
             raise SystemExit("not an EDM version 10 file")
         n = struct.unpack_from("<I", self.b, 5)[0]
@@ -196,7 +197,7 @@ def main(cockpit):
         for what, arg, keys in d["move"]:
             if len(keys) > 1:
                 moves[arg].append((i, what, keys))
-    lua = open(cockpit + "/Scripts/clickabledata.lua", encoding="latin1").read()
+    lua = Path(cockpit, "Scripts/clickabledata.lua").read_text(encoding="latin1")
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow("native_id name motion min_width_mm max_width_mm height_mm bat_mm tip_mm x_mm y_mm z_mm shape_group".split())
     groups = []
