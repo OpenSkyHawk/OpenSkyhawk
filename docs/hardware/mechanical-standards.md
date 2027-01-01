@@ -93,16 +93,18 @@ any panel not on the standard Dzus rail.
 Panel labels use the **MS33558** letter style, the US military standard for numerals and letters on
 aircraft instrument dials. Use it for everything printed or engraved on a panel face, in capitals.
 
-Letter heights measured so far, from the A-4E mod's APN-153 Doppler panel:
+Proposed letter heights, rounded to the nearest 1⁄64″:
 
-| Label | Letter height |
+| Use | Letter height |
 |---|---|
-| Control and position labels (`STBY`, `MEMORY`) | 3.6–4.1 mm |
-| Panel name down the side (`NAV`) | 5.0 mm each |
+| Control and position labels (`STBY`, `OFF`), the default | **3.57 mm** (9⁄64″) |
+| Headings inside a panel (`MASTER`, `PRESENT POSITION`) | **4.37 mm** (11⁄64″) |
+| Panel name down the side (`NAV`, `ECM`) | **4.76 mm** (3⁄16″) |
+| Labels where space is tight | **2.78 mm** (7⁄64″) |
 
-!!! note "Sizes are a starting point"
-    One panel has been measured, to about ±0.3 mm. Measure each panel's own labels until there are
-    enough to set standard sizes.
+!!! note "Proposed, not final"
+    These come from measuring 344 labels on 20 areas of the A-4E mod's panels, to about ±0.3 mm.
+    They haven't been checked on a real panel or an engraved test piece yet.
 
 ## Board-level placement
 

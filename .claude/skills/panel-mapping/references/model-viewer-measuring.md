@@ -144,15 +144,17 @@ work, so keep them out of GitHub like the screenshots. Commit only text and meas
 Pillow opens the DDS files directly.
 
 1. **Crop the panel** and raise the contrast. Parts of some panels are stored rotated or in another spot.
-2. **Find the scale** from two scanned controls that are also drawn on the sheet, such as knob rings. The
-   APN-153 is 3.63 px per mm in both directions. Work it out again for each panel.
-3. **Overlay the scan** and check that the controls land on their marks. If they don't, the texture is
-   stretched there, so use it for the wording only.
+2. **Use the scale** of 3.67 to 3.70 px per mm, at the 1.107 viewer scale. It was read from the model's own
+   texture mapping and holds for the consoles, armament, AWRS, misc switch and gunsight panels. The chaff
+   panel is stretched (3.8 to 4.1), so use it for the wording only. The ECM tray was not checked.
+3. **Overlay the scan** and compare the controls with their marks. The artwork can sit about 1 mm off the
+   modelled control, as on the APN-153 selector. In CAD, centre marks on the control, not on the artwork.
 4. **Save the labels** in `docs/_source/controllers/scans/<Panel>_labels.csv`, in mm from the same corner as
    the scan. Example:
    [`APN-153_Doppler_labels.csv`](../../../../docs/_source/controllers/scans/APN-153_Doppler_labels.csv).
 
-One pixel is about 0.28 mm at that scale, so sizes are good to about ±0.3 mm.
+One pixel is about 0.27 mm, so sizes are good to about ±0.3 mm. Measured letter heights for every panel are
+in [`lettering.md`](../../../../docs/_source/components/lettering.md).
 
 Set the labels in MS33558, as in *Panel lettering* in
 [Mechanical Standards](../../../../docs/hardware/mechanical-standards.md). The texture gives the wording,
