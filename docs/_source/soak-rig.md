@@ -106,7 +106,13 @@ move board A's to the rack's board.
 | Pot 2 | ADS1115 `A0` | 1 kΩ + 100 nF filter |
 
 3.3 V comes from `J11` pins 1 and 2, and ground from pins 13 and 14. The MCP23017 is at 0x20 on
-`J_I2C1`, and the ADS1115 at 0x48 on `J_I2C2`. Board A stops at startup if the ADS1115 is missing.
+`J_I2C1`, and the ADS1115 at 0x48 on `J_I2C2`.
+
+A missing or unseated ADS1115 does **not** stop the board. `PanelGroup::setup()` calls the ADC's
+`begin()` and discards its result, so startup runs straight through; each poll then transacts with
+an absent chip, bounded to about 10 ms by `-DI2C_TIMEOUT_TICK=10`. The rig stays alive and the loop
+just slows down, while both pots read 0. Confirm those two stations move early in a run — two dead
+pots on an otherwise healthy rig is the symptom of this, not of a firmware fault.
 
 ### Board B
 
@@ -158,9 +164,8 @@ haven't run on the boards yet.
 
 - **Homing:** all three gauges run to their stops at start-up. The panel has no home switch, so
   `HomeMode::SENSOR` isn't tested here.
-- **Workaround on board B:** `PanelGroup::setup()` homes gauges before it starts the ShiftBus, so a
-  74HC595 gauge would never move while homing. The sketch starts the bus first. The library still has
-  this problem.
+- **Check the right gauge at power-up:** it's driven through a 74HC595, which the library used to start
+  too late for homing (#423, fixed in #424). Its needle must run to its low stop like the other two.
 
 ## Measure before printing
 
