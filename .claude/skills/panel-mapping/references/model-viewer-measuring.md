@@ -160,6 +160,23 @@ Set the labels in MS33558, as in *Panel lettering* in
 [Mechanical Standards](../../../../docs/hardware/mechanical-standards.md). The texture gives the wording,
 position and size, not the font.
 
+## Knobs and switches from the model file
+
+Don't measure clickable controls by hand. [`edm_controls.py`](../scripts/edm_controls.py) reads the cockpit
+model and lists each one with its movement, travel, size, position and a shape group:
+
+```
+python .claude/skills/panel-mapping/scripts/edm_controls.py "<...>/Mods/aircraft/A-4E-C/Cockpit" > raw.csv
+```
+
+It only reads the mod files. The results are in the
+[component catalog](../../../../docs/_source/components/README.md). Limits:
+
+- It covers only what the sim lets you click. IFF, GCBS and the UHF auxiliary receiver need the viewer.
+- It shows how the **sim** moves a part. Pull-to-unlock toggles just tilt, and the knob marked PULL TO SET
+  only turns.
+- Painted marks and fake relief are in the textures, not the shape.
+
 ## Finish
 
 Put the viewer back: Object Mover 0 / 10000 / 0, F1 shading, Default camera. Then release screen
