@@ -218,7 +218,7 @@ is set only by its own `Firmware/Tests/<Library>/platformio.ini`.
 
 | Flag | Library it opens | First read at |
 |---|---|---|
-| `ANALOGINPUT_TEST` | AnalogInput | `Inputs/AnalogInput/AnalogInput.h:104` |
+| `ANALOGINPUT_TEST` | AnalogInput | `Inputs/AnalogInput/AnalogInput.h:119` |
 | `ANALOGMULTIPOS_TEST` | AnalogMultiPos | `Inputs/AnalogMultiPos/AnalogMultiPos.h:93` |
 | `DIMMER_TEST` | Dimmer | `Outputs/Dimmer/Dimmer.h:71` |
 | `DRUMDISPLAY_TEST` | DrumDisplay | `DrumDisplay/DrumDisplay.h:278` |

@@ -379,7 +379,8 @@ namespace PanelGroup {
      *      and they decide whether enough time has passed to take a new reading.
      *      AnalogMultiPos uses a fixed 8 ms interval. AnalogInput's (and so AngleSensorInput's) is
      *      a per-instance constructor parameter (pollMs, default 8 ms), so two AnalogInputs
-     *      on one node can read at different rates. PanelGroup imposes no analog cadence
+     *      on one node can read at different rates; how often it reports is reportMs (20 ms for
+     *      a DCSIN_* id, no limit for a CTRL_* id, D35). PanelGroup imposes no analog cadence
      *      of its own.
      *   4. Drain CANProtocol RX:
      *        0x7E0 CTRL_BCAST  → walk OutputBase list; call onControlPacket() for each

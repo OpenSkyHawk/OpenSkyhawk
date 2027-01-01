@@ -13,12 +13,20 @@ namespace OpenSkyhawk {
 
 namespace {
 
-// HYSTERESIS_AUTO → the route's default; an explicit value is used as given. The route is the one
-// PanelBridge applies: the DCS-BIOS range goes to DCS, everything else to HID.
+// The route PanelBridge applies: the DCS-BIOS range goes to DCS, everything else to HID.
+bool isDcsRoute(uint16_t controlId) {
+    return controlId >= CTRL_ID_DCS_MIN && controlId <= CTRL_ID_DCS_MAX;
+}
+
+// *_AUTO → the route's default; an explicit value is used as given.
 uint16_t resolveHysteresis(uint16_t controlId, uint16_t hysteresis) {
     if (hysteresis != AnalogConfig::HYSTERESIS_AUTO) return hysteresis;
-    const bool dcs = controlId >= CTRL_ID_DCS_MIN && controlId <= CTRL_ID_DCS_MAX;
-    return dcs ? AnalogConfig::DCS_HYSTERESIS : AnalogConfig::HID_HYSTERESIS;
+    return isDcsRoute(controlId) ? AnalogConfig::DCS_HYSTERESIS : AnalogConfig::HID_HYSTERESIS;
+}
+
+uint16_t resolveReportMs(uint16_t controlId, uint16_t reportMs) {
+    if (reportMs != AnalogConfig::REPORT_AUTO) return reportMs;
+    return isDcsRoute(controlId) ? AnalogConfig::DCS_REPORT_MS : 0;
 }
 
 }  // namespace
@@ -37,6 +45,8 @@ AnalogInput::AnalogInput(uint16_t controlId, PinRef pin, const AnalogConfig& cfg
       _smoothed(0),
       _lastSent(0),
       _lastReadMs(0),
+      _lastEmitMs(0),
+      _reportMs(resolveReportMs(controlId, cfg.reportMs)),
       _initialized(false) {}
 
 void AnalogInput::configure() {
@@ -72,7 +82,8 @@ bool AnalogInput::shouldEmit(uint16_t v) const {
 }
 
 void AnalogInput::emit(uint16_t v, bool init) {
-    _lastSent = v;
+    _lastSent   = v;
+    _lastEmitMs = millis();
     CANProtocol::sendBatched(canIdEvt(NODE_ID), ControlPacket{_controlId, v});
 #ifdef ANALOGINPUT_TEST
     _emitCount++;
@@ -86,11 +97,11 @@ void AnalogInput::emit(uint16_t v, bool init) {
     }
 }
 
-void AnalogInput::sample() {
+void AnalogInput::sample(bool mayEmit) {
     uint16_t scaled = readScaled();
     _acc     += (int32_t)scaled - (_acc >> _ewmaShift);   // integer EWMA: α = 1/2^ewmaShift
     _smoothed = (uint16_t)(_acc >> _ewmaShift);
-    if (shouldEmit(_smoothed)) emit(_smoothed);
+    if (mayEmit && shouldEmit(_smoothed)) emit(_smoothed);
 }
 
 void AnalogInput::forceReport() {
@@ -108,7 +119,9 @@ void AnalogInput::poll() {
     uint32_t now = millis();
     if (now - _lastReadMs < _pollMs) return;        // throttle ADC reads (0 = every iteration)
     _lastReadMs = now;
-    sample();
+    // Too soon to report: keep smoothing. shouldEmit() compares with the last SENT value, so a change
+    // held back here is still pending at the next read and goes out with the value it has by then.
+    sample(now - _lastEmitMs >= _reportMs);
 }
 
 }  // namespace OpenSkyhawk

@@ -40,6 +40,7 @@ AnalogConfig baseConfig(float travelDeg, const AngleConfig& cfg) {
     a.hysteresis = cfg.hysteresis;
     a.ewmaShift  = cfg.ewmaShift;
     a.pollMs     = cfg.pollMs;
+    a.reportMs   = cfg.reportMs;
     return a;
 }
 

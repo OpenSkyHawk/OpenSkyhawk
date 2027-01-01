@@ -28,6 +28,8 @@ struct AngleConfig {
     /// Min interval between ADC reads, ms. Per instance; an ADS1115 PinRef blocks ~8 ms per
     /// conversion regardless.
     uint16_t pollMs     = AnalogConfig::DEFAULT_POLL_MS;
+    /// Min interval between reports, ms. REPORT_AUTO picks by route, like AnalogInput.
+    uint16_t reportMs   = AnalogConfig::REPORT_AUTO;
 };
 
 /**
@@ -40,7 +42,7 @@ struct AngleConfig {
  * AnalogInput.
  *
  * The base owns everything that makes an analog input behave: EWMA smoothing, hysteresis,
- * per-instance pollMs, and routing by controlId (DCSIN_* → absolute set_state via PanelBridge;
+ * per-instance pollMs and reportMs, and routing by controlId (DCSIN_* → absolute set_state via PanelBridge;
  * CTRL_* → HID via SimGateway). This class adds only the **angle meaning** — where the travel sits
  * on the circle, and what happens at the 0°/360° seam.
  *
@@ -78,7 +80,7 @@ public:
      *                   turn, because the ends of a full turn are one sensor angle. The wrap
      *                   point sits opposite centerDeg, so the closer travel comes to 360° the
      *                   nearer that break sits to the ends of travel.
-     * @param cfg        tuning — hysteresis, smoothing, poll rate; set only what differs.
+     * @param cfg        tuning — hysteresis, smoothing, poll and report rate; set only what differs.
      */
     AngleSensorInput(uint16_t controlId, PinRef pin, float centerDeg, float travelDeg,
                      const AngleConfig& cfg = {});

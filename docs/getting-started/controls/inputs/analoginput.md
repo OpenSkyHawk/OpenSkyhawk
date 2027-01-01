@@ -162,6 +162,11 @@ the analog pins listed above.
     before it. It catches up with a fast turn in a fraction of a second, which is quick enough
     that you won't notice, and it's why the dead zone can stay so small.
 
+    A cockpit knob also reports at most once every 20 ms (`reportMs`), so a loose wire that makes
+    the reading jump around can't crowd out your other controls. You won't feel it: the first
+    movement goes out right away, and the knob's final position always arrives. Joystick axes have
+    no such limit.
+
     When the board starts up, and whenever DCS asks for it, every knob reports its current
     position. So if you turned a knob while DCS wasn't running, the sim catches up as soon as it
     connects.
@@ -171,8 +176,8 @@ the analog pins listed above.
     it reads (`pollMs`, in milliseconds), and a stick axis that's been tested on real hardware uses
     `OpenSkyhawk::AnalogInput roll(CTRL_ROLL, ROLL_PIN, { .hysteresis = 32, .ewmaShift = 4, .pollMs = 2 });`. Those
     settings rely on a 1 kΩ resistor and 100 nF capacitor filter at the board end of the wire,
-    and on the debug stream being off. Only use them for a joystick axis, because a cockpit knob read that fast
-    would crowd out every other control on the way to DCS.
+    and on the debug stream being off. Only use them for a joystick axis, because a cockpit knob gains
+    nothing from being read that fast.
 
     Every detail of the class is in the
     [API reference](../../../api/classOpenSkyhawk_1_1AnalogInput.md).
