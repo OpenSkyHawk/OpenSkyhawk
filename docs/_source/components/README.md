@@ -37,13 +37,17 @@ mod only draws, so it has to be modeled to be felt.
 **CAD** goes Not started → 3D Builds model → Test printed → FreeCAD. Convert to FreeCAD only after a test
 print fits.
 
+**Shaft holes** are not part of a type. Model the outside shape first, then cut the hole to fit the encoder,
+pot or rotary switch the control uses. One knob can need two or more hole variants, so check the part before
+printing.
+
 IDs are proposed until the type has an entry above.
 
 ### Knobs
 
 | ID | Shape | Size (mm) | Painted on | Needs relief | Controls | CAD |
 |---|---|---|---|---|---|---|
-| KNOB-01 | Grey disc with a raised wedge, notch at the tip | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | Not started |
+| KNOB-01 | Grey disc with a raised wedge. Notch at the tip on the large one only | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | Not started |
 | KNOB-02 | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6, 41.4 × 21 | White arrow over the top and down the front | None | 3 | Not started |
 | KNOB-03 | Grey disc with a thin upright tab, notch as pointer | 26.1 × 18.5 | None | None | 1 | Not started |
 | KNOB-04 | Black skirt, curved grip | 34.4 × 15.2 | White line on the skirt | None | 1 | Not started |
