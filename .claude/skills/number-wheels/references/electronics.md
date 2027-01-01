@@ -85,17 +85,17 @@ Two strings of five red 3 mm LEDs, one above and one below the window. Each runs
 
 ### Work in numbers, not steps
 
-**Owner's direction (2026-12-31), not written yet.** The drum code keeps its position as the **number
-shown** and turns it into motor steps with one multiplier per setup. Changing the motor or gears
-then changes only that setting.
+**Owner's direction (2026-12-31), not written yet (#228, second PR).** The drum code keeps its position
+as the **number shown** and works out the motor steps. Changing the motor or gears then changes only
+the setup.
 
-| Setup | Motor steps per turn | Numbers per motor turn | Steps per number |
-|---|---|---|---|
-| Radio drum (20 places, 40:30 gears) | 2037.886 | 15 | 135.86 |
-| One-motor drums (odometer carry) | 2037.886 | 40 | 50.95 |
+| Setup | Motor steps per turn | Gear ratio, motor turns per drum turn | Positions per drum turn | Steps per position |
+|---|---|---|---|---|
+| Radio drum (40:30 gears) | 2037.886 | `40.0 / 30.0` | 20 | 135.86 |
+| One-motor drums, ones drum | 2037.886 | `(1.0 / 2.0) * (1.0 / 2.0)` | 10 | 50.95 |
 
-- Set the two whole facts, steps per motor turn and numbers per motor turn, and let the code divide.
-  Don't type a rounded multiplier: 51 instead of 50.947 is a full digit off after 1,000 counts.
+- Write the gear ratio as a formula, one fraction per gear stage, not a rounded number: 1.33 instead of
+  `40.0 / 30.0` drifts. Keep the `.0`, because `40 / 30` is 1 in C++.
 - Always work out the target from zero, then round once. Adding rounded moves together drifts.
 - `StepperMotor` still counts single steps underneath, for speed control and stopping between numbers.
 - The loop length (20 places, or 1,000 counts) belongs in the same setup, for the shorter way round.
@@ -109,11 +109,12 @@ channel's. The knobs are `ARC51_FREQ_10MHZ`, `ARC51_FREQ_1MHZ` and `ARC51_FREQ_5
 
 ## Firmware state
 
-- On `main`: `StepperMotor` with `StepPattern::FULL_4STATE`, `HomeMode::SENSOR`, `wrap` and
-  `autoRecal`; ShiftBus pins through `PinRef`.
-- Not on `main`: `UNIPOLAR_HALFSTEP`, `make28byjConfig()` and `releaseOnSettle`, all proposed in #228.
-- With `FULL_4STATE` the coil order is IN1, IN3, IN2, IN4.
-- **Unsettled:** #228 proposes half steps, while the ADI notes chose full steps. T4 should decide.
+- `StepperMotor` has `make28byjConfig(gearRatio)`, full and half steps, sensor homing for any magnet
+  width, `wrap`, `autoRecal` and `releaseAfterMs` (#228). ShiftBus pins go in through `PinRef`.
+- Speed, homing rate and release time are guesses until the bench test (#436).
+- Not written yet: the position code above.
+- The coil order is IN1, IN3, IN2, IN4 for both step types.
+- **Unsettled:** full or half steps. The ADI notes chose full steps; the bench test decides (T4, #436).
 
 ## Settle before layout
 

@@ -128,7 +128,9 @@ the old `_A` suffix. See [DCS-BIOS Integration](dcsbios-integration.md).
     non-blocking, driving four coils through `PinRef`: native GPIO, an MCP23017 expander (all four
     on one port, so the coil pattern changes in one transaction), or a 74HC595 shift register. One
     air-core profile covers the X27.589 / VID-29 / BKA-30 family; homing is either a mechanical hard-stop
-    or a digital home sensor (switch / reed / hall / opto). Drive the X27 at **5 V** through a DRV8833. A
+    or a digital home sensor (switch / reed / hall / opto). Drive the X27 at **5 V** through a DRV8833. The
+    same class also drives a **28BYJ-48** geared stepper through a ULN2803 (`make28byjConfig`); this
+    is not yet tested on a real motor. A
     `ServoMotor` backend is planned (#132).
 
 !!! note "DrumDisplay is a separate, opt-in library"

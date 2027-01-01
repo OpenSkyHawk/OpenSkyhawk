@@ -539,7 +539,11 @@ SwitecX25-style acceleration; drives four coils through `PinRef` — native GPIO
 all four on **one** expander port, which `configure()` enforces because the single `writePort()`
 flush is what makes the coil transition atomic;
 homing by **mechanical STALL** or a **home sensor**; one air-core profile covers X27.589 / VID-29 /
-BKA-30, run at **5 V through a DRV8833**). A **`ServoMotor`** backend is planned (#132). See
+BKA-30, run at **5 V through a DRV8833**). The same class drives a **28BYJ-48** geared stepper from
+ShiftBus outputs through a **ULN2803**, set up by `make28byjConfig(gearRatio)`: sensor homing, whole
+turns with `wrap`, and coils off at rest (`releaseAfterMs`, never for the X27 family). Its speed and
+release time are unmeasured until #436. A motor without a mechanical stop must home with a sensor. A
+**`ServoMotor`** backend is planned (#132). See
 `08-hardware-firmware-contracts.md` for the DRV8833 `~SLEEP` contract.
 
 ```cpp

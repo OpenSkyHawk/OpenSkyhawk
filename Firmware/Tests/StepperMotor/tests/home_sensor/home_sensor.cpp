@@ -3,8 +3,10 @@
 // Verifies the sensor-type-agnostic homing logic without a real sensor:
 //   - active-LOW and active-HIGH polarity both resolve correctly
 //   - a never-asserting (mis-wired) sensor aborts after maxSeekSteps — no hang
-//   - an asserting sensor homes + parks, homed() == true
-// The override forces the debounced read, so any switch/reed/hall/opto behaves identically.
+//   - a sensor that asserts and releases homes + parks, homed() == true
+//   - a sensor stuck asserted aborts too: homing must see it release
+// The override forces the debounced read, so any switch/reed/hall/opto behaves identically. The
+// width of the zone and the starting point are covered by home_zone.
 
 #include <Arduino.h>
 #include <STM32Board.h>
@@ -41,6 +43,7 @@ static const StepperConfig CFG_OK   = cfg(true,  200, 20);
 StepperMotor gLow (PinRef(), PinRef(), PinRef(), PinRef(), CFG_LOW);
 StepperMotor gHigh(PinRef(), PinRef(), PinRef(), PinRef(), CFG_HIGH);
 StepperMotor gOk  (PinRef(), PinRef(), PinRef(), PinRef(), CFG_OK);
+StepperMotor gStuck(PinRef(), PinRef(), PinRef(), PinRef(), CFG_OK);
 
 void setup() {
     STM32Board::setDebug(true);
@@ -70,8 +73,14 @@ void setup() {
     gLow.home();
     check("never-asserting sensor aborts (no hang)", !gLow.homed());
 
-    // ── success: sensor asserted → homes + parks ────────────────────────────────
-    gOk.debugSetSensorOverride(0);    // active-LOW + LOW = asserted
+    // ── abort: sensor never releases ────────────────────────────────────────────
+    gStuck.debugSetSensorOverride(0); // active-LOW + LOW = asserted for ever
+    gStuck.configure();
+    gStuck.home();
+    check("stuck sensor aborts (no hang)", !gStuck.homed());
+
+    // ── success: sensor asserts for a while → homes + parks ─────────────────────
+    gOk.debugSetSensorZone(100, 130, 720);
     gOk.configure();
     gOk.home();
     check("asserting sensor homes()", gOk.homed());
