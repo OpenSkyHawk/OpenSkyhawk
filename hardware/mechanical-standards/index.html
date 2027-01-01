@@ -1964,6 +1964,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#panel-lettering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panel lettering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#board-level-placement" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4965,6 +4976,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#panel-lettering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Panel lettering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#board-level-placement" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5139,6 +5161,50 @@ any panel not on the standard Dzus rail.</p>
 <p>Switch/gauge cutout templates, bezel profiles, and light-ring geometry come from the
 Fusion/FreeCAD panel models, which are early-stage. These are documented per panel as they
 are modelled. CAD tooling is still under evaluation — see <a href="../cad-workflow/">CAD Workflow</a>.</p>
+</div>
+<h2 id="panel-lettering">Panel lettering</h2>
+<p>Panel labels use the <strong>MS33558</strong> letter style, the US military standard for numerals and letters on
+aircraft instrument dials. Use it for everything printed or engraved on a panel face, in capitals.
+The font file in use is <em>MS33558</em> by Flanker, version 1.100. It isn't in this repository: it is marked
+"All rights reserved", so get your own copy and check its terms.</p>
+<ul>
+<li><strong>Letter spacing:</strong> add 10% of the letter height between letters (0.36 mm at 3.57 mm). With the font's
+  own spacing, words come out narrower than on the A-4E mod's panels.</li>
+<li><strong>Font size:</strong> capitals are 70% of the font size, so 3.57 mm letters need a 5.1 mm font size. Measure a
+  flat letter such as <code>H</code> to confirm.</li>
+</ul>
+<p>Letter heights, chosen to match the mod and rounded to the nearest 1⁄64″:</p>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>Letter height</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control and position labels (<code>STBY</code>, <code>OFF</code>), the default</td>
+<td><strong>3.57 mm</strong> (9⁄64″)</td>
+</tr>
+<tr>
+<td>Headings inside a panel (<code>MASTER</code>, <code>PRESENT POSITION</code>)</td>
+<td><strong>4.37 mm</strong> (11⁄64″)</td>
+</tr>
+<tr>
+<td>Panel name down the side (<code>NAV</code>, <code>ECM</code>)</td>
+<td><strong>4.76 mm</strong> (3⁄16″)</td>
+</tr>
+<tr>
+<td>Labels where space is tight</td>
+<td><strong>2.78 mm</strong> (7⁄64″)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Not engraved yet</p>
+<p>These come from measuring 344 labels on 20 areas of the A-4E mod's panels, to about ±0.3 mm.
+A test file imports into LightBurn at the right size, but nothing has been engraved, so check that
+the 2.78 mm size reads well with the backlight on.</p>
 </div>
 <h2 id="board-level-placement">Board-level placement</h2>
 <p>Mechanical placement on the PCB itself — LEDs on the front face, everything else on the back,
