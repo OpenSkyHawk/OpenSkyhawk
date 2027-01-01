@@ -49,13 +49,13 @@ IDs are proposed until the type has an entry above.
 |---|---|---|---|---|---|---|
 | KNOB-01 | Grey disc with a raised wedge. Notch at the tip on the large one only | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | Not started |
 | KNOB-02 | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6, 41.4 × 21 | White arrow over the top and down the front | None | 3 | Not started |
-| KNOB-03 | Grey disc with a thin upright tab, notch as pointer | 26.1 × 18.5 | None | None | 1 | Not started |
+| KNOB-03 | Grey disc with a thin upright tab, notch as pointer | 26.1 × 18.5 | None | None | 1 | 3D Builds model |
 | KNOB-04 | Black skirt, curved grip | 34.4 × 15.2 | White line on the skirt | None | 1 | Not started |
 | KNOB-07 | Black cylinder | 20.4 × 17.5 | White arrow | Fine ribs | 1 | Not started |
-| KNOB-08 | Small black cylinder | 11 × 14.7 | White arrow | None | 1 | Not started |
-| KNOB-09 | Silver cylinder on a narrower neck | 14.1 × 13.7, 16.7 × 15.5, 20.1 × 15.7, 20.1 × 18.6 | None | PUSH cut into the top, straight ribs on the side | 9 | Not started |
-| KNOB-10 | Black disc with 12 rounded notches | 19.3 × 9.9 | None | None | 4 | Not started |
-| KNOB-11 | Black disc and dome with a long thin lever | 31.5 × 11.6 | White triangle on the skirt | None | 3 | Not started |
+| KNOB-08 | Small black cylinder | 11 × 14.7 | White arrow | None | 1 | 3D Builds model |
+| KNOB-09 | Silver cylinder on a narrower neck | 14.1 × 13.7, 16.7 × 15.5, 20.1 × 15.7, 20.1 × 18.6 | None | PUSH cut into the top, straight ribs on the side | 9 | 3D Builds model |
+| KNOB-10 | Black disc with 12 rounded notches | 19.3 × 9.9 | None | None | 4 | 3D Builds model |
+| KNOB-11 | Black disc and dome with a long thin lever | 31.5 × 11.6 | White triangle on the skirt | None | 3 | 3D Builds model |
 | KNOB-12 | Black disc with a teardrop pointer, notch in the skirt | 29 × 12.6 | None | None | 1 | Not started |
 | KNOB-13 | Black, 7 lobes | 16.5 × 8.9, 17.6 × 11.9, 25.2 × 14.8 | STOR, DETAIL, BRIL, GAIN or RET. Arrow on the last three | None | 5 | Not started |
 | KNOB-14 | Tapered cylinder on a thin flange, black or grey | 16.4 × 15.2, 23.3 × 19.7 | White arrow | None | 2 | Not started |
