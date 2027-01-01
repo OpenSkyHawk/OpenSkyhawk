@@ -259,7 +259,7 @@ differ only in the role triggers that drive `setLinkActive()` / `setWarning()`:
 | State | PanelBridge trigger | PanelGroup trigger |
 |-------|---------------------|--------------------|
 | Connected (green solid) | a DCS-BIOS export seen → `setLinkActive(true)` | a `CTRL_BCAST` received → `setLinkActive(true)` |
-| Warning (amber) | a tracked PanelGroup node died | master heartbeat (`HB_0`) lost (timeout) |
+| Warning (amber) | a tracked PanelGroup node died in the last `DEAD_WARN_MS` (2 min, #393) | master heartbeat (`HB_0`) lost (timeout) |
 
 **CONNECTED & decay:** `setLinkActive(true)` enters the green-solid CONNECTED state; it decays
 back to NORMAL (green slow) after ~500 ms with no further data. CONNECTED shows only while the
@@ -273,7 +273,8 @@ once it has seen a master, raises WARNING if `HB_0` stops for > 1500 ms — both
 trigger a false no-master warning.
 
 **Triggering WARNING:** call `STM32Board::setWarning(true)` for any non-CAN fault (dead node,
-lost master, SYNC timeout, I²C hang) and `setWarning(false)` once it recovers. `CanStatus` has
+lost master, SYNC timeout, I²C hang) and `setWarning(false)` once it recovers — or, for a dead
+node, `DEAD_WARN_MS` after the last death (#393). `CanStatus` has
 no WARNING value; CAN bus faults are communicated via `onCanStatus()` only.
 
 ---

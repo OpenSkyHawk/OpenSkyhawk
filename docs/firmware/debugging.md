@@ -42,11 +42,15 @@ a glance:
 
 The state machine is shared (`STM32Board`); only the triggers differ per role. **Green solid
 (connected)** appears while data is actively flowing and decays back to green-blinking after
-~½ s of quiet. **Warning (red/green alternating)** means a tracked PanelGroup node died (PanelBridge), the
+~½ s of quiet. **Warning (red/green alternating)** means a tracked PanelGroup node dropped in the last 2 minutes (PanelBridge), the
 master heartbeat was lost (any node other than PanelBridge), or the board's **clock failed to lock** (any STM32
-node — see below). On PanelBridge it clears when the node comes back, when its node ID is changed by a
-firmware update (the old ID is forgotten automatically), or when the client is told to forget a board
-that was removed on purpose.
+node — see below).
+
+On PanelBridge the dropped-node warning is a hint, not an alarm. It goes back to green by itself 2 minutes
+after the last node dropped, and the client still lists that board as offline. It clears sooner once no
+board is missing: the board comes back, its node ID is changed by a firmware update (the old ID is
+forgotten automatically), or the client is told to forget a board that was removed on purpose. So a green
+PanelBridge doesn't prove every board is there — check the client.
 
 ### In the bootloader: red and green together
 
@@ -62,7 +66,7 @@ board is in its [bootloader](bootloader.md), not running its firmware:
 
 CAN faults are driven from the `CanStatus` callback. For non-CAN faults (dead node, lost
 master, SYNC timeout, I²C hang), the firmware calls `STM32Board::setWarning(true)` and clears
-it with `setWarning(false)` on recovery.
+it with `setWarning(false)` on recovery (or, for a dead node, after the 2 minutes above).
 
 One warning source outranks all others: a **clock fault**. If `SystemClock_Config` can't lock
 the 72 MHz HSE tree (dead crystal, cold joint, or an inconsistent config), `STM32Board` latches

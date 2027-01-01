@@ -70,7 +70,9 @@ struct NodeState {
 static NodeState      _nodes[MAX_NODE_ID] = {};   // index = nodeId - 1
 static void (*_cbAlive)(uint8_t)          = nullptr;
 static void (*_cbDead)(uint8_t)           = nullptr;
-static uint8_t        _deadCount          = 0;    // tracked nodes currently timed-out (drives WARNING)
+static uint8_t        _deadCount          = 0;    // tracked nodes currently timed-out
+static bool           _deadWarn           = false; // WARNING is up for a dead node (#393)
+static uint32_t       _lastDeathMs        = 0;    // when the last node died, valid while _deadWarn
 
 #if PANELBRIDGE_NODE_STATUS
 // ── Node-status reporting (#86) ──────────────────────────────────────────────
@@ -381,6 +383,15 @@ static void dispatchActionSlot(uint16_t controlId, uint16_t value) {
     }
 }
 
+// End the dead-node WARNING (#393). The LED latch is shared with the bridge's own overheat
+// (NODE_OVERHEAT_C builds), so leave it up while that is still true.
+static void clearDeadWarning() {
+    if (!_deadWarn) return;   // already timed out: whatever holds the latch now isn't ours
+    _deadWarn = false;
+    if (!(CANProtocol::lastNodeHealth().flags & static_cast<uint8_t>(NodeHealthFlag::OVERHEAT)))
+        STM32Board::setWarning(false);
+}
+
 // Update liveness state and fire alive callback on dead/unseen → alive transition.
 // Returns true if this call caused a transition (caller queues the sync — queueSync()).
 static bool markNodeAlive(uint8_t nodeId, uint32_t now) {
@@ -396,8 +407,7 @@ static bool markNodeAlive(uint8_t nodeId, uint32_t now) {
             d.print(F("[BRIDGE] node=")); d.print(nodeId); d.println(F(" alive"));
         }
         // A previously-dead node recovered — clear WARNING once none remain dead.
-        if (wasDead && _deadCount > 0 && --_deadCount == 0)
-            STM32Board::setWarning(false);
+        if (wasDead && _deadCount > 0 && --_deadCount == 0) clearDeadWarning();
         if (_cbAlive) _cbAlive(nodeId);
 #if PANELBRIDGE_NODE_STATUS
         emitNode(nodeId, true);   // push presence on dead/unseen → alive (#86)
@@ -414,7 +424,7 @@ static void forgetNode(uint8_t nodeId) {
     const bool wasDead = ns.everSeen && !ns.alive;
     ns = NodeState{};
     _syncQueue &= ~(1ull << (nodeId - 1));
-    if (wasDead && _deadCount > 0 && --_deadCount == 0) STM32Board::setWarning(false);
+    if (wasDead && _deadCount > 0 && --_deadCount == 0) clearDeadWarning();
     if (STM32Board::isDebug()) {
         auto& d = STM32Board::diagSerial();
         d.print(F("[BRIDGE] node=")); d.print(nodeId); d.println(F(" forgotten"));
@@ -662,7 +672,9 @@ static void checkNodeTimeouts(uint32_t now) {
                 auto& d = STM32Board::diagSerial();
                 d.print(F("[BRIDGE] node=")); d.print(nodeId); d.println(F(" dead"));
             }
-            _deadCount++;                   // a tracked node died → WARNING (red/green alternating)
+            _deadCount++;
+            _deadWarn    = true;            // a tracked node died → WARNING (red/green alternating),
+            _lastDeathMs = now;             // for DEAD_WARN_MS from the latest death (#393)
             STM32Board::setWarning(true);
             if (_cbDead) _cbDead(nodeId);
 #if PANELBRIDGE_NODE_STATUS
@@ -670,6 +682,9 @@ static void checkNodeTimeouts(uint32_t now) {
 #endif
         }
     }
+    // No new death for DEAD_WARN_MS: the LED goes back to green, the node stays tracked as dead
+    // (#393). Signed elapsed, as above.
+    if (_deadWarn && (int32_t)(now - _lastDeathMs) >= (int32_t)(DEAD_WARN_MS)) clearDeadWarning();
 }
 
 static void onModelTimeChange(char* value) {

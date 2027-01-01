@@ -61,6 +61,8 @@ Firmware/Tests/PanelBridge/
     ├── input_dispatch_hid.cpp   — controlId < 0x8000 becomes exact 6-byte HID frame
     ├── output_submission.cpp    — DCS output listener submits ControlPackets to
     │                             CANProtocol::sendBatched(CAN_ID_CTRL_BCAST, ...)
+    ├── dead_warning.cpp         — dead-node WARNING: raise, timeout, re-raise, return, forget, rollover;
+    │                             a second env forces overheat, which must not time out (#393)
     ├── model_time_resync.cpp    — first value seeds state; later decrease queues every alive node for a sync
     └── test_seq_diag.cpp        — DiagSerial 'T' sends exactly 8 TEST_SEQ bytes; ECHO consumed
 ```
@@ -296,7 +298,8 @@ Rules:
 - `HB_n` updates `lastSeenMs` and `lastHeartbeat`.
 - `HB_n` from a dead or unseen node marks it alive, fires `onNodeAlive(n)`, and queues it for a
   sync (#387).
-- A live node with no heartbeat for 3000 ms is marked dead and fires `onNodeDead(n)` once.
+- A live node with no heartbeat for 3000 ms is marked dead and fires `onNodeDead(n)` once. WARNING
+  shows for `DEAD_WARN_MS` after the last death (#393).
 - No `SYNC_REQ` is sent when a node merely becomes dead; the recovery sync happens when it
   announces it is alive again.
 
@@ -432,8 +435,16 @@ node outstanding (`_syncing` 0, or `SYNC_TIMEOUT_MS` = 150 ms elapsed) it sends
 `CANProtocol::sendSyncReq()` for the lowest queued node. A READY flagged RESYNC from `_syncing`
 clears it, so the next node goes on the next loop. No broadcast `SYNC_REQ` is sent anywhere.
 
+**Dead-node WARNING (#393).** `checkNodeTimeouts()` sets `_deadWarn`, stamps `_lastDeathMs` and calls
+`STM32Board::setWarning(true)` on every death. After its sweep it calls `clearDeadWarning()` once
+`DEAD_WARN_MS` (`PanelBridge.h`, default 120000, `-DDEAD_WARN_MS=N`) has passed since the last death —
+signed elapsed, as #225. `_deadCount` and the node's state are untouched, so a later return is still a
+dead → alive transition. `clearDeadWarning()` does nothing unless `_deadWarn` is set, and skips
+`setWarning(false)` while `CANProtocol::lastNodeHealth()` reports OVERHEAT, whose raise-only WARNING
+shares the latch. `markNodeAlive()` and `forgetNode()` call it when `_deadCount` reaches 0.
+
 **Forgetting a node (#384).** `forgetNode(id)` resets the node's `NodeState` and, if it was dead,
-decrements `_deadCount` (clearing WARNING at 0). Called from `onBootRsp()` on `NODE_SET` OK (the old
+decrements `_deadCount` (clearing the dead-node WARNING at 0). Called from `onBootRsp()` on `NODE_SET` OK (the old
 ID after a `SET_NODE_ID`) and from `onForgetRequest()` (`NODE_FORGET_REQ_ADDR` via `ExportDispatcher`, dead nodes only);
 both then `emitAllNodes()`. `handleDcsBiosExport()` drops `NODE_FORGET_REQ_ADDR`.
 

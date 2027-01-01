@@ -64,6 +64,7 @@ actually does.
 |---|---|---|---|
 | `NODE_ID` | none — omitting it fails to compile | every STM32 env that links our libraries; `WiringCheck` omits it deliberately | `CANProtocol.cpp:297`, `PanelGroup.cpp:313`, `STM32Board.h:29`, `FirmwareImage.h:61` (the image identity block) |
 | `PANELBRIDGE_NODE_STATUS` | **on** | `=0` in `Tests/PanelBridge` `test_input_dispatch_dcs` / `_hid` | `PanelBridge.h:38` (default), `PanelBridge.cpp:47` + ~10 more |
+| `DEAD_WARN_MS` | `120000` | never set | `PanelBridge.h:45` (default) |
 | `NODE_HEALTH_TELEM` | **on** | never set | `CANProtocol.cpp:587` (`serviceNodeStatus`, every node) |
 | `NODE_OVERHEAT_C` | **unset — by design** | bench envs only | `CANProtocol.cpp:518`, `CANProtocol.cpp:604` |
 | `FORCE_CLOCK_FALLBACK` | off | `Tests/STM32Board` env `test_adc_clock_fallback` | `STM32Board.cpp:180` |
@@ -82,6 +83,7 @@ actually does.
 **What they do, briefly.** `NODE_ID` is the board's CAN address — see
 [NODE_ID & CAN Addressing](node-id.md). `PANELBRIDGE_NODE_STATUS` makes PanelBridge report which
 nodes it can see — with their health and board kind, and itself — up to the host over DCS-BIOS.
+`DEAD_WARN_MS` is how long PanelBridge's status LED shows a warning after a node drops, in ms.
 `NODE_HEALTH_TELEM` is the periodic health frame (die temperature, fault, board kind) at half the
 heartbeat rate.
 `FORCE_CLOCK_FALLBACK` exercises the dead-crystal fault path without a dead crystal; the
@@ -122,8 +124,8 @@ them:
     the PDU sketches, not the E2E examples. The `OVERHEAT` flag in the node-health frame is
     therefore never set on any real cockpit node.
 
-    Two bench environments force it deliberately, and only to exercise the path:
-    `Tests/CANProtocol` sets `=0` (any reading trips it, to test overheat and degraded coexisting)
+    Three test projects force it deliberately, and only to exercise the path:
+    `Tests/CANProtocol` and `Tests/PanelBridge` set `=0` (any reading trips it, to test overheat with other faults)
     and `Tests/PanelGroup` sets `=20` (a room-temperature node reports overheat, to test the
     client's rendering). Enabling it for real is a one-line `-DNODE_OVERHEAT_C=N` once someone has
     calibration data. See `FirmwarePlan/00-decisions.md`.
@@ -225,7 +227,7 @@ is set only by its own `Firmware/Tests/<Library>/platformio.ini`.
 | `LED_TEST` | LED | `Outputs/LED/LED.h:67` |
 | `MULTIPOS_TEST` | MultiPosInput | `Inputs/MultiPosInput/MultiPosInput.h:59` |
 | `NEEDLEGAUGE_TEST` | NeedleGauge | `Outputs/NeedleGauge/NeedleGauge.h:80` |
-| `PANELBRIDGE_TEST` | PanelBridge | `PanelBridge/PanelBridge.h:96` |
+| `PANELBRIDGE_TEST` | PanelBridge | `PanelBridge/PanelBridge.h:102` |
 | `ROTARYENCODER_TEST` | RotaryEncoder | `Inputs/RotaryEncoder/RotaryEncoder.h:108` |
 | `SHIFTBUS_TEST` | ShiftBus | `Helpers/ShiftBus/ShiftBus.h:141` |
 | `SIMGATEWAY_TEST` | SimGateway | `SimGateway/SimGateway.cpp:13` (no-op HID stubs) |
