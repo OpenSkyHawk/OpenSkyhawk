@@ -87,10 +87,10 @@ Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 | KNOB-13C | Black, 7 lobes | 25.2 × 14.8 | STOR or DETAIL | None | 2 | 3D Builds model |
 | KNOB-14A | Black tapered cylinder on a thin grey flange | 16.4 × 15.2 | White arrow | None | 1 | 3D Builds model |
 | KNOB-14B | Grey tapered cylinder on a thin flange | 23.3 × 19.7 | White arrow | None | 1 | 3D Builds model |
-| KNOB-16A | Small black gauge knob on a narrow stepped neck | 13.2 × 15 | PULL TO CAGE, or plain on the accelerometer | None | 2 | 3D Builds model, plain one not started |
-| KNOB-16C | Small black gauge knob on a neck | 13.6 × 16.5 | White arrow, or plain on the radar altimeter | None | 2 | 3D Builds model, plain one not started |
+| KNOB-16A | Small black gauge knob on a narrow stepped neck | 13.2 × 15 | PULL TO CAGE, or plain on the accelerometer | None | 2 | 3D Builds model |
+| KNOB-16C | Small black gauge knob on a neck | 13.6 × 16.5 | White arrow, or plain on the radar altimeter | None | 2 | 3D Builds model |
 | KNOB-16D | Wider, shorter black gauge knob | 15.5 × 13.7 | White arrow | None | 1 | 3D Builds model |
-| KNOB-16F | Smallest black gauge knob, on a short neck | 9 × 10.6 | None | None | 1 | Not started |
+| KNOB-16F | Smallest black gauge knob, on a short neck | 9 × 10.6 | None | None | 1 | 3D Builds model |
 | KNOB-17 | Flat dial with a ribbed knob in the middle | 46 × 20.5 | Latitude scale, NORTH, SOUTH | None | 1 | 3D Builds model |
 | KNOB-18A | Grey cone on a disc with a thin blade across it | 16.2 × 8.2 | Dark tip | None | 1 | 3D Builds model |
 | KNOB-18B | KNOB-18A, about twice the size | 32.2 × 17.4 | None | None | 1 | 3D Builds model |
@@ -112,7 +112,8 @@ Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 | WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | 3D Builds model |
 | WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | 3D Builds model |
 
-**Not clickable in the sim.** Sizes were measured from the cockpit model:
+**Not clickable in the sim.** Sizes were measured from the cockpit model. All have a 3D Builds model, but
+KNOB-05, 06 and 15 were modeled from a short description, so compare them with the sim:
 
 | ID | Shape | Size (mm) | Where |
 |---|---|---|---|
@@ -241,8 +242,7 @@ their panels with no separate bezel.
 
 ### What to model first
 
-Every knob you can turn in the sim has a shape modeled. Still to do:
+Every knob is modeled. Still to do:
 
-1. **KNOB-05, 06, 15, 16F and 16G**, and the plain versions of KNOB-16A and KNOB-16C.
-2. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
-3. **Buttons, handles and guards.**
+1. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
+2. **Buttons, handles and guards.**
