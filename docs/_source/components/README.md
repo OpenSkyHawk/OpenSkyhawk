@@ -21,14 +21,15 @@ The IDs are short and stable, and they are the basis of the [part numbers](#part
 ## Part numbers
 
 - **KNOB-01 to KNOB-30 are families** of knobs that look alike.
-- **Each geometry has one number.** A family with several shapes adds a letter, such as KNOB-16A and KNOB-16B.
+- **Each geometry has one number.** A family with several shapes adds a letter, such as KNOB-16A and KNOB-16C.
   A family with one shape has no letter.
 - **Sizes never go in the number.** Give the size beside it.
 - **Never reuse or reorder a letter,** even after a number is retired. A new shape in a family gets the next
   free one.
 - **Merge knobs that differ by less than 1 mm,** unless they clearly look different. Fewer knobs are easier to
-  manage.
-- **The rig part number** is the ID with `OSH-` in front: `OSH-KNOB-16B`. Use it on the docs site, in pictures and
+  manage, so some larger differences were merged too: see [Shared knobs](#shared-knobs).
+- **Retired numbers:** KNOB-16B and KNOB-16E.
+- **The rig part number** is the ID with `OSH-` in front: `OSH-KNOB-16C`. Use it on the docs site, in pictures and
   on downloads.
 - **Shaft type and lettering are options, not part of the number.** The splined and D versions of a knob are the
   same part: use the one that fits your shaft. STOR and DETAIL are both `OSH-KNOB-13C`.
@@ -86,12 +87,10 @@ Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 | KNOB-13C | Black, 7 lobes | 25.2 × 14.8 | STOR or DETAIL | None | 2 | 3D Builds model |
 | KNOB-14A | Black tapered cylinder on a thin grey flange | 16.4 × 15.2 | White arrow | None | 1 | 3D Builds model |
 | KNOB-14B | Grey tapered cylinder on a thin flange | 23.3 × 19.7 | White arrow | None | 1 | 3D Builds model |
-| KNOB-16A | Small black gauge knob on a narrow stepped neck | 13.2 × 15 | PULL TO CAGE | None | 1 | 3D Builds model |
-| KNOB-16B | Small black gauge knob on a longer neck | 13.6 × 18.7 | None | None | 1 | 3D Builds model |
-| KNOB-16C | KNOB-16B with a shorter neck | 13.6 × 16.5 | White arrow | None | 1 | 3D Builds model |
+| KNOB-16A | Small black gauge knob on a narrow stepped neck | 13.2 × 15 | PULL TO CAGE, or plain on the accelerometer | None | 2 | 3D Builds model, plain one not started |
+| KNOB-16C | Small black gauge knob on a neck | 13.6 × 16.5 | White arrow, or plain on the radar altimeter | None | 2 | 3D Builds model, plain one not started |
 | KNOB-16D | Wider, shorter black gauge knob | 15.5 × 13.7 | White arrow | None | 1 | 3D Builds model |
-| KNOB-16E | Small black push knob on a narrow neck (accelerometer) | 13.3 × 14.3 | None | Straight ribs on the side | 1 | Not started |
-| KNOB-16F | Smallest black push knob (clock) | 9 × 10.6 | None | None | 1 | Not started |
+| KNOB-16F | Smallest black gauge knob, on a short neck | 9 × 10.6 | None | None | 1 | Not started |
 | KNOB-17 | Flat dial with a ribbed knob in the middle | 46 × 20.5 | Latitude scale, NORTH, SOUTH | None | 1 | 3D Builds model |
 | KNOB-18A | Grey cone on a disc with a thin blade across it | 16.2 × 8.2 | Dark tip | None | 1 | 3D Builds model |
 | KNOB-18B | KNOB-18A, about twice the size | 32.2 × 17.4 | None | None | 1 | 3D Builds model |
@@ -120,18 +119,25 @@ Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 | KNOB-05 | Black disc, raised block, white arrow | 32.2 × 15.7 | IFF code and master |
 | KNOB-06 | KNOB-05, larger | 40.4 × 17.7 | UHF auxiliary receiver, main and channel |
 | KNOB-15 | Six-sided skirted knob | 23.7 wide, stands 11.5 off the panel | UHF auxiliary receiver volume |
+| KNOB-16G | Plain black cylinder on a neck 13 wide and about 3.5 tall | 16.5 × 19.1 | APN-153 drift gauge, DA and GS |
 
-**Measured, no number yet:**
+### Shared knobs
 
-| Panel | Knob | Size (mm) | Notes |
+These controls use a knob that differs from the sim, so there are fewer knobs to make.
+
+| Panel | Control | Size in the sim (mm) | Uses |
 |---|---|---|---|
-| APN-153 drift gauge | DA and GS | 16.5 × 19.1 | Identical. Plain cylinder on a narrower neck |
-| GCBS | CODE and CHAN | 31 × 15.7 | Identical. Same shape as KNOB-02, smaller |
-| GCBS | PULSE | 26.7 × 9.5 | |
-| 8-day clock | Winding knob | 8.4 × 6.9 | |
-| Pressure ratio | Setting knob | 9.9 × 13.7 | |
-| BDHI | Corner knob | 10.6 × 8.2 | Does not move in the model |
-| Angle of attack | Corner knob | 7.6 × 10.6 | Decoration only. Thin post on a small flange |
+| Accelerometer | Reset | 13.3 × 14.3 | KNOB-16A, plain |
+| Radar altimeter | Set knob | 13.6 × 18.7 | KNOB-16C, plain |
+| GCBS | CODE and CHAN | 31 × 15.7 | KNOB-02A |
+| GCBS | PULSE | 26.7 × 9.5 | KNOB-20 |
+| 8-day clock | Winding knob | 8.4 × 6.9 | KNOB-16F |
+| Pressure ratio | Setting knob | 9.9 × 13.7 | KNOB-16F |
+| BDHI | Corner knob, does not move | 10.6 × 8.2 | KNOB-16F |
+| Angle of attack | Corner knob, decoration only | 7.6 × 10.6 | KNOB-16F |
+
+**Check on the first print:** the radar altimeter knob pushes in 4.6 mm and the accelerometer knob 6.5 mm. Their
+necks are now shorter, so make sure the heads don't hit the bezel.
 
 ### Two knobs on one shaft
 
@@ -235,8 +241,8 @@ their panels with no separate bezel.
 
 ### What to model first
 
-Every turning knob is modeled. Still to do:
+Every knob you can turn in the sim has a shape modeled. Still to do:
 
-1. **KNOB-16E and KNOB-16F**, the accelerometer and clock push knobs.
+1. **KNOB-05, 06, 15, 16F and 16G**, and the plain versions of KNOB-16A and KNOB-16C.
 2. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
 3. **Buttons, handles and guards.**

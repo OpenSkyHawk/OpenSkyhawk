@@ -30,9 +30,9 @@ Types needed for each panel, from [`controls.csv`](controls.csv). The types are 
 | Panel | Controls | Knobs, buttons and handles | Toggles |
 |---|---|---|---|
 | AN/APG-53A Radar Indicator | 6 | KNOB-13A ×2, KNOB-13B, KNOB-13C ×2, One-off | – |
-| AN/APN-141 Radar Altimeter | 1 | KNOB-16B | – |
+| AN/APN-141 Radar Altimeter | 1 | KNOB-16C | – |
 | APC / AOA Indicator | 1 | WHEEL-01 | – |
-| Accelerometer | 1 | KNOB-16E | – |
+| Accelerometer | 1 | KNOB-16A | – |
 | Aircraft Weapons Release System Panel | 4 | KNOB-26 ×3 | SW-06 |
 | Airspeed | 1 | KNOB-16C | – |
 | Armament Panel | 10 | KNOB-02B, KNOB-18B | SW-04 ×5, SW-06 ×2, SW-08 |
@@ -75,12 +75,15 @@ Types needed for each panel, from [`controls.csv`](controls.csv). The types are 
 
 ## Not clickable in the sim
 
-From the earlier by-eye survey, so the lists may be incomplete. Knobs without a number are listed in the
-[catalog](README.md#knobs).
+From the earlier by-eye survey, so the lists may be incomplete.
 
 | Panel | Types seen |
 |---|---|
 | IFF | KNOB-05 ×2, SW-01, SW-02, replay and test buttons |
-| GCBS | CODE, CHAN and PULSE knobs, no number yet |
+| GCBS | KNOB-02A ×2, KNOB-20 |
 | UHF auxiliary receiver | KNOB-06 ×2, KNOB-15 |
-| APN-153 drift gauge | DA and GS knobs, no number yet |
+| APN-153 drift gauge | KNOB-16G ×2 |
+| 8-day clock | KNOB-16F |
+| Pressure ratio | KNOB-16F |
+| BDHI | KNOB-16F |
+| Angle of attack | KNOB-16F |
