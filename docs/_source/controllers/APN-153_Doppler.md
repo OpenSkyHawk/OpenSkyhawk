@@ -68,7 +68,7 @@ Pure-I²C harness: `DOPPLER_SEL` is digital `SwitchMultiPos` → no host ADC, no
 
 ## Dimensions & Mounting
 
-- **Panel:** 146.05 × 57.15 mm — standard Dzus single-width (5¾″) × 6 Dzus units; 1⁄16″ aluminum.
+- **Panel:** 146.05 × 57.15 mm — standard Dzus single-width (5¾″) × 6 Dzus units; 7.94 mm (5⁄16″) thick, in three acrylic layers.
 - **Mounting:** 4× M5 socket cap screws (Ø8.5 mm head) in Ø5.6 mm holes, in a 136.525 × 28.575 mm
   pattern on the 3⁄8″ Dzus grid. The Dzus look is cosmetic only. See
   `docs/hardware/mechanical-standards.md`.

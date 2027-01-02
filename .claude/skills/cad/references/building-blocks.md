@@ -31,8 +31,8 @@ When a print settles a **Drawn** entry, change its label here and add the date. 
 
 ## Front panel stack
 
-**Preference, laser-cut version drawn.** Three layers, front to back. Each gets its **own** hole for
-the same control.
+**Decided for every panel; laser-cut version drawn.** Three acrylic layers, front to back. Each gets
+its **own** hole for the same control.
 
 | Layer | Stock | Its job | Openings |
 |---|---|---|---|
