@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/OpenSkyHawk/OpenSkyhawk/compare/hardware-v0.1.0...hardware-v0.1.1) (2027-01-02)
+
+
+### Features
+
+* **pcb:** add gauge motor and main boards ([#434](https://github.com/OpenSkyHawk/OpenSkyhawk/issues/434)) ([a9253c2](https://github.com/OpenSkyHawk/OpenSkyhawk/commit/a9253c20668f876bfb80c7ffc1f982de8c5f5255))
+
 ## 0.1.0 (2026-12-31)
 
 
