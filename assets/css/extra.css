@@ -1088,3 +1088,82 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* Printed Parts Library cards */
+.os-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 2rem;
+}
+
+.os-part {
+  padding: 0.8rem;
+  border: 1px solid var(--os-line-soft);
+  border-radius: 0.3rem;
+  font-size: 0.68rem;
+  scroll-margin-top: 6rem;
+}
+
+.os-part:target {
+  border-color: var(--os-blue);
+}
+
+.os-part p {
+  margin: 0.35rem 0 0;
+}
+
+.os-part > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.os-part-number {
+  font-size: 0.82rem;
+}
+
+.os-part-size {
+  color: var(--md-default-fg-color--light);
+}
+
+.os-part-pictures {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+}
+
+.os-shafts {
+  max-width: 26rem;
+  margin: 1rem 0;
+}
+
+.md-typeset .os-part-pictures figure {
+  width: 100%;
+  margin: 0;
+}
+
+.md-typeset .os-part-pictures figure:only-child {
+  width: 50%;
+}
+
+.md-typeset .os-part-pictures figure p {
+  margin: 0;
+}
+
+.md-typeset .os-part-pictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.2rem;
+}
+
+.md-typeset .os-part-pictures figcaption {
+  margin: 0.2rem 0 0;
+  font-size: 0.6rem;
+  font-style: normal;
+}
