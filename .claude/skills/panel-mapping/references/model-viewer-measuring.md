@@ -122,6 +122,14 @@ the dimensioned drawing, and never edit the SVG by hand:
 python .claude/skills/panel-mapping/scripts/panel_drawing.py docs/_source/controllers/scans/<Panel>.csv
 ```
 
+Optional columns, when a panel needs them: `outline` and `callout` on the panel row (a plate that is not a
+rectangle, and a warning under the title), and `base_mm` on parts that share a centre, which adds a side view.
+The header of the script explains each one.
+
+The [scan index](../../../../docs/_source/controllers/scans/README.md) lists every measured panel. Where the
+panels sit on each console is in `Console_Layout.csv`; after changing it, run
+`python .claude/skills/panel-mapping/scripts/console_layout.py docs/_source/controllers/scans/Console_Layout.csv`.
+
 Anything raised above a sloped panel looks shifted toward the rear in Top view, by height × sin(slope).
 Correct for it, or take the centre from a side view.
 
