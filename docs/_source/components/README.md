@@ -42,6 +42,7 @@ Parts with the same shape were grouped by the numbers, then checked by eye with 
 
 - [`controls.csv`](controls.csv) has one row per control: type, size, movement, markings and switch size.
 - [`panels.md`](panels.md) lists the types needed for each panel.
+- [`mechanisms.md`](mechanisms.md) has the space, parts and signals for controls that need a printed mechanism.
 
 Sizes are real-world mm, width × height, good to about ±0.5 mm. They were checked against only two parts
 measured in the Model Viewer. Heights include the part of a knob that sits inside the panel. Knobs have
@@ -142,7 +143,7 @@ necks are now shorter, so make sure the heads don't hit the bezel.
 
 ### Two knobs on one shaft
 
-Each needs a dual-shaft part, or two parts stacked.
+Each needs a dual-shaft part, or two parts [stacked with gears](mechanisms.md#stacked-pair).
 
 | Panel | Outer or lower | Inner or upper | Type |
 |---|---|---|---|
