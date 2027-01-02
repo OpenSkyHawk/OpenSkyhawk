@@ -84,7 +84,10 @@ sizes from [Mechanical Standards](../../../../docs/hardware/mechanical-standards
 1. **Count from the studs.** `N = outer stud span / 9.525 + 3`, with the span in scaled mm. Studs have
    fitted the grid better than panel edges.
 2. Check N against the measured height. Report a difference over 2 mm, but don't bend the scale to fit.
-3. Use 146.05 mm width, N × 9.525 mm height and the standard stud positions.
+3. If the two disagree, or N falls halfway, add up the whole console. Panels sit edge to edge, so the front
+   edge of each one should be near a whole number of units from the front of the console. TACAN looked like 8
+   units by its studs, but 8 pushed every panel behind it about 10 mm too far back. 7 fits.
+4. Use 146.05 mm width, N × 9.525 mm height and the standard stud positions.
 
 Panels not on the rail have no standard to snap to, so use the scaled size and mark it as measured.
 
