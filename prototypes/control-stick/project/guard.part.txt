@@ -1,0 +1,14 @@
+partdown 3
+part "Guards in front and behind" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Keeps fingers and feet away from the stop
+  sketch rear_plan on xy(6.350 mm) { outline = rect(43.800 mm, 3.000 mm, center: [0, -70.100 mm]) }
+  rear = extrude(rear_plan, 71.650 mm)
+  sketch rear_foot_plan on xy(6.350 mm) { outline = rect(43.800 mm, 14.000 mm, center: [0, -77.000 mm]) }
+  rear_foot = extrude(rear_foot_plan, 3.650 mm)
+  sketch wires_plan on xy(16.000 mm) { outline = rect(8.000 mm, 28.000 mm, center: [0, -81.000 mm]) }
+  wires = cut(wires_plan, depth: 16.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

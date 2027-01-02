@@ -1,0 +1,12 @@
+partdown 3
+part "Bracket screw, M5" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M5 x 14 button-head screw, into a heat-set insert"
+  sketch shank_plan on xy(1.000 mm) { outline = circle(d: 4.800 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 13.000 mm)
+  sketch head_plan on xy(0.200 mm) { outline = circle(d: 9.000 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2.800 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

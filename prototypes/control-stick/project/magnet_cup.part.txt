@@ -1,0 +1,13 @@
+partdown 3
+part "Magnet cup" {
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  sketch cup_plan on xy(17.900 mm) { outline = circle(d: 9.600 mm, center: [0, 0]) }
+  cup = extrude(cup_plan, 4.400 mm)
+  sketch bore_plan on xy(19.400 mm) { outline = circle(d: 3.000 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 2.400 mm)
+  sketch pocket_plan on xy(23.000 mm) { outline = circle(d: 6.050 mm, center: [0, 0]) }
+  pocket = cut(pocket_plan, depth: 3.200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

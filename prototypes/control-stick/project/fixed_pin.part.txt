@@ -1,0 +1,10 @@
+partdown 3
+part "Fixed pin" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4 in steel rod, 19 mm long"
+  sketch pin_plan on yz(34.100 mm) { outline = circle(d: 6.350 mm, center: [0, 0]) }
+  pin = extrude(pin_plan, 18.900 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,47 @@
+partdown 3
+part "Foot block half, carries the stick" {
+  param half: count = 0 in 0..1 "Which half"
+  material "PLA"
+  color "#5b6770"
+  made by print
+  sketch body_plan on yz(-21.100 mm) { outline = polygon([[-66.000 mm, -8.000 mm], [-66.000 mm, 8.000 mm], [-12.000 mm, 62.000 mm], [50.400 mm, 81.959 mm], [88.361 mm, 38.076 mm], [74.000 mm, 18.500 mm], [67.600 mm, 12.500 mm], [66.000 mm, 9.000 mm], [66.000 mm, -8.000 mm], [20.000 mm, -8.000 mm], [12.000 mm, -14.000 mm], [-12.000 mm, -14.000 mm], [-20.000 mm, -8.000 mm]], corner: [2.000 mm, 4.000 mm, 10.000 mm, 3.000 mm, 3.000 mm, 6.000 mm, 3.000 mm, 1.000 mm, 2.000 mm, 0, 5.000 mm, 5.000 mm, 0]) }
+  body = extrude(body_plan, 42.200 mm)
+  tube_socket = cut(along: [[0, 42.165 mm, 7.835 mm], [0, 100.679 mm, 97.693 mm]], d: 29.700 mm)
+  sketch shaft_seat_plan on yz(30.000 mm) { outline = circle(d: 15.950 mm, center: [0, 0]) }
+  shaft_seat = cut(shaft_seat_plan, depth: 60.000 mm)
+  sketch tube_bolts_plan on yz(40.000 mm) { outline = circle(d: 6.600 mm, center: [50.119 mm, 20.048 mm]) + circle(d: 6.600 mm, center: [65.457 mm, 43.604 mm]) }
+  tube_bolts = cut(tube_bolts_plan, depth: 80.000 mm)
+  sketch tube_bolts_head_plan on yz(40.000 mm) { outline = circle(d: 26.000 mm, center: [50.119 mm, 20.048 mm]) + circle(d: 26.000 mm, center: [65.457 mm, 43.604 mm]) }
+  tube_bolts_head = cut(tube_bolts_head_plan, depth: 24.800 mm)
+  sketch tube_bolts_nut_plan on yz(-15.200 mm) { outline = circle(d: 26.000 mm, center: [50.119 mm, 20.048 mm]) + circle(d: 26.000 mm, center: [65.457 mm, 43.604 mm]) }
+  tube_bolts_nut = cut(tube_bolts_nut_plan, depth: 24.800 mm)
+  sketch tube_bolt_relief_plan on yz(15.300 mm) { outline = circle(d: 13.000 mm, center: [48.414 mm, 17.431 mm]) + circle(d: 13.000 mm, center: [50.119 mm, 20.048 mm]) + circle(d: 13.000 mm, center: [51.823 mm, 22.666 mm]) + circle(d: 13.000 mm, center: [63.753 mm, 40.986 mm]) + circle(d: 13.000 mm, center: [65.457 mm, 43.604 mm]) + circle(d: 13.000 mm, center: [67.161 mm, 46.221 mm]) }
+  tube_bolt_relief = cut(tube_bolt_relief_plan, depth: 30.600 mm)
+  sketch clamp_bolts_plan on yz(40.000 mm) { outline = circle(d: 6.600 mm, center: [-50.000 mm, 0]) + circle(d: 6.600 mm, center: [37.000 mm, 0]) + circle(d: 6.600 mm, center: [46.473 mm, 58.450 mm]) }
+  clamp_bolts = cut(clamp_bolts_plan, depth: 80.000 mm)
+  sketch clamp_bolts_head_plan on yz(40.000 mm) { outline = circle(d: 14.000 mm, center: [-50.000 mm, 0]) + circle(d: 14.000 mm, center: [37.000 mm, 0]) + circle(d: 14.000 mm, center: [46.473 mm, 58.450 mm]) }
+  clamp_bolts_head = cut(clamp_bolts_head_plan, depth: 28.500 mm)
+  sketch clamp_bolts_nut_plan on yz(-11.500 mm) { outline = circle(d: 14.000 mm, center: [-50.000 mm, 0]) + circle(d: 14.000 mm, center: [37.000 mm, 0]) + circle(d: 14.000 mm, center: [46.473 mm, 58.450 mm]) }
+  clamp_bolts_nut = cut(clamp_bolts_nut_plan, depth: 28.500 mm)
+  sketch pin_bolt_plan on yz(30.000 mm) { outline = circle(d: 6.500 mm, center: [31.021 mm, 26.834 mm]) }
+  pin_bolt = cut(pin_bolt_plan, depth: 60.000 mm)
+  sketch pin_bolt_head_plan on yz(-16.200 mm) { outline = circle(d: 14.000 mm, center: [31.021 mm, 26.834 mm]) }
+  pin_bolt_head = cut(pin_bolt_head_plan, depth: 23.800 mm)
+  sketch pin_bolt_nut_plan on yz(40.000 mm) { outline = circle(d: 13.000 mm, center: [31.021 mm, 26.834 mm]) }
+  pin_bolt_nut = cut(pin_bolt_nut_plan, depth: 25.200 mm)
+  sketch spring_bolt_plan on yz(30.000 mm) { outline = circle(d: 6.500 mm, center: [-2.000 mm, 48.000 mm]) }
+  spring_bolt = cut(spring_bolt_plan, depth: 60.000 mm)
+  sketch spring_bolt_nut_plan on yz(40.000 mm) { outline = circle(d: 14.000 mm, center: [-2.000 mm, 48.000 mm]) }
+  spring_bolt_nut = cut(spring_bolt_nut_plan, depth: 23.800 mm)
+  shaft_cross_bolt = cut(along: [[0, -23.000 mm, 0], [0, 19.000 mm, 0]], d: 5.300 mm)
+  cross_head = cut(along: [[0, -24.000 mm, 0], [0, -17.500 mm, 0]], d: 10.400 mm)
+  cross_nut = cut(along: [[0, 12.500 mm, 0], [0, 19.000 mm, 0]], d: 9.600 mm)
+  wire_way = cut(along: [[0, 40.683 mm, 23.708 mm], [0, 35.002 mm, 14.984 mm], [0, 26.500 mm, -1.000 mm], [0, 20.500 mm, -16.000 mm]], d: 7.400 mm, bend: 4.440 mm)
+  sketch gear_inserts_plan on yz(-12.500 mm) { outline = circle(d: 4.000 mm, center: [-33.781 mm, 3.849 mm]) + circle(d: 4.000 mm, center: [-28.675 mm, 18.268 mm]) + circle(d: 4.000 mm, center: [-18.853 mm, 6.676 mm]) }
+  gear_inserts = cut(gear_inserts_plan, depth: 9.500 mm)
+  sketch apron_inserts_plan on xy(-1.500 mm) { outline = circle(d: 4.000 mm, center: [-9.000 mm, 57.500 mm]) + circle(d: 4.000 mm, center: [9.000 mm, 57.500 mm]) }
+  apron_inserts = cut(apron_inserts_plan, depth: 7.500 mm)
+  // Structural. Full-width seat on the shaft, 60 mm socket for the tube, heel and toe land on the stops. Prints flat on the seam, so pitch loads run along the layers
+  seam = split(by: yz, half: half)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

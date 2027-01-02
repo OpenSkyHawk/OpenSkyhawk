@@ -1,0 +1,14 @@
+partdown 3
+part "Left cover, balance spring and damper" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Keeps fingers out of the springs. Screws to the base plate
+  sketch tall_plan on yz(-43.000 mm) { outline = rect(132.000 mm, 96.950 mm, center: [-42.000 mm, 13.525 mm], corner: 16.000 mm) + rect(132.000 mm, 34.950 mm, center: [-42.000 mm, -17.475 mm]) + (circle(d: 175.000 mm, center: [0, 0]) & rect(90.000 mm, 62.500 mm, center: [45.000 mm, 30.750 mm])) + rect(87.500 mm, 34.950 mm, center: [43.750 mm, -17.475 mm]) }
+  tall = extrude(tall_plan, 19.300 mm)
+  sketch tall_inside_plan on yz(-22.700 mm) { outline = rect(129.500 mm, 95.450 mm, center: [-40.750 mm, 11.775 mm], corner: 13.500 mm) + rect(129.500 mm, 35.950 mm, center: [-40.750 mm, -17.975 mm]) + (circle(d: 170.000 mm, center: [0, 0]) & rect(90.000 mm, 60.000 mm, center: [45.000 mm, 29.500 mm])) + rect(85.000 mm, 35.950 mm, center: [42.500 mm, -17.975 mm]) }
+  tall_inside = cut(tall_inside_plan, depth: 17.800 mm)
+  sketch window_plan on yz(-40.000 mm) { outline = rect(113.000 mm, 72.450 mm, center: [-2.000 mm, 0.275 mm], corner: 10.000 mm) + rect(113.000 mm, 35.950 mm, center: [-2.000 mm, -17.975 mm]) }
+  window = cut(window_plan, depth: 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

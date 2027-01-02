@@ -1,0 +1,11 @@
+partdown 3
+part "Sensor pinion, 12 teeth" {
+  material "PLA"
+  color "#d9782d"
+  made by print
+  sketch teeth_plan on xy(0.800 mm) { outline = gear(12, module: 0.8 mm, shift: 0.3, backlash: 0.1 mm) & circle(d: 11.200 mm, center: [0, 0]) }
+  teeth = extrude(teeth_plan, 5.300 mm)
+  sketch bore_plan on xy(7.000 mm) { outline = circle(d: 3.000 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 7.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

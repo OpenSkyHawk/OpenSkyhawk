@@ -1,0 +1,10 @@
+partdown 3
+part "Eye bolt, 1/4 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4-20 eye bolt, 1 in shank, with two nuts"
+  shank = tube(along: [[-32.000 mm, -103.500 mm, 48.000 mm], [-32.000 mm, -88.600 mm, 48.000 mm]], d: 6.2 mm)
+  nut = tube(along: [[-32.000 mm, -103.500 mm, 48.000 mm], [-32.000 mm, -101.100 mm, 48.000 mm]], d: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

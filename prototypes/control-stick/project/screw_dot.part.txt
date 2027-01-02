@@ -1,0 +1,10 @@
+partdown 3
+part "Dot over a shell screw" {
+  material "PLA"
+  color "#8f989e"
+  made by print
+  // Glue dab, then filler and paint
+  sketch dot_plan on xy(0) { outline = circle(d: 6.200 mm, center: [0, 0]) }
+  dot = extrude(dot_plan, 0.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

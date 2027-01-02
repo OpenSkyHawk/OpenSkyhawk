@@ -1,0 +1,10 @@
+partdown 3
+part "Label AP" {
+  material "PLA"
+  color "#e9ebe8"
+  made by print
+  // White inlay in a second color, or paint
+  sketch letters_plan on xy(62.700 mm) { outline = text("AP", height: 4.600 mm, at: [0, -2.300 mm], align: center) }
+  letters = extrude(letters_plan, 0.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

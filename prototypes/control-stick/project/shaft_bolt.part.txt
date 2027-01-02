@@ -1,0 +1,18 @@
+partdown 3
+part "Bolt through the roll shaft, 1/4 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4-20 x 1-3/4 in button-head bolt, lock nut, 2 washers"
+  sketch shank_plan on yz(-25.400 mm) { outline = circle(d: 6.300 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 45.400 mm)
+  sketch head_plan on yz(18.950 mm) { outline = circle(d: 11.100 mm, center: [0, 0]) }
+  head = extrude(head_plan, 3.350 mm)
+  sketch nut_plan on yz(-24.500 mm) { outline = circle(d: 12.400 mm, center: [0, 0]) }
+  nut = extrude(nut_plan, 5.550 mm)
+  sketch washer_a_plan on yz(17.620 mm) { outline = circle(d: 13.400 mm, center: [0, 0]) - circle(d: 6.000 mm, center: [0, 0]) }
+  washer_a = extrude(washer_a_plan, 1.380 mm)
+  sketch washer_b_plan on yz(-19.000 mm) { outline = circle(d: 13.400 mm, center: [0, 0]) - circle(d: 6.000 mm, center: [0, 0]) }
+  washer_b = extrude(washer_b_plan, 1.380 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

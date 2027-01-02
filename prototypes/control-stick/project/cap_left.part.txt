@@ -1,0 +1,12 @@
+partdown 3
+part "Left head button" {
+  material "PLA"
+  color "#1b1f21"
+  made by print
+  sketch flange_plan on xy(35.600 mm) { outline = circle(d: 20.400 mm, center: [0, 0]) }
+  flange = extrude(flange_plan, 1.600 mm)
+  sketch button_plan on xy(37.000 mm) { outline = circle(d: 17.000 mm, center: [0, 0]) }
+  button = extrude(button_plan, 16.400 mm)
+  soft = fillet(edges(button.end, button.sides), 2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

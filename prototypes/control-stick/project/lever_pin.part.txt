@@ -1,0 +1,10 @@
+partdown 3
+part "Lever pin, 3 mm" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "3 mm steel pin, 16 mm long"
+  sketch pin_plan on yz(-8.000 mm) { outline = circle(d: 3.000 mm, center: [24.200 mm, 345.500 mm]) }
+  pin = extrude(pin_plan, 16.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Plug cover" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Hides the plug and wires behind the stick. Two dabs of tape or hook tape
+  sketch box_plan on xy(6.400 mm) { outline = rect(43.000 mm, 38.800 mm, center: [0, -91.600 mm], corner: 2.000 mm) }
+  box = extrude(box_plan, 11.600 mm)
+  sketch room_plan on xy(16.000 mm) { outline = rect(38.600 mm, 48.800 mm, center: [0, -84.400 mm]) }
+  room = cut(room_plan, depth: 10.000 mm)
+  sketch over_guard_plan on xy(10.300 mm) { outline = rect(60.000 mm, 24.400 mm, center: [0, -72.200 mm]) }
+  over_guard = cut(over_guard_plan, depth: 5.300 mm)
+  soft = chamfer(edges(box.end, box.sides), 1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

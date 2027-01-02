@@ -1,0 +1,27 @@
+partdown 3
+part "Roll spring arm, half" {
+  param half: count = 0 in 0..1 "Which half"
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  sketch hub_plan on xy(-14.200 mm) { outline = circle(d: 26.000 mm, center: [0, 0]) + polygon([[0, -13.000 mm], [0, 13.000 mm], [4.050 mm, 17.000 mm], [24.000 mm, 27.000 mm], [12.000 mm, -4.000 mm]]) }
+  hub = extrude(hub_plan, 13.900 mm)
+  // The full-depth part rests on both pins
+  sketch horn_plan on xy(-14.200 mm) { outline = polygon([[4.050 mm, 17.000 mm], [4.050 mm, 29.000 mm], [9.000 mm, 30.000 mm], [26.000 mm, 39.000 mm], [32.000 mm, 45.000 mm], [38.000 mm, 41.000 mm], [36.000 mm, 34.000 mm], [24.000 mm, 27.000 mm]], corner: [0, 0, 1.000 mm, 2.000 mm, 4.000 mm, 4.000 mm, 4.000 mm, 2.000 mm]) }
+  horn = extrude(horn_plan, 28.400 mm)
+  sketch bore_plan on xy(15.200 mm) { outline = circle(d: 16.300 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 30.400 mm)
+  sketch slot_0_plan on xy(6.400 mm) { outline = rect(60.000 mm, 16.700 mm, center: [16.000 mm, 36.850 mm]) }
+  slot_0 = cut(slot_0_plan, depth: 12.800 mm)
+  sketch pin_hole_0_plan on xy(13.400 mm) { outline = circle(d: 4.000 mm, center: [32.000 mm, 39.000 mm]) }
+  pin_hole_0 = cut(pin_hole_0_plan, depth: 26.800 mm)
+  sketch joining_screw_plan on xy(15.200 mm) { outline = circle(d: 3.400 mm, center: [9.000 mm, 23.600 mm]) }
+  joining_screw = cut(joining_screw_plan, depth: 30.400 mm)
+  seam = split(by: xy, half: half)
+  // Two halves, each prints flat
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame ax = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame h0 = place(origin: [32.000 mm, 39.000 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame g0 = place(origin: [32.000 mm, 39.000 mm, 0], z: [0, 0, -1], x: [-1, 0, 0])
+}

@@ -38,4 +38,5 @@ was not measured directly.
 - Rough values. The three bend centres were judged by eye.
 - The 1.107 scale was checked on the right console only. The stick may be modelled at another scale, so
   check one size against a real grip before making parts.
-- Not captured: the size and position of each button on the grip, and the grip's cross-sections.
+- The button sizes, button positions and grip cross-sections were measured later. They are in the
+  [control stick design](../../../control-stick-design.md#grip).

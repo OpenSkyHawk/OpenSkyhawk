@@ -1,0 +1,16 @@
+partdown 3
+part "Bearing bolt, 1/4 in" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "1/4-20 x 1-1/4 in hex bolt, 1 in wide washer and nut, with threadlocker"
+  sketch shank_plan on xy(1.500 mm) { outline = circle(d: 6.200 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 28.000 mm)
+  sketch head_plan on xy(0.300 mm) { outline = circle(d: 12.400 mm, center: [0, 0]) }
+  head = extrude(head_plan, 4.400 mm)
+  sketch washer_plan on xy(4.700 mm) { outline = circle(d: 25.400 mm, center: [0, 0]) - circle(d: 6.000 mm, center: [0, 0]) }
+  washer = extrude(washer_plan, 1.600 mm)
+  sketch nut_plan on xy(22.400 mm) { outline = circle(d: 12.000 mm, center: [0, 0]) }
+  nut = extrude(nut_plan, 5.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

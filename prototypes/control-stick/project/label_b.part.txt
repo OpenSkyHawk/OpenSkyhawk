@@ -1,0 +1,10 @@
+partdown 3
+part "Label B" {
+  material "PLA"
+  color "#e9ebe8"
+  made by print
+  // White inlay in a second color, or paint
+  sketch letters_plan on xy(8.800 mm) { outline = turn(text("B", height: 5.000 mm, at: [0, -2.500 mm], align: center), -20 deg) }
+  letters = extrude(letters_plan, 0.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

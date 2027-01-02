@@ -1,0 +1,12 @@
+partdown 3
+part "Fallback: roll plate front, 1/4 in aluminum" {
+  material "Aluminum 6061"
+  color "#c9cdd0"
+  made by saw
+  // Metal fallback for price quotes. Not part of the printed build
+  sketch plate_plan on xy(0) { outline = polygon([[-25.400 mm, -90.000 mm], [25.400 mm, -90.000 mm], [25.400 mm, 44.000 mm], [-25.400 mm, 44.000 mm]], corner: [6.000 mm, 6.000 mm, 6.000 mm, 6.000 mm]) }
+  plate = extrude(plate_plan, 6.350 mm)
+  sketch holes_plan on xy(8.000 mm) { outline = circle(d: 19.100 mm, center: [0, 0]) + circle(d: 8.100 mm, center: [0, 24.000 mm]) + circle(d: 6.600 mm, center: [0, -42.000 mm]) + circle(d: 6.600 mm, center: [0, -78.000 mm]) }
+  holes = cut(holes_plan, depth: 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Roll sensor bracket" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Screws to the front face of the rear head plate
+  sketch plate_plan on xy(7.150 mm) { outline = polygon([[25.886 mm, 1.973 mm], [16.677 mm, -1.379 mm], [30.700 mm, -39.907 mm], [39.909 mm, -36.555 mm]], corner: 1.000 mm) + circle(d: 12.000 mm, center: [41.000 mm, -22.000 mm]) + polygon([[27.002 mm, -15.712 mm], [38.981 mm, -16.461 mm], [43.016 mm, -27.549 mm], [34.527 mm, -36.385 mm]]) }
+  plate = extrude(plate_plan, 3.550 mm)
+  sketch screws_plan on xy(12.000 mm) { outline = circle(d: 3.400 mm, center: [22.898 mm, -4.436 mm]) + circle(d: 3.400 mm, center: [33.501 mm, -33.566 mm]) }
+  screws = cut(screws_plan, depth: 5.000 mm)
+  sketch pivot_plan on xy(12.000 mm) { outline = circle(d: 4.100 mm, center: [41.000 mm, -22.000 mm]) }
+  pivot = cut(pivot_plan, depth: 5.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

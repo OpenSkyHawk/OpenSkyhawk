@@ -1,0 +1,15 @@
+partdown 3
+part "Extension spring, far side" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#b9bec2"
+  bought
+  designation ""
+  // rough: one bought spring is drawn as two coils that slide in each other, so that it can stretch on screen
+  sketch loop_plan on xz { wire = circle(d: 1 mm, center: [2.9 mm, -2.25 mm]) }
+  loop = revolve(loop_plan, axis: [[0, 0], [0, 10 mm]])
+  lead = tube(along: [[0, 2.9 mm, -2.25 mm], [10 mm, 3.0 mm, 0]], d: 1 mm)
+  coil = tube(along: helix(d: 6.0 mm, pitch: 2.4 mm, turns: 17, about: place(origin: [10 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])), d: 1 mm)
+  frame hook = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+}

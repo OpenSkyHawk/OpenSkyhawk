@@ -1,0 +1,11 @@
+partdown 3
+part "Wire plug at the base, 10 way" {
+  material "ABS"
+  color "#e7e2d3"
+  bought
+  designation "JST XH plug and header, 10 way"
+  // The one plug to the controller. 27.4 x 5.8 mm, usual JST XH figures
+  sketch body_plan on xy(-34.750 mm) { outline = rect(27.400 mm, 10.000 mm, center: [0, -93.000 mm]) }
+  body = extrude(body_plan, 5.800 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Small ball bearing" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "Ball bearing, 3 x 8 x 4 mm"
+  sketch ring_plan on xy(0) { outline = circle(d: 8.000 mm, center: [0, 0]) - circle(d: 3.000 mm, center: [0, 0]) }
+  ring = extrude(ring_plan, 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

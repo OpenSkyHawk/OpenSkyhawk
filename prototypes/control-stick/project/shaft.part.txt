@@ -1,0 +1,11 @@
+partdown 3
+part "Pitch shaft, 5/8 in steel rod" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "5/8 in steel rod, 173.5 mm long"
+  sketch rod_plan on yz(-92.500 mm) { outline = circle(d: 15.875 mm, center: [0, 0]) }
+  rod = extrude(rod_plan, 173.500 mm)
+  cross_hole = cut(along: [[0, -12 mm, 0], [0, 12 mm, 0]], d: 5.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

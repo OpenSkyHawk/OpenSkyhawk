@@ -36,10 +36,10 @@ See [DCS-BIOS vs HID](../architecture/dcsbios-vs-hid.md) for why these go throug
 
 ## Status
 
-!!! note "All planned — no hardware yet"
-    Nothing here is designed yet. These will be **CAD-heavy** builds once started — mostly
-    printed and machined mechanical parts. CAD tooling is currently under evaluation
-    (Fusion 360 vs FreeCAD); see [Design Decisions D8](../architecture/design-decisions.md).
+!!! note "No hardware yet"
+    The **stick** has a first design: straight metal conduit inside printed parts, mounted to the
+    floor. It hasn't been printed or load tested, so it isn't ready to build. The **rudder pedals**
+    and **throttle** haven't been designed yet.
 
 ## Interested in contributing to the HOTAS build?
 

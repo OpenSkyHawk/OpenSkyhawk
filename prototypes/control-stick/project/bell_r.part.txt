@@ -1,0 +1,14 @@
+partdown 3
+part "Roll damper drum" {
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  // Screws to the flange of the shaft collar
+  sketch drum_plan on xy(-35.600 mm) { outline = circle(d: 58.000 mm, center: [0, 0]) }
+  drum = extrude(drum_plan, 10.400 mm)
+  sketch inside_plan on xy(-25.000 mm) { outline = circle(d: 49.000 mm, center: [0, 0]) }
+  inside = cut(inside_plan, depth: 7.700 mm)
+  sketch bore_plan on xy(-25.000 mm) { outline = circle(d: 15.900 mm, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 11.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

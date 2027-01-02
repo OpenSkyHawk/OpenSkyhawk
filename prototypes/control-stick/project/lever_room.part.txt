@@ -1,0 +1,13 @@
+partdown 3
+part "Space for the lever switch and its spring" {
+  material "ABS"
+  color "#7fa3b8"
+  bought
+  designation "One 6 x 6 mm push switch and a small return spring"
+  // Space check only. The inside is not designed yet
+  sketch back_plan on yz(-6.900 mm) { outline = rect(2.850 mm, 15.600 mm, center: [18.575 mm, 333.800 mm]) }
+  back = extrude(back_plan, 13.800 mm)
+  sketch front_plan on yz(-3.500 mm) { outline = rect(5.500 mm, 14.200 mm, center: [22.650 mm, 333.900 mm]) }
+  front = extrude(front_plan, 7.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

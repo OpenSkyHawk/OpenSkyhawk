@@ -1,0 +1,12 @@
+partdown 3
+part "Gear screw, M4" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M4 x 12 low-head screw"
+  sketch shank_plan on xy(-12.400 mm) { outline = circle(d: 3.200 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 12.400 mm)
+  sketch head_plan on xy(0) { outline = circle(d: 7.000 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2.200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

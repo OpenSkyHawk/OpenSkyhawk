@@ -1,0 +1,11 @@
+partdown 3
+part "Test stub, 1 in EMT" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb4b9"
+  bought
+  designation "1 in EMT conduit, 150 mm long. Push a wood dowel in the free end before it goes in the vise"
+  conduit = tube(along: [[0, -24.018 mm, 0.577 mm], [0, -173.999 mm, -1.827 mm]], d: 29.54 mm, wall: 1.45 mm)
+  sketch bolts_plan on xy(20.000 mm) { outline = circle(d: 6.600 mm, center: [0, -42.000 mm]) + circle(d: 6.600 mm, center: [0, -78.000 mm]) }
+  bolts = cut(bolts_plan, depth: 40.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

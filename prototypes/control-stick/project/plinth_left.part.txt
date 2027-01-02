@@ -1,0 +1,12 @@
+partdown 3
+part "Round base, left button" {
+  material "PLA"
+  color "#2a3135"
+  made by print
+  sketch disc_plan on xy(37.400 mm) { outline = circle(d: 45.200 mm, center: [0, 0]) }
+  disc = extrude(disc_plan, 4.400 mm)
+  sketch hole_plan on xy(45.000 mm) { outline = circle(d: 19.700 mm, center: [0, 0]) }
+  hole = cut(hole_plan, depth: 8.600 mm)
+  soft = chamfer(edges(disc.end, disc.sides), 2.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

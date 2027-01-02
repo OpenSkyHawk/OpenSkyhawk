@@ -1,0 +1,14 @@
+partdown 3
+part "Right cover, pitch springs and sensor" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Keeps fingers out of the springs. Screws to the base plate
+  sketch tall_plan on yz(23.700 mm) { outline = (circle(d: 175.000 mm, center: [0, 0]) & rect(149.500 mm, 89.000 mm, center: [13.750 mm, 44.000 mm])) + rect(148.500 mm, 34.950 mm, center: [13.250 mm, -17.475 mm]) }
+  tall = extrude(tall_plan, 32.800 mm)
+  sketch tall_inside_plan on yz(54.000 mm) { outline = (circle(d: 170.000 mm, center: [0, 0]) & rect(144.500 mm, 86.500 mm, center: [13.750 mm, 42.750 mm])) + rect(143.500 mm, 34.950 mm, center: [13.250 mm, -17.475 mm]) }
+  tall_inside = cut(tall_inside_plan, depth: 31.300 mm)
+  sketch window_plan on yz(57.500 mm) { outline = rect(109.000 mm, 60.450 mm, center: [0, -5.725 mm], corner: 10.000 mm) + rect(109.000 mm, 35.950 mm, center: [0, -17.975 mm]) }
+  window = cut(window_plan, depth: 4.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

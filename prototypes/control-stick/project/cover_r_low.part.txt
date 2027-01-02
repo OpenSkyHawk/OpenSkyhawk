@@ -1,0 +1,12 @@
+partdown 3
+part "Right cover, pitch springs and sensor, low part" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Screws to the base plate beside the tall part
+  sketch low_plan on yz(56.500 mm) { outline = rect(114.000 mm, 61.950 mm, center: [0, -3.975 mm], corner: 12.000 mm) + rect(114.000 mm, 34.950 mm, center: [0, -17.475 mm]) }
+  low = extrude(low_plan, 27.500 mm)
+  sketch low_inside_plan on yz(81.500 mm) { outline = rect(109.000 mm, 60.450 mm, center: [0, -5.725 mm], corner: 10.000 mm) + rect(109.000 mm, 35.950 mm, center: [0, -17.975 mm]) }
+  low_inside = cut(low_inside_plan, depth: 26.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Cap over a floor bolt" {
+  material "PLA"
+  color "#8f989e"
+  made by print
+  sketch cap_plan on xy(13.000 mm) { outline = circle(d: 19.700 mm, center: [0, 0]) }
+  cap = extrude(cap_plan, 2.500 mm)
+  soft = chamfer(edges(cap.end, cap.sides), 0.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

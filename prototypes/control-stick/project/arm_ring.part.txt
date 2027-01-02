@@ -1,0 +1,15 @@
+partdown 3
+part "Centring ring, tube to arm shell" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Locating only. Slides over the tube before the yoke goes on
+  sketch ring_plan on xy(92.400 mm) { outline = rect(52.800 mm, 42.800 mm, center: [0, 0], corner: 1.000 mm) }
+  ring = extrude(ring_plan, 7.800 mm)
+  bore = cut(along: [[0, 9.267 mm, 80.000 mm], [0, -0.814 mm, 115.000 mm]], d: 30 mm)
+  sketch insert_r_plan on yz(27.000 mm) { outline = circle(d: 4.000 mm, center: [-13.000 mm, 96.300 mm]) }
+  insert_r = cut(insert_r_plan, depth: 9.000 mm)
+  sketch insert_l_plan on yz(-18.000 mm) { outline = circle(d: 4.000 mm, center: [-13.000 mm, 96.300 mm]) }
+  insert_l = cut(insert_l_plan, depth: 9.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

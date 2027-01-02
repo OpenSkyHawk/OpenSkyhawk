@@ -1,0 +1,10 @@
+partdown 3
+part "Sensor magnet, across the diameter" {
+  material "Neodymium" (density: 7500 kg/m3)
+  color "#9aa0a5"
+  bought
+  designation "Disc magnet, 6 x 2.5 mm, magnetized across its diameter"
+  sketch disc_plan on xy(19.800 mm) { outline = circle(d: 6.000 mm, center: [0, 0]) }
+  disc = extrude(disc_plan, 2.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

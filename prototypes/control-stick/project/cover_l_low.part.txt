@@ -1,0 +1,12 @@
+partdown 3
+part "Left cover, balance spring and damper, low part" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Screws to the base plate beside the tall part
+  sketch low_plan on yz(-98.000 mm) { outline = rect(118.000 mm, 73.950 mm, center: [-2.000 mm, 2.025 mm], corner: 12.000 mm) + rect(118.000 mm, 34.950 mm, center: [-2.000 mm, -17.475 mm]) }
+  low = extrude(low_plan, 55.000 mm)
+  sketch low_inside_plan on yz(-42.000 mm) { outline = rect(113.000 mm, 72.450 mm, center: [-2.000 mm, 0.275 mm], corner: 10.000 mm) + rect(113.000 mm, 35.950 mm, center: [-2.000 mm, -17.975 mm]) }
+  low_inside = cut(low_inside_plan, depth: 53.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

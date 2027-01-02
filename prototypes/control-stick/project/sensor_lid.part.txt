@@ -1,0 +1,12 @@
+partdown 3
+part "Sensor lid" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Two screws hold lid, board and holder
+  sketch lid_plan on xy(26.450 mm) { outline = rect(26.000 mm, 28.000 mm, center: [37.500 mm, 0], corner: 2.000 mm) }
+  lid = extrude(lid_plan, 1.750 mm)
+  sketch screws_plan on xy(29.000 mm) { outline = circle(d: 3.400 mm, center: [27.800 mm, -9.000 mm]) + circle(d: 3.400 mm, center: [27.800 mm, 9.000 mm]) }
+  screws = cut(screws_plan, depth: 3.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

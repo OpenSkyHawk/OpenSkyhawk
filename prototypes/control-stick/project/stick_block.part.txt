@@ -1,0 +1,43 @@
+partdown 3
+part "Stick block half" {
+  param half: count = 0 in 0..1 "Which half"
+  material "PLA"
+  color "#8f989e"
+  made by print
+  sketch sleeve_plan on xy(36.800 mm) { outline = circle(d: 58.000 mm, center: [0, 0]) }
+  sleeve = extrude(sleeve_plan, 47.200 mm)
+  sketch flange_plan on xy(36.800 mm) { outline = circle(d: 72.000 mm, center: [0, 0]) }
+  flange = extrude(flange_plan, 2.700 mm)
+  collar = tube(along: [[0, 5.233 mm, 43.433 mm], [0, 85.480 mm, 88.401 mm]], d: 55 mm)
+  sketch front_plan on xy(36.800 mm) { outline = circle(d: 140.000 mm, center: [0, 0]) }
+  front = cut(front_plan, depth: 46.800 mm)
+  sketch root_plan on xy(25.200 mm) { outline = circle(d: 53.000 mm, center: [0, 0]) }
+  root = extrude(root_plan, 11.800 mm)
+  sketch pin_block_plan on xy(25.200 mm) { outline = rect(29.400 mm, 36.200 mm, center: [0, 18.100 mm], corner: 1.500 mm) }
+  pin_block = extrude(pin_block_plan, 11.800 mm)
+  tube_socket = cut(along: [[0, 27.476 mm, 55.897 mm], [0, 113.392 mm, 104.043 mm]], d: 29.7 mm)
+  sketch shaft_seat_plan on xy(70.500 mm) { outline = circle(d: 15.950 mm, center: [0, 0]) }
+  shaft_seat = cut(shaft_seat_plan, depth: 50.500 mm)
+  sketch pin_seat_plan on xy(45.800 mm) { outline = circle(d: 7.950 mm, center: [0, 24.000 mm]) }
+  pin_seat = cut(pin_seat_plan, depth: 25.800 mm)
+  sketch gear_inserts_plan on xy(32.500 mm) { outline = circle(d: 4.000 mm, center: [-10.000 mm, 31.000 mm]) + circle(d: 4.000 mm, center: [10.000 mm, 31.000 mm]) }
+  gear_inserts = cut(gear_inserts_plan, depth: 8.500 mm)
+  sketch disc_screws_plan on xy(40.000 mm) { outline = circle(d: 3.400 mm, center: [-32.500 mm, -3.000 mm]) + circle(d: 3.400 mm, center: [32.500 mm, -3.000 mm]) }
+  disc_screws = cut(disc_screws_plan, depth: 4.000 mm)
+  sketch shaft_bolts_plan on yz(40.000 mm) { outline = circle(d: 6.600 mm, center: [0, 35.000 mm]) + circle(d: 6.600 mm, center: [0, 59.000 mm]) }
+  shaft_bolts = cut(shaft_bolts_plan, depth: 80.000 mm)
+  sketch shaft_bolts_head_plan on yz(40.000 mm) { outline = circle(d: 14.000 mm, center: [0, 35.000 mm]) + circle(d: 14.000 mm, center: [0, 59.000 mm]) }
+  shaft_bolts_head = cut(shaft_bolts_head_plan, depth: 22.500 mm)
+  sketch shaft_bolts_nut_plan on yz(-17.500 mm) { outline = circle(d: 14.000 mm, center: [0, 35.000 mm]) + circle(d: 14.000 mm, center: [0, 59.000 mm]) }
+  shaft_bolts_nut = cut(shaft_bolts_nut_plan, depth: 22.500 mm)
+  sketch tube_bolts_plan on yz(40.000 mm) { outline = circle(d: 6.600 mm, center: [39.251 mm, 62.496 mm]) + circle(d: 6.600 mm, center: [68.907 mm, 79.114 mm]) }
+  tube_bolts = cut(tube_bolts_plan, depth: 80.000 mm)
+  sketch tube_bolts_head_plan on yz(40.000 mm) { outline = circle(d: 19.400 mm, center: [39.251 mm, 62.496 mm]) + circle(d: 19.400 mm, center: [68.907 mm, 79.114 mm]) }
+  tube_bolts_head = cut(tube_bolts_head_plan, depth: 21.600 mm)
+  sketch tube_bolts_nut_plan on yz(-18.400 mm) { outline = circle(d: 19.400 mm, center: [39.251 mm, 62.496 mm]) + circle(d: 19.400 mm, center: [68.907 mm, 79.114 mm]) }
+  tube_bolts_nut = cut(tube_bolts_nut_plan, depth: 21.600 mm)
+  wire_way = cut(along: [[0, 31.000 mm, 54.000 mm], [9.000 mm, 18.000 mm, 46.500 mm], [11.800 mm, 7.000 mm, 46.500 mm], [11.800 mm, -5.000 mm, 46.500 mm], [5.000 mm, -16.000 mm, 39.000 mm], [0, -19.000 mm, 31.000 mm], [0, -19.000 mm, 20.000 mm]], d: 7.000 mm, bend: 4.200 mm)
+  // Structural and visible. Holds the roll shaft, the moving pin and 66 mm of the upright tube at the right angle. Prints flat on the seam
+  seam = split(by: yz, half: half)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

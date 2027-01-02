@@ -1,0 +1,13 @@
+partdown 3
+part "Angle sensor board" {
+  material "FR4"
+  color "#2f6b4a"
+  bought
+  designation "AS5600 or MT6701 angle sensor board"
+  // Drawn at 23 x 23 mm. Measure yours
+  sketch board_plan on xy(24.800 mm) { outline = rect(23.000 mm, 23.000 mm, center: [43.200 mm, 0]) }
+  board = extrude(board_plan, 1.600 mm)
+  sketch chip_plan on xy(23.300 mm) { outline = rect(5.000 mm, 4.000 mm, center: [43.200 mm, 0]) }
+  chip = extrude(chip_plan, 1.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

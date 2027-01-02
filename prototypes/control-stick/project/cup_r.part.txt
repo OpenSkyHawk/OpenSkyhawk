@@ -1,0 +1,12 @@
+partdown 3
+part "Round front cap, roll damper cup" {
+  material "PLA"
+  color "#8f989e"
+  made by print
+  // The round orange disc of the first concept. It holds the silicone fluid
+  sketch cup_plan on xy(-38.400 mm) { outline = circle(d: 70.000 mm, center: [0, 0]) }
+  cup = extrude(cup_plan, 14.200 mm)
+  sketch well_plan on xy(-24.000 mm) { outline = circle(d: 59.200 mm, center: [0, 0]) }
+  well = cut(well_plan, depth: 12.200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

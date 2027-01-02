@@ -1,0 +1,11 @@
+partdown 3
+part "Test shaft, 5/8 in steel rod" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "5/8 in steel rod, 83 mm long"
+  sketch rod_plan on xy(-34.000 mm) { outline = circle(d: 15.875 mm, center: [0, 0]) }
+  rod = extrude(rod_plan, 83.000 mm)
+  bolt_hole = cut(along: [[-6.364 mm, 6.364 mm, 36.200 mm], [6.364 mm, -6.364 mm, 36.200 mm]], d: 6.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

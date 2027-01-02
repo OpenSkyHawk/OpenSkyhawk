@@ -1,0 +1,12 @@
+partdown 3
+part "Roll sensor gear, inside teeth" {
+  material "PLA"
+  color "#e0b23c"
+  made by print
+  // Same teeth as the pitch gear. Screws to the drive block
+  sketch plate_plan on xy(-3.000 mm) { outline = ((circle(d: 104.000 mm, center: [0, 0]) & (polygon([[0, 0], [70.019 mm, -26.878 mm], [75.000 mm, 0], [70.019 mm, 26.878 mm]]) - circle(d: 64.000 mm, center: [0, 0]))) + polygon([[0.843 mm, 38.617 mm], [-25.468 mm, 29.041 mm], [-19.483 mm, 12.596 mm], [6.828 mm, 22.173 mm]], corner: 2.000 mm) + polygon([[0.843 mm, 38.617 mm], [42.000 mm, 20.000 mm], [46.000 mm, 0], [42.000 mm, -14.000 mm], [26.000 mm, -9.000 mm], [11.788 mm, 8.547 mm], [-1.458 mm, 18.625 mm]])) - circle(d: 29.000 mm, center: [0, 0]) - circle(d: 8.600 mm, center: [-8.208 mm, 22.553 mm]) - circle(d: 4.300 mm, center: [-1.206 mm, 32.551 mm]) - circle(d: 4.300 mm, center: [-20.000 mm, 25.710 mm]) }
+  plate = extrude(plate_plan, 3.000 mm)
+  sketch teeth_plan on xy(-0.100 mm) { outline = (circle(d: 104.000 mm, center: [0, 0]) - gear(120, module: 0.8 mm, inside: true, shift: 0.3, backlash: 0.1 mm) - circle(d: 94.900 mm, center: [0, 0])) & polygon([[0, 0], [70.019 mm, -26.878 mm], [75.000 mm, 0], [70.019 mm, 26.878 mm]]) }
+  teeth = extrude(teeth_plan, 6.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

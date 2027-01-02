@@ -1,0 +1,12 @@
+partdown 3
+part "Head screw, M3 x 14" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M3 x 14 screw"
+  sketch shank_plan on xy(28.800 mm) { outline = circle(d: 3.000 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 14.000 mm)
+  sketch head_plan on xy(26.300 mm) { outline = circle(d: 5.600 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,43 @@
+partdown 3
+part "Switch head, far side" {
+  material "PLA"
+  color "#2a3135"
+  made by print
+  // The far side. Prints flat on its back. The neck of the grip slides into the thick block and two M4 bolts cross it
+  sketch back_plan on xy(0) { outline = path([10.200 mm, 26.400 mm], spline([[14.000 mm, 26.000 mm], [18.000 mm, 25.400 mm], [22.000 mm, 24.700 mm], [26.000 mm, 24.000 mm], [30.000 mm, 23.100 mm], [34.000 mm, 22.100 mm], [38.000 mm, 21.000 mm], [42.000 mm, 19.800 mm], [46.000 mm, 18.300 mm], [50.000 mm, 16.600 mm], [54.000 mm, 14.800 mm], [57.000 mm, 13.100 mm], [59.500 mm, 11.000 mm], [61.500 mm, 8.500 mm], [63.000 mm, 5.500 mm], [63.800 mm, 2.600 mm], [64.000 mm, 0], [63.800 mm, -2.600 mm], [63.000 mm, -5.500 mm], [61.500 mm, -8.500 mm], [59.500 mm, -11.000 mm], [57.000 mm, -13.100 mm], [54.000 mm, -14.800 mm], [50.000 mm, -16.600 mm], [46.000 mm, -18.300 mm], [42.000 mm, -19.800 mm], [38.000 mm, -21.000 mm], [34.000 mm, -22.100 mm], [30.000 mm, -23.100 mm], [26.000 mm, -24.000 mm], [22.000 mm, -24.700 mm], [18.000 mm, -25.400 mm], [14.000 mm, -26.000 mm], [10.200 mm, -26.400 mm]]), line([-42.500 mm, -26.400 mm]), arc([-42.500 mm, 26.400 mm], through: [-68.900 mm, 0]), line([10.200 mm, 26.400 mm])) }
+  back = extrude(back_plan, 5.000 mm)
+  sketch skirt_plan on xy(2.800 mm) { outline = (path([10.200 mm, 26.400 mm], spline([[14.000 mm, 26.000 mm], [18.000 mm, 25.400 mm], [22.000 mm, 24.700 mm], [26.000 mm, 24.000 mm], [30.000 mm, 23.100 mm], [34.000 mm, 22.100 mm], [38.000 mm, 21.000 mm], [42.000 mm, 19.800 mm], [46.000 mm, 18.300 mm], [50.000 mm, 16.600 mm], [54.000 mm, 14.800 mm], [57.000 mm, 13.100 mm], [59.500 mm, 11.000 mm], [61.500 mm, 8.500 mm], [63.000 mm, 5.500 mm], [63.800 mm, 2.600 mm], [64.000 mm, 0], [63.800 mm, -2.600 mm], [63.000 mm, -5.500 mm], [61.500 mm, -8.500 mm], [59.500 mm, -11.000 mm], [57.000 mm, -13.100 mm], [54.000 mm, -14.800 mm], [50.000 mm, -16.600 mm], [46.000 mm, -18.300 mm], [42.000 mm, -19.800 mm], [38.000 mm, -21.000 mm], [34.000 mm, -22.100 mm], [30.000 mm, -23.100 mm], [26.000 mm, -24.000 mm], [22.000 mm, -24.700 mm], [18.000 mm, -25.400 mm], [14.000 mm, -26.000 mm], [10.200 mm, -26.400 mm]]), line([-42.500 mm, -26.400 mm]), arc([-42.500 mm, 26.400 mm], through: [-68.900 mm, 0]), line([10.200 mm, 26.400 mm]))) - (path([10.200 mm, 24.000 mm], spline([[13.695 mm, 23.619 mm], [17.615 mm, 23.031 mm], [21.586 mm, 22.336 mm], [25.529 mm, 21.647 mm], [29.445 mm, 20.765 mm], [33.391 mm, 19.779 mm], [37.337 mm, 18.693 mm], [41.233 mm, 17.526 mm], [45.109 mm, 16.072 mm], [49.038 mm, 14.401 mm], [52.927 mm, 12.653 mm], [55.636 mm, 11.125 mm], [57.784 mm, 9.322 mm], [59.475 mm, 7.211 mm], [60.764 mm, 4.628 mm], [61.439 mm, 2.171 mm], [61.600 mm, 0], [61.439 mm, -2.171 mm], [60.764 mm, -4.628 mm], [59.475 mm, -7.211 mm], [57.784 mm, -9.322 mm], [55.636 mm, -11.125 mm], [52.927 mm, -12.653 mm], [49.038 mm, -14.401 mm], [45.109 mm, -16.072 mm], [41.233 mm, -17.526 mm], [37.337 mm, -18.693 mm], [33.391 mm, -19.779 mm], [29.445 mm, -20.765 mm], [25.529 mm, -21.647 mm], [21.586 mm, -22.336 mm], [17.615 mm, -23.031 mm], [13.695 mm, -23.619 mm], [10.200 mm, -24.000 mm]]), line([-42.500 mm, -24.000 mm]), arc([-42.500 mm, 24.000 mm], through: [-66.500 mm, 0]), line([10.200 mm, 24.000 mm]))) }
+  skirt = extrude(skirt_plan, 32.100 mm)
+  sketch block_plan on xy(2.800 mm) { outline = rect(31.600 mm, 31.500 mm, center: [0, 3.750 mm]) }
+  block = extrude(block_plan, 22.600 mm)
+  sketch foot_plan on xy(2.800 mm) { outline = rect(34.000 mm, 31.500 mm, center: [0, 3.750 mm]) }
+  foot = extrude(foot_plan, 6.200 mm)
+  sketch rib_top_plan on xy(2.800 mm) { outline = rect(100.800 mm, 4.000 mm, center: [-9.400 mm, 17.500 mm]) }
+  rib_top = extrude(rib_top_plan, 22.200 mm)
+  sketch rib_mid_plan on xy(2.800 mm) { outline = rect(129.500 mm, 4.000 mm, center: [-2.750 mm, 3.500 mm]) }
+  rib_mid = extrude(rib_mid_plan, 21.700 mm)
+  sketch rib_low_plan on xy(2.800 mm) { outline = rect(122.200 mm, 3.400 mm, center: [-4.100 mm, -10.900 mm]) }
+  rib_low = extrude(rib_low_plan, 21.700 mm)
+  sketch left_posts_plan on xy(2.800 mm) { outline = circle(d: 9.000 mm, center: [-55.700 mm, 13.100 mm]) + circle(d: 9.000 mm, center: [-55.700 mm, -13.100 mm]) + circle(d: 9.000 mm, center: [-21.000 mm, 17.000 mm]) + circle(d: 9.000 mm, center: [-21.000 mm, -17.000 mm]) }
+  left_posts = extrude(left_posts_plan, 25.100 mm)
+  sketch right_posts_plan on xy(2.800 mm) { outline = circle(d: 9.000 mm, center: [33.500 mm, 13.000 mm]) + circle(d: 9.000 mm, center: [33.500 mm, -13.000 mm]) }
+  right_posts = extrude(right_posts_plan, 33.950 mm)
+  sketch neck_slot_plan on xy(36.000 mm) { outline = rect(24.500 mm, 46.800 mm, center: [0, -7.600 mm]) }
+  neck_slot = cut(neck_slot_plan, depth: 25.300 mm)
+  sketch neck_bolts_plan on yz(20.000 mm) { outline = circle(d: 4.300 mm, center: [-5.000 mm, 17.000 mm]) + circle(d: 4.300 mm, center: [11.500 mm, 17.000 mm]) }
+  neck_bolts = cut(neck_bolts_plan, depth: 40.000 mm)
+  sketch neck_nuts_plan on yz(-15.800 mm) { outline = circle(d: 9.000 mm, center: [-5.000 mm, 17.000 mm]) + circle(d: 9.000 mm, center: [11.500 mm, 17.000 mm]) }
+  neck_nuts = cut(neck_nuts_plan, depth: 3.900 mm)
+  sketch neck_heads_plan on yz(19.700 mm) { outline = circle(d: 9.000 mm, center: [-5.000 mm, 17.000 mm]) + circle(d: 9.000 mm, center: [11.500 mm, 17.000 mm]) }
+  neck_heads = cut(neck_heads_plan, depth: 3.900 mm)
+  sketch left_holes_plan on xy(30.000 mm) { outline = circle(d: 3.400 mm, center: [-55.700 mm, 13.100 mm]) + circle(d: 3.400 mm, center: [-55.700 mm, -13.100 mm]) + circle(d: 3.400 mm, center: [-21.000 mm, 17.000 mm]) + circle(d: 3.400 mm, center: [-21.000 mm, -17.000 mm]) }
+  left_holes = cut(left_holes_plan, depth: 31.000 mm)
+  sketch left_heads_plan on xy(21.900 mm) { outline = circle(d: 6.400 mm, center: [-55.700 mm, 13.100 mm]) + circle(d: 6.400 mm, center: [-55.700 mm, -13.100 mm]) + circle(d: 6.400 mm, center: [-21.000 mm, 17.000 mm]) + circle(d: 6.400 mm, center: [-21.000 mm, -17.000 mm]) }
+  left_heads = cut(left_heads_plan, depth: 22.900 mm)
+  sketch right_holes_plan on xy(39.000 mm) { outline = circle(d: 3.400 mm, center: [33.500 mm, 13.000 mm]) + circle(d: 3.400 mm, center: [33.500 mm, -13.000 mm]) }
+  right_holes = cut(right_holes_plan, depth: 40.000 mm)
+  sketch right_heads_plan on xy(28.800 mm) { outline = circle(d: 6.400 mm, center: [33.500 mm, 13.000 mm]) + circle(d: 6.400 mm, center: [33.500 mm, -13.000 mm]) }
+  right_heads = cut(right_heads_plan, depth: 29.800 mm)
+  soft = chamfer(edges(back.start, back.sides), 1.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

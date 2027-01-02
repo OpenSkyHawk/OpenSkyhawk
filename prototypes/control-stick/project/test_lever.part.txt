@@ -1,0 +1,23 @@
+partdown 3
+part "Load test lever" {
+  material "PLA"
+  color "#cc6a2a"
+  made by print
+  sketch hub_plan on xy(25.200 mm) { outline = circle(d: 56.000 mm, center: [0, 0]) }
+  hub = extrude(hub_plan, 22.000 mm)
+  sketch pin_lug_plan on xy(25.200 mm) { outline = rect(26.000 mm, 34.000 mm, center: [0, 17.000 mm], corner: 4.000 mm) }
+  pin_lug = extrude(pin_lug_plan, 22.000 mm)
+  sketch arm_plan on xy(25.200 mm) { outline = polygon([[0, 26.000 mm], [187.000 mm, 13.000 mm], [208.000 mm, 13.000 mm], [208.000 mm, -13.000 mm], [187.000 mm, -13.000 mm], [0, -26.000 mm]], corner: [0, 20.000 mm, 8.000 mm, 8.000 mm, 20.000 mm, 0]) }
+  arm = extrude(arm_plan, 22.000 mm)
+  sketch shaft_seat_plan on xy(50.000 mm) { outline = circle(d: 15.950 mm, center: [0, 0]) }
+  shaft_seat = cut(shaft_seat_plan, depth: 30.000 mm)
+  sketch pin_seat_plan on xy(45.800 mm) { outline = circle(d: 7.950 mm, center: [0, 24.000 mm]) }
+  pin_seat = cut(pin_seat_plan, depth: 25.800 mm)
+  sketch hook_hole_plan on xy(50.000 mm) { outline = circle(d: 10.000 mm, center: [195.000 mm, 0]) }
+  hook_hole = cut(hook_hole_plan, depth: 30.000 mm)
+  bolt_hole = cut(along: [[-28.284 mm, 28.284 mm, 36.200 mm], [28.284 mm, -28.284 mm, 36.200 mm]], d: 6.6 mm)
+  bolt_head = cut(along: [[-28.284 mm, 28.284 mm, 36.200 mm], [-12.021 mm, 12.021 mm, 36.200 mm]], d: 14 mm)
+  bolt_nut = cut(along: [[12.021 mm, -12.021 mm, 36.200 mm], [28.284 mm, -28.284 mm, 36.200 mm]], d: 14 mm)
+  // Hang the test weight at the far hole, 195 mm from the roll shaft. Prints flat
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

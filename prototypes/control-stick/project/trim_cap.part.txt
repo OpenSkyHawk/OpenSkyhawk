@@ -1,0 +1,10 @@
+partdown 3
+part "Trim knob" {
+  material "PLA"
+  color "#3b3e40"
+  made by print
+  // Shape and size only. It must become two pieces to go in, a ribbed cap and a rocker under the face
+  sketch knob_plan on xz { outline = polygon([[0, 45.500 mm], [18.400 mm, 45.500 mm], [18.400 mm, 46.600 mm], [12.500 mm, 46.600 mm], [12.500 mm, 60.200 mm], [20.000 mm, 60.200 mm], [20.000 mm, 61.408 mm], [18.477 mm, 61.408 mm], [18.477 mm, 62.617 mm], [16.955 mm, 62.617 mm], [16.955 mm, 63.825 mm], [15.432 mm, 63.825 mm], [15.432 mm, 65.033 mm], [13.909 mm, 65.033 mm], [13.909 mm, 66.242 mm], [12.386 mm, 66.242 mm], [12.386 mm, 67.450 mm], [10.864 mm, 67.450 mm], [10.864 mm, 68.658 mm], [9.341 mm, 68.658 mm], [9.341 mm, 69.867 mm], [7.818 mm, 69.867 mm], [7.818 mm, 71.075 mm], [6.295 mm, 71.075 mm], [6.295 mm, 72.283 mm], [4.773 mm, 72.283 mm], [4.773 mm, 73.492 mm], [3.250 mm, 73.492 mm], [3.250 mm, 74.700 mm], [0, 74.700 mm]]) }
+  knob = revolve(knob_plan, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

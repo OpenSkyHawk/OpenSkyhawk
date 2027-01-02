@@ -1,0 +1,14 @@
+partdown 3
+part "Head bolt, M4" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M4 x 35 button-head bolt and lock nut"
+  sketch shank_plan on yz(-19.400 mm) { outline = circle(d: 4.000 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 35.400 mm)
+  sketch head_plan on yz(15.900 mm) { outline = circle(d: 7.600 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2.400 mm)
+  sketch nut_plan on yz(-19.200 mm) { outline = circle(d: 8.000 mm, center: [0, 0]) }
+  nut = extrude(nut_plan, 3.300 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

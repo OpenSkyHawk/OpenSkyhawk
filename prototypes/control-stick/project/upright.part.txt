@@ -1,0 +1,15 @@
+partdown 3
+part "Upright core, 1 in EMT" {
+  material "Galvanized steel" (density: 7850 kg/m3)
+  color "#aeb4b9"
+  bought
+  designation "1 in EMT conduit, 1.163 in (29.5 mm) OD, 278 mm long"
+  // Straight. Cut to length, deburr both ends
+  sketch conduit_plan on xy(32.000 mm) { outline = circle(d: 29.540 mm, center: [0, 0]) - circle(d: 26.640 mm, center: [0, 0]) }
+  conduit = extrude(conduit_plan, 278.000 mm)
+  sketch bolts_plan on yz(16.000 mm) { outline = circle(d: 6.600 mm, center: [0, 45.000 mm]) + circle(d: 6.600 mm, center: [0, 79.000 mm]) }
+  bolts = cut(bolts_plan, depth: 32.000 mm)
+  sketch grip_screw_plan on yz(16.000 mm) { outline = circle(d: 4.300 mm, center: [-5.000 mm, 270.000 mm]) }
+  grip_screw = cut(grip_screw_plan, depth: 32.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

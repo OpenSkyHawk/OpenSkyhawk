@@ -1,0 +1,13 @@
+partdown 3
+part "Grip screw, M4" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M4 x 35 low-head screw"
+  // Through the right half and the conduit into an insert in the left half. Stops the grip turning or pulling off
+  sketch shank_plan on yz(-21.000 mm) { outline = circle(d: 4.000 mm, center: [-5.000 mm, 270.000 mm]) }
+  shank = extrude(shank_plan, 36.000 mm)
+  sketch head_plan on yz(14.850 mm) { outline = circle(d: 7.400 mm, center: [-5.000 mm, 270.000 mm]) }
+  head = extrude(head_plan, 2.450 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

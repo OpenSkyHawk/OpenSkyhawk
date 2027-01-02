@@ -1,0 +1,10 @@
+partdown 3
+part "Inner panel of the left cover" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Closes the balance spring and the stops off. Its bolt moves in the curved slot
+  sketch panel_plan on yz(-23.600 mm) { outline = (rect(132.000 mm, 96.950 mm, center: [-42.000 mm, 13.525 mm], corner: 16.000 mm) + rect(132.000 mm, 34.950 mm, center: [-42.000 mm, -17.475 mm]) + (circle(d: 175.000 mm, center: [0, 0]) & rect(90.000 mm, 62.500 mm, center: [45.000 mm, 30.750 mm])) + rect(87.500 mm, 34.950 mm, center: [43.750 mm, -17.475 mm])) - circle(d: 20.000 mm, center: [0, 0]) - ((circle(d: 103.600 mm, center: [0, 0]) - circle(d: 88.400 mm, center: [0, 0])) & polygon([[0, 0], [20.246 mm, 87.693 mm], [-9.408 mm, 89.507 mm], [-39.453 mm, 80.891 mm]])) - ((circle(d: 76.600 mm, center: [0, 0]) - circle(d: 59.400 mm, center: [0, 0])) & polygon([[0, 0], [-67.587 mm, 76.393 mm], [-98.524 mm, 26.400 mm], [-96.729 mm, -32.365 mm]])) - ((circle(d: 48.600 mm, center: [0, 0]) - circle(d: 31.400 mm, center: [0, 0])) & polygon([[0, 0], [-45.624 mm, 38.967 mm], [-57.956 mm, 15.529 mm], [-58.995 mm, -10.934 mm]])) }
+  panel = extrude(panel_plan, 1.500 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

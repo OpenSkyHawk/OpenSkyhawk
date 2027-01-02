@@ -1,0 +1,10 @@
+partdown 3
+part "Plug over a screw" {
+  material "PLA"
+  color "#8f989e"
+  made by print
+  // Press in, fill and paint
+  sketch plug_plan on xy(0) { outline = circle(d: 6.200 mm, center: [0, 0]) }
+  plug = extrude(plug_plan, 3.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

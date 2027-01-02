@@ -1,0 +1,21 @@
+partdown 3
+part "Space for the switch board" {
+  material "ABS"
+  color "#7fa3b8"
+  bought
+  designation "Board for the trim and right button: four 12 x 12 mm switches, one 6 x 6 mm switch, one 8-way plug"
+  // Space check only. The inside is not designed yet
+  sketch board_plan on xy(36.850 mm) { outline = path([10.200 mm, 23.200 mm], spline([[13.593 mm, 22.826 mm], [17.487 mm, 22.241 mm], [21.448 mm, 21.548 mm], [25.372 mm, 20.862 mm], [29.261 mm, 19.987 mm], [33.188 mm, 19.005 mm], [37.116 mm, 17.925 mm], [40.977 mm, 16.768 mm], [44.812 mm, 15.329 mm], [48.717 mm, 13.668 mm], [52.569 mm, 11.938 mm], [55.181 mm, 10.467 mm], [57.213 mm, 8.762 mm], [58.800 mm, 6.782 mm], [60.019 mm, 4.338 mm], [60.652 mm, 2.028 mm], [60.800 mm, 0], [60.652 mm, -2.028 mm], [60.019 mm, -4.338 mm], [58.800 mm, -6.782 mm], [57.213 mm, -8.762 mm], [55.181 mm, -10.467 mm], [52.569 mm, -11.938 mm], [48.717 mm, -13.668 mm], [44.812 mm, -15.329 mm], [40.977 mm, -16.768 mm], [37.116 mm, -17.925 mm], [33.188 mm, -19.005 mm], [29.261 mm, -19.987 mm], [25.372 mm, -20.862 mm], [21.448 mm, -21.548 mm], [17.487 mm, -22.241 mm], [13.593 mm, -22.826 mm], [10.200 mm, -23.200 mm]]), arc([10.200 mm, 23.200 mm], through: [-13.000 mm, 0])) }
+  board = extrude(board_plan, 1.600 mm)
+  sketch trim_plan on xy(38.350 mm) { outline = circle(d: 36.000 mm, center: [10.200 mm, 0]) }
+  trim = extrude(trim_plan, 7.000 mm)
+  sketch button_plan on xy(38.350 mm) { outline = circle(d: 12.000 mm, center: [46.700 mm, 0]) }
+  button = extrude(button_plan, 7.000 mm)
+  sketch plug_plan on xy(26.100 mm) { outline = rect(5.800 mm, 22.400 mm, center: [16.700 mm, 0]) }
+  plug = extrude(plug_plan, 10.850 mm)
+  sketch screws_plan on xy(46.000 mm) { outline = circle(d: 9.600 mm, center: [33.500 mm, 13.000 mm]) + circle(d: 9.600 mm, center: [33.500 mm, -13.000 mm]) }
+  screws = cut(screws_plan, depth: 26.000 mm)
+  sketch hook_gap_plan on xy(46.000 mm) { outline = rect(6.200 mm, 9.000 mm, center: [-12.900 mm, 0]) }
+  hook_gap = cut(hook_gap_plan, depth: 26.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

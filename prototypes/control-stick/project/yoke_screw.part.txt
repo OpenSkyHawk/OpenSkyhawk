@@ -1,0 +1,14 @@
+partdown 3
+part "Yoke clamp bolt, M4" {
+  material "Steel"
+  color "#9aa0a5"
+  bought
+  designation "M4 x 35 button-head bolt and nut, with threadlocker"
+  sketch shank_plan on xy(-19.000 mm) { outline = circle(d: 4.000 mm, center: [0, 0]) }
+  shank = extrude(shank_plan, 38.000 mm)
+  sketch head_plan on xy(16.300 mm) { outline = circle(d: 7.600 mm, center: [0, 0]) }
+  head = extrude(head_plan, 2.700 mm)
+  sketch nut_plan on xy(-19.500 mm) { outline = circle(d: 8.000 mm, center: [0, 0]) }
+  nut = extrude(nut_plan, 3.200 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

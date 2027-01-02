@@ -1,0 +1,24 @@
+partdown 3
+part "Sensor swing arm" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Carries pinion, magnet and sensor together. Prints with the sensor side down
+  sketch slab_plan on xy(11.200 mm) { outline = rect(25.500 mm, 28.000 mm, center: [37.750 mm, 0], corner: 3.000 mm) + polygon([[33.000 mm, -14.000 mm], [33.000 mm, -22.000 mm], [36.000 mm, -28.000 mm], [46.000 mm, -28.000 mm], [49.000 mm, -22.000 mm], [49.000 mm, -13.000 mm]], corner: [0, 3.000 mm, 3.000 mm, 3.000 mm, 3.000 mm, 0]) }
+  slab = extrude(slab_plan, 6.300 mm)
+  sketch nose_plan on xy(7.300 mm) { outline = circle(d: 12.400 mm, center: [43.200 mm, 0]) }
+  nose = extrude(nose_plan, 4.200 mm)
+  sketch bearing_low_plan on xy(11.300 mm) { outline = circle(d: 8.050 mm, center: [43.200 mm, 0]) }
+  bearing_low = cut(bearing_low_plan, depth: 4.300 mm)
+  sketch bearing_top_plan on xy(18.000 mm) { outline = circle(d: 8.050 mm, center: [43.200 mm, 0]) }
+  bearing_top = cut(bearing_top_plan, depth: 4.500 mm)
+  sketch between_plan on xy(18.000 mm) { outline = circle(d: 6.000 mm, center: [43.200 mm, 0]) }
+  between = cut(between_plan, depth: 11.000 mm)
+  sketch pivot_plan on xy(18.000 mm) { outline = circle(d: 4.100 mm, center: [41.000 mm, -22.000 mm]) }
+  pivot = cut(pivot_plan, depth: 7.000 mm)
+  sketch spring_room_plan on xy(14.000 mm) { outline = circle(d: 10.000 mm, center: [41.000 mm, -22.000 mm]) }
+  spring_room = cut(spring_room_plan, depth: 3.000 mm)
+  sketch inserts_plan on xy(18.000 mm) { outline = circle(d: 4.000 mm, center: [27.800 mm, -9.000 mm]) + circle(d: 4.000 mm, center: [27.800 mm, 9.000 mm]) }
+  inserts = cut(inserts_plan, depth: 6.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

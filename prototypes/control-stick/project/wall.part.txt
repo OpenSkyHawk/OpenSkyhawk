@@ -1,0 +1,16 @@
+partdown 3
+part "Spring wall" {
+  material "PLA"
+  color "#5b6770"
+  made by print
+  // Holds the pin that the arms close on
+  sketch wall_plan on yz(44.000 mm) { outline = polygon([[-58.000 mm, -34.950 mm], [82.000 mm, -34.950 mm], [60.000 mm, 20.000 mm], [42.000 mm, 42.000 mm], [20.000 mm, 42.000 mm], [-22.000 mm, 16.000 mm]], corner: [0, 0, 10.000 mm, 10.000 mm, 10.000 mm, 10.000 mm]) }
+  wall = extrude(wall_plan, 9.000 mm)
+  sketch feet_plan on yz(36.000 mm) { outline = rect(24.000 mm, 7.650 mm, center: [-46.000 mm, -31.125 mm]) + rect(26.000 mm, 7.650 mm, center: [69.000 mm, -31.125 mm]) }
+  feet = extrude(feet_plan, 8.000 mm)
+  sketch shaft_hole_plan on yz(54.000 mm) { outline = circle(d: 20.000 mm, center: [0, 0]) }
+  shaft_hole = cut(shaft_hole_plan, depth: 11.000 mm)
+  sketch pin_hole_plan on yz(54.000 mm) { outline = circle(d: 6.400 mm, center: [31.021 mm, 26.834 mm]) }
+  pin_hole = cut(pin_hole_plan, depth: 11.000 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

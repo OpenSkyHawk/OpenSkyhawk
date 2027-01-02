@@ -1,0 +1,10 @@
+partdown 3
+part "Torsion spring, presses the gears together" {
+  material "Spring steel" (density: 7850 kg/m3)
+  color "#b9bec2"
+  bought
+  designation "Small torsion spring, for a 4 mm screw, about 3 N at 20 mm"
+  sketch coil_plan on xy(11.300 mm) { outline = circle(d: 9.400 mm, center: [0, 0]) - circle(d: 6.600 mm, center: [0, 0]) }
+  coil = extrude(coil_plan, 2.600 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
