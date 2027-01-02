@@ -91,7 +91,8 @@ The handle clicks in and out, and the switch is pressed only when it is out. It 
 
 ## Still open
 
-- **Fastening to a real panel.** All four were modeled on one solid 7.94 mm panel. The real panel is three layers
-  with a 3.2 mm backplate, which is too thin for the insert holes, so don't plan screw positions yet.
+- **Fastening to a real panel.** All four were modeled on one solid 7.94 mm panel. The planned
+  [front panel stack](../../../.claude/skills/cad/references/building-blocks.md#front-panel-stack) is as thick, but
+  in three layers. Its 3.2 mm backplate is too thin for the insert holes, so don't plan screw positions yet.
 - **Fit on each panel.** Check the space above against the neighboring controls.
 - **Not designed:** ECM pair, ASN-41 destination pairs, speedbrake knob and lift-to-unlock toggles.
