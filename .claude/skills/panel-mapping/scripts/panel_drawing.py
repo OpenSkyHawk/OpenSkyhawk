@@ -13,9 +13,16 @@ A rect can bow out to a shallow point in the middle of each side, like gauge bez
 height_mm are then the sizes at the middle, corner_mm is how much both shrink to at the corners
 (before rounding), and radius_mm rounds the corners. radius_mm alone gives a plain rounded rect.
 
+A needle row has its pivot at x_mm, y_mm and its length from pivot to tip in width_mm. It is drawn at any
+angle, inside the circle its tip can reach.
+
 Optional columns, for panels that need them:
 - outline (panel row): corner points "x y; x y; ..." for a plate that is not a rectangle.
+  On a rect row it replaces the rectangle, with points from the centre of that part and y up.
 - callout (panel row): a warning printed under the title, such as a height that is not settled.
+- origin (panel row): empty for console panels. "top-left" for upright plates, with y down. "centre" for
+  gauges, with y up: the panel row's x_mm and y_mm then say where the middle of the plate is (often 0, 0),
+  and the outline uses the same zero point.
 - base_mm: how far above the face a part starts. Parts that share a centre and have it get a side view.
 """
 import csv
@@ -112,16 +119,27 @@ def rect_path(w, h, corner=None, radius=None):
     return " ".join(path) + " Z"
 
 
+def needle_tip(r, i, cx, cy, more=0):
+    """End of a needle drawn at its own angle, so several needles on one dial stay apart."""
+    angle = math.radians(60 + 75 * i)
+    reach = r["width_mm"] + more
+    return cx + reach * math.cos(angle), cy - reach * math.sin(angle)
+
+
 def draw(rows, title):
     panel = next((r for r in rows if r["shape"] == "panel"), None)
     if panel is None:
         sys.exit("The CSV needs one row with shape 'panel'.")
     items = [r for r in rows if r is not panel]
     pw, ph = panel["width_mm"], panel["height_mm"]
+    centred, upright = panel["origin"] == "centre", panel["origin"] != ""
+    ox, oy = (pw / 2 - panel["x_mm"], ph / 2 + panel["y_mm"]) if centred else (0, 0)
+    for r in items:  # where each part goes, from the top left of the plate
+        r["px"], r["py"] = ox + r["x_mm"], oy - r["y_mm"] if centred else r["y_mm"]
     table_y = TOP + ph + 30
     stacks = side_views(items)
     stack_h = max((r["standoff_mm"] for g in stacks for r in g), default=0) + 14 if stacks else 0
-    width = LEFT + max(pw, 136 if panel["outline"] else pw) + 12
+    width = LEFT + max(pw, 136 if panel["outline"] or upright else pw) + 12
     height = (table_y + 5 * (len(items) + 1) + 6 + 5 * len({r["recess_type"] for r in items} - {""})
               + stack_h)
     out = []
@@ -134,15 +152,17 @@ def draw(rows, title):
         out.append(f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{color}" '
                    f'text-anchor="{anchor}" {extra}>{escape(str(s))}</text>')
 
+    start = {"": "the front-left corner", "top-left": "the top-left corner",
+             "centre": "the centre, Y up"}[panel["origin"]]
     text(LEFT, 7, title, 4, extra='font-weight="bold"')
-    text(LEFT, 12, f"Panel {pw:g} × {ph:g} mm. All sizes in mm from the front-left corner. "
+    text(LEFT, 12, f"{panel['label'].split()[0] if centred else 'Panel'} {pw:g} × {ph:g} mm. All sizes in mm from {start}. "
                    "Measured from the DCS model, about ±0.3 mm.", 2.6, THIN)
     if panel["callout"]:
         text(LEFT, 15.6, panel["callout"], 2.6, WARN, extra='font-weight="bold"')
-    text(LEFT + pw / 2, TOP - 1 if panel["callout"] else TOP - 2, "FRONT (forward)", 2.4, THIN, "middle")
+    text(LEFT + pw / 2, TOP - 1 if panel["callout"] else TOP - 2, "TOP" if upright else "FRONT (forward)", 2.4, THIN, "middle")
     if panel["outline"]:
         points = " ".join(",".join(p.split()) for p in panel["outline"].split(";"))
-        out.append(f'<polygon transform="translate({LEFT} {TOP})" points="{points}" fill="#f4f4f2" '
+        out.append(f'<polygon transform="translate({LEFT + ox:g} {TOP + oy:g}){" scale(1 -1)" if centred else ""}" points="{points}" fill="#f4f4f2" '
                    f'stroke="{INK}" stroke-width="0.4"/>')
     else:
         out.append(f'<rect x="{LEFT}" y="{TOP}" width="{pw}" height="{ph}" fill="#f4f4f2" '
@@ -152,21 +172,34 @@ def draw(rows, title):
         if r["recess_type"]:
             out.append(f'<path transform="translate({LEFT} {TOP})" d="{recess_path(r, pw, ph)}" '
                        f'fill="#d3d8de" stroke="{INK}" stroke-width="0.25"/>')
+    needles = [r for r in items if r["shape"] == "needle"]
     for r in items:
-        cx, cy, w = LEFT + r["x_mm"], TOP + r["y_mm"], r["width_mm"]
+        cx, cy, w = LEFT + r["px"], TOP + r["py"], r["width_mm"]
         h = r["height_mm"] or w
         style = f'fill="#fff" stroke="{INK}" stroke-width="0.25"'
         if r["shape"] == "circle":
             out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{w / 2:.2f}" {style}/>')
+        elif r["shape"] == "needle":
+            tx, ty = needle_tip(r, needles.index(r), cx, cy)
+            out.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{w:.2f}" fill="none" stroke="{THIN}" '
+                       f'stroke-width="0.15" stroke-dasharray="1.2 1"/>')
+            line(cx, cy, tx, ty, INK, 0.5)
+        elif r["shape"] == "rect" and r["outline"]:
+            points = " ".join(",".join(p.split()) for p in r["outline"].split(";"))
+            out.append(f'<polygon transform="translate({cx:.2f} {cy:.2f}) scale(1 -1)" points="{points}" {style}/>')
         elif r["shape"] == "rect":
             out.append(f'<path transform="translate({cx:.2f} {cy:.2f})" '
                        f'd="{rect_path(w, h, r["corner_mm"], r["radius_mm"])}" {style}/>')
         else:
             sys.exit(f"Row {r['id']}: unknown shape '{r['shape']}'.")
     for r in items:
-        cx, cy = LEFT + r["x_mm"], TOP + r["y_mm"]
+        cx, cy = LEFT + r["px"], TOP + r["py"]
         line(cx - 1.5, cy, cx + 1.5, cy, DIM, 0.15)
         line(cx, cy - 1.5, cx, cy + 1.5, DIM, 0.15)
+        if r["shape"] == "needle":
+            tx, ty = needle_tip(r, needles.index(r), cx, cy, -5)
+            text(tx + 0.8, ty, r["id"], 2.4, DIM, extra='font-weight="bold"')
+            continue
         inner = [o for o in items if math.dist((o["x_mm"], o["y_mm"]), (r["x_mm"], r["y_mm"])) < 3
                  and box_area(o) < box_area(r)]
         lx, ly = cx + 0.7, cy - 0.7
@@ -175,18 +208,18 @@ def draw(rows, title):
             ly = cy - (r["height_mm"] or r["width_mm"]) / 2 + (2.2 if r["shape"] == "circle" else 3)
         text(lx, ly, r["id"], 2.0 if inner else 2.4, DIM, extra='font-weight="bold"')
 
-    xs = merged(sorted({r["x_mm"] for r in items} | {0, pw}), GAP, pw + 8)
+    xs = merged(sorted({r["px"] for r in items} | {0, pw}), GAP, pw + 8)
     for x, at in zip(xs, spread(xs, GAP, 0, pw + 8)):
         y = TOP + ph
         line(LEFT + x, y + 1, LEFT + x, y + 4, DIM, 0.15)
         line(LEFT + x, y + 4, LEFT + at, y + 8, DIM, 0.15)
-        text(LEFT + at, y + 9, f"{x:g}", 2.6, DIM, "end",
+        text(LEFT + at, y + 9, f"{round(x - ox, 3) + 0:g}", 2.6, DIM, "end",
              f'transform="rotate(-90 {LEFT + at:.2f} {y + 9:.2f})" dominant-baseline="middle"')
-    ys = merged(sorted({r["y_mm"] for r in items} | {0, ph}), GAP - 0.8, ph + 4)
+    ys = merged(sorted({r["py"] for r in items} | {0, ph}), GAP - 0.8, ph + 4)
     for y, at in zip(ys, spread(ys, GAP - 0.8, 0, ph + 4)):
         line(LEFT - 1, TOP + y, LEFT - 4, TOP + y, DIM, 0.15)
         line(LEFT - 4, TOP + y, LEFT - 8, TOP + at, DIM, 0.15)
-        text(LEFT - 9, TOP + at + 0.9, f"{y:g}", 2.6, DIM, "end")
+        text(LEFT - 9, TOP + at + 0.9, f"{round(oy - y if centred else y, 3) + 0:g}", 2.6, DIM, "end")
 
     cols = [(0, "ID"), (9, "Feature"), (66, "X"), (79, "Y"), (92, "Size"), (116, "Stands off")]
     for dx, name in cols:
@@ -195,7 +228,7 @@ def draw(rows, title):
     for i, r in enumerate(items, 1):
         y = table_y + 5 * i
         size = (f"{r['width_mm']:g} × {r['height_mm']:g}" if r["shape"] == "rect" and r["height_mm"]
-                else f"Ø{r['width_mm']:g}")
+                else f"{r['width_mm']:g} long" if r["shape"] == "needle" else f"Ø{r['width_mm']:g}")
         stand = f"{r['standoff_mm']:g}" if r["standoff_mm"] is not None else "–"
         for (dx, _), v in zip(cols, (r["id"], r["label"], f"{r['x_mm']:g}", f"{r['y_mm']:g}", size, stand)):
             text(LEFT + dx, y, v)
@@ -210,7 +243,10 @@ def draw(rows, title):
         deep = f", {depth:g} deep" if depth is not None else ""
         text(LEFT, y, f"Fastener recess (shaded) {', '.join(ids)}: {kind}, Ø{dia:g}{deep}")
         y += 5
-    if not panel["outline"]:
+    if needles:
+        text(LEFT, y, "Needles are drawn at any angle. Length is from pivot to tip. The dashed circle is the "
+             "reach of the tip.", 2.4, THIN)
+    if not panel["outline"] and not upright:
         text(LEFT, y, "For rail panels, place fasteners at the standard "
              "positions in Mechanical Standards, not the measured ones.", 2.4, THIN)
 
@@ -249,7 +285,7 @@ def main():
         for key in ("x_mm", "y_mm", "width_mm", "height_mm", "corner_mm", "radius_mm", "standoff_mm",
                     "recess_dia_mm", "recess_depth_mm", "base_mm"):
             r[key] = num(r.get(key) or "")
-        for key in ("recess_type", "outline", "callout"):
+        for key in ("recess_type", "outline", "callout", "origin"):
             r[key] = (r.get(key) or "").strip()
         if r["recess_type"] == "Clearance":
             r["recess_type"] = ""

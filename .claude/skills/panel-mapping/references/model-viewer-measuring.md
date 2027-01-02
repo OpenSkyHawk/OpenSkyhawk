@@ -126,9 +126,14 @@ Optional columns, when a panel needs them: `outline` and `callout` on the panel 
 rectangle, and a warning under the title), and `base_mm` on parts that share a centre, which adds a side view.
 The header of the script explains each one.
 
+**Main panel.** Set `origin` on the panel row: `top-left` for a plate (y down), `centre` for a gauge (y up,
+from the bezel centre). Give needles the shape `needle`, with the length from pivot to tip as the width. Draw
+the window in the dial, not the drum behind it.
+
 The [scan index](../../../../docs/_source/controllers/scans/README.md) lists every measured panel. Where the
 panels sit on each console is in `Console_Layout.csv`; after changing it, run
 `python .claude/skills/panel-mapping/scripts/console_layout.py docs/_source/controllers/scans/Console_Layout.csv`.
+The main panel has `Main_Panel_Layout.csv` and `main_panel_layout.py`, used the same way.
 
 Anything raised above a sloped panel looks shifted toward the rear in Top view, by height × sin(slope).
 Correct for it, or take the centre from a side view.
