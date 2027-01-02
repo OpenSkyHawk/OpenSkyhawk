@@ -16,7 +16,23 @@ This is about the **shape you see**. Holes behind a part belong in the
 To add one, measure it with the
 [measuring guide](../../../.claude/skills/panel-mapping/references/model-viewer-measuring.md), then add
 `<ID>.md` with a drawing. Record the outline, height, side profile, markings, screws and where it is used.
-The IDs are short and stable so they can become InvenTree parts later.
+The IDs are short and stable, and they are the basis of the [part numbers](#part-numbers).
+
+## Part numbers
+
+- **KNOB-01 to KNOB-30 are families** of knobs that look alike.
+- **Each geometry has one number.** A family with several shapes adds a letter, such as KNOB-16A and KNOB-16C.
+  A family with one shape has no letter.
+- **Sizes never go in the number.** Give the size beside it.
+- **Never reuse or reorder a letter,** even after a number is retired. A new shape in a family gets the next
+  free one.
+- **Merge knobs that differ by less than 1 mm,** unless they clearly look different. Fewer knobs are easier to
+  manage, so some larger differences were merged too: see [Shared knobs](#shared-knobs).
+- **Retired numbers:** KNOB-16B and KNOB-16E.
+- **The rig part number** is the ID with `OSH-` in front: `OSH-KNOB-16C`. Use it on the docs site, in pictures and
+  on downloads.
+- **Shaft type and lettering are options, not part of the number.** The splined and D versions of a knob are the
+  same part: use the one that fits your shaft. STOR and DETAIL are both `OSH-KNOB-13C`.
 
 ## How the types were found
 
@@ -28,8 +44,8 @@ Parts with the same shape were grouped by the numbers, then checked by eye with 
 - [`panels.md`](panels.md) lists the types needed for each panel.
 
 Sizes are real-world mm, width × height, good to about ±0.5 mm. They were checked against only two parts
-measured in the Model Viewer. Heights include the part of a knob that sits inside the panel. Several sizes
-in one row are one shape at different scales, unless the shape column says otherwise.
+measured in the Model Viewer. Heights include the part of a knob that sits inside the panel. Knobs have
+one row per shape. In the toggle, button and handle tables one row can still cover several sizes.
 
 **Painted on** marks are flat in the mod: engrave, print or paint them. **Needs relief** is texture that the
 mod only draws, so it has to be modeled to be felt.
@@ -41,55 +57,87 @@ print fits.
 became slopes, fine ribs got wider and small marks got larger. The sim is a guide, not an exact target. The
 print rules are in the [CAD building blocks](../../../.claude/skills/cad/references/building-blocks.md#knobs).
 
-**Shaft holes** are not part of a type. Model the outside shape first, then cut the hole to fit the encoder,
-pot or rotary switch the control uses. One knob can need two or more hole variants, so check the part before
-printing.
+**Shaft holes** are not part of a type. Model the outside shape first, then cut the hole. A knob that goes on a
+bought 6 mm shaft gets two versions: a plain round 6.0 mm hole for splined shafts, and a D hole, 4.5 mm across
+the flat plus 0.1 mm play. No hole has been test printed in a knob yet.
 
-IDs are proposed until the type has an entry above.
+Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 
 ### Knobs
 
 | ID | Shape | Size (mm) | Painted on | Needs relief | Controls | CAD |
 |---|---|---|---|---|---|---|
-| KNOB-01 | Grey disc with a raised wedge. Notch at the tip on the large one only | 24.6 × 17.4, 30.4 × 21.4 | White arrow | None | 3 | 3D Builds model |
-| KNOB-02 | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6, 41.4 × 21 | White arrow over the top and down the front | None | 3 | 3D Builds model |
+| KNOB-01A | Grey disc with a raised wedge | 24.6 × 17.4 | White arrow | None | 1 | 3D Builds model |
+| KNOB-01B | KNOB-01A, larger, with a notch at the tip | 30.4 × 21.4 | White arrow | None | 2 | 3D Builds model |
+| KNOB-02A | Grey disc with a raised straight bar, notch at the tip | 34.4 × 17.6 | White arrow over the top and down the front | None | 2 | 3D Builds model |
+| KNOB-02B | KNOB-02A, larger | 41.4 × 21 | White arrow over the top and down the front | None | 1 | 3D Builds model |
 | KNOB-03 | Grey disc with a thin upright tab, notch as pointer | 26.1 × 18.5 | None | None | 1 | 3D Builds model |
 | KNOB-04 | Black skirt, curved grip | 34.4 × 15.2 | White line on the skirt | None | 1 | 3D Builds model |
 | KNOB-07 | Black cylinder | 19.4 × 17.5 | White arrow | None | 1 | 3D Builds model |
 | KNOB-08 | Small black cylinder | 11 × 14.7 | White arrow | None | 1 | 3D Builds model |
-| KNOB-09 | Silver cylinder on a narrower neck | 14.1 × 13.7, 16.7 × 15.5, 20.1 × 15.7, 20.1 × 18.6 | None | PUSH cut into the top, straight ribs on the side | 9 | 3D Builds model |
+| KNOB-09A | Silver cylinder on a narrower neck | 14.1 × 13.7 | None | PUSH cut into the top, straight ribs on the side | 3 | 3D Builds model |
+| KNOB-09B | KNOB-09C, smaller | 16.7 × 15.5 | None | PUSH cut into the top, straight ribs on the side | 2 | 3D Builds model |
+| KNOB-09C | Silver cylinder on a narrower neck | 20.1 × 18.6 | None | PUSH cut into the top, straight ribs on the side | 2 | 3D Builds model |
+| KNOB-09D | KNOB-09C, shorter | 20.1 × 15.7 | None | PUSH cut into the top, straight ribs on the side | 2 | 3D Builds model |
 | KNOB-10 | Black disc with 12 rounded notches | 19.3 × 9.9 | None | None | 4 | 3D Builds model |
 | KNOB-11 | Black disc and dome with a long thin lever | 31.5 × 11.6 | White triangle on the skirt | None | 3 | 3D Builds model |
 | KNOB-12 | Black disc with a teardrop pointer, notch in the skirt | 29 × 12.6 | None | None | 1 | 3D Builds model |
-| KNOB-13 | Black, 7 lobes | 16.5 × 8.9, 17.6 × 11.9, 25.2 × 14.8 | STOR, DETAIL, BRIL, GAIN or RET. Arrow on the last three | None | 5 | 3D Builds model |
-| KNOB-14 | Tapered cylinder on a thin flange, black or grey | 16.4 × 15.2, 23.3 × 19.7 | White arrow | None | 2 | 3D Builds model |
-| KNOB-16 | Small black gauge knob, some on a narrower neck | 9 × 10.6, 13.2 × 15, 13.3 × 14.3, 13.6 × 16.5, 13.6 × 18.7, 15.5 × 13.7 | White arrow on two, PULL TO CAGE on one | Straight ribs on the accelerometer knob | 6 | 3D Builds model, except the two push-only ones |
+| KNOB-13A | Black, 7 lobes | 16.5 × 8.9 | BRIL or GAIN, and an arrow | None | 2 | 3D Builds model |
+| KNOB-13B | Black, 7 lobes | 17.6 × 11.9 | RET and an arrow | None | 1 | 3D Builds model |
+| KNOB-13C | Black, 7 lobes | 25.2 × 14.8 | STOR or DETAIL | None | 2 | 3D Builds model |
+| KNOB-14A | Black tapered cylinder on a thin grey flange | 16.4 × 15.2 | White arrow | None | 1 | 3D Builds model |
+| KNOB-14B | Grey tapered cylinder on a thin flange | 23.3 × 19.7 | White arrow | None | 1 | 3D Builds model |
+| KNOB-16A | Small black gauge knob on a narrow stepped neck | 13.2 × 15 | PULL TO CAGE, or plain on the accelerometer | None | 2 | 3D Builds model, plain one not started |
+| KNOB-16C | Small black gauge knob on a neck | 13.6 × 16.5 | White arrow, or plain on the radar altimeter | None | 2 | 3D Builds model, plain one not started |
+| KNOB-16D | Wider, shorter black gauge knob | 15.5 × 13.7 | White arrow | None | 1 | 3D Builds model |
+| KNOB-16F | Smallest black gauge knob, on a short neck | 9 × 10.6 | None | None | 1 | Not started |
 | KNOB-17 | Flat dial with a ribbed knob in the middle | 46 × 20.5 | Latitude scale, NORTH, SOUTH | None | 1 | 3D Builds model |
-| KNOB-18 | Grey cone on a disc with a thin blade across it | 16.2 × 8.2, 32.2 × 17.4 | Dark tip on the small one | None | 2 | 3D Builds model |
+| KNOB-18A | Grey cone on a disc with a thin blade across it | 16.2 × 8.2 | Dark tip | None | 1 | 3D Builds model |
+| KNOB-18B | KNOB-18A, about twice the size | 32.2 × 17.4 | None | None | 1 | 3D Builds model |
 | KNOB-19 | Black disc with an oval post, notch in the skirt | 25.5 × 21.6 | None | None | 1 | 3D Builds model |
 | KNOB-20 | Black disc with a tapered bar | 26.2 × 14 | White triangle on the skirt | None | 1 | 3D Builds model |
 | KNOB-21 | Grey teardrop lever, no disc | 29.9 × 12.7 | None | None | 1 | 3D Builds model |
-| KNOB-22 | Grey ribbed knob over a low dished ring | 10.1 × 5, 17.9 × 2.6 | White arrow on each | Straight ribs on the inner knob | 2 | 3D Builds model |
+| KNOB-22A | Grey ribbed knob, inner knob of a pair | 10.1 × 5 | White arrow | Straight ribs on the side | 1 | 3D Builds model |
+| KNOB-22B | Low dished grey ring, outer knob of a pair | 17.9 × 2.6 | White arrow | None | 1 | 3D Builds model |
 | KNOB-23 | Wide, low grey disc with a raised rim | 31.1 × 13 | Long white arrow | None | 1 | 3D Builds model |
 | KNOB-24 | Low black cylinder | 15.3 × 8.6 | PULL TO SET | None | 1 | 3D Builds model |
-| KNOB-25 | Grey ring, notch as pointer, around a black cylinder | 15.1 × 20.2, 29.8 × 11 | VOL on the cylinder | Straight ribs on the ring | 2 | 3D Builds model |
+| KNOB-25A | Black cylinder, inner knob of a pair | 15.1 × 20.2 | VOL | None | 1 | 3D Builds model |
+| KNOB-25B | Grey ring, notch as pointer, outer knob of a pair | 29.8 × 11 | None | Straight ribs on the side | 1 | 3D Builds model |
 | KNOB-26 | Black disc, grey cylinder with a raised pointer | 32.4 × 20.3 | None | None | 3 | 3D Builds model |
 | KNOB-27 | Black dial with a half-round grip | 28.7 × 15.6 | Numbers 1 to 20 and ticks | None | 1 | 3D Builds model |
-| KNOB-28 | Wide ring around a dome with a lever | 38.3 × 12.6, 54.2 × 16.6 | Numbers on both | Fine ribs on the ring | 2 | 3D Builds model |
+| KNOB-28A | Dome with a lever on a numbered skirt, inner knob of a pair | 38.3 × 12.6 | Numbers | None | 1 | 3D Builds model |
+| KNOB-28B | Wide ring, outer knob of a pair | 54.2 × 16.6 | Numbers | Fine ribs on the side | 1 | 3D Builds model |
 | KNOB-29 | Thin black shaft | 5.8 × 16.9 | None | None | 2 | 3D Builds model |
 | KNOB-30 | Tall grey cylinder | 22.5 × 27.8 | White arrow | None | 1 | 3D Builds model |
 | WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | 3D Builds model |
 | WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | 3D Builds model |
 
-**Seen by eye only**, on panels the sim does not let you click. Sizes are about ±1 mm:
+**Not clickable in the sim.** Sizes were measured from the cockpit model:
 
 | ID | Shape | Size (mm) | Where |
 |---|---|---|---|
-| KNOB-05 | Black disc, raised block, white arrow | Ø31 | IFF code and master |
-| KNOB-06 | KNOB-05, larger | Ø38 | UHF auxiliary receiver, main and channel |
-| KNOB-15 | Six-sided skirted knob | Ø22 | UHF auxiliary receiver volume |
+| KNOB-05 | Black disc, raised block, white arrow | 32.2 × 15.7 | IFF code and master |
+| KNOB-06 | KNOB-05, larger | 40.4 × 17.7 | UHF auxiliary receiver, main and channel |
+| KNOB-15 | Six-sided skirted knob | 23.7 wide, stands 11.5 off the panel | UHF auxiliary receiver volume |
+| KNOB-16G | Plain black cylinder on a neck 13 wide and about 3.5 tall | 16.5 × 19.1 | APN-153 drift gauge, DA and GS |
 
-The APN-153 drift gauge's two knobs (Ø16.3 and Ø19) were also seen by eye and filed under KNOB-07.
+### Shared knobs
+
+These controls use a knob that differs from the sim, so there are fewer knobs to make.
+
+| Panel | Control | Size in the sim (mm) | Uses |
+|---|---|---|---|
+| Accelerometer | Reset | 13.3 × 14.3 | KNOB-16A, plain |
+| Radar altimeter | Set knob | 13.6 × 18.7 | KNOB-16C, plain |
+| GCBS | CODE and CHAN | 31 × 15.7 | KNOB-02A |
+| GCBS | PULSE | 26.7 × 9.5 | KNOB-20 |
+| 8-day clock | Winding knob | 8.4 × 6.9 | KNOB-16F |
+| Pressure ratio | Setting knob | 9.9 × 13.7 | KNOB-16F |
+| BDHI | Corner knob, does not move | 10.6 × 8.2 | KNOB-16F |
+| Angle of attack | Corner knob, decoration only | 7.6 × 10.6 | KNOB-16F |
+
+**Check on the first print:** the radar altimeter knob pushes in 4.6 mm and the accelerometer knob 6.5 mm. Their
+necks are now shorter, so make sure the heads don't hit the bezel.
 
 ### Two knobs on one shaft
 
@@ -97,13 +145,13 @@ Each needs a dual-shaft part, or two parts stacked.
 
 | Panel | Outer or lower | Inner or upper | Type |
 |---|---|---|---|
-| Radar indicator | Storage | Brilliance | KNOB-13 |
-| Radar indicator | Detail | Gain | KNOB-13 |
-| ASN-41 | Destination latitude slew | Destination latitude set | KNOB-09 |
-| ASN-41 | Destination longitude slew | Destination longitude set | KNOB-09 |
-| TACAN | Channel tens | Channel ones | KNOB-28 |
-| Misc switch | Shrike selector | Missile volume | KNOB-25 |
-| ECM | Missile alert volume | PRF volume | KNOB-22 |
+| Radar indicator | Storage | Brilliance | KNOB-13C, KNOB-13A |
+| Radar indicator | Detail | Gain | KNOB-13C, KNOB-13A |
+| ASN-41 | Destination latitude slew | Destination latitude set | KNOB-09D, KNOB-09B |
+| ASN-41 | Destination longitude slew | Destination longitude set | KNOB-09D, KNOB-09B |
+| TACAN | Channel tens | Channel ones | KNOB-28B, KNOB-28A |
+| Misc switch | Shrike selector | Missile volume | KNOB-25B, KNOB-25A |
+| ECM | Missile alert volume | PRF volume | KNOB-22B, KNOB-22A |
 
 ### Push, pull and lift
 
@@ -193,8 +241,8 @@ their panels with no separate bezel.
 
 ### What to model first
 
-Every turning knob is modeled. Still to do:
+Every knob you can turn in the sim has a shape modeled. Still to do:
 
-1. **KNOB-16**, the clock and accelerometer push knobs.
+1. **KNOB-05, 06, 15, 16F and 16G**, and the plain versions of KNOB-16A and KNOB-16C.
 2. **SW-01 and SW-02** (37 controls). Bought switches may cover SW-01 without a printed part.
 3. **Buttons, handles and guards.**
