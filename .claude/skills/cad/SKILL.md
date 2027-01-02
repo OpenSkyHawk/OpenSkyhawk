@@ -15,7 +15,7 @@ Do not present either as the settled choice; see `docs/architecture/design-decis
 and `docs/hardware/cad-workflow.md`. Update this skill once D8 is resolved.
 
 - Source files live in `CAD/<Console>/...` as `.f3d` (Fusion) or `.FCStd` (FreeCAD).
-- **Commit source only.** STL and STEP exports are gitignored — generate them from source;
+- **Commit source only.** STL, 3MF and STEP exports are gitignored — generate them from source;
   publish built artifacts via Releases, not the repo.
 - A Fusion MCP server is available (read/execute/update Fusion designs directly) if working
   in Fusion.
