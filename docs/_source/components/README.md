@@ -24,7 +24,10 @@ The IDs are short and stable, and they are the basis of the [part numbers](#part
 - **Each geometry has one number.** A family with several shapes adds a letter, such as KNOB-16A and KNOB-16B.
   A family with one shape has no letter.
 - **Sizes never go in the number.** Give the size beside it.
-- **Never reuse or reorder a letter.** A new shape in a family gets the next free one.
+- **Never reuse or reorder a letter,** even after a number is retired. A new shape in a family gets the next
+  free one.
+- **Merge knobs that differ by less than 1 mm,** unless they clearly look different. Fewer knobs are easier to
+  manage.
 - **The rig part number** is the ID with `OSH-` in front: `OSH-KNOB-16B`. Use it on the docs site, in pictures and
   on downloads.
 - **Shaft type and lettering are options, not part of the number.** The splined and D versions of a knob are the
@@ -110,15 +113,25 @@ Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 | WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | 3D Builds model |
 | WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | 3D Builds model |
 
-**Seen by eye only**, on panels the sim does not let you click. Sizes are about ±1 mm:
+**Not clickable in the sim.** Sizes were measured from the cockpit model:
 
 | ID | Shape | Size (mm) | Where |
 |---|---|---|---|
-| KNOB-05 | Black disc, raised block, white arrow | Ø31 | IFF code and master |
-| KNOB-06 | KNOB-05, larger | Ø38 | UHF auxiliary receiver, main and channel |
-| KNOB-15 | Six-sided skirted knob | Ø22 | UHF auxiliary receiver volume |
+| KNOB-05 | Black disc, raised block, white arrow | 32.2 × 15.7 | IFF code and master |
+| KNOB-06 | KNOB-05, larger | 40.4 × 17.7 | UHF auxiliary receiver, main and channel |
+| KNOB-15 | Six-sided skirted knob | 23.7 wide, stands 11.5 off the panel | UHF auxiliary receiver volume |
 
-The APN-153 drift gauge's two knobs (Ø16.3 and Ø19) were also seen by eye and filed under KNOB-07.
+**Measured, no number yet:**
+
+| Panel | Knob | Size (mm) | Notes |
+|---|---|---|---|
+| APN-153 drift gauge | DA and GS | 16.5 × 19.1 | Identical. Plain cylinder on a narrower neck |
+| GCBS | CODE and CHAN | 31 × 15.7 | Identical. Same shape as KNOB-02, smaller |
+| GCBS | PULSE | 26.7 × 9.5 | |
+| 8-day clock | Winding knob | 8.4 × 6.9 | |
+| Pressure ratio | Setting knob | 9.9 × 13.7 | |
+| BDHI | Corner knob | 10.6 × 8.2 | Does not move in the model |
+| Angle of attack | Corner knob | 7.6 × 10.6 | Decoration only. Thin post on a small flange |
 
 ### Two knobs on one shaft
 

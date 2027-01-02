@@ -75,12 +75,12 @@ Types needed for each panel, from [`controls.csv`](controls.csv). The types are 
 
 ## Not clickable in the sim
 
-From the earlier by-eye survey, so the lists may be incomplete. GCBS shows the KNOB-01 family without a letter
-because its size was not measured.
+From the earlier by-eye survey, so the lists may be incomplete. Knobs without a number are listed in the
+[catalog](README.md#knobs).
 
 | Panel | Types seen |
 |---|---|
 | IFF | KNOB-05 ×2, SW-01, SW-02, replay and test buttons |
-| GCBS | KNOB-01 ×2, KNOB-12 |
+| GCBS | CODE, CHAN and PULSE knobs, no number yet |
 | UHF auxiliary receiver | KNOB-06 ×2, KNOB-15 |
-| APN-153 drift gauge | KNOB-07 ×2 |
+| APN-153 drift gauge | DA and GS knobs, no number yet |
