@@ -20,7 +20,8 @@ Read the panel/controller's **GitHub Project status** (the tracker) and cross-ch
 
 | Stage reached | Repo signal |
 |---|---|
-| Grouped | NODE_ID claimed in `Firmware/NODE_IDS.md` |
+| Grouped | none in the repo: the `Controller` field is set on the panel's Project #1 item |
+| Development started | NODE_ID claimed in `Firmware/NODE_IDS.md` |
 | Researched | `docs/_source/controllers/<Panel>.md` exists + Project item research complete |
 | Schematic | KiCad project exists + ERC clean |
 | CAD | `.FCStd`/`.f3d` source exists |
@@ -80,7 +81,8 @@ readiness check** — map each control's estimated type → required OpenSkyhawk
 
 ### A2 — Grouping · *owner: AI proposes → human confirms*
 
-Partition all panels into controllers with the **3 hard gates**, then claim NODE_IDs:
+Partition all panels into controllers with the **3 hard gates**, then record each
+panel's group in its Project #1 `Controller` field:
 
 1. **REACH** (hard) — every breakout ≤ **12–18"** I²C harness (mod-file positions × 1.107 → mm).
    Beyond → its own CAN node.
@@ -99,7 +101,8 @@ DRIFT) accepted.
 
 Bias to **split** — up to 63 CAN nodes are essentially free. Grouping is **provisional here**
 (mod-file distances) and **confirmed at B3 CAD** against the real harness path (re-split if a
-breakout exceeds 18"). Claim each NODE_ID in `Firmware/NODE_IDS.md`.
+breakout exceeds 18"). **Grouping does not claim a NODE_ID.** Claim it in `Firmware/NODE_IDS.md` only
+when development of that controller starts.
 
 #### PanelGroup base — fixed resources (cache; full ref: `docs/_source/base-boards.md`)
 
@@ -135,7 +138,7 @@ of truth, the Projects are the generated tracker.** Get the field/option node ID
 issues are **public** since the repo is public — the Projects stay private via their own ACL):
 
 1. Create the **controller** issue — label `controller`, add to #2, set build `Status`. Body =
-   member panels + NODE_ID + I/O architecture. Each controller step (B6 Firmware · host/MCU PCB ·
+   member panels + NODE_ID (once claimed) + I/O architecture. Each controller step (B6 Firmware · host/MCU PCB ·
    B7 Order · B8 Assembly · B9 Integration test) is its own **sub-issue** (label `build-step`)
    under the controller, created in build order.
 2. For each member panel: **convert** its #1 draft → issue (`convertProjectV2DraftIssueItemToIssue`),
@@ -307,7 +310,7 @@ prices out of this repo.
   9. **Component Summary** — AI-generated I²C device + discrete-driver + STM32-direct-pin tables for the panel's own I/O (parts + LCSC + addresses/pins). Per-panel scope; the controller-wide budget + remaining-pin availability lives on the controller issue, not here.
 
   When updating a ticket: **always fetch the current body first**, extract Notes + Screenshot verbatim, then rebuild as fetched-Notes + fetched-Screenshot + updated AI sections. **Never reconstruct from memory or session context** — the user edits Notes and Screenshot directly in the GitHub UI, and overwriting them destroys their work irreversibly.
-- **NODE_ID** — claimed per controller in `Firmware/NODE_IDS.md` at A2.
+- **NODE_ID** — claimed per controller in `Firmware/NODE_IDS.md` when its development starts, not at A2.
 - **Repo mirror** — condensed per-panel record in `docs/_source/controllers/<Panel>.md`.
 - **Never** auto-merge PRs or place orders — the human owns B7–B9 and all merges.
 
