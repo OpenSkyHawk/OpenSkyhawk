@@ -12,6 +12,11 @@ Slot, Slot (open ends). All but Clearance need recess_dia_mm.
 A rect can bow out to a shallow point in the middle of each side, like gauge bezels do: width_mm and
 height_mm are then the sizes at the middle, corner_mm is how much both shrink to at the corners
 (before rounding), and radius_mm rounds the corners. radius_mm alone gives a plain rounded rect.
+
+Optional columns, for panels that need them:
+- outline (panel row): corner points "x y; x y; ..." for a plate that is not a rectangle.
+- callout (panel row): a warning printed under the title, such as a height that is not settled.
+- base_mm: how far above the face a part starts. Parts that share a centre and have it get a side view.
 """
 import csv
 import math
@@ -20,7 +25,8 @@ from html import escape
 from pathlib import Path
 
 LEFT, TOP, GAP = 26, 20, 4.2  # margins and label spacing, mm
-INK, DIM, THIN = "#1b1b1b", "#0b5cad", "#8a8a8a"
+CLOSE = 0.35  # X values nearer than this share one label when a panel has too many to fit
+INK, DIM, THIN, WARN = "#1b1b1b", "#0b5cad", "#8a8a8a", "#b3261e"
 
 
 def num(value):
@@ -39,6 +45,30 @@ def spread(values, gap, low, high):
         pos[i] -= over
         over = pos[i - 1] + gap - pos[i] if i else 0
     return pos
+
+
+def merged(values, gap, room):
+    """Drop values that nearly repeat the one before, but only if the labels would not fit."""
+    if len(values) * gap <= room:
+        return values
+    kept = []
+    for v in values:
+        if not kept or v - kept[-1] > CLOSE:
+            kept.append(v)
+    return kept
+
+
+def box_area(r):
+    return r["width_mm"] * (r["height_mm"] or r["width_mm"])
+
+
+def side_views(items):
+    """Groups of parts that share a centre and say where they start, widest first."""
+    groups = {}
+    for r in items:
+        if r["base_mm"] is not None and r["standoff_mm"] is not None:
+            groups.setdefault((r["x_mm"], r["y_mm"]), []).append(r)
+    return [sorted(g, key=lambda r: -r["width_mm"]) for g in groups.values() if len(g) > 1]
 
 
 def recess_path(r, pw, ph):
@@ -89,7 +119,11 @@ def draw(rows, title):
     items = [r for r in rows if r is not panel]
     pw, ph = panel["width_mm"], panel["height_mm"]
     table_y = TOP + ph + 30
-    width, height = LEFT + pw + 12, table_y + 5 * (len(items) + 1) + 6 + 5 * len({r["recess_type"] for r in items} - {""})
+    stacks = side_views(items)
+    stack_h = max((r["standoff_mm"] for g in stacks for r in g), default=0) + 14 if stacks else 0
+    width = LEFT + max(pw, 136 if panel["outline"] else pw) + 12
+    height = (table_y + 5 * (len(items) + 1) + 6 + 5 * len({r["recess_type"] for r in items} - {""})
+              + stack_h)
     out = []
 
     def line(x1, y1, x2, y2, color=INK, w=0.18, extra=""):
@@ -103,9 +137,16 @@ def draw(rows, title):
     text(LEFT, 7, title, 4, extra='font-weight="bold"')
     text(LEFT, 12, f"Panel {pw:g} × {ph:g} mm. All sizes in mm from the front-left corner. "
                    "Measured from the DCS model, about ±0.3 mm.", 2.6, THIN)
-    text(LEFT + pw / 2, TOP - 2, "FRONT (forward)", 2.4, THIN, "middle")
-    out.append(f'<rect x="{LEFT}" y="{TOP}" width="{pw}" height="{ph}" fill="#f4f4f2" '
-               f'stroke="{INK}" stroke-width="0.4"/>')
+    if panel["callout"]:
+        text(LEFT, 15.6, panel["callout"], 2.6, WARN, extra='font-weight="bold"')
+    text(LEFT + pw / 2, TOP - 1 if panel["callout"] else TOP - 2, "FRONT (forward)", 2.4, THIN, "middle")
+    if panel["outline"]:
+        points = " ".join(",".join(p.split()) for p in panel["outline"].split(";"))
+        out.append(f'<polygon transform="translate({LEFT} {TOP})" points="{points}" fill="#f4f4f2" '
+                   f'stroke="{INK}" stroke-width="0.4"/>')
+    else:
+        out.append(f'<rect x="{LEFT}" y="{TOP}" width="{pw}" height="{ph}" fill="#f4f4f2" '
+                   f'stroke="{INK}" stroke-width="0.4"/>')
 
     for r in items:
         if r["recess_type"]:
@@ -126,22 +167,22 @@ def draw(rows, title):
         cx, cy = LEFT + r["x_mm"], TOP + r["y_mm"]
         line(cx - 1.5, cy, cx + 1.5, cy, DIM, 0.15)
         line(cx, cy - 1.5, cx, cy + 1.5, DIM, 0.15)
-        inner = [o for o in items if (o["x_mm"], o["y_mm"]) == (r["x_mm"], r["y_mm"])
-                 and o["width_mm"] < r["width_mm"]]
+        inner = [o for o in items if math.dist((o["x_mm"], o["y_mm"]), (r["x_mm"], r["y_mm"])) < 3
+                 and box_area(o) < box_area(r)]
         lx, ly = cx + 0.7, cy - 0.7
-        if inner:  # something sits on this centre: label this one just inside its front edge
+        if inner:  # something sits on or near this centre: label this one just inside its front edge
             lx = cx - 1.2 if r["shape"] == "circle" else cx - r["width_mm"] / 2 + 1
             ly = cy - (r["height_mm"] or r["width_mm"]) / 2 + (2.2 if r["shape"] == "circle" else 3)
         text(lx, ly, r["id"], 2.0 if inner else 2.4, DIM, extra='font-weight="bold"')
 
-    xs = sorted({r["x_mm"] for r in items} | {0, pw})
+    xs = merged(sorted({r["x_mm"] for r in items} | {0, pw}), GAP, pw + 8)
     for x, at in zip(xs, spread(xs, GAP, 0, pw + 8)):
         y = TOP + ph
         line(LEFT + x, y + 1, LEFT + x, y + 4, DIM, 0.15)
         line(LEFT + x, y + 4, LEFT + at, y + 8, DIM, 0.15)
         text(LEFT + at, y + 9, f"{x:g}", 2.6, DIM, "end",
              f'transform="rotate(-90 {LEFT + at:.2f} {y + 9:.2f})" dominant-baseline="middle"')
-    ys = sorted({r["y_mm"] for r in items} | {0, ph})
+    ys = merged(sorted({r["y_mm"] for r in items} | {0, ph}), GAP - 0.8, ph + 4)
     for y, at in zip(ys, spread(ys, GAP - 0.8, 0, ph + 4)):
         line(LEFT - 1, TOP + y, LEFT - 4, TOP + y, DIM, 0.15)
         line(LEFT - 4, TOP + y, LEFT - 8, TOP + at, DIM, 0.15)
@@ -150,7 +191,7 @@ def draw(rows, title):
     cols = [(0, "ID"), (9, "Feature"), (66, "X"), (79, "Y"), (92, "Size"), (116, "Stands off")]
     for dx, name in cols:
         text(LEFT + dx, table_y, name, 2.8, extra='font-weight="bold"')
-    line(LEFT, table_y + 1.4, LEFT + pw, table_y + 1.4)
+    line(LEFT, table_y + 1.4, width - 12, table_y + 1.4)
     for i, r in enumerate(items, 1):
         y = table_y + 5 * i
         size = (f"{r['width_mm']:g} × {r['height_mm']:g}" if r["shape"] == "rect" and r["height_mm"]
@@ -169,8 +210,29 @@ def draw(rows, title):
         deep = f", {depth:g} deep" if depth is not None else ""
         text(LEFT, y, f"Fastener recess (shaded) {', '.join(ids)}: {kind}, Ø{dia:g}{deep}")
         y += 5
-    text(LEFT, y, "For rail panels, place fasteners at the standard "
-         "positions in Mechanical Standards, not the measured ones.", 2.4, THIN)
+    if not panel["outline"]:
+        text(LEFT, y, "For rail panels, place fasteners at the standard "
+             "positions in Mechanical Standards, not the measured ones.", 2.4, THIN)
+
+    if stacks:
+        face_y, at = y + stack_h - 4, LEFT
+        text(LEFT, y + 6, "Side view of stacked parts (heights above the panel face)", 2.6, extra='font-weight="bold"')
+        for group in stacks:
+            half = group[0]["width_mm"] / 2
+            mid = at + half
+            line(at - 2, face_y, at + 2 * half + 2, face_y, INK, 0.3)
+            for r in group:
+                w, low, top = r["width_mm"], max(r["base_mm"], 0), r["standoff_mm"]
+                out.append(f'<rect x="{mid - w / 2:.2f}" y="{face_y - top:.2f}" width="{w:.2f}" '
+                           f'height="{top - low:.2f}" fill="#fff" stroke="{INK}" stroke-width="0.25"/>')
+            labels = sorted(group, key=lambda r: -r["standoff_mm"])
+            spots = spread([face_y - r["standoff_mm"] for r in labels], 3.4, 0, face_y)
+            for r, spot in zip(labels, spots):
+                top = face_y - r["standoff_mm"]
+                line(mid + r["width_mm"] / 2, top, at + 2 * half + 3, top, DIM, 0.15)
+                line(at + 2 * half + 3, top, at + 2 * half + 5, spot, DIM, 0.15)
+                text(at + 2 * half + 5.6, spot + 0.9, f"{r['id']} {r['standoff_mm']:g}", 2.6, DIM)
+            at += 2 * half + 24
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width:g} {height:g}" '
             f'width="{width * 6:.0f}" height="{height * 6:.0f}" font-family="Arial, Helvetica, sans-serif">\n'
@@ -185,9 +247,10 @@ def main():
         rows = list(csv.DictReader(f))
     for r in rows:
         for key in ("x_mm", "y_mm", "width_mm", "height_mm", "corner_mm", "radius_mm", "standoff_mm",
-                    "recess_dia_mm", "recess_depth_mm"):
+                    "recess_dia_mm", "recess_depth_mm", "base_mm"):
             r[key] = num(r.get(key) or "")
-        r["recess_type"] = (r.get("recess_type") or "").strip()
+        for key in ("recess_type", "outline", "callout"):
+            r[key] = (r.get(key) or "").strip()
         if r["recess_type"] == "Clearance":
             r["recess_type"] = ""
         if r["recess_type"] and r["recess_dia_mm"] is None:
