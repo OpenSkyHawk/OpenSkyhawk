@@ -69,8 +69,10 @@ earlier merges, each one left behind by the PR that shipped the feature.
 ## CAD files
 
 - **Source files** (`.f3d` or `.FCStd`) are **committed** to the repo under `CAD/`.
-- **STL and STEP exports are gitignored** and published via **GitHub Releases** — never commit
-  them, and never describe STLs as living in the repo.
+- **STL, 3MF and STEP exports are gitignored** and published via **GitHub Releases** — never commit
+  them, and never describe them as living in the repo.
+- **Parts in one color are exported as STL, parts in two or more colors as 3MF.** An STL can't hold
+  colors. See [Printed Parts Library](../hardware/printed-parts.md#where-the-files-will-be).
 - Keep CAD docs **tool-agnostic** until the Fusion-vs-FreeCAD decision is final — no
   tool-specific how-to yet.
 

@@ -50,9 +50,14 @@ Both versions will be published under the same part number:
 | Files | Where | What you get |
 |---|---|---|
 | CAD source | `CAD/Shared/Knobs/` in the repository | One file per part number, with both holes |
-| STL, ready to print | `STL/Knobs/` in the download on [GitHub Releases](https://github.com/OpenSkyHawk/OpenSkyhawk/releases) | One file per hole: `OSH-KNOB-16C-splined.stl` and `OSH-KNOB-16C-D.stl` |
+| Print files | `STL/Knobs/` in the download on [GitHub Releases](https://github.com/OpenSkyHawk/OpenSkyhawk/releases) | One file per hole: `OSH-KNOB-16F-splined.stl` and `OSH-KNOB-16F-D.stl` |
 
-Knobs with lettering add the word, such as `OSH-KNOB-13A-BRIL-splined.stl`. None of these files are published yet.
+Knobs in one color are **STL** files. Knobs with white markings are **3MF** files, such as
+`OSH-KNOB-16C-splined.3mf`, because an STL can't hold colors. The 3MF has the knob and its markings as two parts
+that are already lined up: the knob uses filament 1 and the markings use filament 2. Choose your two filaments in
+the slicer, and don't move the parts separately.
+
+Knobs with lettering add the word, such as `OSH-KNOB-13A-BRIL-splined.3mf`. None of these files are published yet.
 
 ## Find a knob by panel
 

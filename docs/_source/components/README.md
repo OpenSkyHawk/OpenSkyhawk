@@ -113,14 +113,13 @@ Knob IDs are settled. Other IDs are proposed until the type has an entry above.
 | WHEEL-01 | Thin thumbwheel, only the rim shows | 29.7 × 1.1 | None | Fine ribs on the rim | 1 | 3D Builds model |
 | WHEEL-02 | Large two-step wheel | 69.1 × 25.1 | Number scale | Straight ribs on the rim | 1 | 3D Builds model |
 
-**Not clickable in the sim.** Sizes were measured from the cockpit model. All have a 3D Builds model, but
-KNOB-05, 06 and 15 were modeled from a short description, so compare them with the sim:
+**Not clickable in the sim.** Sizes were measured from the cockpit model. All have a 3D Builds model:
 
 | ID | Shape | Size (mm) | Where |
 |---|---|---|---|
-| KNOB-05 | Black disc, raised block, white arrow | 32.2 × 15.7 | IFF code and master |
+| KNOB-05 | Black disc, raised block with upright sides and curved ends, white arrow on top | 32.2 × 15.7 | IFF code and master |
 | KNOB-06 | KNOB-05, larger | 40.4 × 17.7 | UHF auxiliary receiver, main and channel |
-| KNOB-15 | Six-sided skirted knob | 23.7 wide, stands 11.5 off the panel | UHF auxiliary receiver volume |
+| KNOB-15 | Six-sided knob on a sloped skirt, white triangle on the skirt | 23.7 wide, stands 11.5 off the panel | UHF auxiliary receiver volume |
 | KNOB-16G | Plain black cylinder on a neck 13 wide and about 3.5 tall | 16.5 × 19.1 | APN-153 drift gauge, DA and GS |
 
 ### Shared knobs
@@ -138,8 +137,8 @@ These controls use a knob that differs from the sim, so there are fewer knobs to
 | BDHI | Corner knob, does not move | 10.6 × 8.2 | KNOB-16F |
 | Angle of attack | Corner knob, decoration only | 7.6 × 10.6 | KNOB-16F |
 
-**Check on the first print:** the radar altimeter knob pushes in 4.6 mm and the accelerometer knob 6.5 mm. Their
-necks are now shorter, so make sure the heads don't hit the bezel.
+**Check on the first print:** in the sim, the radar altimeter knob pulls out 2.2 mm and pushes in 2.5 mm, and the
+accelerometer knob pushes in 6.5 mm. Their necks are now shorter, so make sure the heads don't hit the bezel.
 
 ### Two knobs on one shaft
 

@@ -187,7 +187,11 @@ Straight slots with sharp corners catch the tie's tip.
 **Drawn and sliced.** For numbers, pointers and marks.
 
 - Two bodies that share faces exactly: no gap, no overlap, flush outside.
-- Export them as **one object with two parts**, so that they can't move apart in the slicer.
+- Export them as a **3MF, never as STL**: an STL has no colors and no parts, so the slicer shows the knob in one
+  color with empty recesses. Single-color parts stay STL.
+- In the 3MF, make **one object with two named parts**, so that they can't move apart in the slicer. The body is
+  on filament 1 and the markings are on filament 2, set by `extruder` in `Metadata/model_settings.config`. Bambu
+  Studio 2.9 reads this correctly (checked from the command line 2027-01-01, not printed).
 - Inlay 0.8 deep with at least 0.8 of dark plastic behind it. Strokes 0.9 or wider.
 - Put parts that need the same colors on one plate, so that they share the color changes.
 - Prefer the H2C when most layers use both colors. Three drums wasted about 4 g there and 24 g on the X1C.
