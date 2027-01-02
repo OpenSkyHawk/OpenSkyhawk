@@ -148,7 +148,7 @@ At 10 lb at the grip, worst direction, for a short load unless noted. "Standard"
 | Printed part | Standard | Solid | Use |
 |---|---|---|---|
 | Foot block | 2.0 | 2.4 | **Solid.** The weakest part |
-| Rear roll plate (`yoke_r`) | 2.3 | 3.2 | **Solid, and load test first** |
+| Rear roll plate (`yoke_r`) | 2.0 to 2.3, by direction | 3.2 in the better direction | **Solid, and load test first** |
 | Base | 2.3 | | Standard, bolted down with wide washers |
 | Stick block | 2.3 | | Standard |
 | Balance spring bracket, 42-day load | 3.0 | | Standard |
@@ -166,29 +166,40 @@ Do this before printing the whole stick. It uses the real roll plates, a 150 mm 
 
 ![Load test piece; orange is the printed lever](control-stick-design/load-test.png)
 
-1. Push a wood dowel into the free end of the stub so the vise doesn't crush it. Clamp the vise to a solid bench.
-2. Wear eye protection. Keep your face and feet clear, and hang the weight just above the floor.
-3. Hang the weight from the hole 195 mm from the shaft. Add it slowly and hold each step for 5 minutes:
+**Print:** all three parts in PLA, 8 walls and 100% infill, flat side down. Set this in the slicer, because the print files
+carry no settings. At 2 walls and 15% the lever is expected to break first.
 
-   | Weight | Same as, at the grip |
+**Drill:** the stub through both walls, 18 and 54 mm from one end, and the shaft 12.8 mm from one end.
+
+**Bolts:** use M4 x 40 for the three yoke bolts and 1/4-20 x 1-3/4 in for the lever. The lengths in the 3D Builds design and
+`parts.csv` (M4 x 35 and 1-1/2 in) are too short to fill the nuts.
+
+1. Push a wood dowel into the free end of the stub so the vise doesn't crush it. Glue or tape the 5/16 in pin into the lever,
+   because only friction holds it.
+2. Clamp the stub upright, with the shaft level. The lever swings freely about 15° (50 mm at the hole) before the pin reaches
+   its stop. Tilt the stub until the lever is level when it rests on the stop.
+3. Wear eye protection. Keep your face and feet clear, and the weight just above the floor. Lower it by hand, never drop it.
+4. Measure the lever tip height with the lever resting on the stop. This is zero.
+5. Hang the weight from the hole 195 mm from the shaft, and hold each step for 5 minutes:
+
+   | Weight | Roughly the same as, at the hand |
    |---|---|
-   | 13.3 lb | 10 lb |
-   | 20 lb | 15 lb |
-   | 26.7 lb | 20 lb |
+   | 10 lb | 5 lb |
+   | 20 lb | 10 lb, the goal |
+   | 30 lb | 15 lb |
 
-4. Repeat in the other direction.
-5. Leave 13.3 lb on overnight, unload and measure again.
+6. After the 10 lb step, retighten the bolts and set zero again.
+7. Turn the joint upside down in the vise, so it hangs below the jaws, and repeat. That loads the other end of the slot.
+8. Leave 20 lb on overnight, unload and measure again.
 
 | Result | What it looks like |
 |---|---|
-| Pass | No cracks, white lines or slipping. Lever tip moves 8 mm or less at 13.3 lb, and returns to within 0.5 mm after each step and 1 mm after the night |
-| Fail | Any crack or sudden noise, or movement that keeps growing. Use the metal roll plates |
+| Pass | No cracks, white lines or slipping. Lever tip moves 12 mm or less at 20 lb, and returns to within 0.5 mm after each step and 1 mm after the night |
+| Fail | Any crack or sudden noise, or movement that keeps growing. Stop, find what gave way, then thicken or rib it. Metal roll plates are the last resort |
 
-The weights match a push at the middle of the grip. The same push at the switch head loads the joint more: 10 lb there
-equals about 17 lb on this lever.
-
-These limits are judgment, not a standard. The printed lever itself is estimated at 2.8 at the top step, so it could break
-first. The test doesn't cover the foot block or the stick block. They need a sideways test that isn't designed yet.
+The lever loads the rear plate more gently than a hand on the real stick does. By estimate, 10 lb at the hand matches 18 to
+21 lb here, so a pass at 30 lb shows only about 1.5 times the goal, not the target of 2. These limits are judgment, not a
+standard. The test doesn't cover the foot block or the stick block. They need a sideways test that isn't designed yet.
 
 ## Metal fallback
 
@@ -209,6 +220,7 @@ the same shaft and tube-bolt positions, but they aren't drop-in swaps: the print
 ## Open items
 
 - [ ] Load test the roll plates
+- [ ] Choose the yoke bolt length for the real stick: M4 x 35 is too short, and M4 x 40 sticks out about 2.7 mm
 - [ ] Design and run a sideways test for the foot and stick blocks
 - [ ] Print the grip shape and check the size in the hand
 - [ ] Choose the sensor and measure its board
