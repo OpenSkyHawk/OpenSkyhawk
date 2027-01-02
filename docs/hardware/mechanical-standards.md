@@ -26,6 +26,19 @@ panel-level dimensions are still being worked out and are marked TBD — don't i
 
 ## Panel dimensions, cutouts, bezels, light rings
 
+### Panel layers
+
+Every panel is a stack of three acrylic layers, front to back:
+
+| Layer | Material | Job |
+|---|---|---|
+| **Faceplate** | 1⁄16″ (1.59 mm) black two-ply engraving acrylic | Carries the lettering |
+| **Diffuser** | 1⁄8″ (3.18 mm) white acrylic | Spreads the backlight and carries the load |
+| **Backplate** | 1⁄8″ (3.18 mm) black acrylic | Blocks stray light and spaces the parts behind |
+
+The stack is **7.94 mm (5⁄16″)** thick. Each layer gets its own hole for the same control. Screw heads and control
+bushings clamp on the diffuser, through a larger opening in the faceplate.
+
 ### Dzus rail mounting — MIL-F-25173A
 
 Left/right console panels mount on standard **Dzus rails** (MIL-F-25173A — see
@@ -38,7 +51,7 @@ Left/right console panels mount on standard **Dzus rails** (MIL-F-25173A — see
 | **Vertical fastener pitch** (rail receptacle grid) | **9.525 mm** (3⁄8″); ≥ 2 studs/side |
 | **Panel height** | N × 9.525 mm ("Dzus units"), per panel |
 | **Stud rows**, from the panel's own top edge | outermost at **1.5 × pitch**; every row at a **half-integer** multiple |
-| **Panel thickness** | 1.59 mm (1⁄16″) aluminum |
+| **Panel thickness** | 7.94 mm (5⁄16″), in [three acrylic layers](#panel-layers) |
 
 Work from the exact inch fractions, not the rounded millimetres: the inset is exactly half a
 pitch, so the stud span is `panel width − pitch` = 146.05 − 9.525 = **136.525 mm**. Rounding the
@@ -69,7 +82,8 @@ Worked example — a 6-unit panel (57.15 mm): rows at 1.5 and 4.5, i.e. **14.287
 - **Receptacle strip (the rail):** Dzus **`PR 3½-L`** (or equal), cut to length · .051″ music-wire
   spring · aluminum · cadmium plated.
 
-**Panel-mount fastener (the default)**: the stud above is the authentic part. Our panels default to
+**Panel-mount fastener (the default)**: the stud above is the authentic part, made for a 1⁄16″ panel. Our panels
+are thicker, so a stud would need a longer grip. Our panels default to
 an **M5 socket cap screw** (ISO 4762, or the DIN 7984 low-head version) with a Ø8.5 mm head, in a
 **Ø5.6 mm** clearance hole, at the same grid positions. The head has to fit the grid: it must stay
 inside the side edge, where the column sits 4.7625 mm in, and clear its neighbour on rows one pitch
